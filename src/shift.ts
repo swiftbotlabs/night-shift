@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { existsSync, rmSync } from "node:fs";
 import type { Config } from "./config.ts";
 import { STEP_IDS } from "./engine/types.ts";
@@ -71,6 +72,8 @@ export class Supervisor {
   #log!: RunLog;
   #engine!: CycleEngine;
   #heartbeat: NodeJS.Timeout | undefined;
+  /** Unique per supervisor, so a restart is recognised even when the new process gets the same pid. */
+  readonly #runId = randomUUID();
   #beats = 0;
 
   constructor(deps: SupervisorDeps) {
@@ -143,12 +146,15 @@ export class Supervisor {
 
   /** Returns the pid of a previous supervisor that died holding the lock, if there was one. */
   #takeLock(): number | undefined {
-    const lock = readJson<{ pid: number; startedAt: string }>(this.#p.lock);
+    // The lock is removed only when a shift finishes, so any lock left behind means the last supervisor died.
+    // Compare run ids, not pids: inside a fresh pid namespace (a sandbox, a container) every restart gets the
+    // same low pid again, so "same pid" does not mean "same process".
+    const lock = readJson<{ pid: number; startedAt: string; runId?: string }>(this.#p.lock);
     if (lock && lock.pid !== process.pid && isAlive(lock.pid)) {
       throw new Error(`another supervisor (pid ${lock.pid}) is running this shift`);
     }
-    writeJsonAtomic(this.#p.lock, { pid: process.pid, startedAt: this.#now().toISOString() });
-    return lock && lock.pid !== process.pid ? lock.pid : undefined;
+    writeJsonAtomic(this.#p.lock, { pid: process.pid, startedAt: this.#now().toISOString(), runId: this.#runId });
+    return lock && lock.runId !== this.#runId ? lock.pid : undefined;
   }
 
   #releaseLock(): void {
