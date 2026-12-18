@@ -70,10 +70,17 @@ export async function runChaos(config: Config, sleep: (ms: number) => Promise<vo
   }
 }
 
+/** Steps where the crew is in the middle of real work (Tirion editing, tests, a push, an analysis upload). */
+const WORK_STEPS = new Set(["fix", "verify", "ship", "gate"]);
+
+/**
+ * Wait until the crew is inside a step. For the first 20 minutes only a working step counts, so the plug is
+ * pulled while Tirion is editing or a push is in flight; after that any step will do.
+ */
 async function waitForStep(currentFile: string, sleep: (ms: number) => Promise<void>): Promise<string | undefined> {
-  for (let tries = 0; tries < 600; tries += 1) {
+  for (let tries = 0; tries < 1_800; tries += 1) {
     const current = readJson<{ stepId?: string; cycle?: number }>(currentFile);
-    if (current?.stepId) return `cycle ${current.cycle} step ${current.stepId}`;
+    if (current?.stepId && (tries >= 1_200 || WORK_STEPS.has(current.stepId))) return `cycle ${current.cycle} step ${current.stepId}`;
     await sleep(1_000);
   }
   return undefined;
