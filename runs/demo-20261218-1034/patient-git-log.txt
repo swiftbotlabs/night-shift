@@ -1,0 +1,19 @@
+b86dc2c fix(coverage): src/ledger.js
+    night-20261218-1034-c06/fix
+
+13b3f69 fix(javascript:S2245): src/token.js
+    night-20261218-1034-c05/fix
+
+3dec251 fix(javascript:S3923): src/split.js
+    night-20261218-1034-c04/fix
+
+d2e6edc fix(javascript:S1764): src/ledger.js
+    night-20261218-1034-c03/fix
+
+0257ec4 fix(test): orders of exactly 100 get the 10% discount
+    night-20261218-1034-c01/fix
+
+5d95047 feature: receipt tokens, settlement check, split the tab
+    
+6bd8a7b bar-tab ledger: line totals, volume discount, receipt money format
+    

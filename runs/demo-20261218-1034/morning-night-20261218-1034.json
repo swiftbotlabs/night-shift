@@ -1,0 +1,69 @@
+{
+  "shiftId": "night-20261218-1034",
+  "headline": {
+    "line": "Worked 0 h 40 m unattended, 6 cycles, crashed 1x, resumed 1x from the saved step, 5 item(s) fixed, gate ERROR",
+    "minutes": 40,
+    "cycles": 6,
+    "crashes": 1,
+    "resumes": 1,
+    "stepsSkippedOnResume": 5,
+    "stepsRedone": 0,
+    "fixed": 5,
+    "gateFirst": "ERROR",
+    "gateLast": "ERROR"
+  },
+  "items": {
+    "test:orders of exactly 100 get the 10% discount": {
+      "key": "test:orders of exactly 100 get the 10% discount",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "0257ec4168af5cf3d6f833943bfbbd00b554f161",
+      "cycle": 1
+    },
+    "javascript:S1764:src/ledger.js": {
+      "key": "javascript:S1764:src/ledger.js",
+      "rule": "javascript:S1764",
+      "file": "src/ledger.js",
+      "attempts": 2,
+      "status": "fixed",
+      "cycle": 3,
+      "sha": "d2e6edc1021834b94337ca5f7237a2c3f64097b1"
+    },
+    "javascript:S3923:src/split.js": {
+      "key": "javascript:S3923:src/split.js",
+      "rule": "javascript:S3923",
+      "file": "src/split.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "3dec251041b360e37816ad36a7569094bac72338",
+      "cycle": 4
+    },
+    "javascript:S2245:src/token.js": {
+      "key": "javascript:S2245:src/token.js",
+      "rule": "javascript:S2245",
+      "file": "src/token.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "13b3f694afab944718f523dcad6860be65dbb5b6",
+      "cycle": 5
+    },
+    "coverage:src/ledger.js": {
+      "key": "coverage:src/ledger.js",
+      "rule": "coverage",
+      "file": "src/ledger.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "b86dc2c1b19faa1d1b587bb5220c6920c1d8375d",
+      "cycle": 6
+    }
+  },
+  "gate": [
+    {
+      "at": "2026-12-18T10:39:59.917Z",
+      "status": "ERROR",
+      "cycle": 1
+    }
+  ]
+}
