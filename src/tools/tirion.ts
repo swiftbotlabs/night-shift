@@ -7,6 +7,11 @@ import type { WorkItem } from "./sonar.ts";
 /** Tirion exit code for a lost provider connection: the docs say it is safe to retry. */
 export const EXIT_PROVIDER_LOST = 75;
 
+/** True when the provider connection was lost and the run is safe to retry: exit 75, or exit 1 with a stalled provider stream on stderr. */
+export function isProviderLost(code: number | null, stderr: string): boolean {
+  return code === EXIT_PROVIDER_LOST || (code === 1 && stderr.includes("provider stream failed"));
+}
+
 export interface TirionOptions {
   readonly command: readonly string[];
   readonly timeoutSeconds: number;
@@ -69,14 +74,14 @@ export function fixPrompt(item: WorkItem, context: PromptContext = {}): string {
 /**
  * Run Tirion headless on one work item. It never waits for a human (`fail-on-ask` by default; a crew that runs
  * inside a sandbox can set `auto-approve-ask` so a tool call needing approval is approved instead of cancelling
- * the session), its JSONL session is kept as evidence, and a lost provider connection (exit 75) is retried with
- * backoff.
+ * the session), its JSONL session is kept as evidence, and a lost provider connection (exit 75, or a stalled
+ * provider stream reported on stderr) is retried with backoff.
  */
 export async function runTirion(item: WorkItem, cwd: string, stepKey: string, options: TirionOptions, context: PromptContext = {}): Promise<TirionOutcome> {
   const [bin, ...fixedArgs] = options.command;
   if (bin === undefined) throw new Error("TIRION_BIN is empty");
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
-  const evidence = join(options.evidenceDir, "tirion", `${stepKey.replaceAll("/", "_")}.jsonl`);
+  const evidenceBase = join(options.evidenceDir, "tirion", stepKey.replaceAll("/", "_"));
   mkdirSync(join(options.evidenceDir, "tirion"), { recursive: true });
   const args = [
     ...fixedArgs,
@@ -94,10 +99,12 @@ export async function runTirion(item: WorkItem, cwd: string, stepKey: string, op
   let attempts = 0;
   for (;;) {
     attempts += 1;
+    // Keep every attempt: attempt 1 keeps its original name, later attempts get `.attempt-<n>` before `.jsonl`.
+    const evidence = attempts === 1 ? `${evidenceBase}.jsonl` : `${evidenceBase}.attempt-${attempts}.jsonl`;
     const result = await run(bin, args, { cwd, timeoutMs: (options.timeoutSeconds + 60) * 1000 });
     writeFileSync(evidence, result.stdout);
     writeFileSync(`${evidence}.stderr.log`, result.stderr);
-    if (result.code === EXIT_PROVIDER_LOST && attempts <= options.retries) {
+    if (isProviderLost(result.code, result.stderr) && attempts <= options.retries) {
       await sleep(options.retryBaseSeconds * 1000 * 2 ** (attempts - 1));
       continue;
     }

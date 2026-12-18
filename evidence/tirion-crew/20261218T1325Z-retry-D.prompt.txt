@@ -1,0 +1,16 @@
+Make the crew's Tirion runs survive a stalled model provider. Read AGENTS.md first and follow it.
+
+Today runTirion in src/tools/tirion.ts retries only on exit code 75 (EXIT_PROVIDER_LOST). In a rehearsal on 18 Dec a fix failed with exit 1 and this stderr:
+  error: provider stream failed: OpenAI-compatible (custom) stream idle timeout; gave up after 5 reconnect attempts over 311s; try again
+That is the same situation (the provider went away), so it must be retried the same way.
+
+1. In src/tools/tirion.ts export a pure function `isProviderLost(code: number | null, stderr: string): boolean`: true when code is EXIT_PROVIDER_LOST, or when code is 1 and stderr contains "provider stream failed"; false otherwise (also false for code 0). Use it in runTirion instead of the `result.code === EXIT_PROVIDER_LOST` check (same backoff, same retry limit).
+
+2. Keep the evidence of every attempt. Today each attempt overwrites the same jsonl and stderr files. Name the files of attempt 1 exactly as today, and for attempt n >= 2 insert `.attempt-<n>` before `.jsonl` (for example `c03_fix.attempt-2.jsonl` and `c03_fix.attempt-2.jsonl.stderr.log`). The returned `evidence` is the path of the last attempt.
+
+3. Update the doc comment of runTirion to say a stalled provider stream is retried too.
+
+Add unit tests in test/units.test.ts for isProviderLost: (75, "") -> true; (1, the stderr quoted above) -> true; (1, "error: tests failed") -> false; (0, "provider stream failed") -> false; (null, "provider stream failed") -> false.
+
+Rules: change only what these need; do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

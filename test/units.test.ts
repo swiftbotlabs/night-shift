@@ -10,7 +10,7 @@ import type { ShiftState } from "../src/shift.ts";
 import { newShiftId } from "../src/shift.ts";
 import type { CrewContext, PlanOutput } from "../src/steps.ts";
 import { commitSubject, plan } from "../src/steps.ts";
-import { fixPrompt } from "../src/tools/tirion.ts";
+import { fixPrompt, isProviderLost } from "../src/tools/tirion.ts";
 import { parseTapFailures } from "../src/tools/tests.ts";
 import type { WorkItem } from "../src/tools/sonar.ts";
 import { bySeverity } from "../src/tools/sonar.ts";
@@ -78,6 +78,15 @@ test("Tirion prompt names the rule and location and forbids questions", () => {
   const prompt = fixPrompt({ ...item("javascript:S1764:src/a.js", "MAJOR"), rule: "javascript:S1764", line: 7 });
   assert.match(prompt, /javascript:S1764 at src\/a\.js:7/);
   assert.match(prompt, /do not ask questions/);
+});
+
+test("isProviderLost recognises a lost provider connection and nothing else", () => {
+  const stalled = "error: provider stream failed: OpenAI-compatible (custom) stream idle timeout; gave up after 5 reconnect attempts over 311s; try again";
+  assert.equal(isProviderLost(75, ""), true);
+  assert.equal(isProviderLost(1, stalled), true);
+  assert.equal(isProviderLost(1, "error: tests failed"), false);
+  assert.equal(isProviderLost(0, "provider stream failed"), false);
+  assert.equal(isProviderLost(null, "provider stream failed"), false);
 });
 
 test("TIRION_PERMISSION_MODE selects the permission mode and an invalid value is reported", () => {
