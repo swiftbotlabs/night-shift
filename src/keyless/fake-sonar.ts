@@ -2,6 +2,8 @@ import type { Config } from "../config.ts";
 import type { Git } from "../tools/git.ts";
 import type { GateResult, SonarClient, WorkItem } from "../tools/sonar.ts";
 
+const LANGUAGE = "javascript";
+
 /**
  * KEYLESS STAND-IN for SonarQube Cloud, so anyone can re-run the plug test without accounts. It reads the
  * remote main of the patient repo and applies three small detectors that mirror the real rules the seeded
@@ -58,17 +60,17 @@ export function detect(file: string, text: string): WorkItem[] {
   lines.forEach((line, index) => {
     const operator = identicalOperands(line);
     if (operator) {
-      items.push({ key: `javascript:S1764:${file}`, source: "sonar-issue", rule: "javascript:S1764", file, line: index + 1, message: `Correct one of the identical sub-expressions on both sides of operator "${operator}".`, severity: "MAJOR", type: "BUG" });
+      items.push({ key: `${LANGUAGE}:S1764:${file}`, source: "sonar-issue", rule: `${LANGUAGE}:S1764`, file, line: index + 1, message: `Correct one of the identical sub-expressions on both sides of operator "${operator}".`, severity: "MAJOR", type: "BUG" });
     }
     if (line.includes("Math.random(")) {
-      items.push({ key: `javascript:S2245:${file}`, source: "sonar-hotspot", rule: "javascript:S2245", file, line: index + 1, message: "Make sure that using this pseudorandom number generator is safe here.", severity: "CRITICAL", type: "SECURITY_HOTSPOT" });
+      items.push({ key: `${LANGUAGE}:S2245:${file}`, source: "sonar-hotspot", rule: `${LANGUAGE}:S2245`, file, line: index + 1, message: "Make sure that using this pseudorandom number generator is safe here.", severity: "CRITICAL", type: "SECURITY_HOTSPOT" });
     }
   });
   const words = text.split(/[^\w$]+/);
   lines.forEach((line, index) => {
     const name = declaredName(line);
     if (name && words.filter((word) => word === name).length === 1) {
-      items.push({ key: `javascript:S1481:${file}`, source: "sonar-issue", rule: "javascript:S1481", file, line: index + 1, message: `Remove the declaration of the unused '${name}' variable.`, severity: "MINOR", type: "CODE_SMELL" });
+      items.push({ key: `${LANGUAGE}:S1481:${file}`, source: "sonar-issue", rule: `${LANGUAGE}:S1481`, file, line: index + 1, message: `Remove the declaration of the unused '${name}' variable.`, severity: "MINOR", type: "CODE_SMELL" });
     }
   });
   return items;

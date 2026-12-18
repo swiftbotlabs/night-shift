@@ -78,7 +78,7 @@ function isNotable(record: LogRecord, index: number, all: readonly LogRecord[]):
 
 export function renderReport(state: ShiftState, records: readonly LogRecord[], now: Date, projectUrl: string): string {
   const head = headline(state, records, now);
-  const timeline = records.filter(isNotable);
+  const timeline = records.filter((record, index, all) => isNotable(record, index, all));
   const items = Object.values(state.items);
   const lines = [
     `# Morning report - ${state.shiftId}`,
