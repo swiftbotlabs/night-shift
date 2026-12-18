@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { armChaos } from "../src/chaos.ts";
+import { armChaos, isWorkingMoment } from "../src/chaos.ts";
 import { configProblems, loadConfig } from "../src/config.ts";
 import { detect } from "../src/keyless/fake-sonar.ts";
 import { headline, renderReport } from "../src/report.ts";
@@ -91,6 +91,16 @@ test("chaos kills are armed inside the shift, away from its edges", () => {
     const at = new Date(kill.at).getTime();
     assert.ok(at >= now.getTime() + 30 * 60_000 && at <= now.getTime() + 330 * 60_000, kill.at);
   }
+});
+
+test("isWorkingMoment is true only for a working step of a cycle with a picked item", () => {
+  const withItem = { item: item("javascript:S1764:src/a.js", "MAJOR") };
+  assert.equal(isWorkingMoment({ stepId: "fix", cycleId: "c1" }, withItem), true);
+  assert.equal(isWorkingMoment({ stepId: "gate", cycleId: "c1" }, withItem), true);
+  assert.equal(isWorkingMoment({ stepId: "scan", cycleId: "c1" }, withItem), false);
+  assert.equal(isWorkingMoment({ stepId: "plan", cycleId: "c1" }, withItem), false);
+  assert.equal(isWorkingMoment({ stepId: "fix", cycleId: "c1" }, { item: null }), false);
+  assert.equal(isWorkingMoment(undefined, withItem), false);
 });
 
 test("headline counts crashes, resumes and the gate flip", () => {

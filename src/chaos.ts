@@ -8,7 +8,7 @@ import { readJson, writeJsonAtomic } from "./store.ts";
 
 export interface ChaosPlan {
   readonly armedAt: string;
-  kills: Array<{ at: string; done: boolean; firedAt?: string; pid?: number; step?: string }>;
+  kills: Array<{ at: string; done: boolean; firedAt?: string; pid?: number; step?: string; skipped?: string }>;
 }
 
 /**
@@ -33,7 +33,11 @@ export function armChaos(config: Config, count: number, now: Date): ChaosPlan {
   return plan;
 }
 
-/** Fire the armed kills. Each waits for the crew to be inside a step, so the plug is pulled mid-work. */
+/**
+ * Fire the armed kills. Each waits until the crew is doing real work on a real item (a fix, verify, ship or
+ * gate step of a cycle whose Planner picked something), so the plug is only ever pulled mid-work; a kill whose
+ * moment passes without such a working cycle is marked skipped and never fires.
+ */
 export async function runChaos(config: Config, sleep: (ms: number) => Promise<void> = (ms) => new Promise((done) => setTimeout(done, ms))): Promise<number> {
   const p = paths(config);
   let fired = 0;
@@ -48,7 +52,19 @@ export async function runChaos(config: Config, sleep: (ms: number) => Promise<vo
     }
     const shift = readJson<ShiftState>(p.shift);
     if (shift?.status === "finished") return fired;
-    const target = await waitForStep(p.current, sleep);
+    const target = await waitForWork(config, sleep);
+    if (!target) {
+      next.done = true;
+      next.skipped = "no working cycle before the shift ended";
+      writeJsonAtomic(p.chaos, plan);
+      if (shift) {
+        new RunLog(p.logBase(shift.shiftId), { echo: true }).write("CHAOS", `kill not fired: ${next.skipped} (pre-armed at ${plan.armedAt})`, {
+          shiftId: shift.shiftId,
+          data: { skipped: next.skipped }
+        });
+      }
+      continue;
+    }
     const lock = readJson<{ pid: number }>(p.lock);
     if (!lock || !isAlive(lock.pid)) {
       await sleep(5_000);
@@ -62,7 +78,7 @@ export async function runChaos(config: Config, sleep: (ms: number) => Promise<vo
     next.step = target;
     writeJsonAtomic(p.chaos, plan);
     if (shift) {
-      new RunLog(p.logBase(shift.shiftId), { echo: true }).write("CHAOS", `pulled the plug: kill -9 pid ${lock.pid}${target ? ` during ${target}` : ""} (pre-armed at ${plan.armedAt})`, {
+      new RunLog(p.logBase(shift.shiftId), { echo: true }).write("CHAOS", `pulled the plug: kill -9 pid ${lock.pid} during ${target} (pre-armed at ${plan.armedAt})`, {
         shiftId: shift.shiftId,
         data: { pid: lock.pid, step: target }
       });
@@ -74,13 +90,32 @@ export async function runChaos(config: Config, sleep: (ms: number) => Promise<vo
 const WORK_STEPS = new Set(["fix", "verify", "ship", "gate"]);
 
 /**
- * Wait until the crew is inside a step. For the first 20 minutes only a working step counts, so the plug is
- * pulled while Tirion is editing or a push is in flight; after that any step will do.
+ * True only when the crew is doing real work on a real item: a working step (fix, verify, ship, gate) of a
+ * cycle whose Planner picked a work item. A cycle whose Planner found nothing ("nothing left to fix; watching
+ * main") is idle and never counts.
  */
-async function waitForStep(currentFile: string, sleep: (ms: number) => Promise<void>): Promise<string | undefined> {
-  for (let tries = 0; tries < 1_800; tries += 1) {
-    const current = readJson<{ stepId?: string; cycle?: number }>(currentFile);
-    if (current?.stepId && (tries >= 1_200 || WORK_STEPS.has(current.stepId))) return `cycle ${current.cycle} step ${current.stepId}`;
+export function isWorkingMoment(current: { stepId?: string; cycleId?: string } | undefined, planned: { item?: unknown } | undefined): boolean {
+  return current?.stepId !== undefined && WORK_STEPS.has(current.stepId) && typeof planned?.item === "object" && planned.item !== null;
+}
+
+/**
+ * Wait until the crew is doing real work on a real item, then describe it as `cycle <n> step <stepId> on
+ * <item.key>`. There is no fallback to other steps: the plug is only pulled mid-work. Returns undefined when
+ * the shift is finished or after six hours of waiting.
+ */
+async function waitForWork(config: Config, sleep: (ms: number) => Promise<void>): Promise<string | undefined> {
+  const p = paths(config);
+  for (let tries = 0; tries < 21_600; tries += 1) {
+    const shift = readJson<ShiftState>(p.shift);
+    if (shift?.status === "finished") return undefined;
+    const current = readJson<{ stepId?: string; cycle?: number; cycleId?: string }>(p.current);
+    if (current?.cycleId) {
+      const planned = readJson<{ item?: unknown }>(p.stepOutput(current.cycleId, "plan"));
+      if (isWorkingMoment(current, planned)) {
+        const key = (planned?.item as { key?: unknown } | undefined)?.key;
+        return `cycle ${current.cycle} step ${current.stepId} on ${typeof key === "string" ? key : "?"}`;
+      }
+    }
     await sleep(1_000);
   }
   return undefined;

@@ -1,0 +1,18 @@
+Make the pull-the-plug test stricter: the chaos runner must only ever kill the crew while it is doing real work on a real item. Read AGENTS.md first and follow it.
+
+Today src/chaos.ts `waitForStep` waits up to 20 minutes for a working step (fix, verify, ship, gate) and after that accepts any step, and `runChaos` kills even when no step was found. Change it like this:
+
+1. In src/chaos.ts export a pure function
+   `isWorkingMoment(current: { stepId?: string; cycleId?: string } | undefined, planned: { item?: unknown } | undefined): boolean`
+   that is true only when current.stepId is one of fix, verify, ship, gate AND planned?.item is a non-null object (the Planner picked a work item for that cycle). A cycle whose Planner found nothing ("nothing left to fix; watching main") is idle and never counts.
+
+2. Rewrite `waitForStep` as `waitForWork(config: Config, sleep)`: every second read the current step file (paths(config).current, which holds cycleId and stepId) and the Planner's saved output of that cycle (paths(config).stepOutput(cycleId, "plan")), and return `cycle <n> step <stepId> on <item.key>` as soon as isWorkingMoment is true. There is no fallback to other steps any more. Return undefined when the shift state (paths(config).shift) says status "finished", or after 6 hours.
+
+3. In `runChaos`: if waitForWork returns undefined, do NOT kill. Mark that kill done with `skipped: "no working cycle before the shift ended"` (add `skipped?: string` to the kill type in ChaosPlan), write the plan, write a CHAOS log line saying the kill was not fired and why (only when a shift state exists, same as the existing CHAOS line), and go on to the next kill. Update the comment above WORK_STEPS and the doc comments so they describe the new behaviour (no 20-minute fallback).
+
+4. Look for any text in src/report.ts that describes the chaos kills and make it match (a skipped kill should be listed as "not fired: <reason>"). Keep the report format otherwise unchanged.
+
+Add unit tests in test/units.test.ts for isWorkingMoment: fix step with an item -> true; gate step with an item -> true; scan step with an item -> false; plan step -> false; fix step when planned.item is null -> false; current undefined -> false.
+
+Rules: change only what these need; do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test). The plug test (scripts/plug-test.ts) must still print PLUG TEST PASSED: if it relies on the old fallback, adjust the plug test's setup so its kill lands in a working step of a cycle with an item, without weakening what it checks.

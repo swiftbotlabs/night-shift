@@ -101,7 +101,7 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
     "",
     "## What happened overnight",
     "",
-    ...timeline.map((record) => `- \`${record.at.slice(11, 19)}Z\` **${record.kind}**${record.cycle === undefined ? "" : ` (cycle ${record.cycle})`} ${record.msg}`),
+    ...timeline.map((record) => `- \`${record.at.slice(11, 19)}Z\` **${record.kind}**${record.cycle === undefined ? "" : ` (cycle ${record.cycle})`} ${record.kind === "CHAOS" && record.msg.startsWith("kill not fired: ") ? `not fired: ${record.msg.slice("kill not fired: ".length)}` : record.msg}`),
     "",
     "## Work items",
     "",
