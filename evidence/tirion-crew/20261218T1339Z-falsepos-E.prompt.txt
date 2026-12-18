@@ -1,0 +1,21 @@
+Let the crew stop wasting cycles on SonarQube false positives. On a real repository (axios) the most severe finding is a BLOCKER "'filter' is not modified in this loop" (javascript:S2189) where `filter` is a callback and the loop is correct, so Tirion cannot fix it and the crew would spend two cycles on it. Read AGENTS.md first and follow it.
+
+1. src/tools/tirion.ts
+   - In fixPrompt, for items whose source is "sonar-issue" or "sonar-hotspot" (not "test", not "coverage"), add this line after the Rules lines: `If you are certain this finding is a false positive (the code is correct as it is), change nothing and end your answer with one line: FALSE POSITIVE: <the reason in one sentence>`
+   - Export `finalText(jsonl: string): string`: Tirion's --format jsonl stream has events like {"type":"text_delta","data":"some text"} (data is a string) and {"type":"tool_call_completed",...}. Return the concatenated data of the text_delta events that come after the last tool_call_completed event (all of them when there is none). Skip lines that are not JSON.
+   - Export `falsePositiveReason(text: string): string | undefined`: the rest of the LAST line of text that starts (after trimming) with "FALSE POSITIVE:", trimmed and cut to 300 characters; undefined when there is no such line or the reason is empty.
+   - Add `falsePositive?: string` to TirionOutcome, set from falsePositiveReason(finalText(stdout of the last attempt)).
+
+2. src/steps.ts, the Fixer: when Tirion changed nothing (the work tree is clean) and outcome.falsePositive is set, return a FixOutput with status "false-positive" (add it to the status union), a new optional field `reason`, and summary `Tirion says false positive: <reason>`. Everything else stays as it is (Verifier and Shipper already skip anything that is not "committed").
+
+3. src/steps.ts ItemRecord: add status "needs-review" and an optional `reason?: string`. In src/shift.ts where a finished cycle updates the item record: when the Fixer's output status is "false-positive", store the item as status "needs-review" with attempts + 1 and the reason. The Planner already only picks items that are new or "open", so it will not pick it again; check that and keep it that way.
+
+4. src/report.ts: in the "Needs you" section list needs-review items as `- \`<key>\`: Tirion says this is a false positive, needs a person to confirm: <reason>` (gave-up and open items stay as they are). A needs-review item also means the "Nothing." line is not shown.
+
+Add unit tests in test/units.test.ts:
+   - finalText on a small jsonl string (text before a tool call, a tool_call_completed, then two text_delta events "All good.\nFALSE POSI" and "TIVE: filter is a callback, not a loop variable") returns the text after the tool call; falsePositiveReason of it returns "filter is a callback, not a loop variable"; falsePositiveReason("fixed it") is undefined.
+   - fixPrompt contains "FALSE POSITIVE:" for a sonar-issue item and not for a coverage item.
+   - renderReport with one needs-review item shows the false-positive line in "Needs you".
+
+Rules: change only what these need; do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

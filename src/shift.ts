@@ -334,7 +334,9 @@ export class Supervisor {
       const attempts = before.attempts + 1;
       this.#state.items[item.key] = success
         ? { ...before, attempts, status: "fixed", sha: fixed?.commit, cycle: input.cycle }
-        : { ...before, attempts, status: attempts >= this.#deps.config.maxAttemptsPerItem ? "gave-up" : "open", cycle: input.cycle };
+        : fixed?.status === "false-positive"
+          ? { ...before, attempts, status: "needs-review", reason: fixed.reason, cycle: input.cycle }
+          : { ...before, attempts, status: attempts >= this.#deps.config.maxAttemptsPerItem ? "gave-up" : "open", cycle: input.cycle };
     }
     if (gated && this.#state.gate.at(-1)?.status !== gated.after) {
       this.#state.gate.push({ at: this.#now().toISOString(), status: gated.after, cycle: input.cycle });

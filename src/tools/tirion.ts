@@ -31,6 +31,8 @@ export interface TirionOutcome {
   readonly evidence: string;
   /** Tirion ran to its end but reported the task incomplete (exit 1); its edits are left for the Verifier to judge. */
   readonly incomplete: boolean;
+  /** The reason Tirion gave when it ended its answer with "FALSE POSITIVE: <reason>"; undefined otherwise. */
+  readonly falsePositive?: string;
 }
 
 export interface PromptContext {
@@ -62,10 +64,14 @@ export function fixPrompt(item: WorkItem, context: PromptContext = {}): string {
       : inTestFile
         ? `the fix belongs in ${item.file} itself; keep every existing test case and its assertions`
         : `do not touch files under ${testDir} unless the item is a test`;
+  const isSonar = item.source === "sonar-issue" || item.source === "sonar-hotspot";
   return [
     what,
     "Rules: keep behaviour the same unless the issue is a bug; change only what the fix needs; add no new failing test;",
     `do not add new SonarQube issues; ${scope}; do not ask questions.`,
+    ...(isSonar
+      ? ["If you are certain this finding is a false positive (the code is correct as it is), change nothing and end your answer with one line: FALSE POSITIVE: <the reason in one sentence>"]
+      : []),
     ...(context.testCommand ? [`Run the tests with: ${context.testCommand}`] : []),
     ...(others.length > 0 ? [`These tests already fail on main and are separate work items, so leave them failing: ${others.join("; ")}`] : [])
   ].join("\n");
@@ -111,8 +117,44 @@ export async function runTirion(item: WorkItem, cwd: string, stepKey: string, op
     const ok = result.code === 0 && !result.timedOut;
     const incomplete = !ok && result.code === 1 && !result.timedOut && /"status":"incomplete"/.test(result.stdout);
     const summary = ok ? lastAnswer(result.stdout) : `exit ${result.code ?? result.signal}${result.timedOut ? " (timeout)" : ""}${incomplete ? " (incomplete)" : ""}: ${tail(result.stderr, 3)}`;
-    return { ok, exitCode: result.code, attempts, summary, evidence, incomplete };
+    return { ok, exitCode: result.code, attempts, summary, evidence, incomplete, falsePositive: falsePositiveReason(finalText(result.stdout)) };
   }
+}
+
+/** The text Tirion streamed after its last tool call: the answer it gives the crew. Lines that are not JSON are skipped. */
+export function finalText(jsonl: string): string {
+  let text = "";
+  for (const line of jsonl.split("\n")) {
+    if (line.trim() === "") continue;
+    let event: unknown;
+    try {
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (typeof event !== "object" || event === null) continue;
+    const record = event as Record<string, unknown>;
+    if (record["type"] === "tool_call_completed") {
+      text = "";
+    } else if (record["type"] === "text_delta" && typeof record["data"] === "string") {
+      text += record["data"];
+    }
+  }
+  return text;
+}
+
+const FALSE_POSITIVE_PREFIX = "FALSE POSITIVE:";
+
+/** The reason on the last line of `text` that starts with "FALSE POSITIVE:", trimmed and cut to 300 characters; undefined when there is none or the reason is empty. */
+export function falsePositiveReason(text: string): string | undefined {
+  const lines = text.split("\n");
+  for (let i = lines.length - 1; i >= 0; i -= 1) {
+    const line = (lines[i] ?? "").trim();
+    if (!line.startsWith(FALSE_POSITIVE_PREFIX)) continue;
+    const reason = line.slice(FALSE_POSITIVE_PREFIX.length).trim().slice(0, 300);
+    return reason === "" ? undefined : reason;
+  }
+  return undefined;
 }
 
 /** The last text line of a JSONL session, trimmed for the log. */

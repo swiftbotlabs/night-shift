@@ -10,7 +10,7 @@ import type { ShiftState } from "../src/shift.ts";
 import { newShiftId } from "../src/shift.ts";
 import type { CrewContext, PlanOutput } from "../src/steps.ts";
 import { commitSubject, plan } from "../src/steps.ts";
-import { fixPrompt, isProviderLost } from "../src/tools/tirion.ts";
+import { falsePositiveReason, finalText, fixPrompt, isProviderLost } from "../src/tools/tirion.ts";
 import { parseTapFailures } from "../src/tools/tests.ts";
 import type { WorkItem } from "../src/tools/sonar.ts";
 import { bySeverity } from "../src/tools/sonar.ts";
@@ -200,4 +200,35 @@ test("the morning report says when nothing needs a person", () => {
   );
   const report = renderReport(state, [], new Date(), "https://sonar.example/project");
   assert.match(report, /## Needs you\n\n- Nothing\. Every item the crew picked up is fixed and the gate is green\.\n\n## What happened overnight/);
+});
+
+test("finalText keeps only the text after the last tool call and falsePositiveReason reads the last line", () => {
+  const jsonl = [
+    JSON.stringify({ type: "text_delta", data: "Let me look.\n" }),
+    JSON.stringify({ type: "tool_call_completed", name: "read_file" }),
+    "not json at all",
+    JSON.stringify({ type: "text_delta", data: "All good.\nFALSE POSI" }),
+    JSON.stringify({ type: "text_delta", data: "TIVE: filter is a callback, not a loop variable" })
+  ].join("\n");
+  const text = finalText(jsonl);
+  assert.equal(text, "All good.\nFALSE POSITIVE: filter is a callback, not a loop variable");
+  assert.equal(falsePositiveReason(text), "filter is a callback, not a loop variable");
+  assert.equal(falsePositiveReason("fixed it"), undefined);
+});
+
+test("the false-positive escape hatch is offered for SonarQube items only", () => {
+  const sonar = fixPrompt(item("javascript:S2189:src/a.js", "BLOCKER"));
+  assert.ok(sonar.includes("FALSE POSITIVE:"));
+  const coverage = fixPrompt({ key: "coverage:src/a.js", source: "coverage", rule: "coverage", file: "src/a.js", message: "m", severity: "MAJOR", type: "COVERAGE" });
+  assert.ok(!coverage.includes("FALSE POSITIVE:"));
+});
+
+test("the morning report asks a person to confirm a false positive", () => {
+  const state = stateWith(
+    { fp: { key: "javascript:S2189:src/a.js", rule: "javascript:S2189", file: "src/a.js", attempts: 1, status: "needs-review", reason: "filter is a callback, not a loop variable" } },
+    [{ at: "2026-12-20T04:00:00.000Z", status: "OK", cycle: 1 }]
+  );
+  const report = renderReport(state, [], new Date(), "https://sonar.example/project");
+  assert.match(report, /## Needs you\n\n- `javascript:S2189:src\/a\.js`: Tirion says this is a false positive, needs a person to confirm: filter is a callback, not a loop variable\n\n## What happened overnight/);
+  assert.ok(!report.includes("- Nothing."));
 });

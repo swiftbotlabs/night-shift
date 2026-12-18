@@ -14,9 +14,11 @@ export interface ItemRecord {
   readonly rule: string;
   readonly file: string;
   readonly attempts: number;
-  readonly status: "open" | "fixed" | "gave-up";
+  readonly status: "open" | "fixed" | "gave-up" | "needs-review";
   readonly sha?: string;
   readonly cycle?: number;
+  /** Why the item needs a person: Tirion's reason when it called a finding a false positive. */
+  readonly reason?: string;
 }
 
 export interface CrewContext {
@@ -44,10 +46,12 @@ export interface PlanOutput extends JsonObject {
   readonly summary: string;
 }
 export interface FixOutput extends JsonObject {
-  readonly status: "committed" | "skipped" | "failed";
+  readonly status: "committed" | "skipped" | "failed" | "false-positive";
   readonly commit?: string;
   readonly branch?: string;
   readonly reused?: boolean;
+  /** Tirion's reason when it called the finding a false positive. */
+  readonly reason?: string;
   readonly summary: string;
 }
 export interface VerifyOutput extends JsonObject {
@@ -152,7 +156,12 @@ export const fix: StepFn = async (ctx, input) => {
   }, { knownFailures: found.failingTests, testCommand: config.testCommand, testDir: config.testDir, testStyle: config.testStyle });
   const dirty = await git.isDirty();
   if (!outcome.ok && !(outcome.incomplete && dirty)) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
-  if (!dirty) return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
+  if (!dirty) {
+    if (outcome.falsePositive !== undefined) {
+      return { status: "false-positive", branch, reason: outcome.falsePositive, summary: `Tirion says false positive: ${outcome.falsePositive}` } satisfies FixOutput;
+    }
+    return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
+  }
   const commit = await git.commitAll(commitSubject(planned.item), {
     [STEP_TRAILER]: stepKey,
     [ITEM_TRAILER]: planned.item.key
