@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { armChaos, runChaos } from "./chaos.ts";
 import type { Config } from "./config.ts";
 import { configProblems, loadConfig } from "./config.ts";
 import type { EngineFactory } from "./engine/types.ts";
+import { packEvidence } from "./evidence.ts";
 import { KeylessSonar } from "./keyless/fake-sonar.ts";
 import { RunLog } from "./log.ts";
 import { paths } from "./paths.ts";
@@ -129,11 +130,19 @@ export async function main(argv: readonly string[]): Promise<void> {
     case "chaos-run":
       console.log(`chaos fired ${await runChaos(config)} kill(s)`);
       break;
+    case "evidence": {
+      const [outDir, crewCommit] = rest;
+      if (!outDir || !crewCommit) throw new Error("usage: nightshift evidence <outDir> <crewCommit>");
+      const packed = await packEvidence(config, outDir, crewCommit);
+      for (const file of packed.files) console.log(file);
+      console.log(join(outDir, "README.md"));
+      break;
+    }
     case "doctor":
       await doctor(config);
       break;
     default:
-      console.log("usage: nightshift start | status | report | record-exit | chaos-arm [count] | chaos-run | doctor");
+      console.log("usage: nightshift start | status | report | record-exit | chaos-arm [count] | chaos-run | evidence <outDir> <crewCommit> | doctor");
       process.exitCode = command === undefined ? 0 : 2;
   }
 }

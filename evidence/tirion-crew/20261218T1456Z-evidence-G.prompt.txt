@@ -1,0 +1,15 @@
+Add a command that packs a finished shift's evidence, so nobody has to copy files by hand after the night. Read AGENTS.md first and follow it.
+
+1. New file src/evidence.ts exporting `packEvidence(config: Config, outDir: string, crewCommit: string): { files: string[]; readme: string }`:
+   - Read the shift state (paths(config).shift); throw an Error "no shift to pack" when there is none, and "shift <id> is not finished" when its status is not "finished".
+   - Create outDir and copy these files unedited (copyFileSync), skipping any that do not exist:
+     the run log `<logBase>.log` and `<logBase>.jsonl` (logBase = paths(config).logBase(shiftId)); the morning report `morning-<shiftId>.md` and `.json` from config.reportsDir; paths(config).chaos as `chaos.json`; and every file in `<config.evidenceDir>/tirion/` whose name starts with the shiftId, into `<outDir>/tirion/`.
+   - Write `<outDir>/patient-git-log.txt` with the output of `git log --format=%H %ad %s%n%(trailers:key=Night-Shift-Step,key=Night-Shift-Item)` --date=iso-strict on `<config.remote>/<config.patientBranch>` in config.patientDir. Run git with the existing run() helper from src/tools/exec.ts (absolute config.bins.git, an argument list, never a shell); this makes the function async, so return a Promise.
+   - Write `<outDir>/README.md`: a title `# Shift <shiftId>`, one sentence "Copied unedited from the run directory after the shift ended by `nightshift evidence`. Crew code that ran: commit `<crewCommit>`.", the shift's start and finish times, a table `| File | What |` describing each file kind that was copied, and a "SHA-256 of each file" section: a ```text block with one line `<sha256>  ./<relative path>` per file (README itself excluded), sorted by path. Use node:crypto createHash.
+   - Return the list of relative file paths and the README text.
+2. src/cli.ts: add `case "evidence"`: `nightshift evidence <outDir> <crewCommit>`; print each file and the README path. Add it to the usage line.
+
+Add a unit test in test/units.test.ts that builds a finished shift in a scratch home under .test-scratch (state/shift.json with status "finished", a small run log, a morning report and one tirion file whose name starts with the shift id, plus one that does not), points patientDir at a tiny git repo it creates with one commit on branch main and a bare-free remote setup is NOT needed: for the test, set NIGHTSHIFT_REMOTE to "." and create the branch ref so that `<remote>/<branch>` resolves, or if that is awkward, make the git log step tolerate a failing git call by writing the error message into patient-git-log.txt instead of throwing (and say so in the README). Check: the copied tirion file is there, the other one is not, README lists a SHA-256 line for each copied file and the hash of the run log matches createHash("sha256") of its bytes.
+
+Rules: change only what this needs; do not edit README.md (the repository's), logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

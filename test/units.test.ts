@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { armChaos, isWorkingMoment } from "../src/chaos.ts";
 import { configProblems, loadConfig } from "../src/config.ts";
+import { packEvidence } from "../src/evidence.ts";
 import type { CycleEngine, CycleInput, EngineHooks, SavedCheckpoint, StepId } from "../src/engine/types.ts";
 import { detect } from "../src/keyless/fake-sonar.ts";
 import { headline, renderReport } from "../src/report.ts";
@@ -16,6 +18,7 @@ import { falsePositiveReason, finalText, fixPrompt, isProviderLost } from "../sr
 import { parseTapFailures } from "../src/tools/tests.ts";
 import type { GateResult, SonarClient, WorkItem } from "../src/tools/sonar.ts";
 import { bySeverity } from "../src/tools/sonar.ts";
+import { run } from "../src/tools/exec.ts";
 
 const item = (key: string, severity: WorkItem["severity"]): WorkItem => ({ key, source: "sonar-issue", rule: key, file: "src/a.js", message: "m", severity, type: "BUG" });
 
@@ -341,4 +344,84 @@ test("a failing measures() call only writes a WARN line and leaves the shift run
   assert.equal(state.health?.end, undefined);
   const log = readFileSync(join(home, "logs", `run-${state.shiftId}.log`), "utf8");
   assert.match(log, / WARN .*could not read SonarQube Cloud measures/);
+});
+
+test("evidence packs a finished shift's files unedited, with a SHA-256 of each", async () => {
+  const home = join(import.meta.dirname, "..", ".test-scratch", "evidence");
+  rmSync(home, { recursive: true, force: true });
+  const shiftId = "night-20261219-2200";
+  const state: ShiftState = {
+    shiftId,
+    status: "finished",
+    startedAt: "2026-12-19T22:00:00.000Z",
+    finishedAt: "2026-12-20T04:14:00.000Z",
+    deadline: "2026-12-20T04:15:00.000Z",
+    cyclesDone: 1,
+    items: {},
+    gate: [],
+    crashes: 0,
+    resumes: 0
+  };
+  mkdirSync(join(home, "state"), { recursive: true });
+  writeFileSync(join(home, "state", "shift.json"), JSON.stringify(state));
+  mkdirSync(join(home, "logs"), { recursive: true });
+  writeFileSync(join(home, "logs", `run-${shiftId}.log`), "SHIFT_START shift started\n");
+  writeFileSync(join(home, "logs", `run-${shiftId}.jsonl`), `${JSON.stringify({ at: state.startedAt, kind: "SHIFT_START", msg: "shift started", pid: 1 })}\n`);
+  mkdirSync(join(home, "reports"), { recursive: true });
+  writeFileSync(join(home, "reports", `morning-${shiftId}.md`), "# Morning report\n");
+  writeFileSync(join(home, "reports", `morning-${shiftId}.json`), "{}\n");
+  mkdirSync(join(home, "evidence", "tirion"), { recursive: true });
+  writeFileSync(join(home, "evidence", "tirion", `${shiftId}-c01_fix.jsonl`), "{}\n");
+  writeFileSync(join(home, "evidence", "tirion", "other-shift_fix.jsonl"), "{}\n");
+
+  // A tiny patient repo with one commit on main; the remote is the repo itself, so `<remote>/<branch>` resolves.
+  const patient = join(home, "patient");
+  mkdirSync(patient, { recursive: true });
+  const git = (args: readonly string[]): Promise<{ code: number | null; stdout: string; stderr: string }> =>
+    run("/usr/bin/git", args, { cwd: patient, env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } });
+  writeFileSync(join(patient, "a.txt"), "a\n");
+  assert.equal((await git(["init", "--quiet", "-b", "main"])).code, 0);
+  assert.equal((await git(["add", "a.txt"])).code, 0);
+  assert.equal((await git(["commit", "--quiet", "-m", "first"])).code, 0);
+
+  const config = loadConfig({ NIGHTSHIFT_HOME: home, NIGHTSHIFT_PATIENT_DIR: patient, NIGHTSHIFT_REMOTE: "." });
+  const outDir = join(home, "packed");
+  const packed = await packEvidence(config, outDir, "abc1234");
+
+  assert.ok(packed.files.includes("tirion/night-20261219-2200-c01_fix.jsonl"));
+  assert.ok(!packed.files.some((file) => file.includes("other-shift")));
+  assert.ok(readFileSync(join(outDir, "tirion", `${shiftId}-c01_fix.jsonl`), "utf8").includes("{}"));
+  // `./main` is not a resolvable revision, so the tolerated path writes the git error instead of throwing.
+  const gitLog = readFileSync(join(outDir, "patient-git-log.txt"), "utf8");
+  assert.match(gitLog, /git log \.\/main failed/);
+  assert.ok(packed.readme.includes("patient-git-log.txt holds the error instead"));
+  const runLogBytes = readFileSync(join(outDir, `${shiftId}.log`));
+  const expected = createHash("sha256").update(runLogBytes).digest("hex");
+  assert.ok(packed.readme.includes(`${expected}  ./${shiftId}.log`));
+  for (const file of packed.files) assert.ok(packed.readme.includes(`  ./${file}`), file);
+  assert.ok(packed.readme.startsWith(`# Shift ${shiftId}`));
+  assert.ok(packed.readme.includes("commit `abc1234`"));
+  assert.ok(packed.readme.includes(state.startedAt));
+  assert.ok(packed.readme.includes(state.finishedAt ?? ""));
+});
+
+test("evidence refuses a shift that is not finished and one that does not exist", async () => {
+  const home = join(import.meta.dirname, "..", ".test-scratch", "evidence-refused");
+  rmSync(home, { recursive: true, force: true });
+  const config = loadConfig({ NIGHTSHIFT_HOME: home });
+  await assert.rejects(packEvidence(config, join(home, "packed"), "abc1234"), /no shift to pack/);
+  mkdirSync(join(home, "state"), { recursive: true });
+  const running: ShiftState = {
+    shiftId: "night-1",
+    status: "running",
+    startedAt: "2026-12-19T22:00:00.000Z",
+    deadline: "2026-12-20T04:15:00.000Z",
+    cyclesDone: 0,
+    items: {},
+    gate: [],
+    crashes: 0,
+    resumes: 0
+  };
+  writeFileSync(join(home, "state", "shift.json"), JSON.stringify(running));
+  await assert.rejects(packEvidence(config, join(home, "packed"), "abc1234"), /shift night-1 is not finished/);
 });
