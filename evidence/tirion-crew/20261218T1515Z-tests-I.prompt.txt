@@ -1,0 +1,15 @@
+Write tests for the git layer in src/tools/git.ts, in a NEW file test/git.test.ts (node:test + node:assert/strict). Read AGENTS.md first and follow it, then read src/tools/git.ts and src/tools/exec.ts.
+
+Each test builds a real throw-away setup under .test-scratch/git-<n> (rmSync recursive/force first): a bare repository `origin.git` (git init --bare -b main) and a working clone with one commit on main pushed to origin. Run git through the existing run() helper or child_process.execFileSync with an argument list (never a shell), and set user.name / user.email in the clone's local config so commits work on any machine. Construct the Git class the same way src/cli.ts does.
+
+Cover, one test each:
+1. commitAll writes the given trailers (Night-Shift-Step and Night-Shift-Item), and findStepCommit finds that commit by its step key on the branch, and returns undefined for a step key that was never used.
+2. cleanWorkTree removes an uncommitted change and an untracked file but keeps an ignored file (add a .gitignore entry and an ignored file first).
+3. isAncestor is true for an earlier commit and false the other way round; branchExists is true after createBranch and false for an unknown branch.
+4. push is safe to repeat: pushing main twice leaves origin/main at the same commit, and a fetch afterwards shows origin/main equal to the local main.
+5. isDirty is false on a clean clone and true after editing a tracked file.
+
+Use the method names and signatures exactly as they are in src/tools/git.ts (read them; do not guess). Do not change anything under src/ unless a test shows a real bug; if it does, fix it in the smallest way and say so in your answer.
+
+Rules: do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).
