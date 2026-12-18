@@ -3,7 +3,7 @@
  * KEYLESS STAND-IN for the Tirion CLI. It takes the same flags the crew passes to the real `tirion`
  * (--prompt, --cd, --format jsonl, --prompt-permission-mode fail-on-ask), applies the scripted fix for the
  * seeded workload's known items, and prints a JSONL session. It exists so judges can re-run the plug test
- * without a model key; the official overnight run uses the real Tirion with Vortex.
+ * without a model key; the official overnight run uses the real Tirion.
  *
  * NIGHTSHIFT_FAKE_TIRION_MS makes it think for that long first, which leaves a window to pull the plug mid-step.
  */
@@ -56,5 +56,5 @@ const before = readFileSync(path, "utf8");
 const after = fix.apply(before);
 writeFileSync(path, after);
 emit({ type: "edit", file: fix.file, changed: before !== after });
-emit({ type: "vortex.verify", stub: true, newIssues: 0 });
+emit({ type: "verify.stub", stub: true, newIssues: 0 });
 emit({ type: "result", ok: true, text: `fixed ${fix.file}` });

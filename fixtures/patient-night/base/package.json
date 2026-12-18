@@ -1,0 +1,11 @@
+{
+  "name": "night-shift-patient",
+  "version": "0.1.0",
+  "description": "Seeded workload for the Night Shift crew: a small bar-tab ledger with real SonarQube issues and a failing test.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
