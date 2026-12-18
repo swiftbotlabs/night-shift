@@ -1,18 +1,20 @@
 import assert from "node:assert/strict";
-import { rmSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { armChaos, isWorkingMoment } from "../src/chaos.ts";
 import { configProblems, loadConfig } from "../src/config.ts";
+import type { CycleEngine, CycleInput, EngineHooks, SavedCheckpoint, StepId } from "../src/engine/types.ts";
 import { detect } from "../src/keyless/fake-sonar.ts";
 import { headline, renderReport } from "../src/report.ts";
 import type { ShiftState } from "../src/shift.ts";
-import { newShiftId } from "../src/shift.ts";
+import { Supervisor, newShiftId } from "../src/shift.ts";
 import type { CrewContext, PlanOutput } from "../src/steps.ts";
 import { commitSubject, plan } from "../src/steps.ts";
+import type { Git } from "../src/tools/git.ts";
 import { falsePositiveReason, finalText, fixPrompt, isProviderLost } from "../src/tools/tirion.ts";
 import { parseTapFailures } from "../src/tools/tests.ts";
-import type { WorkItem } from "../src/tools/sonar.ts";
+import type { GateResult, SonarClient, WorkItem } from "../src/tools/sonar.ts";
 import { bySeverity } from "../src/tools/sonar.ts";
 
 const item = (key: string, severity: WorkItem["severity"]): WorkItem => ({ key, source: "sonar-issue", rule: key, file: "src/a.js", message: "m", severity, type: "BUG" });
@@ -251,4 +253,92 @@ test("the morning report leaves the Code health section out without health", () 
   const state = stateWith({}, [{ at: "2026-12-20T04:00:00.000Z", status: "OK", cycle: 1 }]);
   const report = renderReport(state, [], new Date(), "https://sonar.example/project");
   assert.ok(!report.includes("## Code health"));
+});
+
+/** A stand-in SonarQube Cloud that can fail its measures read on demand. */
+const fakeSonar = (options: { measures?: () => Promise<Record<string, string>> } = {}): SonarClient => {
+  return {
+    async openItems(): Promise<WorkItem[]> {
+      return [];
+    },
+    async gate(): Promise<GateResult> {
+      return { status: "OK", conditions: [] };
+    },
+    async latestAnalysedRevision(): Promise<string | undefined> {
+      return undefined;
+    },
+    async measures(): Promise<Record<string, string>> {
+      return options.measures ? await options.measures() : { bugs: "7" };
+    },
+    projectUrl(): string {
+      return "https://sonar.example/project";
+    }
+  };
+};
+
+/** Runs one cycle of the test engine with every step stubbed out, so only the supervisor's own bookkeeping runs.
+ *  The scan step is the real one, so it gets a git stand-in and a test command that passes. */
+const runOneCycle = async (sonar: SonarClient, home: string): Promise<ShiftState> => {
+  const config = loadConfig({
+    NIGHTSHIFT_HOME: home,
+    NIGHTSHIFT_SHIFT_MINUTES: "1",
+    NIGHTSHIFT_CYCLE_MINUTES: "1",
+    NIGHTSHIFT_TEST_ARGV: `${process.execPath} --version`
+  });
+  mkdirSync(config.patientDir, { recursive: true });
+  const git = {
+    async cleanWorkTree(): Promise<void> {},
+    async fetch(): Promise<string> {
+      return "";
+    },
+    async exec(): Promise<string> {
+      return "";
+    },
+    async head(): Promise<string> {
+      return "abc1234";
+    }
+  } as unknown as Git;
+  // A clock the sleep stub advances, so the supervisor's idle loop reaches the deadline instead of spinning.
+  let clock = new Date("2026-12-19T22:00:00.000Z").getTime();
+  const supervisor = new Supervisor({
+    config,
+    git,
+    sonar,
+    engineFactory: (hooks: EngineHooks): CycleEngine => ({
+      name: "stub",
+      async run(input: CycleInput, saved: SavedCheckpoint | undefined): Promise<void> {
+        if (!saved) hooks.saveCheckpoint({ completed: [], next: ["scan"] });
+        await hooks.runStep("scan", input);
+        hooks.saveCheckpoint({ completed: ["scan"], next: [] });
+      },
+      describe(saved: SavedCheckpoint): { completed: readonly StepId[]; next: readonly StepId[] } {
+        return { completed: saved["completed"] as StepId[], next: saved["next"] as StepId[] };
+      }
+    }),
+    now: () => new Date(clock),
+    sleep: async (ms: number) => {
+      clock += ms;
+    },
+    echo: false
+  });
+  return await supervisor.start();
+};
+
+test("health.start is taken after the first scan step, not right after SHIFT_START", async () => {
+  const home = join(import.meta.dirname, "..", ".test-scratch", "health-start");
+  rmSync(home, { recursive: true, force: true });
+  const state = await runOneCycle(fakeSonar(), home);
+  assert.deepEqual(state.health?.start, { bugs: "7" });
+  assert.deepEqual(state.health?.end, { bugs: "7" });
+});
+
+test("a failing measures() call only writes a WARN line and leaves the shift running", async () => {
+  const home = join(import.meta.dirname, "..", ".test-scratch", "health-warn");
+  rmSync(home, { recursive: true, force: true });
+  const state = await runOneCycle(fakeSonar({ measures: async () => { throw new Error("sonar is down"); } }), home);
+  assert.equal(state.status, "finished");
+  assert.equal(state.health?.start, undefined);
+  assert.equal(state.health?.end, undefined);
+  const log = readFileSync(join(home, "logs", `run-${state.shiftId}.log`), "utf8");
+  assert.match(log, / WARN .*could not read SonarQube Cloud measures/);
 });

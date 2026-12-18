@@ -1,0 +1,8 @@
+One correction to the Code health snapshot in src/shift.ts. Read AGENTS.md first and follow it.
+
+Today health.start is read right after SHIFT_START. On a fresh SonarQube Cloud project there is no analysis yet at that moment: the first analysis is uploaded by the Dispatcher (the "scan" step) of cycle 1, so the start snapshot comes back empty. Change it so that health.start is recorded right after a "scan" step finishes successfully (in #runStep, after its output is saved) whenever state.health?.start is still undefined or empty. Remove the call after SHIFT_START. Keep health.end as it is, and keep the rule that a failing measures() call only writes a WARN line. #openShift no longer needs to be async if nothing in it awaits any more; keep start() working either way.
+
+Add a unit test only if it is simple with the existing test helpers; the plug test (keyless mode) must still pass and its morning report must still have a Code health section.
+
+Rules: change only what this needs; do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

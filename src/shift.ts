@@ -87,7 +87,7 @@ export class Supervisor {
 
   /** Run (or continue) the shift to its end. Resolves when the morning report is written. */
   async start(): Promise<ShiftState> {
-    await this.#openShift();
+    this.#openShift();
     const previousPid = this.#takeLock();
     if (this.#state.status === "finished") {
       this.#log.write("INFO", `shift ${this.#state.shiftId} already finished at ${this.#state.finishedAt}; nothing to do`);
@@ -116,8 +116,9 @@ export class Supervisor {
     return this.#state;
   }
 
-  /** Opens (or resumes) the shift; a NEW shift gets its health.start snapshot right after SHIFT_START is logged. */
-  async #openShift(): Promise<void> {
+  /** Opens (or resumes) the shift. A NEW shift gets no health.start snapshot here: on a fresh project there is no
+   *  analysis yet, so the snapshot is taken after the first "scan" step has uploaded one (see #runStep). */
+  #openShift(): void {
     const existing = readJson<ShiftState>(this.#p.shift);
     if (existing) {
       this.#state = existing;
@@ -144,13 +145,13 @@ export class Supervisor {
         shiftId: this.#state.shiftId,
         data: { patient: config.patientDir, sonar: this.#deps.sonar.projectUrl() }
       });
-      await this.#recordHealth("start");
     }
   }
 
   /**
    * Reads the whole-repository SonarQube Cloud measures once and stores them under `health.<when>`. A failing
-   * read never stops the shift: it is logged as WARN and the field stays undefined.
+   * read never stops the shift: it is logged as WARN and the field stays undefined. The "start" snapshot is only
+   * taken while `health.start` is still undefined or empty, so a later scan never overwrites it.
    */
   async #recordHealth(when: "start" | "end"): Promise<void> {
     try {
@@ -310,6 +311,11 @@ export class Supervisor {
       const output = await STEPS[stepId](this.#context(), input);
       writeJsonAtomic(this.#p.stepOutput(input.cycleId, stepId), output);
       this.#log.write("STEP_DONE", `${String(output["summary"] ?? "done")} (${((Date.now() - began) / 1000).toFixed(1)} s)`, where);
+      // The scan step is the first one that makes an analysis exist on a fresh project, so the start snapshot of
+      // the Code health section is taken right after it, never before.
+      if (stepId === "scan" && (this.#state.health?.start === undefined || Object.keys(this.#state.health.start).length === 0)) {
+        await this.#recordHealth("start");
+      }
       return output;
     } catch (error) {
       this.#log.write("STEP_FAIL", (error as Error).message, where);
