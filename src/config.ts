@@ -1,3 +1,4 @@
+import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -59,7 +60,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 export function loadConfig(env: Env = process.env, cwd: string = process.cwd()): Config {
   const home = absolute(env["NIGHTSHIFT_HOME"] ?? cwd, cwd);
   const mode: Mode = env["NIGHTSHIFT_MODE"] === "keyless" ? "keyless" : "live";
-  const defaultTirion = mode === "keyless" ? `${process.execPath} --disable-warning=ExperimentalWarning ${FAKE_TIRION}` : join(env["HOME"] ?? "/home/agent", ".local", "bin", "tirion");
+  const defaultTirion = mode === "keyless" ? `${process.execPath} --disable-warning=ExperimentalWarning ${FAKE_TIRION}` : join(env["HOME"] ?? homedir(), ".local", "bin", "tirion");
   const tirionBin = splitCommand(env["TIRION_BIN"] ?? defaultTirion);
   return {
     mode,

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install the crew as systemd --user services that survive logout and reboot.
-#   deploy/install.sh /data/nightshift/nightshift.env
+#   deploy/install.sh /srv/nightshift/nightshift.env
 set -eu
 ENVFILE="${1:?usage: install.sh /path/to/nightshift.env}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"

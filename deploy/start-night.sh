@@ -1,6 +1,6 @@
 #!/bin/sh
 # Start the official unattended shift: arm the chaos kills first, then start crew and chaos, then hands off.
-#   deploy/start-night.sh /data/nightshift/nightshift.env [kills]
+#   deploy/start-night.sh /srv/nightshift/nightshift.env [kills]
 set -eu
 ENVFILE="${1:?usage: start-night.sh /path/to/nightshift.env [kills]}"
 KILLS="${2:-2}"

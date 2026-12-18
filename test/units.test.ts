@@ -17,7 +17,7 @@ import { bySeverity } from "../src/tools/sonar.ts";
 const item = (key: string, severity: WorkItem["severity"]): WorkItem => ({ key, source: "sonar-issue", rule: key, file: "src/a.js", message: "m", severity, type: "BUG" });
 
 test("config defaults are safe for a live shift and flag what is missing", () => {
-  const config = loadConfig({ HOME: "/home/agent" }, "/srv/ns");
+  const config = loadConfig({ HOME: "/home/crew" }, "/srv/ns");
   assert.equal(config.mode, "live");
   assert.equal(config.shiftMinutes, 375);
   assert.deepEqual(configProblems(config), ["SONAR_PROJECT_KEY is not set"]);
