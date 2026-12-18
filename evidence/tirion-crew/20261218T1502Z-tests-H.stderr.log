@@ -1,0 +1,3 @@
+Couldn't get any nameserver address
+warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_261e9c44744df27c

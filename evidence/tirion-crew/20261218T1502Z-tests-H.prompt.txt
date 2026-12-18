@@ -1,0 +1,13 @@
+Write tests for the pull-the-plug runner in src/chaos.ts, in a NEW file test/chaos.test.ts (node:test + node:assert/strict, like test/units.test.ts). Read AGENTS.md first and follow it. Read src/chaos.ts, src/paths.ts, src/store.ts and src/shift.ts (ShiftState) first.
+
+Use a scratch home under .test-scratch/chaos-runner-<n> per test (remove it first with rmSync recursive/force) and a config from loadConfig({ NIGHTSHIFT_MODE: "keyless", NIGHTSHIFT_HOME: <home> }, <home>). Write the state files with writeJsonAtomic from src/store.ts. Pass a fake `sleep` to runChaos that resolves at once and, on each call, can change the state files (so the test drives what the runner sees). Never wait for real time; each test must finish in well under a second of sleeping.
+
+Cases:
+1. A kill whose time has come while the crew is in the "scan" step is not fired; when current.json moves to step "fix" of a cycle whose plan output (paths(config).stepOutput(cycleId, "plan")) has an item { key: "javascript:S1481:src/a.js", ... }, the runner kills the pid in lock.json with SIGKILL, marks the kill done with firedAt, pid and step "cycle 2 step fix on javascript:S1481:src/a.js", and runChaos resolves 1. For the pid, spawn a real child process (`process.execPath` with ["-e", "setTimeout(() => {}, 60000)"]) and check that it exits with signal SIGKILL.
+2. A working step of a cycle whose plan output has item null never fires; when the shift state's status becomes "finished", the kill is marked done with skipped "no working cycle before the shift ended", nothing is killed, and runChaos resolves 0. When a shift state exists, a CHAOS log line containing "kill not fired" is written to the shift's run log (paths(config).logBase(shiftId) + ".jsonl").
+3. armChaos with count 3 on a 6-hour shift that started now spreads the kills so that each kill falls in its own third of the window between the start + 30 min and the end - 30 min.
+
+Do not change anything under src/ unless a test shows a real bug; if it does, fix the bug in the smallest way and say so in your answer.
+
+Rules: do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).
