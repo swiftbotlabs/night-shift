@@ -1,0 +1,808 @@
+{"at":"2026-12-18T04:05:40.660Z","kind":"SHIFT_START","msg":"shift night-20261218-0405 until 2026-12-18T10:20:40.657Z (375 min, a cycle every 15 min, mode live, engine omega)","pid":2,"shiftId":"night-20261218-0405","data":{"patient":"/data/nightshift/run-official/patient","sonar":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T04:05:40.676Z","kind":"HEARTBEAT","msg":"alive, 0 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:05:40.678Z","kind":"CYCLE_START","msg":"cycle 1 (night-20261218-0405-c01)","pid":2,"shiftId":"night-20261218-0405","cycle":1}
+{"at":"2026-12-18T04:05:40.704Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":1,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:05:49.059Z","kind":"STEP_DONE","msg":"main 87a9b54: 11 SonarQube item(s), 4 failing test(s), gate ERROR (8.4 s)","pid":2,"cycle":1,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:05:49.069Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":1,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:05:49.074Z","kind":"STEP_DONE","msg":"next: failing-test in test (CRITICAL); 15 open (0.0 s)","pid":2,"cycle":1,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:05:49.081Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":1,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:06:18.732Z","kind":"STEP_DONE","msg":"Tirion ended incomplete but left a change; the Verifier decides: commit ee19115 (29.6 s)","pid":2,"cycle":1,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:06:18.740Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":1,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:06:19.578Z","kind":"STEP_DONE","msg":"tests ok on ee19115 (3 known failure(s) left) (0.8 s)","pid":2,"cycle":1,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:06:19.588Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":1,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:06:19.766Z","kind":"STEP_DONE","msg":"main -> ee19115 pushed (0.2 s)","pid":2,"cycle":1,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:06:19.776Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":1,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:06:40.680Z","kind":"HEARTBEAT","msg":"alive, 0 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:06:50.023Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of ee19115 (28.9 s)","pid":2,"cycle":1}
+{"at":"2026-12-18T04:06:50.417Z","kind":"GATE","msg":"gate ERROR (analysis of ee19115)","pid":2,"cycle":1,"data":{"before":"ERROR","after":"ERROR","sha":"ee19115db052b07966d923ba03b94b0d73b6ada8","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T04:06:50.419Z","kind":"STEP_DONE","msg":"gate ERROR (30.6 s)","pid":2,"cycle":1,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:06:50.428Z","kind":"CYCLE_DONE","msg":"cycle 1 done: test:an 18% tip on 33.33 is printed as 6.00 -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":1}
+{"at":"2026-12-18T04:06:50.429Z","kind":"WAIT","msg":"idle until 04:20:40Z (1 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T04:07:40.690Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:08:40.752Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:09:40.786Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:10:40.812Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:11:40.874Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:12:40.933Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:13:40.986Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:14:41.046Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T04:15:41.105Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:16:41.165Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:17:41.224Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:18:41.249Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:19:41.308Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:20:40.738Z","kind":"CYCLE_START","msg":"cycle 2 (night-20261218-0405-c02)","pid":2,"shiftId":"night-20261218-0405","cycle":2}
+{"at":"2026-12-18T04:20:40.746Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":2,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:20:41.313Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:20:43.071Z","kind":"STEP_DONE","msg":"main ee19115: 11 SonarQube item(s), 3 failing test(s), gate ERROR (2.3 s)","pid":2,"cycle":2,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:20:43.079Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":2,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:20:43.080Z","kind":"STEP_DONE","msg":"next: failing-test in test (CRITICAL); 14 open (0.0 s)","pid":2,"cycle":2,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:20:43.086Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":2,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:21:41.157Z","kind":"STEP_DONE","msg":"Tirion ended incomplete but left a change; the Verifier decides: commit ac80b22 (58.1 s)","pid":2,"cycle":2,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:21:41.164Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":2,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:21:41.311Z","kind":"HEARTBEAT","msg":"alive, 1 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:21:41.973Z","kind":"STEP_DONE","msg":"tests ok on ac80b22 (2 known failure(s) left) (0.8 s)","pid":2,"cycle":2,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:21:41.980Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":2,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:21:42.117Z","kind":"STEP_DONE","msg":"main -> ac80b22 pushed (0.1 s)","pid":2,"cycle":2,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:21:42.123Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":2,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:22:11.841Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of ac80b22 (28.4 s)","pid":2,"cycle":2}
+{"at":"2026-12-18T04:22:12.269Z","kind":"GATE","msg":"gate ERROR (analysis of ac80b22)","pid":2,"cycle":2,"data":{"before":"ERROR","after":"ERROR","sha":"ac80b22d09874478fbcc9ac803a95f8a90297b8a","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T04:22:12.271Z","kind":"STEP_DONE","msg":"gate ERROR (30.1 s)","pid":2,"cycle":2,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:22:12.282Z","kind":"CYCLE_DONE","msg":"cycle 2 done: test:deal of the night is the cheapest drink -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":2}
+{"at":"2026-12-18T04:22:12.283Z","kind":"WAIT","msg":"idle until 04:35:40Z (2 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T04:22:41.333Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:23:41.386Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:24:41.434Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T04:25:41.494Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:26:41.554Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:27:41.609Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:28:41.658Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:29:41.719Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:30:41.778Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:31:41.838Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:32:41.871Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:33:41.931Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:34:41.971Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T04:35:40.771Z","kind":"CYCLE_START","msg":"cycle 3 (night-20261218-0405-c03)","pid":2,"shiftId":"night-20261218-0405","cycle":3}
+{"at":"2026-12-18T04:35:40.776Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":3,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:35:41.974Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:35:43.077Z","kind":"STEP_DONE","msg":"main ac80b22: 11 SonarQube item(s), 2 failing test(s), gate ERROR (2.3 s)","pid":2,"cycle":3,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:35:43.083Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":3,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:35:43.085Z","kind":"STEP_DONE","msg":"next: failing-test in test (CRITICAL); 13 open (0.0 s)","pid":2,"cycle":3,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:35:43.090Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":3,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:36:16.500Z","kind":"STEP_DONE","msg":"Tirion ended incomplete but left a change; the Verifier decides: commit 0811d83 (33.4 s)","pid":2,"cycle":3,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:36:16.505Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":3,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:36:17.376Z","kind":"STEP_DONE","msg":"tests ok on 0811d83 (1 known failure(s) left) (0.9 s)","pid":2,"cycle":3,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:36:17.383Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":3,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:36:17.513Z","kind":"STEP_DONE","msg":"main -> 0811d83 pushed (0.1 s)","pid":2,"cycle":3,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:36:17.519Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":3,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:36:41.972Z","kind":"HEARTBEAT","msg":"alive, 2 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:36:45.510Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 0811d83 (26.7 s)","pid":2,"cycle":3}
+{"at":"2026-12-18T04:36:46.049Z","kind":"GATE","msg":"gate ERROR (analysis of 0811d83)","pid":2,"cycle":3,"data":{"before":"ERROR","after":"ERROR","sha":"0811d83d08a9d6e5c2fa9270046d577e3165b94f","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T04:36:46.051Z","kind":"STEP_DONE","msg":"gate ERROR (28.5 s)","pid":2,"cycle":3,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:36:46.058Z","kind":"CYCLE_DONE","msg":"cycle 3 done: test:orders of exactly 100 get the 10% discount -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":3}
+{"at":"2026-12-18T04:36:46.059Z","kind":"WAIT","msg":"idle until 04:50:40Z (3 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T04:37:41.993Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:38:42.052Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:39:42.077Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:40:42.138Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:41:42.151Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:42:42.211Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:43:42.271Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:44:42.324Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T04:45:42.384Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:46:42.441Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:47:42.502Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:48:42.545Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:49:42.600Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:50:40.825Z","kind":"CYCLE_START","msg":"cycle 4 (night-20261218-0405-c04)","pid":2,"shiftId":"night-20261218-0405","cycle":4}
+{"at":"2026-12-18T04:50:40.831Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":4,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:50:42.601Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:50:43.320Z","kind":"STEP_DONE","msg":"main 0811d83: 11 SonarQube item(s), 1 failing test(s), gate ERROR (2.5 s)","pid":2,"cycle":4,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:50:43.326Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":4,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:50:43.328Z","kind":"STEP_DONE","msg":"next: failing-test in test (CRITICAL); 12 open (0.0 s)","pid":2,"cycle":4,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:50:43.334Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":4,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:50:43.811Z","kind":"CHAOS","msg":"pulled the plug: kill -9 pid 2 during cycle 4 step fix (pre-armed at 2026-12-18T04:05:30.225Z)","pid":3,"shiftId":"night-20261218-0405","data":{"pid":2,"step":"cycle 4 step fix"}}
+{"at":"2026-12-18T04:50:44.796Z","kind":"PROCESS_EXIT","msg":"crew process ended: exited/137 (exit-code); systemd restarts it","pid":3484700,"data":{"at":"2026-12-18T04:50:44.792Z","result":"exit-code","code":"exited","status":"137"}}
+{"at":"2026-12-18T04:50:54.711Z","kind":"CRASH","msg":"previous supervisor pid 2 stopped without finishing during step 3/6 fix of cycle 4: exit exited/137 (exit-code); last heartbeat 04:50:42","pid":2,"shiftId":"night-20261218-0405","data":{"previousPid":2,"heartbeat":"2026-12-18T04:50:42.599Z","exit":{"at":"2026-12-18T04:50:44.792Z","result":"exit-code","code":"exited","status":"137"},"crashes":1}}
+{"at":"2026-12-18T04:50:54.727Z","kind":"HEARTBEAT","msg":"alive, 3 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:50:54.730Z","kind":"RESUME","msg":"RESUMED cycle 4 from step 3/6 (fix) - steps 1-2 skipped, already done: scan, plan","pid":2,"shiftId":"night-20261218-0405","cycle":4,"data":{"completed":["scan","plan"],"next":["fix"],"resumes":1}}
+{"at":"2026-12-18T04:50:54.731Z","kind":"SKIP","msg":"scan not run again (saved in checkpoint)","pid":2,"cycle":4,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T04:50:54.731Z","kind":"SKIP","msg":"plan not run again (saved in checkpoint)","pid":2,"cycle":4,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T04:50:54.758Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":4,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:51:07.513Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit 65184bc (12.8 s)","pid":2,"cycle":4,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T04:51:07.524Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":4,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:51:08.330Z","kind":"STEP_DONE","msg":"tests ok on 65184bc (0 known failure(s) left) (0.8 s)","pid":2,"cycle":4,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T04:51:08.337Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":4,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:51:08.456Z","kind":"STEP_DONE","msg":"main -> 65184bc pushed (0.1 s)","pid":2,"cycle":4,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T04:51:08.463Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":4,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:51:38.982Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 65184bc (29.1 s)","pid":2,"cycle":4}
+{"at":"2026-12-18T04:51:39.384Z","kind":"GATE","msg":"gate ERROR (analysis of 65184bc)","pid":2,"cycle":4,"data":{"before":"ERROR","after":"ERROR","sha":"65184bcc1979612a3d63b9b784f35fc161e66b51","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T04:51:39.387Z","kind":"STEP_DONE","msg":"gate ERROR (30.9 s)","pid":2,"cycle":4,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T04:51:39.401Z","kind":"CYCLE_DONE","msg":"cycle 4 done: test:the board lists prices cheapest first -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":4}
+{"at":"2026-12-18T04:51:39.401Z","kind":"WAIT","msg":"idle until 05:05:40Z (4 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T04:51:54.737Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:52:54.783Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:53:54.844Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:54:54.880Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:55:54.908Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:56:54.953Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:57:55.002Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:58:55.062Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T04:59:55.122Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T05:00:55.179Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:01:55.239Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:02:55.298Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:03:55.358Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:04:55.418Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:05:40.870Z","kind":"CYCLE_START","msg":"cycle 5 (night-20261218-0405-c05)","pid":2,"shiftId":"night-20261218-0405","cycle":5}
+{"at":"2026-12-18T05:05:40.877Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":5,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:05:43.074Z","kind":"STEP_DONE","msg":"main 65184bc: 11 SonarQube item(s), 0 failing test(s), gate ERROR (2.2 s)","pid":2,"cycle":5,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:05:43.081Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":5,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:05:43.084Z","kind":"STEP_DONE","msg":"next: javascript:S5852 in src/lookup.js (CRITICAL); 11 open (0.0 s)","pid":2,"cycle":5,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:05:43.091Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":5,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:05:55.425Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:06:55.441Z","kind":"HEARTBEAT","msg":"alive, 4 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:07:17.300Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit c982a05 (94.2 s)","pid":2,"cycle":5,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:07:17.306Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":5,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:07:18.137Z","kind":"STEP_DONE","msg":"tests ok on c982a05 (0 known failure(s) left) (0.8 s)","pid":2,"cycle":5,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:07:18.147Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":5,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:07:18.273Z","kind":"STEP_DONE","msg":"main -> c982a05 pushed (0.1 s)","pid":2,"cycle":5,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:07:18.278Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":5,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:07:48.201Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of c982a05 (28.6 s)","pid":2,"cycle":5}
+{"at":"2026-12-18T05:07:48.617Z","kind":"GATE","msg":"gate ERROR (analysis of c982a05)","pid":2,"cycle":5,"data":{"before":"ERROR","after":"ERROR","sha":"c982a0545b9bad1a7af4617351b144d8f8a9799e","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T05:07:48.619Z","kind":"STEP_DONE","msg":"gate ERROR (30.3 s)","pid":2,"cycle":5,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:07:48.630Z","kind":"CYCLE_DONE","msg":"cycle 5 done: javascript:S5852:src/lookup.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":5}
+{"at":"2026-12-18T05:07:48.630Z","kind":"WAIT","msg":"idle until 05:20:40Z (5 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T05:07:55.443Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:08:55.473Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:09:55.511Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T05:10:55.568Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:11:55.628Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:12:55.688Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:13:55.749Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:14:55.808Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:15:55.869Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:16:55.928Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:17:55.982Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:18:56.042Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:19:56.100Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T05:20:40.913Z","kind":"CYCLE_START","msg":"cycle 6 (night-20261218-0405-c06)","pid":2,"shiftId":"night-20261218-0405","cycle":6}
+{"at":"2026-12-18T05:20:40.922Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":6,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:20:43.218Z","kind":"STEP_DONE","msg":"main c982a05: 10 SonarQube item(s), 0 failing test(s), gate ERROR (2.3 s)","pid":2,"cycle":6,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:20:43.223Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":6,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:20:43.225Z","kind":"STEP_DONE","msg":"next: javascript:S1764 in src/ledger.js (MAJOR); 10 open (0.0 s)","pid":2,"cycle":6,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:20:43.229Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":6,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:20:56.099Z","kind":"HEARTBEAT","msg":"alive, 5 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:20:56.836Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit 0275cba (13.6 s)","pid":2,"cycle":6,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:20:56.841Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":6,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:20:57.648Z","kind":"STEP_DONE","msg":"tests ok on 0275cba (0 known failure(s) left) (0.8 s)","pid":2,"cycle":6,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:20:57.654Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":6,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:20:57.782Z","kind":"STEP_DONE","msg":"main -> 0275cba pushed (0.1 s)","pid":2,"cycle":6,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:20:57.791Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":6,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:21:26.379Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 0275cba (27.3 s)","pid":2,"cycle":6}
+{"at":"2026-12-18T05:21:26.777Z","kind":"GATE","msg":"gate ERROR (analysis of 0275cba)","pid":2,"cycle":6,"data":{"before":"ERROR","after":"ERROR","sha":"0275cba57bc51a578d3ba2945a374453f0ca7d37","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T05:21:26.779Z","kind":"STEP_DONE","msg":"gate ERROR (29.0 s)","pid":2,"cycle":6,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:21:26.788Z","kind":"CYCLE_DONE","msg":"cycle 6 done: javascript:S1764:src/ledger.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":6}
+{"at":"2026-12-18T05:21:26.789Z","kind":"WAIT","msg":"idle until 05:35:40Z (6 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T05:21:56.121Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:22:56.179Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:23:56.239Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:24:56.278Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:25:56.337Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:26:56.395Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:27:56.455Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:28:56.477Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:29:56.537Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T05:30:56.597Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:31:56.657Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:32:56.718Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:33:56.760Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:34:56.820Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:35:40.958Z","kind":"CYCLE_START","msg":"cycle 7 (night-20261218-0405-c07)","pid":2,"shiftId":"night-20261218-0405","cycle":7}
+{"at":"2026-12-18T05:35:40.966Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":7,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:35:43.523Z","kind":"STEP_DONE","msg":"main 0275cba: 8 SonarQube item(s), 0 failing test(s), gate ERROR (2.6 s)","pid":2,"cycle":7,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:35:43.531Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":7,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:35:43.532Z","kind":"STEP_DONE","msg":"next: javascript:S1862 in src/happyhour.js (MAJOR); 8 open (0.0 s)","pid":2,"cycle":7,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:35:43.536Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":7,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:35:56.822Z","kind":"HEARTBEAT","msg":"alive, 6 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:36:24.673Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit 90dcbd9 (41.1 s)","pid":2,"cycle":7,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:36:24.679Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":7,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:36:25.505Z","kind":"STEP_DONE","msg":"tests ok on 90dcbd9 (0 known failure(s) left) (0.8 s)","pid":2,"cycle":7,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:36:25.510Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":7,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:36:25.621Z","kind":"STEP_DONE","msg":"main -> 90dcbd9 pushed (0.1 s)","pid":2,"cycle":7,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:36:25.625Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":7,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:36:53.788Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 90dcbd9 (26.6 s)","pid":2,"cycle":7}
+{"at":"2026-12-18T05:36:54.196Z","kind":"GATE","msg":"gate ERROR (analysis of 90dcbd9)","pid":2,"cycle":7,"data":{"before":"ERROR","after":"ERROR","sha":"90dcbd935437bcbc7bcd3c22f7f6255af4820458","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T05:36:54.198Z","kind":"STEP_DONE","msg":"gate ERROR (28.6 s)","pid":2,"cycle":7,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:36:54.206Z","kind":"CYCLE_DONE","msg":"cycle 7 done: javascript:S1862:src/happyhour.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":7}
+{"at":"2026-12-18T05:36:54.207Z","kind":"WAIT","msg":"idle until 05:50:40Z (7 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T05:36:56.824Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:37:56.857Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:38:56.906Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:39:56.935Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T05:40:56.937Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:41:56.997Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:42:57.034Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:43:57.095Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:44:57.154Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:45:57.214Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:46:57.273Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:47:57.333Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:48:57.387Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:49:57.447Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T05:50:40.984Z","kind":"CYCLE_START","msg":"cycle 8 (night-20261218-0405-c08)","pid":2,"shiftId":"night-20261218-0405","cycle":8}
+{"at":"2026-12-18T05:50:40.990Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":8,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:50:43.471Z","kind":"STEP_DONE","msg":"main 90dcbd9: 7 SonarQube item(s), 0 failing test(s), gate ERROR (2.5 s)","pid":2,"cycle":8,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T05:50:43.475Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":8,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:50:43.477Z","kind":"STEP_DONE","msg":"next: javascript:S3923 in src/split.js (MAJOR); 7 open (0.0 s)","pid":2,"cycle":8,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T05:50:43.482Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":8,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:50:57.456Z","kind":"HEARTBEAT","msg":"alive, 7 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:51:06.696Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit 405f6c5 (23.2 s)","pid":2,"cycle":8,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T05:51:06.701Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":8,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:51:07.546Z","kind":"STEP_DONE","msg":"tests ok on 405f6c5 (0 known failure(s) left) (0.8 s)","pid":2,"cycle":8,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T05:51:07.551Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":8,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:51:07.657Z","kind":"STEP_DONE","msg":"main -> 405f6c5 pushed (0.1 s)","pid":2,"cycle":8,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T05:51:07.663Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":8,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:51:36.360Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 405f6c5 (27.4 s)","pid":2,"cycle":8}
+{"at":"2026-12-18T05:51:36.727Z","kind":"GATE","msg":"gate ERROR (analysis of 405f6c5)","pid":2,"cycle":8,"data":{"before":"ERROR","after":"ERROR","sha":"405f6c5fa25745f1eb37972a653e678bb95a1ec4","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T05:51:36.730Z","kind":"STEP_DONE","msg":"gate ERROR (29.1 s)","pid":2,"cycle":8,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T05:51:36.740Z","kind":"CYCLE_DONE","msg":"cycle 8 done: javascript:S3923:src/split.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":8}
+{"at":"2026-12-18T05:51:36.742Z","kind":"WAIT","msg":"idle until 06:05:40Z (8 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T05:51:57.461Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:52:57.477Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:53:57.537Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:54:57.597Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:55:57.621Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:56:57.624Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:57:57.678Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:58:57.735Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T05:59:57.795Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T06:00:57.854Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:01:57.897Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:02:57.953Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:03:58.011Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:04:58.071Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:05:41.026Z","kind":"CYCLE_START","msg":"cycle 9 (night-20261218-0405-c09)","pid":2,"shiftId":"night-20261218-0405","cycle":9}
+{"at":"2026-12-18T06:05:41.032Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":9,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:05:45.342Z","kind":"STEP_DONE","msg":"main 405f6c5: 6 SonarQube item(s), 0 failing test(s), gate ERROR (4.3 s)","pid":2,"cycle":9,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:05:45.348Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":9,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:05:45.349Z","kind":"STEP_DONE","msg":"next: javascript:S2245 in src/token.js (MAJOR); 6 open (0.0 s)","pid":2,"cycle":9,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:05:45.356Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":9,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:05:58.071Z","kind":"HEARTBEAT","msg":"alive, 8 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:06:06.255Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit 4292eec (20.9 s)","pid":2,"cycle":9,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:06:06.261Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":9,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:06:07.138Z","kind":"STEP_DONE","msg":"tests ok on 4292eec (0 known failure(s) left) (0.9 s)","pid":2,"cycle":9,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:06:07.143Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":9,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:06:07.250Z","kind":"STEP_DONE","msg":"main -> 4292eec pushed (0.1 s)","pid":2,"cycle":9,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:06:07.255Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":9,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:06:36.068Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 4292eec (26.9 s)","pid":2,"cycle":9}
+{"at":"2026-12-18T06:06:36.478Z","kind":"GATE","msg":"gate ERROR (analysis of 4292eec)","pid":2,"cycle":9,"data":{"before":"ERROR","after":"ERROR","sha":"4292eec386c069fe57a06b496ca0c7d5a150e468","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T06:06:36.480Z","kind":"STEP_DONE","msg":"gate ERROR (29.2 s)","pid":2,"cycle":9,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:06:36.490Z","kind":"CYCLE_DONE","msg":"cycle 9 done: javascript:S2245:src/token.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":9}
+{"at":"2026-12-18T06:06:36.491Z","kind":"WAIT","msg":"idle until 06:20:41Z (9 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T06:06:58.077Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:07:58.129Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:08:58.189Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:09:58.249Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T06:10:58.296Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:11:58.355Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:12:58.410Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:13:58.470Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:14:58.511Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:15:58.557Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:16:58.617Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:17:58.664Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:18:58.721Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:19:58.727Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T06:20:41.070Z","kind":"CYCLE_START","msg":"cycle 10 (night-20261218-0405-c10)","pid":2,"shiftId":"night-20261218-0405","cycle":10}
+{"at":"2026-12-18T06:20:41.076Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":10,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:20:43.333Z","kind":"STEP_DONE","msg":"main 4292eec: 5 SonarQube item(s), 0 failing test(s), gate ERROR (2.3 s)","pid":2,"cycle":10,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:20:43.339Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":10,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:20:43.340Z","kind":"STEP_DONE","msg":"next: coverage in src/audit.js (MAJOR); 5 open (0.0 s)","pid":2,"cycle":10,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:20:43.347Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":10,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:20:58.727Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:21:57.608Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit ab3e7a5 (74.3 s)","pid":2,"cycle":10,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:21:57.614Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":10,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:21:58.425Z","kind":"STEP_DONE","msg":"tests ok on ab3e7a5 (0 known failure(s) left) (0.8 s)","pid":2,"cycle":10,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:21:58.431Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":10,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:21:58.545Z","kind":"STEP_DONE","msg":"main -> ab3e7a5 pushed (0.1 s)","pid":2,"cycle":10,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:21:58.550Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":10,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:21:58.727Z","kind":"HEARTBEAT","msg":"alive, 9 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:22:27.743Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of ab3e7a5 (27.9 s)","pid":2,"cycle":10}
+{"at":"2026-12-18T06:22:28.256Z","kind":"GATE","msg":"gate ERROR (analysis of ab3e7a5)","pid":2,"cycle":10,"data":{"before":"ERROR","after":"ERROR","sha":"ab3e7a5d94db7c11f4eb9a7b48baf1818e3adfe8","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T06:22:28.258Z","kind":"STEP_DONE","msg":"gate ERROR (29.7 s)","pid":2,"cycle":10,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:22:28.265Z","kind":"CYCLE_DONE","msg":"cycle 10 done: coverage:src/audit.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":10}
+{"at":"2026-12-18T06:22:28.265Z","kind":"WAIT","msg":"idle until 06:35:41Z (10 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T06:22:58.729Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:23:58.779Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:24:58.839Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:25:58.899Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:26:58.960Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:27:59.020Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:28:59.080Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:29:59.137Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T06:30:59.197Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:31:59.257Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:32:59.317Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:33:59.348Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:34:59.408Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:35:41.113Z","kind":"CYCLE_START","msg":"cycle 11 (night-20261218-0405-c11)","pid":2,"shiftId":"night-20261218-0405","cycle":11}
+{"at":"2026-12-18T06:35:41.118Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":11,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:35:43.347Z","kind":"STEP_DONE","msg":"main ab3e7a5: 4 SonarQube item(s), 0 failing test(s), gate ERROR (2.2 s)","pid":2,"cycle":11,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:35:43.354Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":11,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:35:43.356Z","kind":"STEP_DONE","msg":"next: coverage in src/happyhour.js (MAJOR); 4 open (0.0 s)","pid":2,"cycle":11,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:35:43.363Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":11,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:35:59.408Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:36:42.189Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit 68a0c58 (58.8 s)","pid":2,"cycle":11,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:36:42.193Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":11,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:36:43.045Z","kind":"STEP_DONE","msg":"tests ok on 68a0c58 (0 known failure(s) left) (0.9 s)","pid":2,"cycle":11,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:36:43.051Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":11,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:36:43.156Z","kind":"STEP_DONE","msg":"main -> 68a0c58 pushed (0.1 s)","pid":2,"cycle":11,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:36:43.160Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":11,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:36:59.409Z","kind":"HEARTBEAT","msg":"alive, 10 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:37:14.244Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of 68a0c58 (29.7 s)","pid":2,"cycle":11}
+{"at":"2026-12-18T06:37:14.673Z","kind":"GATE","msg":"gate ERROR (analysis of 68a0c58)","pid":2,"cycle":11,"data":{"before":"ERROR","after":"ERROR","sha":"68a0c582b082fa659ba380108b5dfb2f1873220c","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T06:37:14.676Z","kind":"STEP_DONE","msg":"gate ERROR (31.5 s)","pid":2,"cycle":11,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:37:14.685Z","kind":"CYCLE_DONE","msg":"cycle 11 done: coverage:src/happyhour.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":11}
+{"at":"2026-12-18T06:37:14.686Z","kind":"WAIT","msg":"idle until 06:50:41Z (11 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T06:37:59.424Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:38:59.457Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:39:59.517Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T06:40:59.577Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:41:59.637Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:42:59.697Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:43:59.747Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:44:59.807Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:45:59.867Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:46:59.925Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:47:59.986Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:49:00.046Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:50:00.106Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T06:50:41.151Z","kind":"CYCLE_START","msg":"cycle 12 (night-20261218-0405-c12)","pid":2,"shiftId":"night-20261218-0405","cycle":12}
+{"at":"2026-12-18T06:50:41.157Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":12,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:50:43.459Z","kind":"STEP_DONE","msg":"main 68a0c58: 3 SonarQube item(s), 0 failing test(s), gate ERROR (2.3 s)","pid":2,"cycle":12,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T06:50:43.464Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":12,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:50:43.466Z","kind":"STEP_DONE","msg":"next: coverage in src/ledger.js (MAJOR); 3 open (0.0 s)","pid":2,"cycle":12,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T06:50:43.471Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":12,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:51:00.106Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:51:52.408Z","kind":"STEP_DONE","msg":"Tirion fixed it in 1 attempt(s): commit f722dbd (68.9 s)","pid":2,"cycle":12,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T06:51:52.414Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":12,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:51:53.219Z","kind":"STEP_DONE","msg":"tests ok on f722dbd (0 known failure(s) left) (0.8 s)","pid":2,"cycle":12,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T06:51:53.223Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":12,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:51:53.330Z","kind":"STEP_DONE","msg":"main -> f722dbd pushed (0.1 s)","pid":2,"cycle":12,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T06:51:53.334Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":12,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:52:00.107Z","kind":"HEARTBEAT","msg":"alive, 11 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:52:21.173Z","kind":"ANALYSE","msg":"uploaded SonarQube analysis of f722dbd (26.5 s)","pid":2,"cycle":12}
+{"at":"2026-12-18T06:52:21.661Z","kind":"GATE","msg":"gate ERROR -> OK (analysis of f722dbd)","pid":2,"cycle":12,"data":{"before":"ERROR","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T06:52:21.663Z","kind":"STEP_DONE","msg":"gate ERROR -> OK (28.3 s)","pid":2,"cycle":12,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T06:52:21.670Z","kind":"CYCLE_DONE","msg":"cycle 12 done: coverage:src/ledger.js -> fixed","pid":2,"shiftId":"night-20261218-0405","cycle":12}
+{"at":"2026-12-18T06:52:21.671Z","kind":"WAIT","msg":"idle until 07:05:41Z (12 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T06:53:00.115Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:54:00.175Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:55:00.235Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:56:00.290Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:57:00.352Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:58:00.410Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T06:59:00.460Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:00:00.506Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T07:01:00.564Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:02:00.618Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:03:00.680Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:04:00.738Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:05:00.798Z","kind":"HEARTBEAT","msg":"alive, 12 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:05:41.192Z","kind":"CYCLE_START","msg":"cycle 13 (night-20261218-0405-c13)","pid":2,"shiftId":"night-20261218-0405","cycle":13}
+{"at":"2026-12-18T07:05:41.196Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":13,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:05:43.903Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.7 s)","pid":2,"cycle":13,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:05:43.908Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":13,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:05:43.910Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":13,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:05:43.915Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":13,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:05:43.916Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":13,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:05:43.921Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":13,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:05:43.922Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":13,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:05:43.927Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":13,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:05:43.930Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":13,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:05:43.937Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":13,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:05:44.106Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":13,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T07:05:44.110Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":13,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:05:44.116Z","kind":"CYCLE_DONE","msg":"cycle 13 done","pid":2,"shiftId":"night-20261218-0405","cycle":13}
+{"at":"2026-12-18T07:05:44.117Z","kind":"WAIT","msg":"idle until 07:20:41Z (13 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T07:06:00.807Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:07:00.850Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:08:00.910Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:09:00.952Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:10:01.001Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T07:11:01.061Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:12:01.121Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:13:01.181Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:14:01.241Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:15:01.302Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:16:01.351Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:17:01.412Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:18:01.471Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:19:01.510Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:20:01.569Z","kind":"HEARTBEAT","msg":"alive, 13 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T07:20:41.211Z","kind":"CYCLE_START","msg":"cycle 14 (night-20261218-0405-c14)","pid":2,"shiftId":"night-20261218-0405","cycle":14}
+{"at":"2026-12-18T07:20:41.217Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":14,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:20:43.180Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.0 s)","pid":2,"cycle":14,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:20:43.184Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":14,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:20:43.185Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":14,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:20:43.189Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":14,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:20:43.190Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":14,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:20:43.194Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":14,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:20:43.195Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":14,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:20:43.199Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":14,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:20:43.200Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":14,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:20:43.204Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":14,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:20:43.437Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":14,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T07:20:43.439Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":14,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:20:43.445Z","kind":"CYCLE_DONE","msg":"cycle 14 done","pid":2,"shiftId":"night-20261218-0405","cycle":14}
+{"at":"2026-12-18T07:20:43.445Z","kind":"WAIT","msg":"idle until 07:35:41Z (14 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T07:21:01.583Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:22:01.631Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:23:01.691Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:24:01.757Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:25:01.819Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:26:01.860Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:27:01.918Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:28:01.978Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:29:02.038Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:30:02.100Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T07:31:02.132Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:32:02.195Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:33:02.230Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:34:02.290Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:35:02.351Z","kind":"HEARTBEAT","msg":"alive, 14 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:35:41.250Z","kind":"CYCLE_START","msg":"cycle 15 (night-20261218-0405-c15)","pid":2,"shiftId":"night-20261218-0405","cycle":15}
+{"at":"2026-12-18T07:35:41.256Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":15,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:35:43.553Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.3 s)","pid":2,"cycle":15,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:35:43.558Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":15,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:35:43.559Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":15,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:35:43.563Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":15,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:35:43.566Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":15,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:35:43.570Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":15,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:35:43.571Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":15,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:35:43.575Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":15,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:35:43.577Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":15,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:35:43.581Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":15,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:35:43.786Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":15,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T07:35:43.788Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":15,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:35:43.794Z","kind":"CYCLE_DONE","msg":"cycle 15 done","pid":2,"shiftId":"night-20261218-0405","cycle":15}
+{"at":"2026-12-18T07:35:43.795Z","kind":"WAIT","msg":"idle until 07:50:41Z (15 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T07:36:02.354Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:37:02.402Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:38:02.447Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:39:02.508Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:40:02.567Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T07:41:02.627Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:42:02.691Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:43:02.747Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:44:02.808Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:45:02.867Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:46:02.905Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:47:02.966Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:48:03.026Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:49:03.086Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:50:03.135Z","kind":"HEARTBEAT","msg":"alive, 15 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T07:50:41.273Z","kind":"CYCLE_START","msg":"cycle 16 (night-20261218-0405-c16)","pid":2,"shiftId":"night-20261218-0405","cycle":16}
+{"at":"2026-12-18T07:50:41.279Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":16,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:50:43.662Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.4 s)","pid":2,"cycle":16,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T07:50:43.666Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":16,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:50:43.669Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":16,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T07:50:43.673Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":16,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:50:43.674Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":16,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T07:50:43.678Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":16,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:50:43.680Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":16,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T07:50:43.684Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":16,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:50:43.685Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":16,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T07:50:43.695Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":16,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:50:43.910Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":16,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T07:50:43.912Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":16,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T07:50:43.917Z","kind":"CYCLE_DONE","msg":"cycle 16 done","pid":2,"shiftId":"night-20261218-0405","cycle":16}
+{"at":"2026-12-18T07:50:43.918Z","kind":"WAIT","msg":"idle until 08:05:41Z (16 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T07:51:03.151Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:52:03.200Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:53:03.260Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:54:03.320Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:55:03.375Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:56:03.377Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:57:03.405Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:58:03.463Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T07:59:03.515Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:00:03.563Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T08:01:03.624Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:02:03.684Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:03:03.744Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:04:03.803Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:05:03.865Z","kind":"HEARTBEAT","msg":"alive, 16 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:05:41.312Z","kind":"CYCLE_START","msg":"cycle 17 (night-20261218-0405-c17)","pid":2,"shiftId":"night-20261218-0405","cycle":17}
+{"at":"2026-12-18T08:05:41.317Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":17,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:05:43.382Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.1 s)","pid":2,"cycle":17,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:05:43.386Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":17,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:05:43.387Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":17,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:05:43.391Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":17,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:05:43.393Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":17,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:05:43.397Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":17,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:05:43.399Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":17,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:05:43.403Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":17,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:05:43.404Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":17,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:05:43.409Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":17,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:05:43.614Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":17,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T08:05:43.616Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":17,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:05:43.622Z","kind":"CYCLE_DONE","msg":"cycle 17 done","pid":2,"shiftId":"night-20261218-0405","cycle":17}
+{"at":"2026-12-18T08:05:43.623Z","kind":"WAIT","msg":"idle until 08:20:41Z (17 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T08:06:03.877Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:07:03.922Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:08:03.982Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:09:04.042Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:10:04.102Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T08:11:04.118Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:12:04.176Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:13:04.236Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:14:04.275Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:15:04.335Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:16:04.395Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:17:04.454Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:18:04.488Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:19:04.548Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:20:04.609Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T08:20:41.349Z","kind":"CYCLE_START","msg":"cycle 18 (night-20261218-0405-c18)","pid":2,"shiftId":"night-20261218-0405","cycle":18}
+{"at":"2026-12-18T08:20:41.353Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":18,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:20:42.318Z","kind":"CHAOS","msg":"pulled the plug: kill -9 pid 2 during cycle 18 step scan (pre-armed at 2026-12-18T04:05:30.225Z)","pid":3,"shiftId":"night-20261218-0405","data":{"pid":2,"step":"cycle 18 step scan"}}
+{"at":"2026-12-18T08:20:43.276Z","kind":"PROCESS_EXIT","msg":"crew process ended: exited/137 (exit-code); systemd restarts it","pid":4016661,"data":{"at":"2026-12-18T08:20:43.272Z","result":"exit-code","code":"exited","status":"137"}}
+{"at":"2026-12-18T08:21:01.443Z","kind":"CRASH","msg":"previous supervisor pid 2 stopped without finishing during step 1/6 scan of cycle 18: exit exited/137 (exit-code); last heartbeat 08:20:04","pid":2,"shiftId":"night-20261218-0405","data":{"previousPid":2,"heartbeat":"2026-12-18T08:20:04.607Z","exit":{"at":"2026-12-18T08:20:43.272Z","result":"exit-code","code":"exited","status":"137"},"crashes":2}}
+{"at":"2026-12-18T08:21:01.460Z","kind":"HEARTBEAT","msg":"alive, 17 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:21:01.462Z","kind":"RESUME","msg":"RESUMED cycle 18 from step 1/6 (scan)","pid":2,"shiftId":"night-20261218-0405","cycle":18,"data":{"completed":[],"next":["scan"],"resumes":2}}
+{"at":"2026-12-18T08:21:01.492Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":18,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:21:03.881Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.4 s)","pid":2,"cycle":18,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:21:03.894Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":18,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:21:03.896Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":18,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:21:03.901Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":18,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:21:03.905Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":18,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:21:03.909Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":18,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:21:03.911Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":18,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:21:03.916Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":18,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:21:03.919Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":18,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:21:03.923Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":18,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:21:04.112Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":18,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T08:21:04.114Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":18,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:21:04.128Z","kind":"CYCLE_DONE","msg":"cycle 18 done","pid":2,"shiftId":"night-20261218-0405","cycle":18}
+{"at":"2026-12-18T08:21:04.129Z","kind":"WAIT","msg":"idle until 08:35:41Z (18 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T08:22:01.490Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:23:01.551Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:24:01.603Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:25:01.657Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:26:01.717Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:27:01.777Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:28:01.836Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:29:01.897Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:30:01.948Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T08:31:02.008Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:32:02.059Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:33:02.118Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:34:02.163Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:35:02.221Z","kind":"HEARTBEAT","msg":"alive, 18 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:35:41.383Z","kind":"CYCLE_START","msg":"cycle 19 (night-20261218-0405-c19)","pid":2,"shiftId":"night-20261218-0405","cycle":19}
+{"at":"2026-12-18T08:35:41.391Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":19,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:35:43.382Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.0 s)","pid":2,"cycle":19,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:35:43.387Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":19,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:35:43.389Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":19,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:35:43.396Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":19,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:35:43.397Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":19,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:35:43.402Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":19,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:35:43.404Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":19,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:35:43.408Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":19,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:35:43.410Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":19,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:35:43.416Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":19,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:35:43.662Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":19,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T08:35:43.664Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":19,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:35:43.670Z","kind":"CYCLE_DONE","msg":"cycle 19 done","pid":2,"shiftId":"night-20261218-0405","cycle":19}
+{"at":"2026-12-18T08:35:43.671Z","kind":"WAIT","msg":"idle until 08:50:41Z (19 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T08:36:02.237Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:37:02.276Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:38:02.334Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:39:02.386Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:40:02.387Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T08:41:02.417Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:42:02.452Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:43:02.513Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:44:02.572Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:45:02.634Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:46:02.692Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:47:02.752Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:48:02.811Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:49:02.868Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:50:02.918Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T08:50:41.420Z","kind":"CYCLE_START","msg":"cycle 20 (night-20261218-0405-c20)","pid":2,"shiftId":"night-20261218-0405","cycle":20}
+{"at":"2026-12-18T08:50:41.426Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":20,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:50:42.335Z","kind":"CHAOS","msg":"pulled the plug: kill -9 pid 2 during cycle 20 step scan (pre-armed at 2026-12-18T04:05:30.225Z)","pid":3,"shiftId":"night-20261218-0405","data":{"pid":2,"step":"cycle 20 step scan"}}
+{"at":"2026-12-18T08:50:43.306Z","kind":"PROCESS_EXIT","msg":"crew process ended: exited/137 (exit-code); systemd restarts it","pid":4119428,"data":{"at":"2026-12-18T08:50:43.303Z","result":"exit-code","code":"exited","status":"137"}}
+{"at":"2026-12-18T08:50:52.683Z","kind":"CRASH","msg":"previous supervisor pid 2 stopped without finishing during step 1/6 scan of cycle 20: exit exited/137 (exit-code); last heartbeat 08:50:02","pid":2,"shiftId":"night-20261218-0405","data":{"previousPid":2,"heartbeat":"2026-12-18T08:50:02.917Z","exit":{"at":"2026-12-18T08:50:43.303Z","result":"exit-code","code":"exited","status":"137"},"crashes":3}}
+{"at":"2026-12-18T08:50:52.699Z","kind":"HEARTBEAT","msg":"alive, 19 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:50:52.702Z","kind":"RESUME","msg":"RESUMED cycle 20 from step 1/6 (scan)","pid":2,"shiftId":"night-20261218-0405","cycle":20,"data":{"completed":[],"next":["scan"],"resumes":3}}
+{"at":"2026-12-18T08:50:52.728Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":20,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:50:55.078Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.3 s)","pid":2,"cycle":20,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T08:50:55.086Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":20,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:50:55.088Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":20,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T08:50:55.093Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":20,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:50:55.094Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":20,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T08:50:55.099Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":20,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:50:55.100Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":20,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T08:50:55.105Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":20,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:50:55.107Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":20,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T08:50:55.112Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":20,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:50:55.416Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":20,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T08:50:55.418Z","kind":"STEP_DONE","msg":"gate OK (0.3 s)","pid":2,"cycle":20,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T08:50:55.428Z","kind":"CYCLE_DONE","msg":"cycle 20 done","pid":2,"shiftId":"night-20261218-0405","cycle":20}
+{"at":"2026-12-18T08:50:55.428Z","kind":"WAIT","msg":"idle until 09:05:41Z (20 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T08:51:52.732Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:52:52.792Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:53:52.852Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:54:52.912Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:55:52.973Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:56:52.993Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:57:53.052Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:58:53.108Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T08:59:53.168Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T09:00:53.228Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:01:53.287Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:02:53.348Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:03:53.408Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:04:53.469Z","kind":"HEARTBEAT","msg":"alive, 20 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:05:41.470Z","kind":"CYCLE_START","msg":"cycle 21 (night-20261218-0405-c21)","pid":2,"shiftId":"night-20261218-0405","cycle":21}
+{"at":"2026-12-18T09:05:41.484Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":21,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:05:43.729Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.2 s)","pid":2,"cycle":21,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:05:43.740Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":21,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:05:43.742Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":21,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:05:43.749Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":21,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:05:43.750Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":21,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:05:43.755Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":21,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:05:43.757Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":21,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:05:43.761Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":21,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:05:43.763Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":21,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:05:43.771Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":21,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:05:44.001Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":21,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T09:05:44.004Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":21,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:05:44.012Z","kind":"CYCLE_DONE","msg":"cycle 21 done","pid":2,"shiftId":"night-20261218-0405","cycle":21}
+{"at":"2026-12-18T09:05:44.013Z","kind":"WAIT","msg":"idle until 09:20:41Z (21 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T09:05:53.473Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:06:53.515Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:07:53.574Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:08:53.635Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:09:53.689Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T09:10:53.749Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:11:53.809Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:12:53.869Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:13:53.925Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:14:53.947Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:15:54.011Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:16:54.067Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:17:54.119Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:18:54.178Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:19:54.237Z","kind":"HEARTBEAT","msg":"alive, 21 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T09:20:41.514Z","kind":"CYCLE_START","msg":"cycle 22 (night-20261218-0405-c22)","pid":2,"shiftId":"night-20261218-0405","cycle":22}
+{"at":"2026-12-18T09:20:41.519Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":22,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:20:43.626Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.1 s)","pid":2,"cycle":22,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:20:43.633Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":22,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:20:43.634Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":22,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:20:43.641Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":22,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:20:43.642Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":22,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:20:43.646Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":22,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:20:43.648Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":22,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:20:43.652Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":22,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:20:43.653Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":22,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:20:43.658Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":22,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:20:43.863Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":22,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T09:20:43.865Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":22,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:20:43.872Z","kind":"CYCLE_DONE","msg":"cycle 22 done","pid":2,"shiftId":"night-20261218-0405","cycle":22}
+{"at":"2026-12-18T09:20:43.873Z","kind":"WAIT","msg":"idle until 09:35:41Z (22 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T09:20:54.244Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:21:54.285Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:22:54.323Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:23:54.383Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:24:54.442Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:25:54.502Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:26:54.563Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:27:54.623Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:28:54.647Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:29:54.707Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T09:30:54.735Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:31:54.793Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:32:54.853Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:33:54.860Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:34:54.919Z","kind":"HEARTBEAT","msg":"alive, 22 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:35:41.561Z","kind":"CYCLE_START","msg":"cycle 23 (night-20261218-0405-c23)","pid":2,"shiftId":"night-20261218-0405","cycle":23}
+{"at":"2026-12-18T09:35:41.566Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":23,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:35:43.947Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.4 s)","pid":2,"cycle":23,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:35:43.953Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":23,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:35:43.955Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":23,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:35:43.959Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":23,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:35:43.961Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":23,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:35:43.964Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":23,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:35:43.966Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":23,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:35:43.970Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":23,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:35:43.972Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":23,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:35:43.977Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":23,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:35:44.168Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":23,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T09:35:44.171Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":23,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:35:44.176Z","kind":"CYCLE_DONE","msg":"cycle 23 done","pid":2,"shiftId":"night-20261218-0405","cycle":23}
+{"at":"2026-12-18T09:35:44.177Z","kind":"WAIT","msg":"idle until 09:50:41Z (23 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T09:35:54.925Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:36:54.967Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:37:55.021Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:38:55.080Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:39:55.141Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T09:40:55.177Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:41:55.235Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:42:55.293Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:43:55.348Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:44:55.408Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:45:55.468Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:46:55.524Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:47:55.584Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:48:55.637Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:49:55.696Z","kind":"HEARTBEAT","msg":"alive, 23 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T09:50:41.602Z","kind":"CYCLE_START","msg":"cycle 24 (night-20261218-0405-c24)","pid":2,"shiftId":"night-20261218-0405","cycle":24}
+{"at":"2026-12-18T09:50:41.607Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":24,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:50:43.730Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.1 s)","pid":2,"cycle":24,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T09:50:43.734Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":24,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:50:43.736Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":24,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T09:50:43.739Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":24,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:50:43.741Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":24,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T09:50:43.745Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":24,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:50:43.747Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":24,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T09:50:43.753Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":24,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:50:43.755Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":24,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T09:50:43.761Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":24,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:50:43.946Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":24,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T09:50:43.948Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":24,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T09:50:43.953Z","kind":"CYCLE_DONE","msg":"cycle 24 done","pid":2,"shiftId":"night-20261218-0405","cycle":24}
+{"at":"2026-12-18T09:50:43.954Z","kind":"WAIT","msg":"idle until 10:05:41Z (24 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T09:50:55.701Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:51:55.741Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:52:55.800Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:53:55.824Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:54:55.885Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:55:55.920Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:56:55.979Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:57:56.038Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:58:56.082Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T09:59:56.142Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T10:00:56.190Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:01:56.248Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:02:56.308Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:03:56.365Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:04:56.405Z","kind":"HEARTBEAT","msg":"alive, 24 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:05:41.648Z","kind":"CYCLE_START","msg":"cycle 25 (night-20261218-0405-c25)","pid":2,"shiftId":"night-20261218-0405","cycle":25}
+{"at":"2026-12-18T10:05:41.653Z","kind":"STEP_START","msg":"reads SonarQube Cloud issues, hotspots and the gate, and runs the tests","pid":2,"cycle":25,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T10:05:43.926Z","kind":"STEP_DONE","msg":"main f722dbd: 0 SonarQube item(s), 0 failing test(s), gate OK (2.3 s)","pid":2,"cycle":25,"step":"scan","stepNo":1,"stepCount":6,"role":"Dispatcher"}
+{"at":"2026-12-18T10:05:43.930Z","kind":"STEP_START","msg":"picks the most severe open item that has attempts left","pid":2,"cycle":25,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T10:05:43.932Z","kind":"STEP_DONE","msg":"nothing left to fix; watching main (0.0 s)","pid":2,"cycle":25,"step":"plan","stepNo":2,"stepCount":6,"role":"Planner"}
+{"at":"2026-12-18T10:05:43.939Z","kind":"STEP_START","msg":"has Tirion fix the item on a branch and commits it with the step id","pid":2,"cycle":25,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T10:05:43.941Z","kind":"STEP_DONE","msg":"no item planned (0.0 s)","pid":2,"cycle":25,"step":"fix","stepNo":3,"stepCount":6,"role":"Fixer"}
+{"at":"2026-12-18T10:05:43.946Z","kind":"STEP_START","msg":"runs the tests on the fix branch; no new failures allowed","pid":2,"cycle":25,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T10:05:43.947Z","kind":"STEP_DONE","msg":"nothing to verify (0.0 s)","pid":2,"cycle":25,"step":"verify","stepNo":4,"stepCount":6,"role":"Verifier"}
+{"at":"2026-12-18T10:05:43.952Z","kind":"STEP_START","msg":"fast-forwards main and pushes, only if the Verifier passed","pid":2,"cycle":25,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T10:05:43.954Z","kind":"STEP_DONE","msg":"not shipped (skipped) (0.0 s)","pid":2,"cycle":25,"step":"ship","stepNo":5,"stepCount":6,"role":"Shipper"}
+{"at":"2026-12-18T10:05:43.959Z","kind":"STEP_START","msg":"waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression","pid":2,"cycle":25,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T10:05:44.165Z","kind":"GATE","msg":"gate OK","pid":2,"cycle":25,"data":{"before":"OK","after":"OK","sha":"f722dbd84cb5d0efc0bac382b73965904564b82b","project":"https://sonarcloud.io/project/overview?id=swiftbotlabs_night-shift-patient"}}
+{"at":"2026-12-18T10:05:44.169Z","kind":"STEP_DONE","msg":"gate OK (0.2 s)","pid":2,"cycle":25,"step":"gate","stepNo":6,"stepCount":6,"role":"Gatekeeper"}
+{"at":"2026-12-18T10:05:44.175Z","kind":"CYCLE_DONE","msg":"cycle 25 done","pid":2,"shiftId":"night-20261218-0405","cycle":25}
+{"at":"2026-12-18T10:05:44.175Z","kind":"WAIT","msg":"idle until 10:20:40Z (25 cycle(s) done)","pid":2,"shiftId":"night-20261218-0405"}
+{"at":"2026-12-18T10:05:56.408Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:06:56.449Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:07:56.506Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:08:56.550Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:09:56.605Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T10:10:56.665Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:11:56.725Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:12:56.773Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:13:56.833Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:14:56.893Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:15:56.953Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:16:57.012Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:17:57.073Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:18:57.134Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":false}}
+{"at":"2026-12-18T10:19:57.193Z","kind":"HEARTBEAT","msg":"alive, 25 cycle(s) done","pid":2,"shiftId":"night-20261218-0405","data":{"toText":true}}
+{"at":"2026-12-18T10:20:40.708Z","kind":"REPORT","msg":"morning report written: /data/nightshift/run-official/reports/morning-night-20261218-0405.md","pid":2,"shiftId":"night-20261218-0405","data":{"line":"Worked 6 h 15 m unattended, 25 cycles, crashed 3x, resumed 3x from the saved step, 12 item(s) fixed, gate ERROR -> OK at 06:52Z","minutes":375,"cycles":25,"crashes":3,"resumes":3,"stepsSkippedOnResume":2,"stepsRedone":0,"fixed":12,"gateFirst":"ERROR","gateLast":"OK","gateGreenAt":"2026-12-18T06:52:21.669Z"}}
+{"at":"2026-12-18T10:20:40.711Z","kind":"SHIFT_END","msg":"Worked 6 h 15 m unattended, 25 cycles, crashed 3x, resumed 3x from the saved step, 12 item(s) fixed, gate ERROR -> OK at 06:52Z","pid":2,"shiftId":"night-20261218-0405"}

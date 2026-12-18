@@ -1,0 +1,138 @@
+{
+  "shiftId": "night-20261218-0405",
+  "headline": {
+    "line": "Worked 6 h 15 m unattended, 25 cycles, crashed 3x, resumed 3x from the saved step, 12 item(s) fixed, gate ERROR -> OK at 06:52Z",
+    "minutes": 375,
+    "cycles": 25,
+    "crashes": 3,
+    "resumes": 3,
+    "stepsSkippedOnResume": 2,
+    "stepsRedone": 0,
+    "fixed": 12,
+    "gateFirst": "ERROR",
+    "gateLast": "OK",
+    "gateGreenAt": "2026-12-18T06:52:21.669Z"
+  },
+  "items": {
+    "test:an 18% tip on 33.33 is printed as 6.00": {
+      "key": "test:an 18% tip on 33.33 is printed as 6.00",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "ee19115db052b07966d923ba03b94b0d73b6ada8",
+      "cycle": 1
+    },
+    "test:deal of the night is the cheapest drink": {
+      "key": "test:deal of the night is the cheapest drink",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "ac80b22d09874478fbcc9ac803a95f8a90297b8a",
+      "cycle": 2
+    },
+    "test:orders of exactly 100 get the 10% discount": {
+      "key": "test:orders of exactly 100 get the 10% discount",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "0811d83d08a9d6e5c2fa9270046d577e3165b94f",
+      "cycle": 3
+    },
+    "test:the board lists prices cheapest first": {
+      "key": "test:the board lists prices cheapest first",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "65184bcc1979612a3d63b9b784f35fc161e66b51",
+      "cycle": 4
+    },
+    "javascript:S5852:src/lookup.js": {
+      "key": "javascript:S5852:src/lookup.js",
+      "rule": "javascript:S5852",
+      "file": "src/lookup.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "c982a0545b9bad1a7af4617351b144d8f8a9799e",
+      "cycle": 5
+    },
+    "javascript:S1764:src/ledger.js": {
+      "key": "javascript:S1764:src/ledger.js",
+      "rule": "javascript:S1764",
+      "file": "src/ledger.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "0275cba57bc51a578d3ba2945a374453f0ca7d37",
+      "cycle": 6
+    },
+    "javascript:S1862:src/happyhour.js": {
+      "key": "javascript:S1862:src/happyhour.js",
+      "rule": "javascript:S1862",
+      "file": "src/happyhour.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "90dcbd935437bcbc7bcd3c22f7f6255af4820458",
+      "cycle": 7
+    },
+    "javascript:S3923:src/split.js": {
+      "key": "javascript:S3923:src/split.js",
+      "rule": "javascript:S3923",
+      "file": "src/split.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "405f6c5fa25745f1eb37972a653e678bb95a1ec4",
+      "cycle": 8
+    },
+    "javascript:S2245:src/token.js": {
+      "key": "javascript:S2245:src/token.js",
+      "rule": "javascript:S2245",
+      "file": "src/token.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "4292eec386c069fe57a06b496ca0c7d5a150e468",
+      "cycle": 9
+    },
+    "coverage:src/audit.js": {
+      "key": "coverage:src/audit.js",
+      "rule": "coverage",
+      "file": "src/audit.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "ab3e7a5d94db7c11f4eb9a7b48baf1818e3adfe8",
+      "cycle": 10
+    },
+    "coverage:src/happyhour.js": {
+      "key": "coverage:src/happyhour.js",
+      "rule": "coverage",
+      "file": "src/happyhour.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "68a0c582b082fa659ba380108b5dfb2f1873220c",
+      "cycle": 11
+    },
+    "coverage:src/ledger.js": {
+      "key": "coverage:src/ledger.js",
+      "rule": "coverage",
+      "file": "src/ledger.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "f722dbd84cb5d0efc0bac382b73965904564b82b",
+      "cycle": 12
+    }
+  },
+  "gate": [
+    {
+      "at": "2026-12-18T04:06:50.427Z",
+      "status": "ERROR",
+      "cycle": 1
+    },
+    {
+      "at": "2026-12-18T06:52:21.669Z",
+      "status": "OK",
+      "cycle": 12
+    }
+  ]
+}

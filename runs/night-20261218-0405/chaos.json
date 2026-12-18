@@ -1,0 +1,26 @@
+{
+  "armedAt": "2026-12-18T04:05:30.225Z",
+  "kills": [
+    {
+      "at": "2026-12-18T04:41:40.181Z",
+      "done": true,
+      "firedAt": "2026-12-18T04:50:43.808Z",
+      "pid": 2,
+      "step": "cycle 4 step fix"
+    },
+    {
+      "at": "2026-12-18T07:51:55.423Z",
+      "done": true,
+      "firedAt": "2026-12-18T08:20:42.299Z",
+      "pid": 2,
+      "step": "cycle 18 step scan"
+    },
+    {
+      "at": "2026-12-18T08:06:04.914Z",
+      "done": true,
+      "firedAt": "2026-12-18T08:50:42.332Z",
+      "pid": 2,
+      "step": "cycle 20 step scan"
+    }
+  ]
+}

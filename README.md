@@ -31,24 +31,30 @@ Keyless mode swaps Tirion and SonarQube Cloud for small scripted stand-ins (`src
 
 ## 2. The official overnight run
 
-<!-- Filled in from reports/morning-<shift>.md after the official night. Numbers come from the raw log, never typed by hand. -->
+> **Worked 6 h 15 m unattended, 25 cycles, crashed 3x, resumed 3x from the saved step, 12 item(s) fixed, gate ERROR -> OK at 06:52Z.**
+> (the morning report's own headline, 2026-12-18)
 
 | | |
 |---|---|
-| Unattended | _6 h 15 m, no human input (Tirion runs with `--prompt-permission-mode fail-on-ask`)_ |
-| Pulled the plug | _3 pre-armed `kill -9`s at random times inside the shift_ |
-| Resumed | _from the saved step after every kill, 0 finished steps redone_ |
-| Quality gate (patient repo) | _ERROR -> OK at hh:mm_ |
-| Raw log | [`runs/<shift>/`](runs/): `run-<shift>.log` and `.jsonl`, copied unedited from the run directory |
-| Morning report | [`runs/<shift>/morning-<shift>.md`](runs/) |
-| Tirion sessions | [`runs/<shift>/tirion/`](runs/): every session's jsonl stream and stderr |
+| Unattended | 04:05:40Z -> 10:20:40Z on 2026-12-18, no human input (Tirion runs with `--prompt-permission-mode fail-on-ask`) |
+| Pulled the plug | 3 `kill -9`s pre-armed at random times before the start; they fired at 04:50:43Z (cycle 4, mid-fix), 08:20:42Z and 08:50:42Z |
+| Resumed | 3 of 3, back at work 10-19 s after each kill, from the saved step (`RESUMED cycle 4 from step 3/6 (fix) - steps 1-2 skipped`); no `Night-Shift-Step` trailer appears twice on `main` |
+| Work done | 12 items fixed, each by Tirion on the first attempt: 4 failing tests, 3 bugs, 2 vulnerabilities, 3 coverage gaps |
+| Quality gate (patient repo) | ERROR -> **OK at 06:52:21Z**: reliability C -> A, security D -> A, new-code coverage 55.8% -> 83.7% |
+| Raw log | [`runs/night-20261218-0405/`](runs/night-20261218-0405/): `run-night-20261218-0405.log` and `.jsonl`, copied unedited, with SHA-256 sums |
+| Morning report | [`morning-night-20261218-0405.md`](runs/night-20261218-0405/morning-night-20261218-0405.md) |
+| Tirion sessions | [`runs/night-20261218-0405/tirion/`](runs/night-20261218-0405/tirion/): every session's jsonl stream and stderr |
+| Crew code that ran | commit `743e477` |
 | Cost | $0: free hosted model ([docs/TIRION-SETUP.md](docs/TIRION-SETUP.md)) |
+
+After the gate turned green the crew kept its cycle every 15 minutes, found nothing new, and watched `main` until the
+end of the shift; two of the three kills landed in that quiet stretch.
 
 **How the night was set up.** The patient starts from a clean first version, which SonarQube Cloud analyses as the
 baseline. Then one "end of day" commit lands on `main`: a day of feature work (menu board, happy hour, tips, receipt
 tokens and fingerprints, splitting the tab, tab lookup) with real problems in it. That commit is the night's new code:
 SonarQube found 3 bugs and 2 vulnerabilities in it, 4 tests fail, and new-code coverage is 55.8%, so the gate starts
-red (reliability C, security E). Nothing was added to the patient after that except by the crew.
+red (reliability C, security D). Nothing was added to the patient after that except by the crew.
 
 During the night the patient's `origin` was a bare git repository on the same machine, and the crew uploaded an
 analysis of every commit it shipped with the SonarQube scanner CLI (with lcov coverage from `node --test`). After the

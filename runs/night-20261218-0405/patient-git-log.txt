@@ -1,0 +1,94 @@
+f722dbd84cb5d0efc0bac382b73965904564b82b
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T12:21:52+05:30
+  fix(coverage): src/ledger.js
+Night-Shift-Step: night-20261218-0405-c12/fix
+Night-Shift-Item: coverage:src/ledger.js
+
+68a0c582b082fa659ba380108b5dfb2f1873220c
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T12:06:42+05:30
+  fix(coverage): src/happyhour.js
+Night-Shift-Step: night-20261218-0405-c11/fix
+Night-Shift-Item: coverage:src/happyhour.js
+
+ab3e7a5d94db7c11f4eb9a7b48baf1818e3adfe8
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T11:51:57+05:30
+  fix(coverage): src/audit.js
+Night-Shift-Step: night-20261218-0405-c10/fix
+Night-Shift-Item: coverage:src/audit.js
+
+4292eec386c069fe57a06b496ca0c7d5a150e468
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T11:36:06+05:30
+  fix(javascript:S2245): src/token.js
+Night-Shift-Step: night-20261218-0405-c09/fix
+Night-Shift-Item: javascript:S2245:src/token.js
+
+405f6c5fa25745f1eb37972a653e678bb95a1ec4
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T11:21:06+05:30
+  fix(javascript:S3923): src/split.js
+Night-Shift-Step: night-20261218-0405-c08/fix
+Night-Shift-Item: javascript:S3923:src/split.js
+
+90dcbd935437bcbc7bcd3c22f7f6255af4820458
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T11:06:24+05:30
+  fix(javascript:S1862): src/happyhour.js
+Night-Shift-Step: night-20261218-0405-c07/fix
+Night-Shift-Item: javascript:S1862:src/happyhour.js
+
+0275cba57bc51a578d3ba2945a374453f0ca7d37
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T10:50:56+05:30
+  fix(javascript:S1764): src/ledger.js
+Night-Shift-Step: night-20261218-0405-c06/fix
+Night-Shift-Item: javascript:S1764:src/ledger.js
+
+c982a0545b9bad1a7af4617351b144d8f8a9799e
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T10:37:17+05:30
+  fix(javascript:S5852): src/lookup.js
+Night-Shift-Step: night-20261218-0405-c05/fix
+Night-Shift-Item: javascript:S5852:src/lookup.js
+
+65184bcc1979612a3d63b9b784f35fc161e66b51
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T10:21:07+05:30
+  fix(failing-test): test
+Night-Shift-Step: night-20261218-0405-c04/fix
+Night-Shift-Item: test:the board lists prices cheapest first
+
+0811d83d08a9d6e5c2fa9270046d577e3165b94f
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T10:06:16+05:30
+  fix(failing-test): test
+Night-Shift-Step: night-20261218-0405-c03/fix
+Night-Shift-Item: test:orders of exactly 100 get the 10% discount
+
+ac80b22d09874478fbcc9ac803a95f8a90297b8a
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T09:51:41+05:30
+  fix(failing-test): test
+Night-Shift-Step: night-20261218-0405-c02/fix
+Night-Shift-Item: test:deal of the night is the cheapest drink
+
+ee19115db052b07966d923ba03b94b0d73b6ada8
+  author: Night Shift crew <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T09:36:18+05:30
+  fix(failing-test): test
+Night-Shift-Step: night-20261218-0405-c01/fix
+Night-Shift-Item: test:an 18% tip on 33.33 is printed as 6.00
+
+87a9b5475a07be7420713f7d200718d5d2d808ad
+  author: Swift Bot Labs <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T09:33:46+05:30
+  end of day: receipt tokens, settlement check, split the tab, menu board, happy hour, tips, receipt fingerprints, tab lookup
+
+75c0610096cee75d6b0f5d705eb0647e45197d75
+  author: Swift Bot Labs <202518958+swiftbotlabs@users.noreply.github.com>
+  date:   2026-12-18T09:33:08+05:30
+  bar-tab ledger: line totals, volume discount, receipt money format
+
