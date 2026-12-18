@@ -61,11 +61,13 @@ export class SonarCloudClient implements SonarClient {
   readonly #baseUrl: string;
   readonly #projectKey: string;
   readonly #token: string | undefined;
+  readonly #sourceDirs: readonly string[];
 
-  constructor(options: { baseUrl: string; projectKey: string; token?: string }) {
+  constructor(options: { baseUrl: string; projectKey: string; token?: string; sourceDirs?: readonly string[] }) {
     this.#baseUrl = options.baseUrl;
     this.#projectKey = options.projectKey;
     this.#token = options.token;
+    this.#sourceDirs = options.sourceDirs ?? ["src/"];
   }
 
   projectUrl(): string {
@@ -124,7 +126,7 @@ export class SonarCloudClient implements SonarClient {
     const items: WorkItem[] = [];
     for (const component of tree.components) {
       const file = component.path ?? this.#file(component.key);
-      if (!file.startsWith("src/")) continue;
+      if (!this.#sourceDirs.some((dir) => file.startsWith(dir))) continue;
       const measure = (name: string) => component.measures.find((m) => m.metric === name);
       const uncovered = Number(measure("new_uncovered_lines")?.period?.value ?? measure("uncovered_lines")?.value ?? "0");
       if (!(uncovered > 0)) continue;

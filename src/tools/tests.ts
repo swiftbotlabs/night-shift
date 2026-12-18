@@ -7,19 +7,27 @@ export interface TestRun {
   readonly output: string;
 }
 
-/** Run the patient's tests with `node --test` and list the failing test names. */
-export async function runTests(nodeBin: string, cwd: string): Promise<TestRun> {
+/** Run the patient's tests with `args` (a TAP-printing command) and list the failing test names. */
+export async function runTests(args: readonly string[], cwd: string): Promise<TestRun> {
+  const [bin, ...fixed] = args;
+  if (bin === undefined) throw new Error("test command is empty");
   // A parent `node --test` (our own suite) would otherwise turn the child into a subtest and hide its results.
   const env = { ...process.env };
   delete env["NODE_TEST_CONTEXT"];
-  const result = await run(nodeBin, ["--test", "--test-reporter=tap"], { cwd, env, timeoutMs: 300_000 });
-  const failures = result.stdout
+  const result = await run(bin, fixed, { cwd, env, timeoutMs: 300_000 });
+  return { passed: result.code === 0, failures: parseTapFailures(result.stdout), output: tail(result.stdout + result.stderr, 40) };
+}
+
+/** Failing test names from TAP output; a trailing directive (" # time=1.2ms", as vitest prints) is removed. */
+export function parseTapFailures(stdout: string): string[] {
+  const failures = stdout
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line.startsWith("not ok "))
     .map((line) => line.slice(line.indexOf(" - ") + 3).trim())
+    .map((name) => (name.includes(" # ") ? name.slice(0, name.indexOf(" # ")).trim() : name))
     .filter((name) => name !== "" && !name.endsWith(".js") && !name.endsWith(".ts"));
-  return { passed: result.code === 0, failures: [...new Set(failures)], output: tail(result.stdout + result.stderr, 40) };
+  return [...new Set(failures)];
 }
 
 export function testItems(run: TestRun): WorkItem[] {

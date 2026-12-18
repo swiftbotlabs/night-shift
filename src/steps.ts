@@ -91,7 +91,7 @@ export const scan: StepFn = async (ctx, input) => {
   await git.exec(["checkout", "--quiet", "-B", config.patientBranch, `${config.remote}/${config.patientBranch}`]);
   const headSha = await git.head();
   await ensureAnalysed(ctx, input, headSha);
-  const tests = await runTests(config.bins.node, config.patientDir);
+  const tests = await runTests(config.testArgs, config.patientDir);
   const sonarItems = await ctx.sonar.openItems();
   const gate = await ctx.sonar.gate();
   const items = dedupe([...testItems(tests), ...sonarItems]);
@@ -168,7 +168,7 @@ export const verify: StepFn = async (ctx, input) => {
   if (fixed.status !== "committed" || !fixed.commit) return { status: "skipped", newFailures: [], summary: "nothing to verify" } satisfies VerifyOutput;
   await ctx.git.cleanWorkTree();
   await ctx.git.exec(["checkout", "--quiet", "--detach", fixed.commit]);
-  const tests = await runTests(ctx.config.bins.node, ctx.config.patientDir);
+  const tests = await runTests(ctx.config.testArgs, ctx.config.patientDir);
   const before = new Set(found.failingTests);
   const newFailures = tests.failures.filter((name) => !before.has(name));
   const target = planned.item?.source === "test" ? planned.item.key.slice("test:".length) : undefined;
@@ -248,7 +248,7 @@ async function ensureAnalysed(ctx: CrewContext, input: CycleInput, sha: string, 
     projectKey: config.sonar.projectKey,
     organization: config.sonar.organization,
     baseUrl: config.sonar.baseUrl,
-    nodeBin: config.bins.node
+    coverageArgs: config.coverageArgs
   });
   if (back !== sha) await git.exec(["checkout", "--quiet", config.patientBranch]);
   await ctx.log.write("ANALYSE", `${upload.ok ? "uploaded" : "upload FAILED for"} SonarQube analysis of ${short(sha)} (${upload.seconds} s)${upload.ok ? "" : `: ${upload.summary}`}`, { cycle: input.cycle });

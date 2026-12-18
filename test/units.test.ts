@@ -11,6 +11,7 @@ import { newShiftId } from "../src/shift.ts";
 import type { CrewContext, PlanOutput } from "../src/steps.ts";
 import { commitSubject, plan } from "../src/steps.ts";
 import { fixPrompt } from "../src/tools/tirion.ts";
+import { parseTapFailures } from "../src/tools/tests.ts";
 import type { WorkItem } from "../src/tools/sonar.ts";
 import { bySeverity } from "../src/tools/sonar.ts";
 
@@ -26,6 +27,27 @@ test("config defaults are safe for a live shift and flag what is missing", () =>
   assert.deepEqual(configProblems(keyless), []);
 });
 
+test("test and coverage commands default to node's test runner and can be overridden", () => {
+  const config = loadConfig({ HOME: "/home/crew" }, "/srv/ns");
+  assert.equal(config.testArgs[0], config.bins.node);
+  assert.ok(config.testArgs.includes("--test"));
+  assert.deepEqual(config.sonar.sourceDirs, ["src/"]);
+  const overridden = loadConfig({
+    HOME: "/home/crew",
+    NIGHTSHIFT_TEST_ARGV: "/usr/bin/node node_modules/vitest/vitest.mjs run --reporter=tap-flat",
+    NIGHTSHIFT_SOURCE_DIRS: "lib/, src/"
+  }, "/srv/ns");
+  assert.deepEqual(overridden.testArgs, ["/usr/bin/node", "node_modules/vitest/vitest.mjs", "run", "--reporter=tap-flat"]);
+  assert.deepEqual(overridden.sonar.sourceDirs, ["lib/", "src/"]);
+});
+test("configProblems reports a relative test command", () => {
+  const config = loadConfig({ HOME: "/home/crew", NIGHTSHIFT_TEST_ARGV: "node --test" }, "/srv/ns");
+  assert.ok(configProblems(config).includes("NIGHTSHIFT_TEST_ARGV must start with an absolute path"));
+});
+test("parseTapFailures lists failing test names without the trailing directive", () => {
+  const stdout = "TAP version 13\nok 1 - tests/a.test.js > core > works # time=1ms\nnot ok 2 - tests/a.test.js > core > breaks # time=2.5ms\nnot ok 3 - tests/a.test.js\n";
+  assert.deepEqual(parseTapFailures(stdout), ["tests/a.test.js > core > breaks"]);
+});
 test("keyless detectors find the seeded bug, hotspot and smell", () => {
   const found = detect("src/x.js", 'const unused = 1;\nif (a.b === a.b) {}\nconst t = Math.random();\nuse(t);');
   assert.deepEqual(found.map((one) => one.rule).sort(), ["javascript:S1481", "javascript:S1764", "javascript:S2245"]);

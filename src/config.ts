@@ -38,6 +38,8 @@ export interface Config {
     /** Scanner command (absolute path + fixed args). Set when the patient repo is analysed by the crew itself, not by
      *  SonarQube Cloud's automatic analysis of a hosted repo: the Gatekeeper then uploads each shipped commit. */
     readonly scanner?: readonly string[];
+    /** Path prefixes of the patient's source files; coverage work items are only raised for files under them. */
+    readonly sourceDirs: readonly string[];
   };
   readonly bins: {
     readonly git: string;
@@ -53,6 +55,10 @@ export interface Config {
   readonly gitAuthor: { readonly name: string; readonly email: string };
   /** Told to Tirion so it runs the patient's tests the same way the Verifier does. */
   readonly testCommand?: string;
+  /** Command that runs the patient's tests and prints TAP (node's tap reporter, or vitest's --reporter=tap-flat). */
+  readonly testArgs: readonly string[];
+  /** Command that writes coverage/lcov.info in the patient checkout (node's test runner coverage reporter). */
+  readonly coverageArgs: readonly string[];
 }
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -62,6 +68,7 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
   const mode: Mode = env["NIGHTSHIFT_MODE"] === "keyless" ? "keyless" : "live";
   const defaultTirion = mode === "keyless" ? `${process.execPath} --disable-warning=ExperimentalWarning ${FAKE_TIRION}` : join(env["HOME"] ?? homedir(), ".local", "bin", "tirion");
   const tirionBin = splitCommand(env["TIRION_BIN"] ?? defaultTirion);
+  const nodeBin = env["NODE_BIN"] ?? process.execPath;
   return {
     mode,
     home,
@@ -84,11 +91,12 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
       analysisWaitSeconds: positive(env["NIGHTSHIFT_ANALYSIS_WAIT_SECONDS"], 900),
       pollSeconds: positive(env["NIGHTSHIFT_POLL_SECONDS"], 30),
       organization: env["SONAR_ORGANIZATION"] || undefined,
-      scanner: env["NIGHTSHIFT_SCANNER"] ? splitCommand(env["NIGHTSHIFT_SCANNER"]) : undefined
+      scanner: env["NIGHTSHIFT_SCANNER"] ? splitCommand(env["NIGHTSHIFT_SCANNER"]) : undefined,
+      sourceDirs: env["NIGHTSHIFT_SOURCE_DIRS"] === undefined ? ["src/"] : env["NIGHTSHIFT_SOURCE_DIRS"].split(",").map((dir) => dir.trim()).filter((dir) => dir !== "")
     },
     bins: {
       git: env["GIT_BIN"] ?? "/usr/bin/git",
-      node: env["NODE_BIN"] ?? process.execPath,
+      node: nodeBin,
       tirion: tirionBin
     },
     tirion: {
@@ -100,7 +108,9 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
       name: env["NIGHTSHIFT_GIT_NAME"] ?? "night-shift-crew",
       email: env["NIGHTSHIFT_GIT_EMAIL"] ?? "night-shift-crew@users.noreply.github.com"
     },
-    testCommand: env["NIGHTSHIFT_TEST_COMMAND"] ?? "node --test"
+    testCommand: env["NIGHTSHIFT_TEST_COMMAND"] ?? "node --test",
+    testArgs: env["NIGHTSHIFT_TEST_ARGV"] ? splitCommand(env["NIGHTSHIFT_TEST_ARGV"]) : [nodeBin, "--test", "--test-reporter=tap"],
+    coverageArgs: env["NIGHTSHIFT_COVERAGE_ARGV"] ? splitCommand(env["NIGHTSHIFT_COVERAGE_ARGV"]) : [nodeBin, "--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=coverage/lcov.info"]
   };
 }
 
@@ -111,6 +121,8 @@ export function configProblems(config: Config): string[] {
   if (!isAbsolute(config.bins.git)) problems.push("GIT_BIN must be an absolute path");
   if (!isAbsolute(config.bins.tirion[0] ?? "")) problems.push("TIRION_BIN must start with an absolute path");
   if (config.sonar.scanner && !isAbsolute(config.sonar.scanner[0] ?? "")) problems.push("NIGHTSHIFT_SCANNER must start with an absolute path");
+  if (!isAbsolute(config.testArgs[0] ?? "")) problems.push("NIGHTSHIFT_TEST_ARGV must start with an absolute path");
+  if (!isAbsolute(config.coverageArgs[0] ?? "")) problems.push("NIGHTSHIFT_COVERAGE_ARGV must start with an absolute path");
   if (config.sonar.scanner && config.mode === "live" && !config.sonar.token) problems.push("NIGHTSHIFT_SCANNER needs SONAR_TOKEN");
   if (config.cycleMinutes > config.shiftMinutes) problems.push("NIGHTSHIFT_CYCLE_MINUTES is longer than the shift");
   return problems;

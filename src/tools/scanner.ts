@@ -8,8 +8,8 @@ export interface ScannerOptions {
   readonly organization?: string;
   readonly baseUrl: string;
   readonly timeoutSeconds?: number;
-  /** When set, coverage/lcov.info is written with node's test runner first, so the gate's coverage condition is real. */
-  readonly nodeBin?: string;
+  /** When set, coverage/lcov.info is written with this command first, so the gate's coverage condition is real. */
+  readonly coverageArgs?: readonly string[];
 }
 
 export interface ScanUpload {
@@ -26,7 +26,7 @@ export interface ScanUpload {
 export async function uploadAnalysis(cwd: string, options: ScannerOptions): Promise<ScanUpload> {
   const [bin, ...fixed] = options.command;
   if (bin === undefined) throw new Error("NIGHTSHIFT_SCANNER is empty");
-  if (options.nodeBin) await writeCoverage(options.nodeBin, cwd);
+  if (options.coverageArgs) await writeCoverage(options.coverageArgs, cwd);
   const args = [
     ...fixed,
     `-Dsonar.projectKey=${options.projectKey}`,
@@ -41,10 +41,12 @@ export async function uploadAnalysis(cwd: string, options: ScannerOptions): Prom
   return { ok, seconds, summary };
 }
 
-/** lcov coverage of the checkout from node's built-in test runner (failing tests still produce coverage). */
-export async function writeCoverage(nodeBin: string, cwd: string): Promise<void> {
+/** lcov coverage of the checkout from the configured test command (failing tests still produce coverage). */
+export async function writeCoverage(args: readonly string[], cwd: string): Promise<void> {
+  const [bin, ...fixed] = args;
+  if (bin === undefined) throw new Error("coverage command is empty");
   mkdirSync(join(cwd, "coverage"), { recursive: true });
   const env = { ...process.env };
   delete env["NODE_TEST_CONTEXT"];
-  await run(nodeBin, ["--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=coverage/lcov.info"], { cwd, env, timeoutMs: 300_000 });
+  await run(bin, fixed, { cwd, env, timeoutMs: 300_000 });
 }

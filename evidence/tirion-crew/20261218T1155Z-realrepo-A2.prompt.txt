@@ -1,0 +1,24 @@
+Make the Night Shift crew able to work on a real open-source repository whose tests do not run with `node --test` (for example a repo that uses vitest). Read AGENTS.md first and follow it.
+
+1. src/config.ts. Add three settings to Config, read from the environment in loadConfig:
+   - `testArgs: readonly string[]` from NIGHTSHIFT_TEST_ARGV (split on spaces with the existing splitCommand). Default: `[<node>, "--test", "--test-reporter=tap"]`, where <node> is the same value used for bins.node (NODE_BIN or process.execPath). The command must print TAP (node's tap reporter, or vitest's `--reporter=tap-flat`).
+   - `coverageArgs: readonly string[]` from NIGHTSHIFT_COVERAGE_ARGV (same splitting). Default: `[<node>, "--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=coverage/lcov.info"]`. The command must write coverage/lcov.info in the patient checkout.
+   - inside the existing `sonar` object: `sourceDirs: readonly string[]` from NIGHTSHIFT_SOURCE_DIRS (comma separated, each entry trimmed, empty entries dropped). Default `["src/"]`.
+   In configProblems add: "NIGHTSHIFT_TEST_ARGV must start with an absolute path" and "NIGHTSHIFT_COVERAGE_ARGV must start with an absolute path" when the first element is not absolute.
+
+2. src/tools/tests.ts. Change `runTests(nodeBin, cwd)` to `runTests(args: readonly string[], cwd: string)`: run args[0] with the remaining args (keep the NODE_TEST_CONTEXT removal and the 300 s timeout; throw an Error if args is empty). Parse the output exactly as today, and additionally remove a trailing TAP directive from each failing test name: everything from " # " to the end (vitest prints "not ok 3 - file > suite > name # time=1.2ms"). Export that parsing as `parseTapFailures(stdout: string): string[]` and use it inside runTests.
+
+3. src/tools/scanner.ts. Replace the option `nodeBin?: string` with `coverageArgs?: readonly string[]`, and change `writeCoverage(nodeBin, cwd)` to `writeCoverage(args: readonly string[], cwd: string)` that runs args[0] with the rest (same env handling, mkdir and timeout as today).
+
+4. src/steps.ts. Both runTests calls use `config.testArgs`; ensureAnalysed passes `coverageArgs: config.coverageArgs` instead of nodeBin.
+
+5. src/tools/sonar.ts. The coverage work items today only accept files that start with "src/". Use the configured `sourceDirs` instead (a file counts when it starts with any of them). The SonarCloud client is created from `config.sonar`, so read it from there; keep keyless mode (src/keyless/fake-sonar.ts) working.
+
+Add unit tests in test/units.test.ts:
+   - loadConfig: the defaults (testArgs starts with the node path and contains "--test"; sourceDirs is ["src/"]) and the env overrides (NIGHTSHIFT_TEST_ARGV="/usr/bin/node node_modules/vitest/vitest.mjs run --reporter=tap-flat" gives 5 elements; NIGHTSHIFT_SOURCE_DIRS="lib/, src/" gives ["lib/", "src/"]).
+   - configProblems reports a relative NIGHTSHIFT_TEST_ARGV.
+   - parseTapFailures on this text gives ["tests/a.test.js > core > breaks"]:
+     "TAP version 13\nok 1 - tests/a.test.js > core > works # time=1ms\nnot ok 2 - tests/a.test.js > core > breaks # time=2.5ms\nnot ok 3 - tests/a.test.js\n"
+
+Rules: change only what these need; do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).
