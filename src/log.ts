@@ -17,6 +17,7 @@ export type LogKind =
   | "CYCLE_DONE"
   | "WAIT"
   | "GATE"
+  | "ANALYSE"
   | "ROLLBACK"
   | "CHAOS"
   | "HEARTBEAT"

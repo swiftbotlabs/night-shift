@@ -7,6 +7,7 @@ import type { GateStatus, SonarClient, WorkItem } from "./tools/sonar.ts";
 import { bySeverity, dedupe } from "./tools/sonar.ts";
 import { runTests, testItems } from "./tools/tests.ts";
 import { runTirion } from "./tools/tirion.ts";
+import { uploadAnalysis } from "./tools/scanner.ts";
 
 export interface ItemRecord {
   readonly key: string;
@@ -83,6 +84,7 @@ export const scan: StepFn = async (ctx, input) => {
   await git.fetch(config.remote);
   await git.exec(["checkout", "--quiet", "-B", config.patientBranch, `${config.remote}/${config.patientBranch}`]);
   const headSha = await git.head();
+  await ensureAnalysed(ctx, input, headSha);
   const tests = await runTests(config.bins.node, config.patientDir);
   const sonarItems = await ctx.sonar.openItems();
   const gate = await ctx.sonar.gate();
@@ -140,14 +142,16 @@ export const fix: StepFn = async (ctx, input) => {
     retryBaseSeconds: config.tirion.retryBaseSeconds,
     evidenceDir: config.evidenceDir,
     sleep: ctx.sleep
-  });
-  if (!outcome.ok) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
-  if (!(await git.isDirty())) return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
+  }, { knownFailures: found.failingTests, testCommand: config.testCommand });
+  const dirty = await git.isDirty();
+  if (!outcome.ok && !(outcome.incomplete && dirty)) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
+  if (!dirty) return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
   const commit = await git.commitAll(`fix(${planned.item.rule}): ${planned.item.file}`, {
     [STEP_TRAILER]: stepKey,
     [ITEM_TRAILER]: planned.item.key
   });
-  return { status: "committed", commit, branch, summary: `Tirion fixed it in ${outcome.attempts} attempt(s): commit ${short(commit)}` } satisfies FixOutput;
+  const how = outcome.ok ? `Tirion fixed it in ${outcome.attempts} attempt(s)` : "Tirion ended incomplete but left a change; the Verifier decides";
+  return { status: "committed", commit, branch, summary: `${how}: commit ${short(commit)}` } satisfies FixOutput;
 };
 
 /** Verifier: tests on the fix branch; a test that passed on main must still pass, and a targeted test must now pass. */
@@ -203,6 +207,7 @@ export const gate: StepFn = async (ctx, input) => {
   const fixed = need<FixOutput>(ctx, input, "fix");
   let analysedSha: string | undefined;
   if (shipped.shipped && shipped.sha) {
+    await ensureAnalysed(ctx, input, shipped.sha, false);
     analysedSha = await waitForAnalysis(ctx, shipped.sha);
   }
   const after = (await sonar.gate()).status;
@@ -219,6 +224,31 @@ export const gate: StepFn = async (ctx, input) => {
   });
   return { before, after, analysedSha, rolledBack, summary: transition } satisfies GateOutput;
 };
+
+/**
+ * When the crew analyses the patient itself (NIGHTSHIFT_SCANNER), make sure SonarQube Cloud has an analysis of `sha`:
+ * ask first, upload only if it is missing, so a re-run after a crash does not upload again. Without a scanner this
+ * is a no-op and SonarQube Cloud's automatic analysis of the pushed commit is awaited instead.
+ */
+async function ensureAnalysed(ctx: CrewContext, input: CycleInput, sha: string, wait = true): Promise<void> {
+  const { config, git, sonar } = ctx;
+  const scanner = config.sonar.scanner;
+  if (!scanner) return;
+  if ((await sonar.latestAnalysedRevision().catch(() => undefined)) === sha) return;
+  const back = await git.head();
+  if (back !== sha) await git.exec(["checkout", "--quiet", "--detach", sha]);
+  const upload = await uploadAnalysis(config.patientDir, {
+    command: scanner,
+    projectKey: config.sonar.projectKey,
+    organization: config.sonar.organization,
+    baseUrl: config.sonar.baseUrl,
+    nodeBin: config.bins.node
+  });
+  if (back !== sha) await git.exec(["checkout", "--quiet", config.patientBranch]);
+  await ctx.log.write("ANALYSE", `${upload.ok ? "uploaded" : "upload FAILED for"} SonarQube analysis of ${short(sha)} (${upload.seconds} s)${upload.ok ? "" : `: ${upload.summary}`}`, { cycle: input.cycle });
+  if (!upload.ok) throw new Error(`SonarQube scanner failed: ${upload.summary}`);
+  if (wait) await waitForAnalysis(ctx, sha);
+}
 
 async function waitForAnalysis(ctx: CrewContext, sha: string): Promise<string | undefined> {
   const deadline = ctx.now().getTime() + ctx.config.sonar.analysisWaitSeconds * 1000;

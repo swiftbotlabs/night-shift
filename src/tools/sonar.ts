@@ -2,7 +2,7 @@
 export interface WorkItem {
   /** Stable across line moves: rule + file. */
   readonly key: string;
-  readonly source: "sonar-issue" | "sonar-hotspot" | "test";
+  readonly source: "sonar-issue" | "sonar-hotspot" | "test" | "coverage";
   readonly rule: string;
   readonly file: string;
   readonly line?: number;
@@ -40,6 +40,9 @@ interface HotspotsResponse {
 }
 interface GateResponse {
   readonly projectStatus: { status: GateStatus; conditions?: GateResult["conditions"] };
+}
+interface TreeResponse {
+  readonly components: ReadonlyArray<{ key: string; path?: string; measures: ReadonlyArray<{ metric: string; value?: string; period?: { value: string } }> }>;
 }
 interface AnalysesResponse {
   readonly analyses: ReadonlyArray<{ date: string; revision?: string }>;
@@ -91,12 +94,52 @@ export class SonarCloudClient implements SonarClient {
         type: "SECURITY_HOTSPOT"
       });
     }
+    items.push(...(await this.#coverageItems()));
     return dedupe(items);
+  }
+
+  /**
+   * When the gate's coverage condition fails, every source file with uncovered new lines becomes a work item:
+   * "add tests for this file". Without a failing coverage condition, nothing is added.
+   */
+  async #coverageItems(): Promise<WorkItem[]> {
+    const gate = await this.gate().catch(() => undefined);
+    const condition = gate?.conditions.find((c) => c.metric === "new_coverage" || c.metric === "coverage");
+    if (condition?.status !== "ERROR") return [];
+    const tree = await this.#get<TreeResponse>("/api/measures/component_tree", {
+      component: this.#projectKey,
+      qualifiers: "FIL",
+      metricKeys: "new_uncovered_lines,new_lines_to_cover,uncovered_lines",
+      ps: "100"
+    });
+    const items: WorkItem[] = [];
+    for (const component of tree.components) {
+      const file = component.path ?? this.#file(component.key);
+      if (!file.startsWith("src/")) continue;
+      const measure = (name: string) => component.measures.find((m) => m.metric === name);
+      const uncovered = Number(measure("new_uncovered_lines")?.period?.value ?? measure("uncovered_lines")?.value ?? "0");
+      if (!(uncovered > 0)) continue;
+      items.push({
+        key: `coverage:${file}`,
+        source: "coverage",
+        rule: "coverage",
+        file,
+        message: `${uncovered} line(s) of new code have no test, and the quality gate needs ${condition.threshold ?? "80"}% coverage on new code`,
+        severity: "MAJOR",
+        type: "COVERAGE"
+      });
+    }
+    return items;
   }
 
   async gate(): Promise<GateResult> {
     const response = await this.#get<GateResponse>("/api/qualitygates/project_status", { projectKey: this.#projectKey });
-    return { status: response.projectStatus.status, conditions: response.projectStatus.conditions ?? [] };
+    // The Web API names the fields metricKey / actualValue / errorThreshold; keep our shorter names.
+    const conditions = (response.projectStatus.conditions ?? []).map((raw) => {
+      const c = raw as { metric?: string; metricKey?: string; status: string; actual?: string; actualValue?: string; threshold?: string; errorThreshold?: string };
+      return { metric: c.metric ?? c.metricKey ?? "", status: c.status, actual: c.actual ?? c.actualValue, threshold: c.threshold ?? c.errorThreshold };
+    });
+    return { status: response.projectStatus.status, conditions };
   }
 
   async latestAnalysedRevision(): Promise<string | undefined> {

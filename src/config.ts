@@ -32,6 +32,11 @@ export interface Config {
     readonly token?: string;
     readonly analysisWaitSeconds: number;
     readonly pollSeconds: number;
+    /** SonarQube Cloud organization key, passed to the scanner. */
+    readonly organization?: string;
+    /** Scanner command (absolute path + fixed args). Set when the patient repo is analysed by the crew itself, not by
+     *  SonarQube Cloud's automatic analysis of a hosted repo: the Gatekeeper then uploads each shipped commit. */
+    readonly scanner?: readonly string[];
   };
   readonly bins: {
     readonly git: string;
@@ -45,6 +50,8 @@ export interface Config {
     readonly retryBaseSeconds: number;
   };
   readonly gitAuthor: { readonly name: string; readonly email: string };
+  /** Told to Tirion so it runs the patient's tests the same way the Verifier does. */
+  readonly testCommand?: string;
 }
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -74,7 +81,9 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
       projectKey: env["SONAR_PROJECT_KEY"] ?? "",
       token: env["SONAR_TOKEN"] || undefined,
       analysisWaitSeconds: positive(env["NIGHTSHIFT_ANALYSIS_WAIT_SECONDS"], 900),
-      pollSeconds: positive(env["NIGHTSHIFT_POLL_SECONDS"], 30)
+      pollSeconds: positive(env["NIGHTSHIFT_POLL_SECONDS"], 30),
+      organization: env["SONAR_ORGANIZATION"] || undefined,
+      scanner: env["NIGHTSHIFT_SCANNER"] ? splitCommand(env["NIGHTSHIFT_SCANNER"]) : undefined
     },
     bins: {
       git: env["GIT_BIN"] ?? "/usr/bin/git",
@@ -89,7 +98,8 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
     gitAuthor: {
       name: env["NIGHTSHIFT_GIT_NAME"] ?? "night-shift-crew",
       email: env["NIGHTSHIFT_GIT_EMAIL"] ?? "night-shift-crew@users.noreply.github.com"
-    }
+    },
+    testCommand: env["NIGHTSHIFT_TEST_COMMAND"] ?? "node --test"
   };
 }
 
@@ -99,6 +109,8 @@ export function configProblems(config: Config): string[] {
   if (config.mode === "live" && config.sonar.projectKey === "") problems.push("SONAR_PROJECT_KEY is not set");
   if (!isAbsolute(config.bins.git)) problems.push("GIT_BIN must be an absolute path");
   if (!isAbsolute(config.bins.tirion[0] ?? "")) problems.push("TIRION_BIN must start with an absolute path");
+  if (config.sonar.scanner && !isAbsolute(config.sonar.scanner[0] ?? "")) problems.push("NIGHTSHIFT_SCANNER must start with an absolute path");
+  if (config.sonar.scanner && config.mode === "live" && !config.sonar.token) problems.push("NIGHTSHIFT_SCANNER needs SONAR_TOKEN");
   if (config.cycleMinutes > config.shiftMinutes) problems.push("NIGHTSHIFT_CYCLE_MINUTES is longer than the shift");
   return problems;
 }

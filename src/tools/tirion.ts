@@ -21,15 +21,32 @@ export interface TirionOutcome {
   readonly attempts: number;
   readonly summary: string;
   readonly evidence: string;
+  /** Tirion ran to its end but reported the task incomplete (exit 1); its edits are left for the Verifier to judge. */
+  readonly incomplete: boolean;
 }
 
-export function fixPrompt(item: WorkItem): string {
+export interface PromptContext {
+  /** Tests that already failed on main before this fix; they are other work items, not this one. */
+  readonly knownFailures?: readonly string[];
+  /** How to run the tests in the patient repo. */
+  readonly testCommand?: string;
+}
+
+export function fixPrompt(item: WorkItem, context: PromptContext = {}): string {
   const where = item.line === undefined ? item.file : `${item.file}:${item.line}`;
-  const what = item.source === "test" ? `Make the failing test pass by fixing the code, not the test: ${item.message}` : `Fix SonarQube ${item.type} ${item.rule} at ${where}: ${item.message}`;
+  const what =
+    item.source === "test"
+      ? `Make the failing test pass by fixing the code, not the test: ${item.message}`
+      : item.source === "coverage"
+        ? `Add tests under test/ that cover ${item.file}: ${item.message}. Test real behaviour with node:test and node:assert; do not change ${item.file} itself; if a test shows a real bug, keep the test and fix the bug in the smallest way.`
+        : `Fix SonarQube ${item.type} ${item.rule} at ${where}: ${item.message}`;
+  const others = (context.knownFailures ?? []).filter((name) => item.source !== "test" || `test:${name}` !== item.key);
   return [
     what,
-    "Rules: keep behaviour the same unless the issue is a bug; change only what the fix needs; keep the tests green;",
-    "do not add new SonarQube issues; do not touch files under test/ unless the item is a test; do not ask questions."
+    "Rules: keep behaviour the same unless the issue is a bug; change only what the fix needs; add no new failing test;",
+    `do not add new SonarQube issues; ${item.source === "coverage" ? "you may add files under test/" : "do not touch files under test/ unless the item is a test"}; do not ask questions.`,
+    ...(context.testCommand ? [`Run the tests with: ${context.testCommand}`] : []),
+    ...(others.length > 0 ? [`These tests already fail on main and are separate work items, so leave them failing: ${others.join("; ")}`] : [])
   ].join("\n");
 }
 
@@ -37,7 +54,7 @@ export function fixPrompt(item: WorkItem): string {
  * Run Tirion headless on one work item. It never waits for a human (`fail-on-ask`), its JSONL session is kept
  * as evidence, and a lost provider connection (exit 75) is retried with backoff.
  */
-export async function runTirion(item: WorkItem, cwd: string, stepKey: string, options: TirionOptions): Promise<TirionOutcome> {
+export async function runTirion(item: WorkItem, cwd: string, stepKey: string, options: TirionOptions, context: PromptContext = {}): Promise<TirionOutcome> {
   const [bin, ...fixedArgs] = options.command;
   if (bin === undefined) throw new Error("TIRION_BIN is empty");
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
@@ -46,7 +63,7 @@ export async function runTirion(item: WorkItem, cwd: string, stepKey: string, op
   const args = [
     ...fixedArgs,
     "--prompt",
-    fixPrompt(item),
+    fixPrompt(item, context),
     "--cd",
     cwd,
     "--timeout",
@@ -67,8 +84,9 @@ export async function runTirion(item: WorkItem, cwd: string, stepKey: string, op
       continue;
     }
     const ok = result.code === 0 && !result.timedOut;
-    const summary = ok ? lastAnswer(result.stdout) : `exit ${result.code ?? result.signal}${result.timedOut ? " (timeout)" : ""}: ${tail(result.stderr, 3)}`;
-    return { ok, exitCode: result.code, attempts, summary, evidence };
+    const incomplete = !ok && result.code === 1 && !result.timedOut && /"status":"incomplete"/.test(result.stdout);
+    const summary = ok ? lastAnswer(result.stdout) : `exit ${result.code ?? result.signal}${result.timedOut ? " (timeout)" : ""}${incomplete ? " (incomplete)" : ""}: ${tail(result.stderr, 3)}`;
+    return { ok, exitCode: result.code, attempts, summary, evidence, incomplete };
   }
 }
 
