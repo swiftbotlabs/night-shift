@@ -80,6 +80,28 @@ test("Tirion prompt names the rule and location and forbids questions", () => {
   assert.match(prompt, /do not ask questions/);
 });
 
+test("TIRION_PERMISSION_MODE selects the permission mode and an invalid value is reported", () => {
+  const auto = loadConfig({ HOME: "/home/crew", TIRION_PERMISSION_MODE: "auto-approve-ask" }, "/srv/ns");
+  assert.equal(auto.tirion.permissionMode, "auto-approve-ask");
+  assert.deepEqual(configProblems(auto), ["SONAR_PROJECT_KEY is not set"]);
+  const bad = loadConfig({ HOME: "/home/crew", TIRION_PERMISSION_MODE: "yolo" }, "/srv/ns");
+  assert.equal(bad.tirion.permissionMode, "fail-on-ask");
+  assert.ok(configProblems(bad).includes("TIRION_PERMISSION_MODE must be fail-on-ask or auto-approve-ask"));
+});
+
+test("coverage prompt uses the configured test dir and style", () => {
+  const prompt = fixPrompt({ key: "coverage:src/a.js", source: "coverage", rule: "coverage", file: "src/a.js", message: "m", severity: "MAJOR", type: "COVERAGE" },
+    { testDir: "tests/unit/", testStyle: "vitest (describe, it, expect)" });
+  assert.match(prompt, /Add tests under tests\/unit\/ that cover src\/a\.js/);
+  assert.match(prompt, /Test real behaviour with vitest \(describe, it, expect\)/);
+});
+
+test("SonarQube prompt for an issue in a test file says the fix belongs in that file", () => {
+  const prompt = fixPrompt({ ...item("javascript:S1764:tests/unit/http.test.js", "MAJOR"), rule: "javascript:S1764", file: "tests/unit/http.test.js" },
+    { testDir: "tests/unit/" });
+  assert.match(prompt, /the fix belongs in tests\/unit\/http\.test\.js itself; keep every existing test case and its assertions/);
+});
+
 test("chaos kills are armed inside the shift, away from its edges", () => {
   const home = join(import.meta.dirname, "..", ".test-scratch", "chaos");
   rmSync(home, { recursive: true, force: true });

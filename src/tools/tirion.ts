@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { PermissionMode } from "../config.ts";
 import { run, tail } from "./exec.ts";
 import type { WorkItem } from "./sonar.ts";
 
@@ -12,6 +13,8 @@ export interface TirionOptions {
   readonly retries: number;
   readonly retryBaseSeconds: number;
   readonly evidenceDir: string;
+  /** fail-on-ask (default) cancels the session when Tirion needs approval; auto-approve-ask lets it through. */
+  readonly permissionMode?: PermissionMode;
   readonly sleep?: (ms: number) => Promise<void>;
 }
 
@@ -30,29 +33,44 @@ export interface PromptContext {
   readonly knownFailures?: readonly string[];
   /** How to run the tests in the patient repo. */
   readonly testCommand?: string;
+  /** Where the patient's tests live; coverage items ask Tirion to add tests there. */
+  readonly testDir?: string;
+  /** How the patient's tests are written; coverage items tell Tirion to test in that style. */
+  readonly testStyle?: string;
 }
 
 export function fixPrompt(item: WorkItem, context: PromptContext = {}): string {
   const where = item.line === undefined ? item.file : `${item.file}:${item.line}`;
+  const testDir = context.testDir ?? "test/";
+  const testStyle = context.testStyle ?? "node:test and node:assert";
   const what =
     item.source === "test"
       ? `Make the failing test pass by fixing the code, not the test: ${item.message}`
       : item.source === "coverage"
-        ? `Add tests under test/ that cover ${item.file}: ${item.message}. Test real behaviour with node:test and node:assert; do not change ${item.file} itself; if a test shows a real bug, keep the test and fix the bug in the smallest way.`
+        ? `Add tests under ${testDir} that cover ${item.file}: ${item.message}. Test real behaviour with ${testStyle}; do not change ${item.file} itself; if a test shows a real bug, keep the test and fix the bug in the smallest way.`
         : `Fix SonarQube ${item.type} ${item.rule} at ${where}: ${item.message}`;
   const others = (context.knownFailures ?? []).filter((name) => item.source !== "test" || `test:${name}` !== item.key);
+  const inTestFile = item.source !== "coverage" && item.source !== "test" && item.file.startsWith(testDir);
+  const scope =
+    item.source === "coverage"
+      ? `you may add files under ${testDir}`
+      : inTestFile
+        ? `the fix belongs in ${item.file} itself; keep every existing test case and its assertions`
+        : `do not touch files under ${testDir} unless the item is a test`;
   return [
     what,
     "Rules: keep behaviour the same unless the issue is a bug; change only what the fix needs; add no new failing test;",
-    `do not add new SonarQube issues; ${item.source === "coverage" ? "you may add files under test/" : "do not touch files under test/ unless the item is a test"}; do not ask questions.`,
+    `do not add new SonarQube issues; ${scope}; do not ask questions.`,
     ...(context.testCommand ? [`Run the tests with: ${context.testCommand}`] : []),
     ...(others.length > 0 ? [`These tests already fail on main and are separate work items, so leave them failing: ${others.join("; ")}`] : [])
   ].join("\n");
 }
 
 /**
- * Run Tirion headless on one work item. It never waits for a human (`fail-on-ask`), its JSONL session is kept
- * as evidence, and a lost provider connection (exit 75) is retried with backoff.
+ * Run Tirion headless on one work item. It never waits for a human (`fail-on-ask` by default; a crew that runs
+ * inside a sandbox can set `auto-approve-ask` so a tool call needing approval is approved instead of cancelling
+ * the session), its JSONL session is kept as evidence, and a lost provider connection (exit 75) is retried with
+ * backoff.
  */
 export async function runTirion(item: WorkItem, cwd: string, stepKey: string, options: TirionOptions, context: PromptContext = {}): Promise<TirionOutcome> {
   const [bin, ...fixedArgs] = options.command;
@@ -71,7 +89,7 @@ export async function runTirion(item: WorkItem, cwd: string, stepKey: string, op
     "--format",
     "jsonl",
     "--prompt-permission-mode",
-    "fail-on-ask"
+    options.permissionMode ?? "fail-on-ask"
   ];
   let attempts = 0;
   for (;;) {

@@ -1,0 +1,14 @@
+Two changes so the crew's Tirion fixes work on a real repository (for example axios: tests in tests/unit/, written with vitest). Read AGENTS.md first and follow it.
+
+1. Tirion permission mode. src/tools/tirion.ts always passes `--prompt-permission-mode fail-on-ask`, so a fix session is cancelled as soon as Tirion wants a shell command that needs approval. Add `permissionMode: "fail-on-ask" | "auto-approve-ask"` to the `tirion` object of Config in src/config.ts, read from TIRION_PERMISSION_MODE (default "fail-on-ask"; any other value than these two keeps the default and configProblems reports "TIRION_PERMISSION_MODE must be fail-on-ask or auto-approve-ask"). Add `permissionMode` to TirionOptions, pass it from the Fixer in src/steps.ts, and use it in runTirion instead of the literal. Update the doc comment of runTirion: auto-approve-ask is meant for a crew that runs inside a sandbox.
+
+2. Where the patient's tests live. fixPrompt in src/tools/tirion.ts hard-codes "test/" and "node:test and node:assert". Add to Config `testDir` (NIGHTSHIFT_TEST_DIR, default "test/") and `testStyle` (NIGHTSHIFT_TEST_STYLE, default "node:test and node:assert"), add both as optional fields of PromptContext, and pass them from the Fixer. In fixPrompt (defaults "test/" and "node:test and node:assert" when the context leaves them out):
+   - a coverage item: "Add tests under <testDir> that cover <file>: <message>. Test real behaviour with <testStyle>; ..." (rest of the sentence as today), and the rules line says "you may add files under <testDir>".
+   - a SonarQube item whose file starts with testDir (an issue inside a test file): the rules line says "the fix belongs in <file> itself; keep every existing test case and its assertions" instead of the "do not touch files under test/" clause.
+   - every other item: "do not touch files under <testDir> unless the item is a test", as today but with testDir.
+   With the defaults the prompt text for existing items must stay exactly as it is today (the existing tests check it).
+
+Add unit tests in test/units.test.ts: loadConfig reads TIRION_PERMISSION_MODE=auto-approve-ask; an invalid value is reported by configProblems; fixPrompt for a coverage item with testDir "tests/unit/" and testStyle "vitest (describe, it, expect)" mentions both; fixPrompt for a SonarQube item in "tests/unit/http.test.js" says the fix belongs in that file.
+
+Rules: change only what these need; do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

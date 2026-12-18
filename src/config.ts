@@ -7,6 +7,9 @@ export const FAKE_TIRION = fileURLToPath(new URL("./keyless/fake-tirion.ts", imp
 
 export type Mode = "live" | "keyless";
 
+/** How Tirion reacts to a tool call that would need a human's approval. */
+export type PermissionMode = "fail-on-ask" | "auto-approve-ask";
+
 export interface Config {
   /** live = real Tirion + SonarQube Cloud; keyless = the bundled stand-ins, for anyone to re-run the plug test. */
   readonly mode: Mode;
@@ -51,10 +54,18 @@ export interface Config {
     readonly timeoutSeconds: number;
     readonly retries: number;
     readonly retryBaseSeconds: number;
+    /** fail-on-ask (default) cancels the session when Tirion needs approval; auto-approve-ask lets it through. */
+    readonly permissionMode: PermissionMode;
+    /** The raw TIRION_PERMISSION_MODE value, kept so configProblems can report an invalid one. */
+    readonly permissionModeRaw?: string;
   };
   readonly gitAuthor: { readonly name: string; readonly email: string };
   /** Told to Tirion so it runs the patient's tests the same way the Verifier does. */
   readonly testCommand?: string;
+  /** Where the patient's tests live; coverage work items ask Tirion to add tests there. */
+  readonly testDir: string;
+  /** How the patient's tests are written; coverage work items tell Tirion to test in that style. */
+  readonly testStyle: string;
   /** Command that runs the patient's tests and prints TAP (node's tap reporter, or vitest's --reporter=tap-flat). */
   readonly testArgs: readonly string[];
   /** Command that writes coverage/lcov.info in the patient checkout (node's test runner coverage reporter). */
@@ -102,13 +113,17 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
     tirion: {
       timeoutSeconds: positive(env["TIRION_TIMEOUT_SECONDS"], 900),
       retries: positive(env["TIRION_RETRIES"], 3),
-      retryBaseSeconds: positive(env["TIRION_RETRY_BASE_SECONDS"], 30)
+      retryBaseSeconds: positive(env["TIRION_RETRY_BASE_SECONDS"], 30),
+      permissionMode: env["TIRION_PERMISSION_MODE"] === "auto-approve-ask" ? "auto-approve-ask" : "fail-on-ask",
+      permissionModeRaw: env["TIRION_PERMISSION_MODE"]
     },
     gitAuthor: {
       name: env["NIGHTSHIFT_GIT_NAME"] ?? "night-shift-crew",
       email: env["NIGHTSHIFT_GIT_EMAIL"] ?? "night-shift-crew@users.noreply.github.com"
     },
     testCommand: env["NIGHTSHIFT_TEST_COMMAND"] ?? "node --test",
+    testDir: env["NIGHTSHIFT_TEST_DIR"] ?? "test/",
+    testStyle: env["NIGHTSHIFT_TEST_STYLE"] ?? "node:test and node:assert",
     testArgs: env["NIGHTSHIFT_TEST_ARGV"] ? splitCommand(env["NIGHTSHIFT_TEST_ARGV"]) : [nodeBin, "--test", "--test-reporter=tap"],
     coverageArgs: env["NIGHTSHIFT_COVERAGE_ARGV"] ? splitCommand(env["NIGHTSHIFT_COVERAGE_ARGV"]) : [nodeBin, "--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=coverage/lcov.info"]
   };
@@ -125,6 +140,8 @@ export function configProblems(config: Config): string[] {
   if (!isAbsolute(config.coverageArgs[0] ?? "")) problems.push("NIGHTSHIFT_COVERAGE_ARGV must start with an absolute path");
   if (config.sonar.scanner && config.mode === "live" && !config.sonar.token) problems.push("NIGHTSHIFT_SCANNER needs SONAR_TOKEN");
   if (config.cycleMinutes > config.shiftMinutes) problems.push("NIGHTSHIFT_CYCLE_MINUTES is longer than the shift");
+  if (config.tirion.permissionModeRaw !== undefined && config.tirion.permissionModeRaw !== "fail-on-ask" && config.tirion.permissionModeRaw !== "auto-approve-ask")
+    problems.push("TIRION_PERMISSION_MODE must be fail-on-ask or auto-approve-ask");
   return problems;
 }
 

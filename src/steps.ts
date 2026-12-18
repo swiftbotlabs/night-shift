@@ -147,8 +147,9 @@ export const fix: StepFn = async (ctx, input) => {
     retries: config.tirion.retries,
     retryBaseSeconds: config.tirion.retryBaseSeconds,
     evidenceDir: config.evidenceDir,
+    permissionMode: config.tirion.permissionMode,
     sleep: ctx.sleep
-  }, { knownFailures: found.failingTests, testCommand: config.testCommand });
+  }, { knownFailures: found.failingTests, testCommand: config.testCommand, testDir: config.testDir, testStyle: config.testStyle });
   const dirty = await git.isDirty();
   if (!outcome.ok && !(outcome.incomplete && dirty)) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
   if (!dirty) return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
