@@ -62,7 +62,7 @@ function recordExit(config: Config): void {
   const exit = { at: new Date().toISOString(), result: process.env["SERVICE_RESULT"], code: process.env["EXIT_CODE"], status: process.env["EXIT_STATUS"] };
   writeJsonAtomic(paths(config).lastExit, exit);
   const shift = readJson<ShiftState>(paths(config).shift);
-  if (shift?.status === "running") shiftLog(config)?.write("PROCESS_EXIT", `crew process ended: ${exit.code ?? "?"}/${exit.status ?? "?"} (${exit.result ?? "unknown"}); systemd restarts it`, { data: exit });
+  if (shift?.status === "running") shiftLog(config)?.write("PROCESS_EXIT", `crew process ended: ${exit.code ?? "?"}/${exit.status ?? "?"} (${exit.result ?? "unknown"}); ${exit.result === "success" ? "stopped on request, the next start resumes" : "systemd restarts it"}`, { data: exit });
 }
 
 function status(config: Config): void {
