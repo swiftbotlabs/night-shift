@@ -48,6 +48,19 @@ export class KeylessSonar implements SonarClient {
     return this.#git.tryExec(["rev-parse", await this.#ref()]);
   }
 
+  async measures(): Promise<Record<string, string>> {
+    const items = await this.openItems();
+    const count = (type: string) => String(items.filter((item) => item.type === type).length);
+    const bugs = items.filter((item) => item.type === "BUG").length;
+    return {
+      bugs: count("BUG"),
+      vulnerabilities: count("VULNERABILITY"),
+      code_smells: count("CODE_SMELL"),
+      security_hotspots: count("SECURITY_HOTSPOT"),
+      reliability_rating: bugs === 0 ? "1" : "3"
+    };
+  }
+
   async #ref(): Promise<string> {
     await this.#git.fetch(this.#config.remote);
     return `${this.#config.remote}/${this.#config.patientBranch}`;

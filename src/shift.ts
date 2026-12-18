@@ -26,6 +26,8 @@ export interface ShiftState {
   crashes: number;
   resumes: number;
   finishedAt?: string;
+  /** Whole-repository SonarQube Cloud measures at the start and the end of the shift, for the morning report's Code health section. */
+  health?: { start?: Record<string, string>; end?: Record<string, string> };
 }
 
 export interface SupervisorDeps {
@@ -85,7 +87,7 @@ export class Supervisor {
 
   /** Run (or continue) the shift to its end. Resolves when the morning report is written. */
   async start(): Promise<ShiftState> {
-    this.#openShift();
+    await this.#openShift();
     const previousPid = this.#takeLock();
     if (this.#state.status === "finished") {
       this.#log.write("INFO", `shift ${this.#state.shiftId} already finished at ${this.#state.finishedAt}; nothing to do`);
@@ -114,7 +116,8 @@ export class Supervisor {
     return this.#state;
   }
 
-  #openShift(): void {
+  /** Opens (or resumes) the shift; a NEW shift gets its health.start snapshot right after SHIFT_START is logged. */
+  async #openShift(): Promise<void> {
     const existing = readJson<ShiftState>(this.#p.shift);
     if (existing) {
       this.#state = existing;
@@ -141,6 +144,21 @@ export class Supervisor {
         shiftId: this.#state.shiftId,
         data: { patient: config.patientDir, sonar: this.#deps.sonar.projectUrl() }
       });
+      await this.#recordHealth("start");
+    }
+  }
+
+  /**
+   * Reads the whole-repository SonarQube Cloud measures once and stores them under `health.<when>`. A failing
+   * read never stops the shift: it is logged as WARN and the field stays undefined.
+   */
+  async #recordHealth(when: "start" | "end"): Promise<void> {
+    try {
+      const measures = await this.#deps.sonar.measures();
+      this.#state.health = { ...this.#state.health, [when]: measures };
+      this.#save();
+    } catch (error) {
+      this.#log.write("WARN", `could not read SonarQube Cloud measures for the Code health section (${(error as Error).message}); the section stays out of the morning report`, { shiftId: this.#state.shiftId });
     }
   }
 
@@ -348,6 +366,7 @@ export class Supervisor {
   }
 
   async #finish(): Promise<void> {
+    await this.#recordHealth("end");
     const report = writeMorningReport(this.#deps.config, this.#state, this.#log.jsonlPath, this.#now(), this.#deps.sonar.projectUrl());
     this.#log.write("REPORT", `morning report written: ${report.markdownPath}`, { shiftId: this.#state.shiftId, data: { ...report.headline } });
     this.#state.status = "finished";

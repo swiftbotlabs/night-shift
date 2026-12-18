@@ -232,3 +232,23 @@ test("the morning report asks a person to confirm a false positive", () => {
   assert.match(report, /## Needs you\n\n- `javascript:S2189:src\/a\.js`: Tirion says this is a false positive, needs a person to confirm: filter is a callback, not a loop variable\n\n## What happened overnight/);
   assert.ok(!report.includes("- Nothing."));
 });
+
+test("the morning report shows the Code health section when the shift has health snapshots", () => {
+  const state = stateWith({}, [{ at: "2026-12-20T04:00:00.000Z", status: "OK", cycle: 1 }]);
+  state.health = {
+    start: { bugs: "7", reliability_rating: "5.0", coverage: "90.8" },
+    end: { bugs: "2", reliability_rating: "3.0", coverage: "91.2" }
+  };
+  const report = renderReport(state, [], new Date(), "https://sonar.example/project");
+  assert.match(report, /## Code health \(SonarQube Cloud, whole repository\)/);
+  assert.ok(report.includes("| Bugs | 7 | 2 |"));
+  assert.ok(report.includes("| Reliability | E | C |"));
+  assert.ok(report.includes("| Coverage | 90.8% | 91.2% |"));
+  assert.ok(!report.includes("Lines of code"));
+});
+
+test("the morning report leaves the Code health section out without health", () => {
+  const state = stateWith({}, [{ at: "2026-12-20T04:00:00.000Z", status: "OK", cycle: 1 }]);
+  const report = renderReport(state, [], new Date(), "https://sonar.example/project");
+  assert.ok(!report.includes("## Code health"));
+});

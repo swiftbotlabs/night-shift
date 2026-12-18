@@ -23,6 +23,8 @@ export interface SonarClient {
   gate(): Promise<GateResult>;
   /** The revision (git sha) of the latest finished analysis of the main branch, if any. */
   latestAnalysedRevision(): Promise<string | undefined>;
+  /** Whole-repository measures (metric -> value) as SonarQube Cloud reports them; used for the morning report's Code health section. */
+  measures(): Promise<Record<string, string>>;
   projectUrl(): string;
 }
 
@@ -55,6 +57,9 @@ interface TreeResponse {
 }
 interface AnalysesResponse {
   readonly analyses: ReadonlyArray<{ date: string; revision?: string }>;
+}
+interface MeasuresResponse {
+  readonly component: { measures: ReadonlyArray<{ metric: string; value?: string }> };
 }
 
 export class SonarCloudClient implements SonarClient {
@@ -156,6 +161,18 @@ export class SonarCloudClient implements SonarClient {
   async latestAnalysedRevision(): Promise<string | undefined> {
     const response = await this.#get<AnalysesResponse>("/api/project_analyses/search", { project: this.#projectKey, ps: "1" });
     return response.analyses[0]?.revision;
+  }
+
+  async measures(): Promise<Record<string, string>> {
+    const response = await this.#get<MeasuresResponse>("/api/measures/component", {
+      component: this.#projectKey,
+      metricKeys: "bugs,vulnerabilities,code_smells,security_hotspots,coverage,reliability_rating,security_rating,sqale_rating,ncloc"
+    });
+    const result: Record<string, string> = {};
+    for (const measure of response.component.measures) {
+      if (measure.value !== undefined) result[measure.metric] = measure.value;
+    }
+    return result;
   }
 
   #file(component: string): string {

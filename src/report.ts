@@ -93,6 +93,7 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
         ),
         ...(gateLine ? [gateLine] : [])
       ];
+  const healthSection = renderHealth(state.health);
   const lines = [
     `# Morning report - ${state.shiftId}`,
     "",
@@ -106,6 +107,7 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
     "",
     ...needsYouLines,
     "",
+    ...(healthSection.length > 0 ? [...healthSection, ""] : []),
     "## What happened overnight",
     "",
     ...timeline.map((record) => `- \`${record.at.slice(11, 19)}Z\` **${record.kind}**${record.cycle === undefined ? "" : ` (cycle ${record.cycle})`} ${record.kind === "CHAOS" && record.msg.startsWith("kill not fired: ") ? `not fired: ${record.msg.slice("kill not fired: ".length)}` : record.msg}`),
@@ -124,6 +126,43 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
     ""
   ];
   return lines.join("\n");
+}
+
+/** Ratings come from the API as "1.0".."5.0"; the report shows them as letters A..E. */
+const RATING_LETTERS: Record<string, string> = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+const rating = (value: string | undefined): string => (value === undefined ? "-" : RATING_LETTERS[value.split(".")[0]] ?? value);
+
+/**
+ * The "Code health" section: what SonarQube Cloud says about the whole repository when the shift started and
+ * when it ended. Rows where both sides are missing are left out; when nothing is known at all the section is
+ * left out entirely.
+ */
+function renderHealth(health: ShiftState["health"] | undefined): string[] {
+  if (health === undefined) return [];
+  const start = health.start ?? {};
+  const end = health.end ?? {};
+  if (Object.keys(start).length === 0 && Object.keys(end).length === 0) return [];
+  const cell = (value: string | undefined, format: (raw: string) => string = (raw) => raw): string => (value === undefined ? "-" : format(value));
+  const rows: Array<[string, string, string]> = [
+    ["Bugs", cell(start["bugs"]), cell(end["bugs"])],
+    ["Vulnerabilities", cell(start["vulnerabilities"]), cell(end["vulnerabilities"])],
+    ["Code smells", cell(start["code_smells"]), cell(end["code_smells"])],
+    ["Security hotspots", cell(start["security_hotspots"]), cell(end["security_hotspots"])],
+    ["Coverage", cell(start["coverage"], (raw) => `${raw}%`), cell(end["coverage"], (raw) => `${raw}%`)],
+    ["Reliability", cell(start["reliability_rating"], rating), cell(end["reliability_rating"], rating)],
+    ["Security", cell(start["security_rating"], rating), cell(end["security_rating"], rating)],
+    ["Maintainability", cell(start["sqale_rating"], rating), cell(end["sqale_rating"], rating)],
+    ["Lines of code", cell(start["ncloc"]), cell(end["ncloc"])]
+  ];
+  const shown = rows.filter(([, from, to]) => from !== "-" || to !== "-");
+  if (shown.length === 0) return [];
+  return [
+    "## Code health (SonarQube Cloud, whole repository)",
+    "",
+    "| Measure | Start | End |",
+    "|---|---|---|",
+    ...shown.map(([label, from, to]) => `| ${label} | ${from} | ${to} |`)
+  ];
 }
 
 export function writeMorningReport(config: Config, state: ShiftState, jsonlPath: string, now: Date, projectUrl = ""): ReportResult {
