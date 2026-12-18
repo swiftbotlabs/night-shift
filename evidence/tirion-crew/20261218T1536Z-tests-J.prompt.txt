@@ -1,0 +1,16 @@
+Write tests for the SonarQube Cloud client in src/tools/sonar.ts, in a NEW file test/sonar.test.ts (node:test + node:assert/strict). Read AGENTS.md first and follow it, then read src/tools/sonar.ts.
+
+The client calls the global fetch. In each test replace globalThis.fetch with a stub that records the requested URL and Authorization header and answers from a small table of canned JSON bodies keyed by the URL path (/api/issues/search, /api/hotspots/search, /api/qualitygates/project_status, /api/measures/component_tree, /api/measures/component, /api/project_analyses/search). Restore the real fetch after each test (t.after or try/finally). No network.
+
+Cover:
+1. openItems maps issues to work items with key "<rule>:<file>" (the file is the component key without the "<projectKey>:" prefix), maps a HIGH-probability hotspot to severity CRITICAL and a LOW one to MAJOR, and dedupes two issues of the same rule in the same file into one item.
+2. Coverage items: when the gate's new_coverage condition is ERROR, every file under one of the configured sourceDirs with new_uncovered_lines > 0 becomes a "coverage:<file>" item, a file outside sourceDirs (for example "tests/x.js" with sourceDirs ["lib/"]) does not, and when the condition is OK no coverage item is added.
+3. gate() maps metricKey / actualValue / errorThreshold to metric / actual / threshold.
+4. latestAnalysedRevision returns the revision of the first analysis, and undefined when there are none.
+5. measures() returns metric -> value from /api/measures/component.
+6. The token is sent as "Bearer <token>", and an HTTP 403 answer makes the call reject with an Error whose message names the path and the status.
+
+Do not change anything under src/ unless a test shows a real bug; if it does, fix it in the smallest way and say so in your answer.
+
+Rules: do not edit README.md, logs/, reports/ or runs/; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).
