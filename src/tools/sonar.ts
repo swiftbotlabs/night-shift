@@ -28,8 +28,17 @@ export interface SonarClient {
 
 const SEVERITY_ORDER: Record<WorkItem["severity"], number> = { BLOCKER: 0, CRITICAL: 1, MAJOR: 2, MINOR: 3, INFO: 4 };
 
+/** Within one severity: broken behaviour first, then security, then the rest; missing tests last. */
+const SOURCE_ORDER: Record<WorkItem["source"], number> = { test: 0, "sonar-issue": 1, "sonar-hotspot": 1, coverage: 3 };
+const TYPE_ORDER: Record<string, number> = { BUG: 0, VULNERABILITY: 1, SECURITY_HOTSPOT: 2, CODE_SMELL: 3 };
+
 export function bySeverity(a: WorkItem, b: WorkItem): number {
-  return SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || a.key.localeCompare(b.key);
+  return (
+    SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] ||
+    SOURCE_ORDER[a.source] - SOURCE_ORDER[b.source] ||
+    (TYPE_ORDER[a.type] ?? 4) - (TYPE_ORDER[b.type] ?? 4) ||
+    a.key.localeCompare(b.key)
+  );
 }
 
 interface IssuesResponse {
