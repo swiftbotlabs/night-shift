@@ -1,0 +1,9 @@
+node_modules/
+logs/*
+!logs/.gitkeep
+state/
+*.tmp
+.env
+nightshift.env
+.plug-test/
+.test-scratch/

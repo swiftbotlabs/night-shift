@@ -1,0 +1,23 @@
+# Night Shift crew: systemd --user unit. install.sh fills in @NODE@, @REPO@ and @ENVFILE@.
+[Unit]
+Description=Night Shift crew (Omega agents + Tirion, resumes from the last saved step)
+After=network-online.target
+Wants=network-online.target
+# Never give up on restarts during a night: a crash loop is slowed by RestartSec, not stopped.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+EnvironmentFile=@ENVFILE@
+ExecStart=@NODE@ --disable-warning=ExperimentalWarning @REPO@/src/cli.ts start
+# Runs after every exit (clean, crash or SIGKILL) and writes how the process ended into the run log.
+ExecStopPost=@NODE@ --disable-warning=ExperimentalWarning @REPO@/src/cli.ts record-exit
+Restart=on-failure
+RestartSec=5
+# Kill the whole crew (Tirion children included) when the main process dies, so nothing half-runs on.
+KillMode=control-group
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

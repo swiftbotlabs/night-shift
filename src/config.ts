@@ -1,0 +1,118 @@
+import { isAbsolute, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** The scripted Tirion stand-in that keyless mode runs instead of the real CLI. */
+export const FAKE_TIRION = fileURLToPath(new URL("./keyless/fake-tirion.ts", import.meta.url));
+
+export type Mode = "live" | "keyless";
+
+export interface Config {
+  /** live = real Tirion + SonarQube Cloud; keyless = the bundled stand-ins, for anyone to re-run the plug test. */
+  readonly mode: Mode;
+  /** Where state, logs, reports and evidence go. */
+  readonly home: string;
+  readonly stateDir: string;
+  readonly logsDir: string;
+  readonly reportsDir: string;
+  readonly evidenceDir: string;
+  /** The repository the crew works on (a git checkout with an `origin` remote). */
+  readonly patientDir: string;
+  readonly patientBranch: string;
+  readonly remote: string;
+  /** Length of the shift and the pause between the starts of two cycles. */
+  readonly shiftMinutes: number;
+  readonly cycleMinutes: number;
+  readonly maxAttemptsPerItem: number;
+  readonly heartbeatSeconds: number;
+  /** Engine module: "omega" (default) or a path to a module exporting `createEngine` (used by tests). */
+  readonly engine: string;
+  readonly sonar: {
+    readonly baseUrl: string;
+    readonly projectKey: string;
+    readonly token?: string;
+    readonly analysisWaitSeconds: number;
+    readonly pollSeconds: number;
+  };
+  readonly bins: {
+    readonly git: string;
+    readonly node: string;
+    /** Command that runs Tirion: an absolute path, optionally followed by fixed leading arguments. */
+    readonly tirion: readonly string[];
+  };
+  readonly tirion: {
+    readonly timeoutSeconds: number;
+    readonly retries: number;
+    readonly retryBaseSeconds: number;
+  };
+  readonly gitAuthor: { readonly name: string; readonly email: string };
+}
+
+type Env = Readonly<Record<string, string | undefined>>;
+
+export function loadConfig(env: Env = process.env, cwd: string = process.cwd()): Config {
+  const home = absolute(env["NIGHTSHIFT_HOME"] ?? cwd, cwd);
+  const mode: Mode = env["NIGHTSHIFT_MODE"] === "keyless" ? "keyless" : "live";
+  const defaultTirion = mode === "keyless" ? `${process.execPath} --disable-warning=ExperimentalWarning ${FAKE_TIRION}` : join(env["HOME"] ?? "/home/agent", ".local", "bin", "tirion");
+  const tirionBin = splitCommand(env["TIRION_BIN"] ?? defaultTirion);
+  return {
+    mode,
+    home,
+    stateDir: join(home, "state"),
+    logsDir: join(home, "logs"),
+    reportsDir: join(home, "reports"),
+    evidenceDir: join(home, "evidence"),
+    patientDir: absolute(env["NIGHTSHIFT_PATIENT_DIR"] ?? join(home, "patient"), cwd),
+    patientBranch: env["NIGHTSHIFT_PATIENT_BRANCH"] ?? "main",
+    remote: env["NIGHTSHIFT_REMOTE"] ?? "origin",
+    shiftMinutes: positive(env["NIGHTSHIFT_SHIFT_MINUTES"], 375),
+    cycleMinutes: positive(env["NIGHTSHIFT_CYCLE_MINUTES"], 15),
+    maxAttemptsPerItem: positive(env["NIGHTSHIFT_MAX_ATTEMPTS"], 2),
+    heartbeatSeconds: positive(env["NIGHTSHIFT_HEARTBEAT_SECONDS"], 60),
+    engine: env["NIGHTSHIFT_ENGINE"] ?? "omega",
+    sonar: {
+      baseUrl: (env["SONAR_HOST_URL"] ?? "https://sonarcloud.io").replace(/\/+$/, ""),
+      projectKey: env["SONAR_PROJECT_KEY"] ?? "",
+      token: env["SONAR_TOKEN"] || undefined,
+      analysisWaitSeconds: positive(env["NIGHTSHIFT_ANALYSIS_WAIT_SECONDS"], 900),
+      pollSeconds: positive(env["NIGHTSHIFT_POLL_SECONDS"], 30)
+    },
+    bins: {
+      git: env["GIT_BIN"] ?? "/usr/bin/git",
+      node: env["NODE_BIN"] ?? process.execPath,
+      tirion: tirionBin
+    },
+    tirion: {
+      timeoutSeconds: positive(env["TIRION_TIMEOUT_SECONDS"], 900),
+      retries: positive(env["TIRION_RETRIES"], 3),
+      retryBaseSeconds: positive(env["TIRION_RETRY_BASE_SECONDS"], 30)
+    },
+    gitAuthor: {
+      name: env["NIGHTSHIFT_GIT_NAME"] ?? "night-shift-crew",
+      email: env["NIGHTSHIFT_GIT_EMAIL"] ?? "night-shift-crew@users.noreply.github.com"
+    }
+  };
+}
+
+/** Problems that would stop a live shift; checked before the shift starts so it never fails at 03:00. */
+export function configProblems(config: Config): string[] {
+  const problems: string[] = [];
+  if (config.mode === "live" && config.sonar.projectKey === "") problems.push("SONAR_PROJECT_KEY is not set");
+  if (!isAbsolute(config.bins.git)) problems.push("GIT_BIN must be an absolute path");
+  if (!isAbsolute(config.bins.tirion[0] ?? "")) problems.push("TIRION_BIN must start with an absolute path");
+  if (config.cycleMinutes > config.shiftMinutes) problems.push("NIGHTSHIFT_CYCLE_MINUTES is longer than the shift");
+  return problems;
+}
+
+function splitCommand(value: string): string[] {
+  return value.split(" ").filter((part) => part !== "");
+}
+
+function absolute(path: string, cwd: string): string {
+  return isAbsolute(path) ? path : resolve(cwd, path);
+}
+
+function positive(value: string | undefined, fallback: number): number {
+  if (value === undefined || value === "") return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}

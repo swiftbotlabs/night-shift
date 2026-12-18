@@ -1,0 +1,15 @@
+# Pull-the-plug, unattended: fires the kills pre-armed with `nightshift chaos-arm` (SIGKILL to the crew mid-step).
+[Unit]
+Description=Night Shift chaos: pre-armed kill -9 of the crew during the shift
+After=nightshift.service
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+EnvironmentFile=@ENVFILE@
+ExecStart=@NODE@ --disable-warning=ExperimentalWarning @REPO@/src/cli.ts chaos-run
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,29 @@
+{
+  "name": "night-shift",
+  "version": "0.1.0",
+  "description": "An Omega agent crew that works a repo's SonarQube backlog overnight with Tirion, survives being unplugged, and leaves a morning report.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "nightshift": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/cli.ts start",
+    "status": "node --disable-warning=ExperimentalWarning src/cli.ts status",
+    "report": "node --disable-warning=ExperimentalWarning src/cli.ts report",
+    "plug-test": "node --disable-warning=ExperimentalWarning scripts/plug-test.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3"
+  }
+}

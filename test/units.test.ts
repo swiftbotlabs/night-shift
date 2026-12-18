@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import { rmSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { armChaos } from "../src/chaos.ts";
+import { configProblems, loadConfig } from "../src/config.ts";
+import { detect } from "../src/keyless/fake-sonar.ts";
+import { headline } from "../src/report.ts";
+import type { ShiftState } from "../src/shift.ts";
+import { newShiftId } from "../src/shift.ts";
+import type { CrewContext, PlanOutput } from "../src/steps.ts";
+import { plan } from "../src/steps.ts";
+import { fixPrompt } from "../src/tools/tirion.ts";
+import type { WorkItem } from "../src/tools/sonar.ts";
+import { bySeverity } from "../src/tools/sonar.ts";
+
+const item = (key: string, severity: WorkItem["severity"]): WorkItem => ({ key, source: "sonar-issue", rule: key, file: "src/a.js", message: "m", severity, type: "BUG" });
+
+test("config defaults are safe for a live shift and flag what is missing", () => {
+  const config = loadConfig({ HOME: "/home/agent" }, "/srv/ns");
+  assert.equal(config.mode, "live");
+  assert.equal(config.shiftMinutes, 375);
+  assert.deepEqual(configProblems(config), ["SONAR_PROJECT_KEY is not set"]);
+  const keyless = loadConfig({ NIGHTSHIFT_MODE: "keyless" }, "/srv/ns");
+  assert.match(keyless.bins.tirion.join(" "), /fake-tirion\.ts$/);
+  assert.deepEqual(configProblems(keyless), []);
+});
+
+test("keyless detectors find the seeded bug, hotspot and smell", () => {
+  const found = detect("src/x.js", 'const unused = 1;\nif (a.b === a.b) {}\nconst t = Math.random();\nuse(t);');
+  assert.deepEqual(found.map((one) => one.rule).sort(), ["javascript:S1481", "javascript:S1764", "javascript:S2245"]);
+  assert.deepEqual(detect("src/y.js", "const x = 1;\nexport default x === 2;"), []);
+});
+
+test("work is ordered most severe first", () => {
+  const sorted = [item("b", "MINOR"), item("a", "CRITICAL"), item("c", "MAJOR")].sort(bySeverity);
+  assert.deepEqual(sorted.map((one) => one.key), ["a", "c", "b"]);
+});
+
+test("planner skips fixed items and items out of attempts", async () => {
+  const scanOut = { headSha: "x", items: [item("done", "BLOCKER"), item("tired", "CRITICAL"), item("next", "MAJOR")], gate: "ERROR", testsPassed: true, failingTests: [], summary: "" };
+  const ctx = {
+    config: loadConfig({ NIGHTSHIFT_MAX_ATTEMPTS: "2" }),
+    items: () => ({
+      done: { key: "done", rule: "r", file: "f", attempts: 1, status: "fixed" },
+      tired: { key: "tired", rule: "r", file: "f", attempts: 2, status: "open" }
+    }),
+    output: () => scanOut
+  } as unknown as CrewContext;
+  const out = (await plan(ctx, { cycleId: "c", cycle: 1 })) as PlanOutput;
+  assert.equal(out.item?.key, "next");
+  assert.equal(out.open, 1);
+});
+
+test("Tirion prompt names the rule and location and forbids questions", () => {
+  const prompt = fixPrompt({ ...item("javascript:S1764:src/a.js", "MAJOR"), rule: "javascript:S1764", line: 7 });
+  assert.match(prompt, /javascript:S1764 at src\/a\.js:7/);
+  assert.match(prompt, /do not ask questions/);
+});
+
+test("chaos kills are armed inside the shift, away from its edges", () => {
+  const home = join(import.meta.dirname, "..", ".test-scratch", "chaos");
+  rmSync(home, { recursive: true, force: true });
+  const config = loadConfig({ NIGHTSHIFT_HOME: home, NIGHTSHIFT_SHIFT_MINUTES: "360" });
+  const now = new Date("2026-12-19T22:00:00.000Z");
+  const planned = armChaos(config, 2, now);
+  assert.equal(planned.kills.length, 2);
+  for (const kill of planned.kills) {
+    const at = new Date(kill.at).getTime();
+    assert.ok(at >= now.getTime() + 30 * 60_000 && at <= now.getTime() + 330 * 60_000, kill.at);
+  }
+});
+
+test("headline counts crashes, resumes and the gate flip", () => {
+  const state: ShiftState = {
+    shiftId: "night-1",
+    status: "finished",
+    startedAt: "2026-12-19T22:00:00.000Z",
+    finishedAt: "2026-12-20T04:14:00.000Z",
+    deadline: "2026-12-20T04:15:00.000Z",
+    cyclesDone: 25,
+    items: { a: { key: "a", rule: "r", file: "f", attempts: 1, status: "fixed" } },
+    gate: [
+      { at: "2026-12-19T22:01:00.000Z", status: "ERROR", cycle: 1 },
+      { at: "2026-12-20T00:41:00.000Z", status: "OK", cycle: 9 }
+    ],
+    crashes: 2,
+    resumes: 2
+  };
+  const head = headline(state, [], new Date());
+  assert.equal(head.line, "Worked 6 h 14 m unattended, 25 cycles, crashed 2x, resumed 2x from the saved step, 1 item(s) fixed, gate ERROR -> OK at 00:41Z");
+});
+
+test("shift ids sort by start time", () => {
+  assert.equal(newShiftId(new Date("2026-12-19T22:05:00.000Z")), "night-20261219-2205");
+});
