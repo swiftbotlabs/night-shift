@@ -1,0 +1,28 @@
+Improve what the crew does after the Gatekeeper rolls a fix back. Read AGENTS.md first and follow it, then read src/steps.ts (gate, ensureAnalysed, waitForAnalysis, rollback, fix), src/shift.ts (#completeCycle), src/report.ts and src/tools/tirion.ts (PromptContext, fixPrompt).
+
+What happened in a real rehearsal: Tirion's fix for a code smell added a new bug, the gate went OK -> ERROR on that commit, and the Gatekeeper reverted it and pushed the revert. But nobody analysed the revert, so the shift ended with "gate OK -> ERROR" in the headline and the SonarQube project still showed a failed gate on main, although main was back to good code. The next attempt at the same item would also not know why the first one was rolled back.
+
+Make these changes:
+
+1. Gatekeeper (gate in src/steps.ts): when it rolls back, it must then make sure SonarQube Cloud has analysed the revert commit (the new head of the patient branch) with ensureAnalysed(ctx, input, revertSha) (this waits for the analysis), and read the gate again. Add to GateOutput:
+   - redAfter: the status the shipped fix produced (for example "ERROR"), only when it was rolled back;
+   - failed: the metric keys of the gate conditions whose status was ERROR when the fix turned it red (for example ["new_reliability_rating"]), only when it was rolled back;
+   - revertSha: the revert commit, only when it was rolled back.
+   GateOutput.after becomes the status after the revert was analysed. The GATE log line for a rollback reads like:
+   "gate OK -> ERROR on <fix sha> (failed: new_reliability_rating); rolled back; gate OK again on <revert sha>"
+   (use the real statuses; if the revert analysis is not seen in time, say "gate after rollback not seen in time" and set after to the latest gate read). Keep it safe to re-run after a crash: ensureAnalysed already skips an upload that exists, and rollback already skips a revert that exists.
+
+2. Shift state (#completeCycle in src/shift.ts): when the gate output says rolledBack, record the red status in state.gate first (at, status redAfter, cycle), then the final status if it differs. Count rollbacks in the shift state (rollbacks: number, starting at 0, and treat a missing value in an old state file as 0).
+   ItemRecord gets an optional lastRollback: string, set when this item's fix was rolled back, for example "your previous fix was rolled back because the quality gate failed on new_reliability_rating". Clear it when the item is fixed.
+
+3. Next attempt learns: PromptContext gets an optional previousAttempt: string. The fix step passes the item's lastRollback from the shift state (find how the fix step gets the state or the item record; if it cannot, add the record to what the Planner outputs). fixPrompt then adds one line: "A previous attempt at this item was rolled back: <previousAttempt>. Make a fix that does not add a new SonarQube issue." Only when previousAttempt is set.
+
+4. Morning report (src/report.ts): the headline adds ", <n> fix(es) rolled back by the gate" after the fixed count when rollbacks > 0 (keep the rest of the headline exactly as it is). The "What happened overnight" list already shows ROLLBACK and GATE lines; keep that.
+
+5. Tests: add tests to the existing test files that fit (or a new test/rollback.test.ts) with the stubs the other tests use, no network:
+   - the gate step, given a shipped fix that turns the gate red, reverts it, analyses the revert, and returns after "OK", redAfter "ERROR", failed ["new_reliability_rating"], rolledBack true;
+   - fixPrompt includes the previous-attempt line only when previousAttempt is set;
+   - the headline mentions "1 fix(es) rolled back by the gate" when rollbacks is 1 and nothing about rollbacks when it is 0.
+
+Rules: do not edit README.md, logs/, reports/, runs/ or evidence/; keep every existing test passing; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

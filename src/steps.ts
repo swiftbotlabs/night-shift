@@ -19,6 +19,8 @@ export interface ItemRecord {
   readonly cycle?: number;
   /** Why the item needs a person: Tirion's reason when it called a finding a false positive. */
   readonly reason?: string;
+  /** Set when this item's fix was rolled back by the gate; the next attempt's prompt tells Tirion about it. */
+  readonly lastRollback?: string;
 }
 
 export interface CrewContext {
@@ -66,9 +68,16 @@ export interface ShipOutput extends JsonObject {
 }
 export interface GateOutput extends JsonObject {
   readonly before: GateStatus;
+  /** The status after the revert was analysed; when nothing was rolled back, the status of the shipped fix. */
   readonly after: GateStatus;
   readonly analysedSha?: string;
   readonly rolledBack: boolean;
+  /** The status the shipped fix produced (for example "ERROR"); only set when it was rolled back. */
+  readonly redAfter?: GateStatus;
+  /** The metric keys of the gate conditions that were ERROR when the fix turned the gate red; only set when it was rolled back. */
+  readonly failed?: string[];
+  /** The revert commit; only set when it was rolled back. */
+  readonly revertSha?: string;
   readonly summary: string;
 }
 
@@ -153,7 +162,7 @@ export const fix: StepFn = async (ctx, input) => {
     evidenceDir: config.evidenceDir,
     permissionMode: config.tirion.permissionMode,
     sleep: ctx.sleep
-  }, { knownFailures: found.failingTests, testCommand: config.testCommand, testDir: config.testDir, testStyle: config.testStyle });
+  }, { knownFailures: found.failingTests, testCommand: config.testCommand, testDir: config.testDir, testStyle: config.testStyle, previousAttempt: ctx.items()[planned.item.key]?.lastRollback });
   const dirty = await git.isDirty();
   if (!outcome.ok && !(outcome.incomplete && dirty)) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
   if (!dirty) {
@@ -217,7 +226,7 @@ export const ship: StepFn = async (ctx, input) => {
 
 /** Gatekeeper: wait for SonarQube Cloud to analyse what we pushed, read the gate, and undo a push that turned it red. */
 export const gate: StepFn = async (ctx, input) => {
-  const { sonar } = ctx;
+  const { sonar, config, git } = ctx;
   const found = need<ScanOutput>(ctx, input, "scan");
   const shipped = need<ShipOutput>(ctx, input, "ship");
   const fixed = need<FixOutput>(ctx, input, "fix");
@@ -226,19 +235,40 @@ export const gate: StepFn = async (ctx, input) => {
     await ensureAnalysed(ctx, input, shipped.sha, false);
     analysedSha = await waitForAnalysis(ctx, shipped.sha);
   }
-  const after = (await sonar.gate()).status;
+  const redGate = await sonar.gate();
   const before = found.gate;
   let rolledBack = false;
-  if (shipped.shipped && before === "OK" && after === "ERROR" && fixed.commit) {
+  let redAfter: GateStatus | undefined;
+  let failed: string[] | undefined;
+  let revertSha: string | undefined;
+  if (shipped.shipped && before === "OK" && redGate.status === "ERROR" && fixed.commit) {
     rolledBack = await rollback(ctx, input, fixed.commit);
+    redAfter = redGate.status;
+    failed = redGate.conditions.filter((condition) => condition.status === "ERROR").map((condition) => condition.metric);
+    const revert = await git.head(config.patientBranch);
+    revertSha = revert;
+    // The revert is a new commit on main: make sure SonarQube Cloud has analysed it before reading the gate again,
+    // so the morning report never shows the failed gate of a fix that is already gone.
+    await ensureAnalysed(ctx, input, revert);
+    analysedSha = await waitForAnalysis(ctx, revert);
   }
+  const after = (await sonar.gate()).status;
   const transition = before === after ? `gate ${after}` : `gate ${before} -> ${after}`;
-  const waited = shipped.shipped ? (analysedSha === shipped.sha ? ` (analysis of ${short(analysedSha)})` : " (analysis not seen in time; read latest)") : "";
-  await ctx.log.write("GATE", `${transition}${waited}${rolledBack ? "; rolled back" : ""}`, {
+  const failedNote = failed !== undefined && failed.length > 0 ? ` (failed: ${failed.join(", ")})` : "";
+  let msg: string;
+  if (rolledBack) {
+    // "gate OK -> ERROR on <fix sha> (failed: ...); rolled back; gate OK again on <revert sha>"
+    const revertNote = analysedSha === revertSha ? `gate ${after} again on ${short(revertSha)}` : "gate after rollback not seen in time";
+    msg = `gate ${before} -> ${redAfter} on ${short(fixed.commit)}${failedNote}; rolled back; ${revertNote}`;
+  } else {
+    const waited = shipped.shipped ? (analysedSha === shipped.sha ? ` (analysis of ${short(analysedSha)})` : " (analysis not seen in time; read latest)") : "";
+    msg = `${transition}${waited}`;
+  }
+  await ctx.log.write("GATE", msg, {
     cycle: input.cycle,
-    data: { before, after, sha: shipped.sha ?? found.headSha, project: sonar.projectUrl() }
+    data: { before, after, sha: shipped.sha ?? found.headSha, revertSha, failed, project: sonar.projectUrl() }
   });
-  return { before, after, analysedSha, rolledBack, summary: transition } satisfies GateOutput;
+  return { before, after, analysedSha, rolledBack, redAfter, failed, revertSha, summary: transition } satisfies GateOutput;
 };
 
 /**

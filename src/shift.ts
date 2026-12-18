@@ -25,6 +25,8 @@ export interface ShiftState {
   gate: Array<{ at: string; status: GateStatus; cycle: number }>;
   crashes: number;
   resumes: number;
+  /** How many fixes the gate rolled back during this shift; an old state file without it counts as 0. */
+  rollbacks?: number;
   finishedAt?: string;
   /** Whole-repository SonarQube Cloud measures at the start and the end of the shift, for the morning report's Code health section. */
   health?: { start?: Record<string, string>; end?: Record<string, string> };
@@ -134,7 +136,8 @@ export class Supervisor {
         items: {},
         gate: [],
         crashes: 0,
-        resumes: 0
+        resumes: 0,
+        rollbacks: 0
       };
     }
     this.#log = new RunLog(this.#p.logBase(this.#state.shiftId), { echo: this.#deps.echo ?? true, now: this.#now });
@@ -356,11 +359,18 @@ export class Supervisor {
       const before = this.#state.items[item.key] ?? { key: item.key, rule: item.rule, file: item.file, attempts: 0, status: "open" as const };
       const success = shipped?.shipped === true && gated?.rolledBack !== true;
       const attempts = before.attempts + 1;
+      const rolledBack = gated?.rolledBack === true;
       this.#state.items[item.key] = success
-        ? { ...before, attempts, status: "fixed", sha: fixed?.commit, cycle: input.cycle }
+        ? { ...before, attempts, status: "fixed", sha: fixed?.commit, cycle: input.cycle, lastRollback: undefined }
         : fixed?.status === "false-positive"
           ? { ...before, attempts, status: "needs-review", reason: fixed.reason, cycle: input.cycle }
-          : { ...before, attempts, status: attempts >= this.#deps.config.maxAttemptsPerItem ? "gave-up" : "open", cycle: input.cycle };
+          : rolledBack
+            ? { ...before, attempts, status: attempts >= this.#deps.config.maxAttemptsPerItem ? "gave-up" : "open", cycle: input.cycle, lastRollback: `your previous fix was rolled back because the quality gate failed on ${(gated.failed ?? []).join(", ") || "the gate"}` }
+            : { ...before, attempts, status: attempts >= this.#deps.config.maxAttemptsPerItem ? "gave-up" : "open", cycle: input.cycle };
+      if (rolledBack) this.#state.rollbacks = (this.#state.rollbacks ?? 0) + 1;
+    }
+    if (gated?.rolledBack === true && gated.redAfter !== undefined && this.#state.gate.at(-1)?.status !== gated.redAfter) {
+      this.#state.gate.push({ at: this.#now().toISOString(), status: gated.redAfter, cycle: input.cycle });
     }
     if (gated && this.#state.gate.at(-1)?.status !== gated.after) {
       this.#state.gate.push({ at: this.#now().toISOString(), status: gated.after, cycle: input.cycle });

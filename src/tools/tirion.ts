@@ -44,6 +44,8 @@ export interface PromptContext {
   readonly testDir?: string;
   /** How the patient's tests are written; coverage items tell Tirion to test in that style. */
   readonly testStyle?: string;
+  /** What happened to the previous attempt at this item (for example a rolled-back fix); only set when there was one. */
+  readonly previousAttempt?: string;
 }
 
 export function fixPrompt(item: WorkItem, context: PromptContext = {}): string {
@@ -73,7 +75,8 @@ export function fixPrompt(item: WorkItem, context: PromptContext = {}): string {
       ? ["If you are certain this finding is a false positive (the code is correct as it is), change nothing and end your answer with one line: FALSE POSITIVE: <the reason in one sentence>"]
       : []),
     ...(context.testCommand ? [`Run the tests with: ${context.testCommand}`] : []),
-    ...(others.length > 0 ? [`These tests already fail on main and are separate work items, so leave them failing: ${others.join("; ")}`] : [])
+    ...(others.length > 0 ? [`These tests already fail on main and are separate work items, so leave them failing: ${others.join("; ")}`] : []),
+    ...(context.previousAttempt ? [`A previous attempt at this item was rolled back: ${context.previousAttempt}. Make a fix that does not add a new SonarQube issue.`] : [])
   ].join("\n");
 }
 

@@ -13,6 +13,8 @@ export interface Headline {
   readonly stepsSkippedOnResume: number;
   readonly stepsRedone: number;
   readonly fixed: number;
+  /** How many fixes the gate rolled back during the shift. */
+  readonly rollbacks: number;
   readonly gateFirst: string;
   readonly gateLast: string;
   readonly gateGreenAt?: string;
@@ -52,7 +54,9 @@ export function headline(state: ShiftState, records: readonly LogRecord[], now: 
   const gateText = gateFirst === gateLast ? `gate ${gateLast}` : `gate ${gateFirst} -> ${gateLast}${green ? ` at ${time(green.at)}` : ""}`;
   const crashes = state.crashes;
   const resumes = state.resumes;
-  const line = `Worked ${hm(minutes)} unattended, ${state.cyclesDone} cycles, crashed ${crashes}x, resumed ${resumes}x from the saved step, ${fixed} item(s) fixed, ${gateText}`;
+  const rollbacks = state.rollbacks ?? 0;
+  const rollbackText = rollbacks > 0 ? `, ${rollbacks} fix(es) rolled back by the gate` : "";
+  const line = `Worked ${hm(minutes)} unattended, ${state.cyclesDone} cycles, crashed ${crashes}x, resumed ${resumes}x from the saved step, ${fixed} item(s) fixed${rollbackText}, ${gateText}`;
   return {
     line,
     minutes: Math.round(minutes),
@@ -62,6 +66,7 @@ export function headline(state: ShiftState, records: readonly LogRecord[], now: 
     stepsSkippedOnResume: records.filter((record) => record.kind === "SKIP" && record.msg.includes("checkpoint")).length,
     stepsRedone: count("REDO"),
     fixed,
+    rollbacks,
     gateFirst,
     gateLast,
     gateGreenAt: green?.at
