@@ -5,11 +5,11 @@ import { test } from "node:test";
 import { armChaos } from "../src/chaos.ts";
 import { configProblems, loadConfig } from "../src/config.ts";
 import { detect } from "../src/keyless/fake-sonar.ts";
-import { headline } from "../src/report.ts";
+import { headline, renderReport } from "../src/report.ts";
 import type { ShiftState } from "../src/shift.ts";
 import { newShiftId } from "../src/shift.ts";
 import type { CrewContext, PlanOutput } from "../src/steps.ts";
-import { plan } from "../src/steps.ts";
+import { commitSubject, plan } from "../src/steps.ts";
 import { fixPrompt } from "../src/tools/tirion.ts";
 import type { WorkItem } from "../src/tools/sonar.ts";
 import { bySeverity } from "../src/tools/sonar.ts";
@@ -93,4 +93,48 @@ test("headline counts crashes, resumes and the gate flip", () => {
 
 test("shift ids sort by start time", () => {
   assert.equal(newShiftId(new Date("2026-12-19T22:05:00.000Z")), "night-20261219-2205");
+});
+
+test("commit subjects name the test, the rule, and stay under 72 characters", () => {
+  const failing: WorkItem = { key: "test:report renders the gate", source: "test", rule: "failing-test", file: "test", message: "m", severity: "BLOCKER", type: "TEST" };
+  assert.equal(commitSubject(failing), "fix(test): report renders the gate");
+  assert.equal(commitSubject(item("javascript:S1764:src/a.js", "MAJOR")), "fix(javascript:S1764:src/a.js): src/a.js");
+  const long: WorkItem = { key: `test:${"x".repeat(100)}`, source: "test", rule: "failing-test", file: "test", message: "m", severity: "BLOCKER", type: "TEST" };
+  const cut = commitSubject(long);
+  assert.equal(cut.length, 72);
+  assert.ok(cut.endsWith("..."));
+});
+
+const stateWith = (items: ShiftState["items"], gate: ShiftState["gate"]): ShiftState => ({
+  shiftId: "night-1",
+  status: "finished",
+  startedAt: "2026-12-19T22:00:00.000Z",
+  finishedAt: "2026-12-20T04:14:00.000Z",
+  deadline: "2026-12-20T04:15:00.000Z",
+  cyclesDone: 1,
+  items,
+  gate,
+  crashes: 0,
+  resumes: 0
+});
+
+test("the morning report lists what needs a person", () => {
+  const state = stateWith(
+    {
+      stuck: { key: "test:flaky", rule: "failing-test", file: "test", attempts: 3, status: "gave-up" },
+      done: { key: "javascript:S1764:src/a.js", rule: "javascript:S1764", file: "src/a.js", attempts: 1, status: "fixed" }
+    },
+    [{ at: "2026-12-20T04:00:00.000Z", status: "ERROR", cycle: 1 }]
+  );
+  const report = renderReport(state, [], new Date(), "https://sonar.example/project");
+  assert.match(report, /## Needs you\n\n- `test:flaky`: gave-up after 3 attempt\(s\)\n- Quality gate is ERROR: look at https:\/\/sonar\.example\/project\n\n## What happened overnight/);
+});
+
+test("the morning report says when nothing needs a person", () => {
+  const state = stateWith(
+    { done: { key: "javascript:S1764:src/a.js", rule: "javascript:S1764", file: "src/a.js", attempts: 1, status: "fixed" } },
+    [{ at: "2026-12-20T04:00:00.000Z", status: "OK", cycle: 1 }]
+  );
+  const report = renderReport(state, [], new Date(), "https://sonar.example/project");
+  assert.match(report, /## Needs you\n\n- Nothing\. Every item the crew picked up is fixed and the gate is green\.\n\n## What happened overnight/);
 });

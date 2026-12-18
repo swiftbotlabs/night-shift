@@ -70,6 +70,12 @@ export interface GateOutput extends JsonObject {
 
 export type StepFn = (ctx: CrewContext, input: CycleInput) => Promise<JsonObject>;
 
+/** A readable commit subject: the failing test's name for test items, the rule and file otherwise; cut at 72 characters. */
+export function commitSubject(item: WorkItem): string {
+  const subject = item.source === "test" ? `fix(test): ${item.key.slice("test:".length)}` : `fix(${item.rule}): ${item.file}`;
+  return subject.length <= 72 ? subject : `${subject.slice(0, 69)}...`;
+}
+
 const short = (sha: string | undefined): string => (sha ?? "").slice(0, 7);
 const need = <T extends JsonObject>(ctx: CrewContext, input: CycleInput, stepId: StepId): T => {
   const value = ctx.output<T>(input, stepId);
@@ -146,7 +152,7 @@ export const fix: StepFn = async (ctx, input) => {
   const dirty = await git.isDirty();
   if (!outcome.ok && !(outcome.incomplete && dirty)) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
   if (!dirty) return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
-  const commit = await git.commitAll(`fix(${planned.item.rule}): ${planned.item.file}`, {
+  const commit = await git.commitAll(commitSubject(planned.item), {
     [STEP_TRAILER]: stepKey,
     [ITEM_TRAILER]: planned.item.key
   });

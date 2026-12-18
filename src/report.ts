@@ -80,6 +80,12 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
   const head = headline(state, records, now);
   const timeline = records.filter((record, index, all) => isNotable(record, index, all));
   const items = Object.values(state.items);
+  const needsYou = items.filter((item) => item.status === "gave-up" || item.status === "open");
+  const gateLast = state.gate.at(-1)?.status;
+  const gateLine = gateLast !== undefined && gateLast !== "OK" ? `- Quality gate is ${gateLast}: look at ${projectUrl}` : undefined;
+  const needsYouLines = needsYou.length === 0 && gateLine === undefined
+    ? ["- Nothing. Every item the crew picked up is fixed and the gate is green."]
+    : [...needsYou.map((item) => `- \`${item.key}\`: ${item.status} after ${item.attempts} attempt(s)`), ...(gateLine ? [gateLine] : [])];
   const lines = [
     `# Morning report - ${state.shiftId}`,
     "",
@@ -88,6 +94,10 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
     `- Shift: ${state.startedAt} -> ${state.finishedAt ?? now.toISOString()}`,
     `- Steps skipped on resume (already done, not redone): ${head.stepsSkippedOnResume}; in-flight steps re-run idempotently: ${head.stepsRedone}`,
     `- SonarQube Cloud: ${projectUrl}`,
+    "",
+    "## Needs you",
+    "",
+    ...needsYouLines,
     "",
     "## What happened overnight",
     "",
