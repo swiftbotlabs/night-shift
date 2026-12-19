@@ -98,6 +98,22 @@ export class Supervisor {
     }
     if (previousPid !== undefined) {
       this.#reportCrash(previousPid);
+      // Safe: this runs only after a crash, the crew's git children die with it (kill -9 of the process
+      // group / systemd KillMode=control-group), and the patient is the crew's own working clone, so any
+      // lock file found now is stale.
+      try {
+        const locks = await this.#deps.git.clearStaleLocks();
+        if (locks.length > 0) {
+          this.#log.write("WARN", `removed ${locks.length} stale git lock file(s) the killed run left in the patient repo: ${locks.join(", ")}`, {
+            shiftId: this.#state.shiftId,
+            data: { locks }
+          });
+        }
+      } catch (error) {
+        this.#log.write("WARN", `could not clear stale git lock files in the patient repo (${(error as Error).message}); carrying on`, {
+          shiftId: this.#state.shiftId
+        });
+      }
       this.#announceResumeBetweenCycles();
     }
     this.#engine = await this.#deps.engineFactory({

@@ -7,7 +7,7 @@
  */
 import { spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { paths } from "../src/paths.ts";
 import { loadConfig } from "../src/config.ts";
@@ -91,6 +91,11 @@ export async function plugTest(home = join(REPO_ROOT, ".plug-test")): Promise<bo
     const killed = await killDuring(child, p.current, kill, config.evidenceDir);
     await exited(child);
     if (!killed) break;
+    if (before.length === 0) {
+      // The first kill landed mid-git-write: plant the lock file git leaves behind, as kill -9 would.
+      writeFileSync(join(world.patient, ".git", "index.lock"), "");
+      console.log(">>> planted a stale .git/index.lock in the patient repo, as a kill mid-git-write would\n");
+    }
     before.push(await mainHistory(world));
     await sleep(1500);
     console.log(">>> restarting the crew, as systemd Restart=on-failure would\n");
@@ -112,7 +117,8 @@ export async function plugTest(home = join(REPO_ROOT, ".plug-test")): Promise<bo
     ["no finished work redone: every Night-Shift-Step trailer appears once on main", new Set(trailers).size === trailers.length],
     ["commits made before each kill kept their hashes", before.every((snapshot) => snapshot.every((sha, index) => history[index] === sha))],
     ["quality gate ended green (ERROR -> OK)", shift?.gate[0]?.status === "ERROR" && shift.gate.at(-1)?.status === "OK"],
-    ["a Tirion session cut by the kill kept its partial stream", cutSession !== undefined && readFileSync(cutSession, "utf8").trim() !== "" && !hasResultLine(cutSession) && rerunSession !== undefined && existsSync(rerunSession) && hasResultLine(rerunSession)]
+    ["a Tirion session cut by the kill kept its partial stream", cutSession !== undefined && readFileSync(cutSession, "utf8").trim() !== "" && !hasResultLine(cutSession) && rerunSession !== undefined && existsSync(rerunSession) && hasResultLine(rerunSession)],
+    ["a stale git lock left by the kill was cleared on resume", log.split("\n").some((line) => line.includes("WARN") && line.includes("stale git lock") && line.includes("index.lock"))]
   ];
   console.log("\n=== PLUG TEST ===");
   for (const line of log.split("\n").filter((text) => / (CRASH|RESUME|REDO|GATE) /.test(text))) console.log(line);

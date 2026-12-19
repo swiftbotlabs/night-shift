@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Git, ITEM_TRAILER, STEP_TRAILER } from "../src/tools/git.ts";
@@ -44,6 +44,25 @@ test("commitAll writes the trailers and findStepCommit finds the commit by step 
 
   assert.equal(await git.findStepCommit("main", "fix-seed"), sha);
   assert.equal(await git.findStepCommit("main", "never-used"), undefined);
+});
+
+test("clearStaleLocks removes the locks a killed git run left and never follows a linked directory", async () => {
+  const { dir, clone, git } = await setup(6);
+  const gitDir = join(clone, ".git");
+  mkdirSync(join(gitDir, "refs", "heads", "nightshift"), { recursive: true });
+  writeFileSync(join(gitDir, "index.lock"), "");
+  writeFileSync(join(gitDir, "refs", "heads", "nightshift", "x.lock"), "");
+  // A directory outside the repo, linked in as refs/heads/linked: its a.lock must survive.
+  const outside = join(dir, "outside");
+  mkdirSync(outside, { recursive: true });
+  writeFileSync(join(outside, "a.lock"), "");
+  symlinkSync(outside, join(gitDir, "refs", "heads", "linked"), "dir");
+
+  await assert.rejects(git.exec(["reset", "--hard", "--quiet"]), /index\.lock/);
+  assert.deepEqual(await git.clearStaleLocks(), ["index.lock", "refs/heads/nightshift/x.lock"]);
+  await git.exec(["reset", "--hard", "--quiet"]);
+  assert.deepEqual(await git.clearStaleLocks(), []);
+  assert.ok(existsSync(join(outside, "a.lock")), "the lock inside the linked directory was not removed");
 });
 
 test("cleanWorkTree removes an uncommitted change and an untracked file but keeps an ignored file", async () => {

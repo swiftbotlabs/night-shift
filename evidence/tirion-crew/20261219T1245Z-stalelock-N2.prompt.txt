@@ -1,0 +1,24 @@
+Keep your private reasoning short at every step: decide, then act; make one edit at a time.
+
+Fix a crash-recovery gap: when the crew is killed with kill -9 while git is writing, git leaves a lock file (for example .git/index.lock or .git/refs/heads/<branch>.lock) in the patient repo. After the restart every git command that needs that lock fails ("cannot lock ref ... File exists"), so the resumed cycle fails. The plug test hit this once when the cycle-2 kill landed during a git reset. Read AGENTS.md first and follow it.
+
+Your context is small: read only src/tools/git.ts (92 lines), src/shift.ts lines 80-200, test/git.test.ts lines 1-50, scripts/plug-test.ts lines 80-130 and src/log.ts lines 1-30. Do not read other files.
+
+Facts:
+- `Git` (src/tools/git.ts) runs git with run(bin, args, { cwd }) from src/tools/exec.ts, never a shell. `exec(args)` throws on a non-zero exit.
+- `Supervisor.start()` in src/shift.ts: `const previousPid = this.#takeLock();` and, when previousPid !== undefined (the previous supervisor died without finishing), `this.#reportCrash(previousPid)` and `this.#announceResumeBetweenCycles()`, before the engine starts. The supervisor's Git is `this.#deps.git`; the log is `this.#log.write(kind, message, { shiftId, data })`; "WARN" is a log kind.
+- The crew's git commands are its own children: kill -9 of the crew's process group (and systemd's KillMode=control-group on a real night) kills them with it. The patient directory is the crew's own working clone. So right after a crash no git process of the crew can still be running, and a lock file found then is stale.
+- scripts/plug-test.ts: `world.patient` is the patient clone (a normal clone with a .git directory). In plugTest(), the loop over KILLS kills the crew, waits for it to exit, sleeps 1500 ms and restarts it. `log` is the text of the run log and `checks` is the list of [label, boolean] checks.
+
+Make these changes:
+
+1. src/tools/git.ts: add `async clearStaleLocks(): Promise<string[]>`. It finds the git directory with `git rev-parse --absolute-git-dir` and removes these lock files when they exist: index.lock, HEAD.lock, ORIG_HEAD.lock, FETCH_HEAD.lock, config.lock and packed-refs.lock at the top of the git directory, and every regular file whose name ends in ".lock" anywhere under refs/. Walk refs/ with lstat and do not follow symbolic links (neither linked directories nor linked files are entered or removed). Return the removed paths relative to the git directory, with "/" separators, sorted.
+
+2. src/shift.ts, in start(), right after `this.#reportCrash(previousPid)`: call `await this.#deps.git.clearStaleLocks()`. When it removed anything, write one WARN line: `removed <n> stale git lock file(s) the killed run left in the patient repo: <comma-separated paths>` with data { locks }. If clearStaleLocks throws, write a WARN line with the error message and carry on. Add a short comment that says why this is safe (only after a crash; the crew's git children die with it; the patient is the crew's own clone). Call it only on the crash path, never on a normal start.
+
+3. test/git.test.ts: one new test using the existing setup(n) helper with a new n. In the clone's .git, plant an empty index.lock and refs/heads/nightshift/x.lock (create the directories). Check that `git.exec(["reset", "--hard", "--quiet"])` rejects while the locks are there; that clearStaleLocks() returns ["index.lock", "refs/heads/nightshift/x.lock"]; that the reset then succeeds; and that a second clearStaleLocks() returns []. Also put a directory outside the repo containing a.lock, link it as refs/heads/linked (a symbolic link to that directory), and check that the outside a.lock is still there after clearStaleLocks().
+
+4. scripts/plug-test.ts: after the FIRST kill (the cycle-2 verify kill), before the restart, plant a stale lock the way git leaves one when it is killed mid-write: write an empty file at join(world.patient, ".git", "index.lock") and print one line saying so. Add a check "a stale git lock left by the kill was cleared on resume" that is true when the run log has a WARN line containing "stale git lock" and "index.lock".
+
+Rules: do not edit README.md, docs/, bin/, logs/, reports/, runs/ or evidence/; do not commit; keep every existing test passing; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

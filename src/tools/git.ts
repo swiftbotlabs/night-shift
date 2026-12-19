@@ -1,3 +1,5 @@
+import { lstatSync, readdirSync, rmSync } from "node:fs";
+import { join, sep } from "node:path";
 import { run } from "./exec.ts";
 
 /** Trailer that ties every commit the crew makes to the step that made it; this is what makes effects idempotent. */
@@ -88,5 +90,41 @@ export class Git {
   async changedFiles(commit: string): Promise<string[]> {
     const out = await this.exec(["show", "--name-only", "--format=", commit]);
     return out.split("\n").filter((line) => line !== "");
+  }
+
+  /**
+   * Removes lock files a killed git run left behind (kill -9 mid-write leaves e.g. index.lock or
+   * refs/heads/<branch>.lock, and every later git command that needs the lock then fails). Only safe to call
+   * when no git process of this crew can still be running. Returns the removed paths relative to the git
+   * directory, with "/" separators, sorted.
+   */
+  async clearStaleLocks(): Promise<string[]> {
+    const gitDir = (await this.exec(["rev-parse", "--absolute-git-dir"])).trim();
+    const removed: string[] = [];
+    for (const name of ["index.lock", "HEAD.lock", "ORIG_HEAD.lock", "FETCH_HEAD.lock", "config.lock", "packed-refs.lock"]) {
+      const path = join(gitDir, name);
+      if (lstatSync(path, { throwIfNoEntry: false })?.isFile()) {
+        rmSync(path);
+        removed.push(name);
+      }
+    }
+    const refsDir = join(gitDir, "refs");
+    if (lstatSync(refsDir, { throwIfNoEntry: false })?.isDirectory()) {
+      const walk = (dir: string): void => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+          const path = join(dir, entry.name);
+          // lstat: never follow symbolic links, neither linked directories nor linked files.
+          const stats = lstatSync(path);
+          if (stats.isDirectory()) {
+            walk(path);
+          } else if (stats.isFile() && entry.name.endsWith(".lock")) {
+            rmSync(path);
+            removed.push(path.slice(gitDir.length + 1).split(sep).join("/"));
+          }
+        }
+      };
+      walk(refsDir);
+    }
+    return removed.sort();
   }
 }
