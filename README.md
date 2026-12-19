@@ -160,7 +160,11 @@ are in [docs/TIRION-SETUP.md](docs/TIRION-SETUP.md).
   packer that packed the axios night (`d2428b8`), the re-analysis of a revert and the hand-over of its reason to
   the next attempt, both seen in cycles 14 and 15 (`c412417`), and four of the seven test files, written whole. Tirion also fixed this repository's own SonarQube
   findings (`10e5e55`). By `git blame` at `c412417`, 1,449 of the 3,801 lines of TypeScript in `src/`, `test/` and
-  `scripts/` (38.1%) were last written by a Tirion commit, and 14 of the 22 commits that change code are Tirion's.
+  `scripts/` (38.1%) were last written by a Tirion commit, and 14 of the 22 commits that change code are Tirion's. In
+  `src/` alone the share is lower, 491 of 2,511 lines (19.6%): Claude Code wrote most of the original modules, and
+  much of Tirion's work is tests. [docs/WHO-WROTE-WHAT.md](docs/WHO-WROTE-WHAT.md) has the split for every module with
+  the commit ids, and checks each Tirion commit against its session stream (every code file it changes was edited by
+  Tirion's own tools in that session); `bin/who-wrote-what.py` generates it from git history and the streams.
   Every Tirion session on the crew, including the ones that failed, is in [`evidence/tirion-crew/`](evidence/tirion-crew/):
   its jsonl stream and stderr, and from `193aa05` on also the exact prompt.
 - **Omega** (Future AGI), `@future-agi/omega-core` 1.4.2, runs the crew. Each cycle is one `AgentWorkflowRunner`
