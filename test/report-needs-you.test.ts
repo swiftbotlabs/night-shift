@@ -90,7 +90,7 @@ async function setup(env: (patient: { dir: string; shaA: string; shaB: string })
 }
 
 test("needs-review item links the flagged line at NIGHTSHIFT_CODE_REV", async () => {
-  const { config, state, shaA } = await setup((p) => ({ NIGHTSHIFT_CODE_URL: "https://example.com/blob/{rev}/{file}#L{line}", NIGHTSHIFT_CODE_REV: p.shaA }));
+  const { config, state, shaA, shaB } = await setup((p) => ({ NIGHTSHIFT_CODE_URL: "https://example.com/blob/{rev}/{file}#L{line}", NIGHTSHIFT_CODE_REV: p.shaA }));
   const details = await collectNeedsYou(config, state);
   assert.equal(details.length, 2);
   const review = details[0];
@@ -103,6 +103,7 @@ test("needs-review item links the flagged line at NIGHTSHIFT_CODE_REV", async ()
   assert.ok(review.reason !== undefined && review.reason.length > 300, "the whole reason is kept, not cut at 300");
   const text = renderNeedsYou(details).join("\n");
   assert.match(text, /### 1\. `javascript:S7739` in `lib\.js:7`: Tirion says false positive/);
+  assert.ok(text.includes(`- SonarQube: BUG, MAJOR, "Do not add \`then\` to an object." (cycle 1, scanned on \`${shaB.slice(0, 7)}\`)`), "the SonarQube line joins its parts with one space, not character by character");
   assert.match(text, /\[lib\.js line 5 at [0-9a-f]{7}\]\(https:\/\/example\.com\/blob\/[0-9a-f]{40}\/lib\.js#L5\)/);
   assert.match(text, /- The flagged line: `this\.promise\.then = \(onfulfilled\) => \{`/);
   assert.match(text, /- Tirion's reason: the promise is always settled/);
@@ -139,4 +140,23 @@ test("open item shows its attempts and the saved fix and verify summaries", asyn
   const text = renderNeedsYou(details).join("\n");
   assert.match(text, /### 2\. `javascript:S1128` in `lib\.js:7`: open after 1 attempt\(s\)/);
   assert.match(text, /- Last attempt: fix attempt failed: tests did not pass; verify failed/);
+});
+
+test("a saved verify summary with newlines stays on one line", async () => {
+  const { config, state } = await setup(() => ({}));
+  writeJsonAtomic(paths(config).stepOutput("shift-1-c02", "verify"), { status: "failed", newFailures: [], summary: "verify failed\nsecond line" });
+  const details = await collectNeedsYou(config, state);
+  const open = details[1];
+  assert.equal(open.status, "open");
+  const text = renderNeedsYou(details).join("\n");
+  assert.ok(text.includes("- Last attempt: fix attempt failed: tests did not pass; verify failed second line"), "the Last attempt line is exactly one line");
+  for (const line of text.split("\n")) {
+    if (line === "") continue;
+    assert.ok(line.startsWith("### ") || line.startsWith("- "), `every non-empty line starts with "### " or "- ": ${line}`);
+  }
+});
+
+test("renderNeedsYou writes the flagged line as a code span that survives inner backticks", () => {
+  const lines = renderNeedsYou([{ key: "javascript:S1128", status: "open", attempts: 1, flaggedLine: "const s = `x`;" }]);
+  assert.ok(lines.includes("- The flagged line: ``const s = `x`;``"), `got: ${lines.join("\n")}`);
 });

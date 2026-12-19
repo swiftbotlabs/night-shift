@@ -144,6 +144,18 @@ export async function collectNeedsYou(config: Config, state: ShiftState): Promis
 
 const short = (sha: string): string => sha.slice(0, 7);
 
+/** Collapse every run of whitespace (newlines included) into one space and trim, so free text stays on one Markdown line. */
+const oneLine = (text: string): string => text.replace(/\s+/g, " ").trim();
+
+/** A CommonMark code span for `text`: a fence of backticks one longer than the longest run inside, with a space inside the fence when the text starts or ends with a backtick. */
+function codeSpan(text: string): string {
+  let longest = 0;
+  for (const run of text.match(/`+/g) ?? []) longest = Math.max(longest, run.length);
+  const fence = "`".repeat(longest + 1);
+  const pad = text.startsWith("`") || text.endsWith("`") ? " " : "";
+  return `${fence}${pad}${text}${pad}${fence}`;
+}
+
 /** Markdown lines for the report's "Needs you" section: one numbered block per detail. */
 export function renderNeedsYou(details: readonly NeedsYouDetail[]): string[] {
   const lines: string[] = [];
@@ -156,11 +168,13 @@ export function renderNeedsYou(details: readonly NeedsYouDetail[]): string[] {
 
     const sonar: string[] = [];
     if (detail.type !== undefined && detail.severity !== undefined) sonar.push(`${detail.type}, ${detail.severity}`);
-    if (detail.message !== undefined) sonar.push(`"${detail.message}"`);
+    if (detail.message !== undefined) sonar.push(`"${oneLine(detail.message)}"`);
     const tail: string[] = [];
     if (detail.cycle !== undefined) tail.push(`cycle ${detail.cycle}`);
     if (detail.scannedSha !== undefined) tail.push(`scanned on \`${short(detail.scannedSha)}\``);
-    const sonarParts = [...sonar, ...(tail.length > 0 ? `(${tail.join(", ")})` : [])].join(", ");
+    const head = sonar.join(", ");
+    const paren = tail.length > 0 ? `(${tail.join(", ")})` : "";
+    const sonarParts = [head, paren].filter((part) => part !== "").join(" ");
     if (sonarParts !== "") lines.push(`- SonarQube: ${sonarParts}`);
 
     if (detail.link !== undefined) {
@@ -169,13 +183,13 @@ export function renderNeedsYou(details: readonly NeedsYouDetail[]): string[] {
       lines.push(`- Code: \`${detail.file}:${detail.line}\` at \`${short(detail.scannedSha)}\`${detail.notFoundAt === undefined ? "" : ` (not found at ${short(detail.notFoundAt)})`}`);
     }
 
-    if (detail.flaggedLine !== undefined) lines.push(`- The flagged line: \`${detail.flaggedLine}\``);
+    if (detail.flaggedLine !== undefined) lines.push(`- The flagged line: ${codeSpan(detail.flaggedLine.trim())}`);
 
     if (detail.status === "needs-review") {
-      if (detail.reason !== undefined) lines.push(`- Tirion's reason: ${detail.reason}`);
+      if (detail.reason !== undefined) lines.push(`- Tirion's reason: ${oneLine(detail.reason)}`);
       if (detail.session !== undefined) lines.push(`- Tirion's session: \`tirion/${detail.session}\``);
     } else if (detail.lastAttempt !== undefined) {
-      lines.push(`- Last attempt: ${detail.lastAttempt}`);
+      lines.push(`- Last attempt: ${oneLine(detail.lastAttempt)}`);
     }
     lines.push("");
   });
