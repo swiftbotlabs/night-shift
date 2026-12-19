@@ -62,7 +62,7 @@ npm ci
 npm run plug-test
 ```
 
-This runs a short shift on the bundled workload, **SIGKILLs the crew twice mid-step** (once while the Verifier is running, once while Tirion is working), restarts it the way systemd would, and checks the result:
+This runs a short shift on the bundled workload, **SIGKILLs the crew twice mid-step** (once while the Verifier is running, once while Tirion is working), leaves a stale `.git/index.lock` after the first kill (what git leaves when it is killed mid-write), restarts the crew the way systemd would, and checks the result:
 
 ```text
 CRASH        previous supervisor pid 1120 stopped without finishing during step 4/6 verify of cycle 2
@@ -73,6 +73,8 @@ PASS  resumed from the saved step (RESUMED ... from step k/6)
 PASS  no finished work redone: every Night-Shift-Step trailer appears once on main
 PASS  commits made before each kill kept their hashes
 PASS  quality gate ended green (ERROR -> OK)
+PASS  a Tirion session cut by the kill kept its partial stream
+PASS  a stale git lock left by the kill was cleared on resume
 PLUG TEST PASSED
 ```
 
@@ -104,14 +106,19 @@ on a real item (`172751f`), and the second night ran on a real repository with a
 - **Between cycles** the shift state (`state/shift.json`) records cycles done and the next start time, so a kill while idle repeats nothing.
 - **systemd** (`deploy/nightshift.service`): `Restart=on-failure`, `RestartSec=5`, `KillMode=control-group` (Tirion's processes die with the crew), `ExecStopPost` records how the process ended, which is where `PROCESS_EXIT ... exited/137` comes from. With `loginctl enable-linger` the crew comes back after a **VM reboot**; `deploy/reboot-recover.sh` is a cron fallback.
 - **A lock** (`state/lock.json`) stops two supervisors running one shift, and is how a restart knows the last one died. It carries a per-process run id, not just a pid: in a fresh pid namespace (a sandbox or a container) every restart gets the same low pid again.
+- **Stale git locks**: after a crash the crew removes the lock files a killed git run left in the patient repo
+  (`index.lock`, `refs/**/*.lock`), so the resumed cycle's git commands work. Added after the axios night, by Tirion
+  (`4a3ef7e`), when a plug test run hit it.
 - **A cycle that keeps failing** (SonarQube down, provider out of quota) is retried from its checkpoint 3 times, two minutes apart, then set aside; the shift goes on.
 
 ## 5. Quality you can trust
 
 - Tirion works on a branch; the **Verifier** runs the tests on it, and nothing ships with a new failing test.
 - The **Gatekeeper** waits for SonarQube Cloud to analyse the exact pushed commit and reads the quality gate. **If the push turned the gate red it reverts the push**, has the revert analysed, keeps the red moment in the gate history, and tells the next attempt why its fix was rolled back. The axios night shows all of it (cycles 14 and 15).
-- Tirion may answer that a finding is a **false positive**, with its reason. The crew then stops working that finding and lists it under "Needs you" for a person, instead of bending working code to please the analyser.
-- A Tirion run whose provider stream stalls is retried; every attempt's session log is kept.
+- Tirion may answer that a finding is a **false positive**, with its reason. The crew then stops working that finding and lists it under "Needs you" for a person, instead of bending working code to please the analyser. Since `2cb78bb` each item there has the SonarQube finding, the flagged line, a link to it (`NIGHTSHIFT_CODE_URL`) and Tirion's whole reason; the axios night's report, regenerated that way from its saved state with the raw original unchanged: [`morning-report-regenerated.md`](runs/night-20261219-0400/morning-report-regenerated.md).
+- Tirion streams each session straight into its own file (`<cycle>_fix.jsonl`, then `.attempt-2.jsonl`, and so on;
+  created exclusively, never overwritten), so a session cut by a kill or a stalled stream keeps what it wrote. This was
+  added after the axios night, by Tirion (`4180955`); `test/tirion-stream.test.ts` and the plug test check it.
 - Both night projects and this repository use SonarQube Cloud's default **Sonar way** gate, unchanged. This repository passes it on `main` (badge above). The gate status and measures of all three projects, as the public API returned them on 19 Dec 2026, with SHA-256 sums: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/).
 
 ## 6. The crew
@@ -155,14 +162,17 @@ are in [docs/TIRION-SETUP.md](docs/TIRION-SETUP.md).
 - **Tirion** (Sonar) does the fixing. On the axios night it ran 19 times, headless, one session per cycle, and made
   every change to the fork (session logs in `runs/night-20261219-0400/tirion/`).
 - **Tirion also builds this crew.** Every change to the crew's code from commit `10e5e55` (18 Dec) on was made by
-  Tirion: the last 14 commits that touch code, each marked "made by Tirion" in its subject. They include the rule that
+  Tirion: the last 19 commits that touch code, each marked "made by Tirion" in its subject. They include the rule that
   kills only mid-work (`172751f`), the false-positive path (`9250a32`), the code health table (`ae15ce8`), the evidence
   packer that packed the axios night (`d2428b8`), the re-analysis of a revert and the hand-over of its reason to
   the next attempt, both seen in cycles 14 and 15 (`c412417`), and four of the seven test files, written whole. Tirion also fixed this repository's own SonarQube
-  findings (`10e5e55`). By `git blame` at `c412417`, 1,449 of the 3,801 lines of TypeScript in `src/`, `test/` and
-  `scripts/` (38.1%) were last written by a Tirion commit, and 14 of the 22 commits that change code are Tirion's. In
-  `src/` alone the share is lower, 491 of 2,511 lines (19.6%): Claude Code wrote most of the original modules, and
-  much of Tirion's work is tests. [docs/WHO-WROTE-WHAT.md](docs/WHO-WROTE-WHAT.md) has the split for every module with
+  findings (`10e5e55`). By `git blame` at `c412417`, the code that ran the axios night, 1,449 of the 3,801 lines of
+  TypeScript in `src/`, `test/` and `scripts/` (38.1%) were last written by a Tirion commit, and 14 of the 22 commits
+  that change code are Tirion's; in `src/` alone, 491 of 2,511 lines (19.6%). After the night Tirion made five more
+  crew changes (streamed session files `4180955`, stale git locks `4a3ef7e`, the "Needs you" details `5c3db88`,
+  `99befc0`, `2cb78bb`). At `2cb78bb`: 2,177 of 4,509 lines (48.3%), 19 of 27 code commits; in `src/` alone 839 of
+  2,845 lines (29.5%). Claude Code wrote most of the original modules, and much of Tirion's work is tests.
+  [docs/WHO-WROTE-WHAT.md](docs/WHO-WROTE-WHAT.md) (generated at `2cb78bb`) has the split for every module with
   the commit ids, and checks each Tirion commit against its session stream (every code file it changes was edited by
   Tirion's own tools in that session); `bin/who-wrote-what.py` generates it from git history and the streams.
   Every Tirion session on the crew, including the ones that failed, is in [`evidence/tirion-crew/`](evidence/tirion-crew/):

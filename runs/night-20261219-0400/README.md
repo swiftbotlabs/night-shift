@@ -22,7 +22,7 @@ Every number below can be recounted from the files in this folder.
 | Steps not redone | 9 (2 + 2 + 5) | `SKIP` lines |
 | Items fixed | 8, each a Tirion commit that passed the tests and kept the gate green | morning report, `patient-git-log.txt` |
 | Rolled back | 1: `9c47ea8` turned the gate red on new-code coverage; the Gatekeeper reverted it (`4e717a9`) | `ROLLBACK` and `GATE` lines of cycle 14 |
-| False positives | 7 findings (6 bugs, 1 vulnerability) Tirion argued are false positives, each with its reason, listed under "Needs you" | morning report |
+| False positives | 7 findings (6 bugs, 1 vulnerability) Tirion argued are false positives, each with its reason, listed under "Needs you" | morning report; with the flagged line, a link to it and the whole reason in [`morning-report-regenerated.md`](morning-report-regenerated.md) |
 | Still open | 2 tests that failed once and passed on the next run of the same commit (flaky); 1 attempt each | Dispatcher lines of cycles 8/9 and 13/14 |
 | SonarQube analyses uploaded | 11 | `ANALYSE` lines |
 | Quality gate | NONE (fresh project) to OK at 04:28:25Z. Red once: the analysis of `9c47ea8` failed the gate, read between 09:10:01Z and 09:10:02Z, just before the `ROLLBACK` line; OK again on the revert `4e717a9` at 09:12:32Z; OK at the end (`111011d`) | `ANALYSE`, `ROLLBACK` and `GATE` lines of cycle 14 (see [Three questions about the log](#three-questions-about-the-log)), `state/shift.json` (`gate`) |
@@ -107,7 +107,8 @@ real time from start to finish (`startedAt` 04:00:22.438Z and `finishedAt` 10:20
 - A Tirion run cut by a kill (cycles 5 and 12) is not kept. The crew held Tirion's output in memory and wrote the
   session file only when the session ended (`src/tools/tirion.ts` at `c412417`, lines 113 to 115), so the cut session
   left no file. The step then ran again from its start, and the rerun wrote its file under the same name. The files
-  for c05 and c12 in `tirion/` are the complete reruns.
+  for c05 and c12 in `tirion/` are the complete reruns. Fixed after the night in `4180955` (made by Tirion): each
+  session now streams into its own numbered file, so a cut session keeps its partial stream.
 - Tirion did not finish 2 of its 19 runs: in cycle 3 it stopped on invalid tool arguments (cycle 4 then fixed that
   finding), and in cycle 13 it hit the 45-minute limit on a flaky test.
 - Commit times in `patient-git-log.txt` carry the VM's time zone (+05:30). The run log is in UTC.
@@ -134,11 +135,18 @@ and the generated files below.
 ## Generated files (added later, not raw output)
 
 These are made by scripts from the raw files above, which they only read. They are not in `SHA256SUMS.txt`, and
-re-running the command gives the same file.
+re-running the command gives the same file (the regenerated report's header also names the day it was made).
 
 | File | Made by | From |
 | --- | --- | --- |
 | [`TIMELINE.md`](TIMELINE.md) | `python3 -u bin/timeline.py runs/night-20261219-0400 > runs/night-20261219-0400/TIMELINE.md` | `night-20261219-0400.jsonl`, `night-20261219-0400.log` |
+| [`morning-report-regenerated.md`](morning-report-regenerated.md) | `bin/regenerate-morning-report.sh runs/night-20261219-0400 2cb78bb <fork git dir> 'https://github.com/axios/axios/blob/{rev}/{file}#L{line}' d0b4227ce75fd93ff069aecda4b45361db4371cb swiftbotlabs_axios-night-shift runs/night-20261219-0400/morning-report-regenerated.md` | `state/`, `night-20261219-0400.jsonl`, `tirion/`, and the fork's git history (kept locally; its commits are in `patient-git-log.txt`) |
+
+`morning-report-regenerated.md` is the night's morning report made again from the saved state by the newer report
+generator (`2cb78bb`), so that "Needs you" gives each item its SonarQube finding, the flagged line, a link to that line
+in upstream axios at `d0b4227`, Tirion's whole reason (the raw report cuts reasons at 300 characters) and its session
+file. The script checks that nothing else differs except the end time on the Shift line, explained in its header; the
+raw report written that night is unchanged.
 
 ## Packer output (`nightshift evidence`, unchanged)
 

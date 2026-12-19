@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Tests for the evidence tools in bin/ (not crew code). Run: python3 -u bin/test_evidence_tools.py
 Uses the real axios night (runs/night-20261219-0400) read-only, and planted copies in a temp dir for positive controls."""
+import hashlib
 import importlib.util
+import json
+import os
+import re
 import shutil
 import subprocess
 import sys
@@ -97,6 +101,7 @@ class WhoWroteWhatTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             clone = Path(tmp) / "clone"
             subprocess.run(["git", "clone", "-q", str(REPO), str(clone)], check=True)
+            git(clone, "checkout", "-q", "--detach", "c412417")  # pinned, so later commits do not move the counts
             (clone / "src" / "paths.ts").write_text((clone / "src" / "paths.ts").read_text() + "// planted\n")
             stream = clone / "evidence" / "tirion-crew" / "planted.jsonl"
             stream.write_text('{"type":"stream_header","data":{"model":"m"}}\n{"type":"run_outcome","data":{"outcome":{"status":"completed"}}}\n')
@@ -111,11 +116,94 @@ class WhoWroteWhatTest(unittest.TestCase):
 
     def test_committed_doc_matches_a_rerun(self):
         doc = REPO / "docs" / "WHO-WROTE-WHAT.md"
-        if not doc.exists():
-            self.skipTest("docs/WHO-WROTE-WHAT.md not written yet")
         text = doc.read_text(encoding="utf-8")
         rev = text.split("python3 -u bin/who-wrote-what.py ", 1)[1].split(" ", 1)[0]
         self.assertEqual(who(rev).stdout, text)
+
+
+# The regenerated morning report (bin/regenerate-morning-report.sh). REGEN_FILE points the checks at another output,
+# e.g. one made with an older generator, for the positive control; AXIOS_GIT is a local axios clone for the link check.
+REGEN = Path(os.environ.get("REGEN_FILE", NIGHT / "morning-report-regenerated.md"))
+RAW_REPORT = NIGHT / "morning-night-20261219-0400.md"
+UPSTREAM_REV = "d0b4227ce75fd93ff069aecda4b45361db4371cb"
+
+
+def report_parts(text):
+    """(text outside "Needs you" with the Shift line's times masked, the Shift line's (start, end), the Needs you text)."""
+    head, sep, rest = text.partition("## Needs you\n")
+    assert sep, "no Needs you section"
+    cut = rest.find("\n## ")
+    shift = re.search(r"^- Shift: (\S+) -> (\S+)$", head, re.M)
+    assert shift, "no Shift line"
+    return head.replace(shift.group(0), "- Shift: <times>") + rest[cut:], (shift.group(1), shift.group(2)), rest[:cut]
+
+
+class RegeneratedReportTest(unittest.TestCase):
+    def setUp(self):
+        self.text = REGEN.read_text(encoding="utf-8")  # a missing file is a failure, not a skip
+        self.body = self.text[self.text.index("# Morning report - "):]
+        self.state = json.loads((NIGHT / "state" / "shift.json").read_text())
+        self.review = [item for item in self.state["items"].values() if item["status"] == "needs-review"]
+        self.needs = report_parts(self.body)[2]
+        self.blocks = re.split(r"\n(?=### \d+\. )", self.needs.strip())
+
+    def test_labelled_and_the_raw_report_is_untouched(self):
+        self.assertTrue(self.text.startswith("> **Regenerated, not the raw morning report.**"))
+        commit = re.search(r"report generator of crew commit `([0-9a-f]{7,40})`", self.text).group(1)
+        self.assertEqual(subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", f"{commit}^{{commit}}"]).returncode, 0)
+        sums = (NIGHT / "SHA256SUMS.txt").read_text()
+        digest = hashlib.sha256(RAW_REPORT.read_bytes()).hexdigest()
+        self.assertTrue(re.search(rf"^{digest}  (\./)?{re.escape(RAW_REPORT.name)}$", sums, re.M), "raw report sum not listed")
+        self.assertFalse("morning-report-regenerated" in sums, "the regenerated report is listed among the raw sums")
+
+    def test_only_needs_you_and_the_shift_end_differ(self):
+        raw_rest, raw_shift, raw_needs = report_parts(RAW_REPORT.read_text(encoding="utf-8"))
+        gen_rest, gen_shift, gen_needs = report_parts(self.body)
+        self.assertEqual(gen_rest, raw_rest)
+        self.assertEqual(gen_shift[0], raw_shift[0])
+        self.assertEqual(gen_shift[1], self.state["finishedAt"])
+        self.assertNotEqual(gen_needs, raw_needs)
+
+    def test_every_item_is_listed_on_clean_lines(self):
+        left = [item for item in self.state["items"].values() if item["status"] in ("needs-review", "open", "gave-up")]
+        self.assertEqual(len(self.blocks), len(left))
+        self.assertEqual(len(self.review), 7)
+        for line in self.needs.split("\n"):
+            if line.strip():
+                self.assertRegex(line, r"^(### |- )", line[:80])
+        tests = [b for b in self.blocks if "`failing-test`" in b]
+        self.assertEqual(len(tests), 2)
+        for block in tests:  # failing tests come from the crew's own test run, not from SonarQube
+            self.assertNotIn("SonarQube", block)
+            self.assertRegex(block, r"- Failing test: \".+\" \(cycle \d+, tests run on `[0-9a-f]{7}`\)")
+
+    def test_every_false_positive_has_finding_reason_link_and_session(self):
+        for item in self.review:
+            block = next(b for b in self.blocks if f"`{item['rule']}` in `{item['file']}:" in b)
+            self.assertIn("Tirion says false positive", block)
+            self.assertRegex(block, r"- SonarQube: [A-Z_]+, [A-Z]+, \".+\" \(cycle \d+, scanned on `[0-9a-f]{7}`\)")
+            reason = re.search(r"^- Tirion's reason: (.+)$", block, re.M).group(1)
+            saved = " ".join(item["reason"].split())
+            self.assertTrue(reason.startswith(saved), item["key"])  # the state kept the first 300 characters
+            self.assertRegex(block, r"- Code: \[[^\]]+ line \d+ at d0b4227\]\(https://github\.com/axios/axios/blob/" + UPSTREAM_REV + r"/[^)#]+#L\d+\)")
+            self.assertRegex(block, r"- The flagged line: `.+`")
+            session = re.search(r"Tirion's session: `tirion/([^`]+)`", block).group(1)
+            self.assertTrue((NIGHT / "tirion" / session).is_file(), session)
+
+    def test_links_land_on_the_flagged_line_upstream(self):
+        axios = os.environ.get("AXIOS_GIT")
+        if not axios:
+            self.skipTest("set AXIOS_GIT to a local axios clone that has " + UPSTREAM_REV)
+        checked = 0
+        for block in self.blocks:
+            link = re.search(r"\(https://github\.com/axios/axios/blob/([0-9a-f]{40})/([^)#]+)#L(\d+)\)", block)
+            flagged = re.search(r"^- The flagged line: (`+) ?(.+?) ?\1$", block, re.M)
+            if not link:
+                continue
+            text = subprocess.run(["git", "-C", axios, "show", f"{link.group(1)}:{link.group(2)}"], capture_output=True, text=True, check=True).stdout
+            self.assertEqual(text.split("\n")[int(link.group(3)) - 1].strip(), flagged.group(2).strip(), block[:80])
+            checked += 1
+        self.assertEqual(checked, 7)
 
 
 if __name__ == "__main__":
