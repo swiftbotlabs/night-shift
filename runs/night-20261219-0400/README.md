@@ -25,7 +25,7 @@ Every number below can be recounted from the files in this folder.
 | False positives | 7 findings (6 bugs, 1 vulnerability) Tirion argued are false positives, each with its reason, listed under "Needs you" | morning report |
 | Still open | 2 tests that failed once and passed on the next run of the same commit (flaky); 1 attempt each | Dispatcher lines of cycles 8/9 and 13/14 |
 | SonarQube analyses uploaded | 11 | `ANALYSE` lines |
-| Quality gate | NONE (fresh project) to OK at 04:28:25Z; ERROR at 09:12:32Z on `9c47ea8`, OK again on the revert `4e717a9`; OK at the end (`111011d`) | `GATE` lines, `state/shift.json` (`gate`) |
+| Quality gate | NONE (fresh project) to OK at 04:28:25Z. Red once: the analysis of `9c47ea8` failed the gate, read between 09:10:01Z and 09:10:02Z, just before the `ROLLBACK` line; OK again on the revert `4e717a9` at 09:12:32Z; OK at the end (`111011d`) | `ANALYSE`, `ROLLBACK` and `GATE` lines of cycle 14 (see [Three questions about the log](#three-questions-about-the-log)), `state/shift.json` (`gate`) |
 | Code health, whole repository | bugs 7 to 6, code smells 20 to 13, vulnerabilities 1 to 1, coverage 90.8% to 90.8% | morning report, `state/shift.json` (`health`) |
 | Commits on `v1.x` | 10 by the crew (8 fixes, 1 fix later reverted, 1 revert); no `Night-Shift-Step` trailer appears twice | `patient-git-log.txt` |
 
@@ -46,15 +46,68 @@ the revert analysed (gate OK again at 09:12:32Z) and handed the reason to the ne
 finding: Tirion's own notes name the rollback, it made a one-line change instead, the full unit suite passed (1926
 passed, 0 failed, 1 skipped) and the gate stayed green (`fd37bd5`, `tirion/night-20261219-0400-c15_fix.jsonl`).
 
+## Timeline (generated)
+
+[`TIMELINE.md`](TIMELINE.md) lists every `SHIFT_START`, `CYCLE_START`, `CHAOS`, `PROCESS_EXIT`, `CRASH`, `RESUME`,
+`ANALYSE`, `ROLLBACK`, `GATE`, `CYCLE_DONE`, `REPORT` and `SHIFT_END` event with its time to the millisecond and its
+line in both logs. It is not raw output: [`bin/timeline.py`](../../bin/timeline.py) generates it from
+`night-20261219-0400.jsonl` and `night-20261219-0400.log` (it only reads them, and prints their SHA-256), with
+`python3 -u bin/timeline.py runs/night-20261219-0400 > runs/night-20261219-0400/TIMELINE.md`. It also checks the two
+logs against each other: all 375 lines of the readable log match a jsonl record, and of the 372 records that should
+have a readable line, one does not (the first `CHAOS` record, below). `bin/test_evidence_tools.py` tests it, including
+a planted copy with one readable line deleted, which it must catch.
+
+## Three questions about the log
+
+**Why does the `ROLLBACK` line (09:10:02Z) come before the gate `ERROR` (09:12:32Z)?** The Gatekeeper writes one
+`GATE` line per cycle, when its step ends (`src/steps.ts` at `c412417`, lines 238 to 270). In cycle 14 it did this, in
+this order:
+
+1. uploaded the analysis of the fix `9c47ea8` (`ANALYSE`, 09:10:01.534Z) and read the gate: ERROR, failed on
+   `new_coverage` (line 238);
+2. reverted the fix and pushed the revert, then wrote `ROLLBACK` (09:10:02.612Z; lines 245 and 319);
+3. uploaded the analysis of the revert `4e717a9` and waited for it (`ANALYSE`, 09:12:31.463Z; line 252), then read
+   the gate again: OK;
+4. only then wrote the one `GATE` line that reports both readings: "gate OK -> ERROR on 9c47ea8 (failed:
+   new_coverage); rolled back; gate OK again on 4e717a9" (09:12:32.358Z; line 267).
+
+So the crew saw the red gate first, between 09:10:01.534Z and 09:10:02.612Z, and 09:12:32Z is the time the step
+ended with the gate green again. No log line has the exact moment of the red reading; the two lines around it
+bracket it to 1.1 s. The gate history in `state/shift.json` and in the morning report gives ERROR and OK the same
+time, 09:12:32.400Z, because the supervisor adds both entries when it records the finished cycle and stamps them with
+that moment (`src/shift.ts` lines 372 to 377, `#completeCycle`). That is when they were recorded, not when each
+reading was made.
+
+**Why has the readable log no `CHAOS` line for the first kill?** The chaos runner, a separate process, writes the
+`CHAOS` line right after its `kill -9` (`src/chaos.ts` lines 73, 79 and 81). Like every log write, it appends the
+JSON record first and the readable line second, each followed by an fsync (`src/log.ts` lines 65 and 68). On this VM
+the runner was started next to the crew, inside the same sandbox (the entry script starts it in the background, then
+runs the crew as pid 2 of the sandbox's own pid namespace). When the crew dies, the sandbox ends and takes every
+process left in it along, the runner too (systemd's `KillMode=control-group` would stop it as well). So after each
+kill the runner has only moments to finish its writes. After kill 1 it got as far as the JSON record (05:28:17.144Z,
+23 ms after `firedAt` 05:28:17.121Z in `chaos.json`) and no further. `chaos-runner.log` fits this: it has the
+runner's echo of kills 2 and 3, a "chaos fired 1 kill(s)" from the runner that fired kill 3 (no kills were left, so
+it returned at once), a "chaos fired 0 kill(s)" from the runner started after kill 3, and nothing from the runner
+that fired kill 1, nor a last line from the one that fired kill 2 (it was waiting for kill 3 when it died). Nothing
+records the runner's own end, so this is our reading of the files, not a measurement.
+
+**Why did the shift end 5 minutes after its configured end?** The configured end was 10:15:22.438Z (`SHIFT_START`:
+"until 2026-12-19T10:15:22.438Z (375 min, ...)"). The supervisor checks the end only before it starts a new cycle
+(`src/shift.ts` line 209); a cycle that has started runs to its end, so a pushed fix always gets its gate check.
+Cycle 19 started at 10:12:32.419Z, 170 s before the end, and its Gatekeeper finished at 10:20:22.189Z. The morning
+report and `SHIFT_END` followed at 10:20:22.415Z, 300.0 s after the configured end. The headline's "6 h 20 m" is the
+real time from start to finish (`startedAt` 04:00:22.438Z and `finishedAt` 10:20:22.414Z in `state/shift.json`).
+
 ## Known gaps
 
-- The readable log has no `CHAOS` line for the first kill. The JSON log has it (05:28:17.144Z), `chaos.json` has
-  `firedAt` 05:28:17.121Z, and the `PROCESS_EXIT` and `CRASH` lines follow in both logs. The chaos runner writes the
-  JSON line first and the text line second, and it runs in the service's control group, so systemd stopped it with
-  the killed crew between the two writes (our reading: `PROCESS_EXIT` came 1.2 s later). `chaos-runner.log` is the
-  runner's own output across its restarts.
-- A Tirion run cut by a kill (cycles 5 and 12) is not kept: the step ran again from its start after the restart, and
-  the new session file replaced the cut one. The files for c05 and c12 in `tirion/` are the complete reruns.
+- The readable log has no `CHAOS` line for the first kill. The JSON log has it (05:28:17.144Z, jsonl line 163),
+  `chaos.json` has `firedAt` 05:28:17.121Z, and the `PROCESS_EXIT` and `CRASH` lines follow in both logs. Why: see
+  [Three questions about the log](#three-questions-about-the-log). `chaos-runner.log` is the runner's own output
+  across its restarts.
+- A Tirion run cut by a kill (cycles 5 and 12) is not kept. The crew held Tirion's output in memory and wrote the
+  session file only when the session ended (`src/tools/tirion.ts` at `c412417`, lines 113 to 115), so the cut session
+  left no file. The step then ran again from its start, and the rerun wrote its file under the same name. The files
+  for c05 and c12 in `tirion/` are the complete reruns.
 - Tirion did not finish 2 of its 19 runs: in cycle 3 it stopped on invalid tool arguments (cycle 4 then fixed that
   finding), and in cycle 13 it hit the 45-minute limit on a flaky test.
 - Commit times in `patient-git-log.txt` carry the VM's time zone (+05:30). The run log is in UTC.
@@ -73,7 +126,17 @@ were added afterwards, copied unedited from the same run directory:
 | `start.log` | the one-shot start script: doctor, `chaos-arm 3`, `systemctl --user start` |
 | `tmux-captures.jsonl` | the screen recording of the night: `tmux capture-pane` snapshots (ANSI kept) of the run log (left) and the fork's `v1.x` history (right), one line per change, 03:59:50Z to 10:20:22Z. The demo video replays it |
 
-`sha256sum -c SHA256SUMS.txt` checks every file in this folder except `README.md` and `SHA256SUMS.txt`.
+`sha256sum -c SHA256SUMS.txt` checks every raw file in this folder: everything except `README.md`, `SHA256SUMS.txt`
+and the generated files below.
+
+## Generated files (added later, not raw output)
+
+These are made by scripts from the raw files above, which they only read. They are not in `SHA256SUMS.txt`, and
+re-running the command gives the same file.
+
+| File | Made by | From |
+| --- | --- | --- |
+| [`TIMELINE.md`](TIMELINE.md) | `python3 -u bin/timeline.py runs/night-20261219-0400 > runs/night-20261219-0400/TIMELINE.md` | `night-20261219-0400.jsonl`, `night-20261219-0400.log` |
 
 ## Packer output (`nightshift evidence`, unchanged)
 

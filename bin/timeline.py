@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Generate TIMELINE.md for a packed run folder from its raw run logs (read-only).
+
+  python3 -u bin/timeline.py runs/<shift> > runs/<shift>/TIMELINE.md
+
+Reads <shift>.jsonl (the crew's machine log) and <shift>.log (the readable log) and lists every SHIFT_START, CYCLE_START,
+CHAOS, PROCESS_EXIT, CRASH, RESUME, ANALYSE, ROLLBACK, GATE, CYCLE_DONE, REPORT and SHIFT_END event with its time, its
+line in the jsonl and its line in the .log. For the .log line it formats the record the way the crew does
+(src/log.ts formatLine) and looks for that exact line, so an event with no readable line shows up as "none".
+It also checks every record against the .log: each one the crew writes to text must be there, once.
+Nothing is edited; the output says it is generated and gives the SHA-256 of both inputs.
+Exit code 2 when the folder has no logs or no events: "0 events" is a failure, not an empty timeline.
+"""
+import hashlib
+import json
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+KINDS = ["SHIFT_START", "CYCLE_START", "CHAOS", "PROCESS_EXIT", "CRASH", "RESUME", "ANALYSE", "ROLLBACK", "GATE",
+         "CYCLE_DONE", "REPORT", "SHIFT_END"]
+MAX_LOG_BYTES = 50 * 1024 * 1024
+
+
+def fail(msg):
+    print(f"timeline: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def read_text(path):
+    if path.is_symlink() or not path.is_file():
+        fail(f"not a regular file: {path}")
+    if path.stat().st_size > MAX_LOG_BYTES:
+        fail(f"too large: {path}")
+    return path.read_bytes()
+
+
+def format_line(record):
+    """Same as formatLine in src/log.ts (crew commit c412417)."""
+    time = re.sub(r"\.\d+Z$", "Z", record["at"].replace("T", " "))
+    where = ""
+    if record.get("stepNo") is not None:
+        role = f" {record['role']}" if record.get("role") else ""
+        where = f" [{record['stepNo']}/{record.get('stepCount', '?')}{role}]"
+    cycle = "" if record.get("cycle") is None else f" c{record['cycle']}"
+    return f"{time}  {record['kind'].ljust(12)}{cycle}{where} {record['msg']}"
+
+
+def goes_to_text(record):
+    """src/log.ts RunLog.write: every record except HEARTBEAT goes to the .log; a HEARTBEAT only with data.toText."""
+    return record["kind"] != "HEARTBEAT" or (record.get("data") or {}).get("toText") is True
+
+
+def ts(iso):
+    return datetime.fromisoformat(iso.replace("Z", "+00:00"))
+
+
+def secs(a, b):
+    return (ts(b) - ts(a)).total_seconds()
+
+
+def md(text):
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def build(folder):
+    folder = Path(folder)
+    shift = folder.name
+    jsonl_path, log_path = folder / f"{shift}.jsonl", folder / f"{shift}.log"
+    jsonl_bytes, log_bytes = read_text(jsonl_path), read_text(log_path)
+    records = []
+    for no, raw in enumerate(jsonl_bytes.decode("utf-8").split("\n"), 1):
+        if raw.strip() == "":
+            continue
+        try:
+            rec = json.loads(raw)
+        except json.JSONDecodeError:
+            records.append((no, None))  # a line torn by a kill: reported below
+            continue
+        if not isinstance(rec, dict) or not all(isinstance(rec.get(k), str) for k in ("at", "kind", "msg")):
+            fail(f"jsonl line {no}: not a crew log record")
+        records.append((no, rec))
+    log_lines = log_bytes.decode("utf-8").split("\n")
+    if log_lines and log_lines[-1] == "":
+        log_lines.pop()
+    index = {}
+    for no, line in enumerate(log_lines, 1):
+        index.setdefault(line, []).append(no)
+
+    # Every record that the crew writes to text must appear in the .log exactly once.
+    missing, torn, used = [], [n for n, r in records if r is None], set()
+    text_records = 0
+    first_line = {}
+    for no, rec in records:
+        if rec is None or not goes_to_text(rec):
+            continue
+        text_records += 1
+        # A message with newlines spans several readable lines, written in one append: match them as a block.
+        block = format_line(rec).split("\n")
+        start = next((h for h in index.get(block[0], []) if h not in used
+                      and log_lines[h - 1:h - 1 + len(block)] == block), None)
+        if start is None:
+            missing.append((no, rec))
+            continue
+        used.update(range(start, start + len(block)))
+        first_line[no] = start
+    orphans = [n for n in range(1, len(log_lines) + 1) if n not in used]
+
+    events = [(no, rec) for no, rec in records if rec is not None and rec["kind"] in KINDS]
+    if not events:
+        fail("0 events found; refusing to write an empty timeline")
+    missing_nos = {no for no, _ in missing}
+
+    def log_no(no, rec):
+        if no in missing_nos or no not in first_line:
+            return "none"
+        return f"[{first_line[no]}]({shift}.log#L{first_line[no]})"
+
+    out = []
+    w = out.append
+    w(f"# Timeline of {shift} (generated, not raw output)")
+    w("")
+    w("Generated by [`bin/timeline.py`](../../bin/timeline.py) from the two raw run logs of this folder, which it only reads:")
+    w("")
+    w("```text")
+    w(f"python3 -u bin/timeline.py runs/{shift} > runs/{shift}/TIMELINE.md")
+    w("```")
+    w("")
+    w("| Input | Lines | SHA-256 (same as in SHA256SUMS.txt) |")
+    w("|---|---|---|")
+    w(f"| `{jsonl_path.name}` | {len(records)} | `{hashlib.sha256(jsonl_bytes).hexdigest()}` |")
+    w(f"| `{log_path.name}` | {len(log_lines)} | `{hashlib.sha256(log_bytes).hexdigest()}` |")
+    w("")
+    w(f"Event kinds listed: {', '.join(KINDS)}. HEARTBEAT, STEP_START, STEP_DONE, SKIP and WAIT records are left out here; "
+      "they are in both logs. Times are the `at` field of each jsonl record (UTC, milliseconds). "
+      "\".log line\" is the line of the readable log that the crew's own formatter (`src/log.ts`, `formatLine`) gives for that "
+      "record; \"none\" means the readable log has no such line.")
+    w("")
+    w("## Check: jsonl against the readable log")
+    w("")
+    w(f"- jsonl records: {len(records)}; records the crew writes to the readable log too (all but quiet heartbeats): {text_records}")
+    w(f"- readable log lines: {len(log_lines)}; matched to a jsonl record: {len(used)} (a message with line breaks takes several lines); with no jsonl record: {len(orphans)}")
+    w(f"- torn jsonl lines (not valid JSON): {len(torn)}")
+    w(f"- records with no line in the readable log: {len(missing)}")
+    for no, rec in missing:
+        w(f"  - jsonl line [{no}]({jsonl_path.name}#L{no}): `{rec['at']}` {rec['kind']} {md(rec['msg'])}")
+    w("")
+    w("## Events")
+    w("")
+    w("| Time (UTC) | Kind | Cycle | jsonl line | .log line | Message |")
+    w("|---|---|---|---|---|---|")
+    for no, rec in events:
+        cycle = rec.get("cycle")
+        w(f"| `{rec['at']}` | {rec['kind']} | {'' if cycle is None else cycle} | [{no}]({jsonl_path.name}#L{no}) | {log_no(no, rec)} | {md(rec['msg'])} |")
+    w("")
+
+    # Facts the run README explains, computed here from the records.
+    w("## Computed from the events above")
+    w("")
+    first = {k: next(((n, r) for n, r in events if r["kind"] == k), None) for k in KINDS}
+    start, end = first["SHIFT_START"], first["SHIFT_END"]
+    if start:
+        m = re.search(r" until (\S+Z) ", start[1]["msg"])
+        if m and end:
+            deadline = m.group(1)
+            cycles = [(n, r) for n, r in events if r["kind"] == "CYCLE_START"]
+            last_n, last = cycles[-1] if cycles else (None, None)
+            done = [(n, r) for n, r in events if r["kind"] == "CYCLE_DONE"]
+            w(f"- Configured end of the shift: `{deadline}` (SHIFT_START, jsonl line {start[0]}).")
+            if last:
+                before = "before" if last["at"] < deadline else "after"
+                w(f"- Last cycle started `{last['at']}` (cycle {last.get('cycle')}, jsonl line {last_n}), {secs(last['at'], deadline):.1f} s {before} the configured end.")
+            if done:
+                w(f"- Last cycle done `{done[-1][1]['at']}` (jsonl line {done[-1][0]}); SHIFT_END `{end[1]['at']}` (jsonl line {end[0]}): "
+                  f"{secs(deadline, end[1]['at']):.1f} s after the configured end.")
+    chaos = [(n, r) for n, r in events if r["kind"] == "CHAOS"]
+    for i, (n, r) in enumerate(chaos, 1):
+        resume = next(((m, x) for m, x in events if x["kind"] == "RESUME" and m > n), None)
+        exit_ = next(((m, x) for m, x in events if x["kind"] == "PROCESS_EXIT" and m > n), None)
+        parts = [f"- Kill {i}: CHAOS `{r['at']}` (jsonl line {n}, .log line {log_no(n, r)})"]
+        if exit_:
+            parts.append(f"PROCESS_EXIT {secs(r['at'], exit_[1]['at']):.1f} s later")
+        if resume:
+            parts.append(f"RESUME {secs(r['at'], resume[1]['at']):.1f} s later (jsonl line {resume[0]})")
+        w(", ".join(parts) + ".")
+    for n, r in [(n, r) for n, r in events if r["kind"] == "ROLLBACK"]:
+        c = r.get("cycle")
+        prev = [(m, x) for m, x in events if x["kind"] == "ANALYSE" and x.get("cycle") == c and m < n]
+        after = [(m, x) for m, x in events if x["kind"] in ("ANALYSE", "GATE") and x.get("cycle") == c and m > n]
+        if prev:
+            w(f"- Cycle {c}: last ANALYSE before the rollback `{prev[-1][1]['at']}` (jsonl line {prev[-1][0]}) - {md(prev[-1][1]['msg'])}.")
+        w(f"- Cycle {c}: ROLLBACK `{r['at']}` (jsonl line {n}) - {md(r['msg'])}.")
+        for m, x in after:
+            w(f"- Cycle {c}: {x['kind']} `{x['at']}` (jsonl line {m}), {secs(r['at'], x['at']):.1f} s after the ROLLBACK - {md(x['msg'])}.")
+    w("")
+    return "\n".join(out) + "\n", {"events": len(events), "missing": missing, "orphans": orphans, "torn": torn}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        fail("usage: bin/timeline.py runs/<shift>")
+    text, stats = build(sys.argv[1])
+    sys.stdout.write(text)
+    print(f"timeline: {stats['events']} events, {len(stats['missing'])} record(s) with no readable line, "
+          f"{len(stats['orphans'])} readable line(s) with no record, {len(stats['torn'])} torn", file=sys.stderr)

@@ -21,10 +21,10 @@ SonarQube backlog axios really has.
 | Pulled the plug | 3 `kill -9`s, armed at 04:00:17Z for random times. Each one waits until the crew is mid-work: 05:28:17Z (cycle 5, Tirion mid-fix), 07:39:41Z (cycle 12, Tirion mid-fix), 09:07:17Z (cycle 14, the Gatekeeper waiting on SonarQube) |
 | Resumed | 3 of 3, from the saved step, back at work 25.7 s, 23.1 s and 11.4 s after the kill. 9 finished steps were skipped, none redone, and no `Night-Shift-Step` trailer appears twice on `v1.x` |
 | Fixed | 8 findings, each one a Tirion commit that passed the test suite and kept the gate green: a test file with no tests, a test with no assertion, an async call in a constructor, two regular expressions with super-linear backtracking, and three `parseInt`/`isFinite` globals |
-| Rolled back | 1. Tirion's first fix for the regex in `lib/utils.js` turned the gate red (coverage on new code). The Gatekeeper reverted it and had the revert analysed (green again at 09:12:32Z). In the next cycle Tirion was told why, and fixed it with a one-line change |
+| Rolled back | 1. Tirion's first fix for the regex in `lib/utils.js` turned the gate red (coverage on new code). The Gatekeeper read the red gate and reverted the fix at 09:10:02Z, then had the revert analysed (green again at 09:12:32Z). In the next cycle Tirion was told why, and fixed it with a one-line change |
 | Flagged for a person | 7 findings (6 bugs, 1 vulnerability) that Tirion argued are false positives, each with its reason, are listed under "Needs you" in the morning report. The crew does not change working code to silence a finding |
 | Left open | 2 tests that failed once and passed on the next run of the same commit (flaky) |
-| Quality gate | Sonar way, unchanged. NONE (a fresh project) -> **OK at 04:28:25Z**. Red for one analysis at 09:12:32Z (the fix that was rolled back), and OK at the end on `111011d` |
+| Quality gate | Sonar way, unchanged. NONE (a fresh project) -> **OK at 04:28:25Z**. Red once: the analysis of the fix `9c47ea8` failed it (read just before the revert at 09:10:02Z); OK again on the revert `4e717a9` at 09:12:32Z, and OK at the end on `111011d` |
 | Code health, whole repository | bugs 7 -> 6, code smells 20 -> 13, coverage 90.8% (unchanged) |
 | Raw evidence | [`runs/night-20261219-0400/`](runs/night-20261219-0400/): run log (`.log` and `.jsonl`), morning report, chaos plan, the saved state of every step, every Tirion session, the fork's git log and the screen recording, with a SHA-256 for every file |
 | Crew code that ran | commit `c412417` |
@@ -41,9 +41,13 @@ The three kills and what came after, from [the run log](runs/night-20261219-0400
 ```
 
 The third kill hit while the Gatekeeper waited for SonarQube. The crew came back at step 6/6 and did not redo the
-fix, the tests or the push. It finished waiting, saw the gate turn red, and rolled its own push back. The run folder's
-[README](runs/night-20261219-0400/README.md) lists every number with the file it comes from, and the known gaps (for
-example, the readable log is missing the `CHAOS` line of the first kill, which the JSON log has).
+fix, the tests or the push. It finished waiting, saw the gate turn red, and rolled its own push back at 09:10:02Z. The
+`GATE` line comes later, at 09:12:32Z, because the Gatekeeper writes it once, when its step ends: after the revert
+was analysed and the gate read green again. The run folder's [README](runs/night-20261219-0400/README.md) lists every
+number with the file it comes from, answers three questions about the log (this order, the missing `CHAOS` line of
+the first kill in the readable log, and why the shift ended 5 minutes after its configured end), and lists the known
+gaps. [`TIMELINE.md`](runs/night-20261219-0400/TIMELINE.md), generated from the two logs by `bin/timeline.py`, gives
+every kill, resume, rollback and gate event with its line in both.
 
 SonarQube Cloud project of the night: [`swiftbotlabs_axios-night-shift`](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_axios-night-shift).
 
