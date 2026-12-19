@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PermissionMode } from "../config.ts";
 import { run, tail } from "./exec.ts";
@@ -108,19 +108,48 @@ export async function runTirion(item: WorkItem, cwd: string, stepKey: string, op
   let attempts = 0;
   for (;;) {
     attempts += 1;
-    // Keep every attempt: attempt 1 keeps its original name, later attempts get `.attempt-<n>` before `.jsonl`.
-    const evidence = attempts === 1 ? `${evidenceBase}.jsonl` : `${evidenceBase}.attempt-${attempts}.jsonl`;
-    const result = await run(bin, args, { cwd, timeoutMs: (options.timeoutSeconds + 60) * 1000 });
-    writeFileSync(evidence, result.stdout);
-    writeFileSync(`${evidence}.stderr.log`, result.stderr);
-    if (isProviderLost(result.code, result.stderr) && attempts <= options.retries) {
+    // Every session gets its own file, numbered: the first keeps the original name, later ones get
+    // `.attempt-<n>` before `.jsonl`. The number is the lowest whose files do not exist yet, so a retry inside
+    // this call and a new call for the same step after a restart never touch a cut session's files.
+    const evidence = openSessionFiles(evidenceBase, attempts);
+    // Tirion streams straight into its own files: a kill of the crew leaves the partial session on disk.
+    const result = await run(bin, args, { cwd, timeoutMs: (options.timeoutSeconds + 60) * 1000, stdoutFd: evidence.stdoutFd, stderrFd: evidence.stderrFd });
+    // Read the session back now that the child has ended and its descriptors are closed.
+    const stdout = readFileSync(evidence.jsonl, "utf8");
+    const stderr = readFileSync(evidence.stderrLog, "utf8");
+    if (isProviderLost(result.code, stderr) && attempts <= options.retries) {
       await sleep(options.retryBaseSeconds * 1000 * 2 ** (attempts - 1));
       continue;
     }
     const ok = result.code === 0 && !result.timedOut;
-    const incomplete = !ok && result.code === 1 && !result.timedOut && /"status":"incomplete"/.test(result.stdout);
-    const summary = ok ? lastAnswer(result.stdout) : `exit ${result.code ?? result.signal}${result.timedOut ? " (timeout)" : ""}${incomplete ? " (incomplete)" : ""}: ${tail(result.stderr, 3)}`;
-    return { ok, exitCode: result.code, attempts, summary, evidence, incomplete, falsePositive: falsePositiveReason(finalText(result.stdout)) };
+    const incomplete = !ok && result.code === 1 && !result.timedOut && /"status":"incomplete"/.test(stdout);
+    const summary = ok ? lastAnswer(stdout) : `exit ${result.code ?? result.signal}${result.timedOut ? " (timeout)" : ""}${incomplete ? " (incomplete)" : ""}: ${tail(stderr, 3)}`;
+    return { ok, exitCode: result.code, attempts, summary, evidence: evidence.jsonl, incomplete, falsePositive: falsePositiveReason(finalText(stdout)) };
+  }
+}
+
+/**
+ * Open the session's two files with the exclusive-create flag ("wx", never overwrite) and hand back their
+ * descriptors. `attempt` is the session's number within this call; the number actually used is the lowest one
+ * whose `.jsonl` and `.jsonl.stderr.log` do not exist yet, so a file left by a killed session is never touched.
+ */
+function openSessionFiles(evidenceBase: string, attempt: number): { jsonl: string; stderrLog: string; stdoutFd: number; stderrFd: number } {
+  for (let n = attempt; ; n += 1) {
+    const jsonl = n === 1 ? `${evidenceBase}.jsonl` : `${evidenceBase}.attempt-${n}.jsonl`;
+    const stderrLog = `${jsonl}.stderr.log`;
+    if (existsSync(jsonl) || existsSync(stderrLog)) continue;
+    let stdoutFd: number | undefined;
+    let stderrFd: number | undefined;
+    try {
+      stdoutFd = openSync(jsonl, "wx");
+      stderrFd = openSync(stderrLog, "wx");
+    } catch (error) {
+      // Another process claimed the name between the check and the open: move on to the next number.
+      if (stdoutFd !== undefined) closeSync(stdoutFd);
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      continue;
+    }
+    return { jsonl, stderrLog, stdoutFd, stderrFd };
   }
 }
 
