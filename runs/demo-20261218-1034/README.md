@@ -1,4 +1,7 @@
-# Daytime demo run: night-20261218-1034 (the live kill in the video)
+# Daytime demo run: night-20261218-1034 (the live kill in the first night's older video, 18 Dec)
+
+This run was filmed for the first night's video (18 Dec), an older video. The current demo video, https://youtu.be/_vCLJ14il-s, does not use
+this run: it replays the axios night, `runs/night-20261219-0400/`.
 
 A separate 40-minute shift, run on 18 Dec 2026 from 10:34:30Z to 11:14:30Z on a rehearsal SonarQube Cloud project
 (`swiftbotlabs_night-shift-rehearsal`, recreated just before so its gate started red). It is NOT the official night
@@ -12,7 +15,7 @@ Crew code: this repository's working tree at commit `9e7791e`.
 |---|---|
 | `run-night-20261218-1034.log` / `.jsonl` | the crew's own run log |
 | `morning-night-20261218-1034.md` / `.json` | the morning report the crew wrote at 11:14:30Z |
-| `tmux-captures.jsonl` | the terminal shown in the video: `tmux capture-pane` of both panes (top: `tail -F` of the log, bottom: the shell), one JSON line per change with its Unix time |
+| `tmux-captures.jsonl` | the terminal shown in the older video (18 Dec): `tmux capture-pane` of both panes (top: `tail -F` of the log, bottom: the shell), one JSON line per change with its Unix time |
 | `patient-git-log.txt` | the rehearsal patient's `main` with each crew commit's `Night-Shift-Step` trailer (each step id once) |
 | `tirion/` | the Tirion sessions of this shift (cycle 2 ended without a change; the item was retried later) |
 

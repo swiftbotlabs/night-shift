@@ -1,5 +1,8 @@
 # Demo video v2 (2:43): the axios night first
 
+The demo video: https://youtu.be/_vCLJ14il-s (the only current one). It shows the axios night, `runs/night-20261219-0400/`. An older video of
+the first night (18 Dec) exists and is labelled as such on YouTube; it is not part of the entry.
+
 Every frame is real output, replayed or quoted from files in this repository. Nothing is staged: the kills in the film are
 the night's own pre-armed kills, shown from the screen recording made while the crew ran unattended. 1920x1080, 30 fps.
 Narration: a local text-to-speech voice. Music: "Fire Place" by HoliznaCC0 (CC0). Effects: "Toggle Switch" by pillwave

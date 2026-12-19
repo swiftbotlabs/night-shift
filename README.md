@@ -6,6 +6,8 @@
 
 Built for the WeMakeDevs **Night Shift** hackathon (Dec 2026, prizes from Sonar and Future AGI).
 
+**Demo video:** [https://youtu.be/_vCLJ14il-s](https://youtu.be/_vCLJ14il-s). It replays the screen recording of the axios night below (`runs/night-20261219-0400/`); every kill in it is one of that night's three pre-armed kills. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+
 ## 1. A night on a real repository: axios
 
 > **Worked 6 h 20 m unattended, 19 cycles, crashed 3x, resumed 3x from the saved step, 8 item(s) fixed, 1 fix(es) rolled back by the gate, gate NONE -> OK at 04:28Z**
