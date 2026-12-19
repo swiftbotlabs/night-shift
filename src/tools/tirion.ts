@@ -177,13 +177,13 @@ export function finalText(jsonl: string): string {
 
 const FALSE_POSITIVE_PREFIX = "FALSE POSITIVE:";
 
-/** The reason on the last line of `text` that starts with "FALSE POSITIVE:", trimmed and cut to 300 characters; undefined when there is none or the reason is empty. */
+/** The reason on the last line of `text` that starts with "FALSE POSITIVE:", trimmed and cut to 2000 characters; undefined when there is none or the reason is empty. */
 export function falsePositiveReason(text: string): string | undefined {
   const lines = text.split("\n");
   for (let i = lines.length - 1; i >= 0; i -= 1) {
     const line = (lines[i] ?? "").trim();
     if (!line.startsWith(FALSE_POSITIVE_PREFIX)) continue;
-    const reason = line.slice(FALSE_POSITIVE_PREFIX.length).trim().slice(0, 300);
+    const reason = line.slice(FALSE_POSITIVE_PREFIX.length).trim().slice(0, 2000);
     return reason === "" ? undefined : reason;
   }
   return undefined;

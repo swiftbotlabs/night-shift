@@ -70,6 +70,10 @@ export interface Config {
   readonly testArgs: readonly string[];
   /** Command that writes coverage/lcov.info in the patient checkout (node's test runner coverage reporter). */
   readonly coverageArgs: readonly string[];
+  /** Link template for the code browser, with {rev}, {file} and {line}, e.g. https://github.com/acme/app/blob/{rev}/{file}#L{line}. */
+  readonly codeUrl?: string;
+  /** Revision to link to instead of the scanned commit, for a patient whose own commits are not published. */
+  readonly codeRev?: string;
 }
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -125,7 +129,9 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
     testDir: env["NIGHTSHIFT_TEST_DIR"] ?? "test/",
     testStyle: env["NIGHTSHIFT_TEST_STYLE"] ?? "node:test and node:assert",
     testArgs: env["NIGHTSHIFT_TEST_ARGV"] ? splitCommand(env["NIGHTSHIFT_TEST_ARGV"]) : [nodeBin, "--test", "--test-reporter=tap"],
-    coverageArgs: env["NIGHTSHIFT_COVERAGE_ARGV"] ? splitCommand(env["NIGHTSHIFT_COVERAGE_ARGV"]) : [nodeBin, "--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=coverage/lcov.info"]
+    coverageArgs: env["NIGHTSHIFT_COVERAGE_ARGV"] ? splitCommand(env["NIGHTSHIFT_COVERAGE_ARGV"]) : [nodeBin, "--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=coverage/lcov.info"],
+    codeUrl: env["NIGHTSHIFT_CODE_URL"] || undefined,
+    codeRev: env["NIGHTSHIFT_CODE_REV"] || undefined
   };
 }
 

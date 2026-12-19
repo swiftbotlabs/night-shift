@@ -383,7 +383,7 @@ export class Supervisor {
 
   async #finish(): Promise<void> {
     await this.#recordHealth("end");
-    const report = writeMorningReport(this.#deps.config, this.#state, this.#log.jsonlPath, this.#now(), this.#deps.sonar.projectUrl());
+    const report = await writeMorningReport(this.#deps.config, this.#state, this.#log.jsonlPath, this.#now(), this.#deps.sonar.projectUrl());
     this.#log.write("REPORT", `morning report written: ${report.markdownPath}`, { shiftId: this.#state.shiftId, data: { ...report.headline } });
     this.#state.status = "finished";
     this.#state.finishedAt = this.#now().toISOString();

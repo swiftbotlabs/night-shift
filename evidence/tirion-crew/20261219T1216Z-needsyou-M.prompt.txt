@@ -1,0 +1,37 @@
+Make the morning report's "Needs you" section tell a person everything they need to check each item, with a link to the code line. Read AGENTS.md first and follow it, then read src/report.ts, src/shift.ts (#finish, ItemRecord, ShiftState), src/cli.ts (the "report" command), src/paths.ts (stepOutput), src/steps.ts (ScanOutput, PlanOutput, FixOutput, VerifyOutput), src/tools/tirion.ts (finalText, falsePositiveReason), src/tools/git.ts and src/config.ts.
+
+Today "Needs you" is one line per item: the key and, for a false positive, Tirion's reason cut to 300 characters (often mid-word). It has no code location, no link and no SonarQube message, and for an open item it does not say what happened.
+
+Make these changes:
+
+1. Config (src/config.ts): two optional settings.
+   - NIGHTSHIFT_CODE_URL: a link template with the placeholders {rev}, {file} and {line}, for example https://github.com/acme/app/blob/{rev}/{file}#L{line}
+   - NIGHTSHIFT_CODE_REV: a revision to link to instead of the commit the item was scanned on. It is for a patient whose own commits are not published (a fork run from a local remote), so links go to the public commit it started from.
+
+2. "Needs you" (src/report.ts): one block per item that is needs-review, open or gave-up, in the order of the items, like this:
+
+   ### 1. `javascript:S7739` in `lib/cancel/CancelToken.js:27`: Tirion says false positive
+   - SonarQube: BUG, MAJOR, "Do not add `then` to an object." (cycle 11, scanned on `b6ca021`)
+   - Code: [lib/cancel/CancelToken.js line 39 at d0b4227](https://github.com/axios/axios/blob/d0b4227.../lib/cancel/CancelToken.js#L39)
+   - The flagged line: `this.promise.then = (onfulfilled) => {`
+   - Tirion's reason: <the full reason>
+   - Tirion's session: `tirion/night-20261219-0400-c11_fix.jsonl`
+
+   Where each part comes from, all from what the crew saved, so the report can be written again later from a finished shift's state:
+   - The item's last cycle is ItemRecord.cycle; its cycle id is `${shiftId}-c${two-digit cycle}`. The rule, file, line, message, type and severity come from that cycle's saved plan output (paths(config).stepOutput(cycleId, "plan"), field item), the scanned commit from its scan output (headSha).
+   - The flagged line: line <line> of <file> at the scanned commit, read from the patient repository (config.patientDir) with git show <sha>:<file>, run by absolute path with an argument list (src/tools/exec.ts, never a shell). Leave this part out when the item has no line or git cannot read it.
+   - The link, only when NIGHTSHIFT_CODE_URL is set: {rev} is NIGHTSHIFT_CODE_REV if set, else the scanned commit; {file} the file; {line} the line number at {rev}. When {rev} is not the scanned commit, find the line at {rev}: the same line number if the text there is the same as the flagged line, else the one line at {rev} whose text is the same (compare after trimming spaces); if there is no such line or more than one, write the location without a link and say "not found at <rev>". Without NIGHTSHIFT_CODE_URL write the location as text: `file:line` at `<short sha>`.
+   - Tirion's reason, for needs-review: the full text after "FALSE POSITIVE:" in the last session file of that cycle's fix step in config.evidenceDir/tirion/ (files named `${cycleId}_fix.jsonl`, `${cycleId}_fix.attempt-<n>.jsonl`; the last is the highest n), read with finalText; fall back to ItemRecord.reason when there is no session file. Also raise the cut in falsePositiveReason from 300 to 2000 characters so new reasons are kept whole.
+   - Tirion's session: the name of that session file, shown as `tirion/<name>` (the folder name it has in a packed run).
+   - For open and gave-up items, instead of the reason: "Last attempt: <fix summary>; <verify summary>" from that cycle's saved fix and verify outputs (leave out what is missing), and the number of attempts.
+   - Keep the existing "Quality gate is ..." line when the gate did not end OK, and "Nothing. Every item ..." when there is nothing.
+   Keep every other section of the report exactly as it is. Writing the report may become async (git); update #finish in src/shift.ts and the "report" command in src/cli.ts to await it.
+
+3. Tests: a new file test/report-needs-you.test.ts (node:test + node:assert/strict, scratch files under .test-scratch/, no network):
+   - a tiny patient git repo where commit A has a file with the flagged line at line 5, and commit B inserts two lines above it (so it is line 7 at B); a shift state with one needs-review item scanned on B at line 7, its saved plan and scan outputs, and a Tirion session file whose final text ends with a FALSE POSITIVE reason longer than 300 characters;
+   - with NIGHTSHIFT_CODE_URL set and NIGHTSHIFT_CODE_REV = A, the report links line 5 at A, shows the flagged line and the whole reason (more than 300 characters) and the session file name;
+   - without NIGHTSHIFT_CODE_REV it links line 7 at B; without NIGHTSHIFT_CODE_URL there is no link but `file:7` and the short sha of B are there;
+   - an open item shows its attempts and "Last attempt:" with the saved fix summary.
+
+Rules: do not edit README.md, docs/, bin/, logs/, reports/, runs/ or evidence/; do not commit; keep every existing test passing; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

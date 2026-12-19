@@ -119,7 +119,7 @@ export async function main(argv: readonly string[]): Promise<void> {
     case "report": {
       const shift = readJson<ShiftState>(paths(config).shift);
       if (!shift) throw new Error("no shift to report on");
-      console.log(writeMorningReport(config, shift, `${paths(config).logBase(shift.shiftId)}.jsonl`, new Date(), buildDeps(config).sonar.projectUrl()).markdownPath);
+      console.log((await writeMorningReport(config, shift, `${paths(config).logBase(shift.shiftId)}.jsonl`, new Date(), buildDeps(config).sonar.projectUrl())).markdownPath);
       break;
     }
     case "chaos-arm": {

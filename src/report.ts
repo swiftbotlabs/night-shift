@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "./config.ts";
 import type { LogRecord } from "./log.ts";
+import { collectNeedsYou, renderNeedsYou, type NeedsYouDetail } from "./needs-you.ts";
 import type { ShiftState } from "./shift.ts";
 
 export interface Headline {
@@ -81,14 +82,20 @@ function isNotable(record: LogRecord, index: number, all: readonly LogRecord[]):
   return record.msg.includes("->") || all.findIndex((other) => other.kind === "GATE") === index;
 }
 
-export function renderReport(state: ShiftState, records: readonly LogRecord[], now: Date, projectUrl: string): string {
+export function renderReport(state: ShiftState, records: readonly LogRecord[], now: Date, projectUrl: string, details?: readonly NeedsYouDetail[]): string {
   const head = headline(state, records, now);
   const timeline = records.filter((record, index, all) => isNotable(record, index, all));
   const items = Object.values(state.items);
   const needsYou = items.filter((item) => item.status === "gave-up" || item.status === "open" || item.status === "needs-review");
   const gateLast = state.gate.at(-1)?.status;
   const gateLine = gateLast !== undefined && gateLast !== "OK" ? `- Quality gate is ${gateLast}: look at ${projectUrl}` : undefined;
-  const needsYouLines = needsYou.length === 0 && gateLine === undefined
+  const needsYouLines = details !== undefined
+    ? [
+        ...renderNeedsYou(details),
+        ...(gateLine ? [gateLine] : []),
+        ...(details.length === 0 && gateLine === undefined ? ["- Nothing. Every item the crew picked up is fixed and the gate is green."] : [])
+      ]
+    : needsYou.length === 0 && gateLine === undefined
     ? ["- Nothing. Every item the crew picked up is fixed and the gate is green."]
     : [
         ...needsYou.map((item) =>
@@ -170,13 +177,14 @@ function renderHealth(health: ShiftState["health"] | undefined): string[] {
   ];
 }
 
-export function writeMorningReport(config: Config, state: ShiftState, jsonlPath: string, now: Date, projectUrl = ""): ReportResult {
+export async function writeMorningReport(config: Config, state: ShiftState, jsonlPath: string, now: Date, projectUrl = ""): Promise<ReportResult> {
   const records = readLog(jsonlPath);
   mkdirSync(config.reportsDir, { recursive: true });
   const markdownPath = join(config.reportsDir, `morning-${state.shiftId}.md`);
   const jsonPath = join(config.reportsDir, `morning-${state.shiftId}.json`);
   const head = headline(state, records, now);
-  writeFileSync(markdownPath, renderReport(state, records, now, projectUrl));
+  const details = await collectNeedsYou(config, state);
+  writeFileSync(markdownPath, renderReport(state, records, now, projectUrl, details));
   writeFileSync(jsonPath, `${JSON.stringify({ shiftId: state.shiftId, headline: head, items: state.items, gate: state.gate }, null, 2)}\n`);
   return { markdownPath, jsonPath, headline: head };
 }

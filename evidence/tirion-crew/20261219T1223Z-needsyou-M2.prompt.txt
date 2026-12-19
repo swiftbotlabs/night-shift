@@ -1,0 +1,40 @@
+Make the morning report's "Needs you" section give a person what they need to check each item, with a link to the code line. Read AGENTS.md first and follow it.
+
+Your context is small, so read only what is listed here, in slices: src/report.ts (all, 182 lines), src/config.ts lines 1-75 and 77-130, src/tools/tirion.ts lines 127-161 (finalText, falsePositiveReason), src/tools/exec.ts lines 1-35 (run). Do NOT read test/units.test.ts or other large files; everything else you need is below.
+
+Facts (do not re-read these files):
+- src/steps.ts: `ItemRecord { key, rule, file, attempts, status: "open"|"fixed"|"gave-up"|"needs-review", sha?, cycle?, reason?, lastRollback? }`; saved step outputs (JSON): `ScanOutput { headSha: string, ... }`, `PlanOutput { item: WorkItem | null, ... }`, `FixOutput { status, commit?, reason?, summary: string }`, `VerifyOutput { status, summary: string }`.
+- src/tools/sonar.ts: `WorkItem { key, source, rule, file, line?: number, message, severity, type }`.
+- src/shift.ts: `ShiftState { shiftId, items: Record<string, ItemRecord>, gate, ... }`; line 386 in #finish (async) calls `writeMorningReport(this.#deps.config, this.#state, this.#log.jsonlPath, this.#now(), this.#deps.sonar.projectUrl())`.
+- src/cli.ts line 122 (inside an async switch) calls `writeMorningReport(config, shift, <jsonl path>, new Date(), buildDeps(config).sonar.projectUrl()).markdownPath`.
+- src/paths.ts: `paths(config).stepOutput(cycleId, stepId)` is the saved output file of a step; src/store.ts: `readJson<T>(file): T | undefined`.
+- A cycle id is `${shiftId}-c${String(cycle).padStart(2, "0")}`. Tirion's session files for a cycle's fix step are in `${config.evidenceDir}/tirion/`, named `${cycleId}_fix.jsonl`, then `${cycleId}_fix.attempt-2.jsonl`, `.attempt-3.jsonl`, ...; the last session is the one with the highest number.
+- test/units.test.ts calls `renderReport(state, [], new Date(), "https://sonar.example/project")` with 4 arguments in 5 tests and checks the old "Needs you" lines; keep that call working and its output unchanged.
+
+Make these changes:
+
+1. src/config.ts: add `codeUrl?: string` from NIGHTSHIFT_CODE_URL (a link template with {rev}, {file} and {line}, e.g. https://github.com/acme/app/blob/{rev}/{file}#L{line}) and `codeRev?: string` from NIGHTSHIFT_CODE_REV (a revision to link to instead of the scanned commit, for a patient whose own commits are not published, such as a fork run from a local remote). Both undefined when unset or empty.
+
+2. New file src/needs-you.ts:
+   - `export interface NeedsYouDetail` with: key, status, attempts, cycle?, rule?, file?, line?, message?, type?, severity?, scannedSha?, flaggedLine?, link?: { url: string; rev: string; line: number }, notFoundAt?: string, reason?: string, session?: string, lastAttempt?: string.
+   - `export async function collectNeedsYou(config: Config, state: ShiftState): Promise<NeedsYouDetail[]>`: one detail per item whose status is needs-review, open or gave-up, in the order of state.items. From the item's cycle: the plan output's item (rule, file, line, message, type, severity), the scan output's headSha (scannedSha). flaggedLine: line `line` of `git show <scannedSha>:<file>` in config.patientDir, run with run(config.bins.git, [...], { cwd: config.patientDir }) (never a shell); leave it undefined if git fails or there is no line. link (only when config.codeUrl is set): rev = config.codeRev ?? scannedSha; the line at rev is the same number if `git show <rev>:<file>` has the same text there (compare trimmed), else the only line at rev with the same trimmed text; if none or several, set notFoundAt = rev and no link. Fill the template with rev, file and that line. For needs-review: session = the name of the last session file of the cycle's fix step (if any), reason = falsePositiveReason(finalText(<that file's text>)) ?? item.reason. For open and gave-up: lastAttempt = the fix output's summary and the verify output's summary joined with "; " (leave out what is missing).
+   - `export function renderNeedsYou(details: readonly NeedsYouDetail[]): string[]`: Markdown lines, one block per detail, numbered from 1:
+       ### 1. `javascript:S7739` in `lib/cancel/CancelToken.js:27`: Tirion says false positive
+       - SonarQube: BUG, MAJOR, "Do not add `then` to an object." (cycle 11, scanned on `b6ca021`)
+       - Code: [lib/cancel/CancelToken.js line 39 at d0b4227](<url>)
+       - The flagged line: `this.promise.then = (onfulfilled) => {`
+       - Tirion's reason: <reason>
+       - Tirion's session: `tirion/<session file name>`
+     The heading says "Tirion says false positive" for needs-review and "open after <n> attempt(s)" / "gave up after <n> attempt(s)" otherwise (no file part when there is no file). Code line: the link when there is one (rev shortened to 7 characters in the text); without codeUrl, "`<file>:<line>` at `<short scannedSha>`"; with notFoundAt, the same plus " (not found at <short rev>)". For open and gave-up write "- Last attempt: <lastAttempt>" instead of the reason and session lines. Leave out any line whose data is missing.
+
+3. src/report.ts: renderReport gets an optional fifth parameter `details?: readonly NeedsYouDetail[]`. When it is given, the "Needs you" section is renderNeedsYou(details) followed by the existing gate line if any, or the existing "Nothing. ..." line when both are empty; when it is not given, the section stays exactly as today. writeMorningReport becomes async (returns Promise<ReportResult>), calls collectNeedsYou(config, state) and passes the result. Update the two callers (src/shift.ts #finish and the "report" command in src/cli.ts) to await it.
+
+4. src/tools/tirion.ts: falsePositiveReason keeps up to 2000 characters instead of 300, so reasons are not cut mid-word.
+
+5. New test file test/report-needs-you.test.ts (node:test + node:assert/strict, scratch under .test-scratch/, no network). Build a tiny patient git repo with run("/usr/bin/git", ...) (set GIT_AUTHOR_NAME/EMAIL and GIT_COMMITTER_NAME/EMAIL in env): commit A has a file with the flagged line at line 5; commit B inserts two lines above it (line 7 at B). Write a config with loadConfig({ NIGHTSHIFT_HOME: home, NIGHTSHIFT_PATIENT_DIR: patient, ...}), a ShiftState with one needs-review item (cycle 1) and one open item (cycle 2), their saved plan/scan/fix/verify outputs with writeJsonAtomic at paths(config).stepOutput(...), and a session file `${shiftId}-c01_fix.jsonl` whose text_delta events end with "FALSE POSITIVE: <a reason longer than 300 characters>". Check that:
+   - with NIGHTSHIFT_CODE_URL set and NIGHTSHIFT_CODE_REV = A, renderNeedsYou(await collectNeedsYou(...)) links line 5 at A, shows the flagged line, the whole reason and the session file name;
+   - without NIGHTSHIFT_CODE_REV it links line 7 at B; without NIGHTSHIFT_CODE_URL there is no link but `file:7` and B's short sha are there;
+   - the open item shows "open after 1 attempt(s)" and "Last attempt:" with the saved fix summary.
+
+Rules: do not edit README.md, docs/, bin/, logs/, reports/, runs/ or evidence/; do not commit; keep every existing test passing; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).
