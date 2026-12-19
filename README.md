@@ -1,12 +1,53 @@
 # Night Shift
 
-**A crew of Omega agents that works a repository's SonarQube backlog overnight with Tirion, keeps `main` green, survives being unplugged, and leaves a morning report.**
+**A crew of Omega agents that works a real repository's SonarQube backlog overnight with Tirion, keeps the branch green, survives being unplugged, and leaves a morning report.**
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=swiftbotlabs_night-shift&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_night-shift)
 
 Built for the WeMakeDevs **Night Shift** hackathon (Dec 2026, prizes from Sonar and Future AGI).
 
-## 1. Pull the plug yourself (about 2 minutes, no accounts, no keys)
+## 1. A night on a real repository: axios
+
+> **Worked 6 h 20 m unattended, 19 cycles, crashed 3x, resumed 3x from the saved step, 8 item(s) fixed, 1 fix(es) rolled back by the gate, gate NONE -> OK at 04:28Z**
+> (the morning report's own headline, 19 Dec 2026)
+
+The crew spent the night on a fork of [axios](https://github.com/axios/axios) (MIT), branch `v1.x` at upstream commit
+`d0b4227`, with nothing added by us: axios's own code (6,987 lines by SonarQube's count), its own unit tests, and the
+SonarQube backlog axios really has.
+
+| | |
+|---|---|
+| Unattended | 04:00:22Z -> 10:20:22Z on 19 Dec 2026, no human input. 19 cycles, and every one worked on a real SonarQube finding or a failing test |
+| Pulled the plug | 3 `kill -9`s, armed at 04:00:17Z for random times. Each one waits until the crew is mid-work: 05:28:17Z (cycle 5, Tirion mid-fix), 07:39:41Z (cycle 12, Tirion mid-fix), 09:07:17Z (cycle 14, the Gatekeeper waiting on SonarQube) |
+| Resumed | 3 of 3, from the saved step, back at work 25.7 s, 23.1 s and 11.4 s after the kill. 9 finished steps were skipped, none redone, and no `Night-Shift-Step` trailer appears twice on `v1.x` |
+| Fixed | 8 findings, each one a Tirion commit that passed the test suite and kept the gate green: a test file with no tests, a test with no assertion, an async call in a constructor, two regular expressions with super-linear backtracking, and three `parseInt`/`isFinite` globals |
+| Rolled back | 1. Tirion's first fix for the regex in `lib/utils.js` turned the gate red (coverage on new code). The Gatekeeper reverted it and had the revert analysed (green again at 09:12:32Z). In the next cycle Tirion was told why, and fixed it with a one-line change |
+| Flagged for a person | 7 findings (6 bugs, 1 vulnerability) that Tirion argued are false positives, each with its reason, are listed under "Needs you" in the morning report. The crew does not change working code to silence a finding |
+| Left open | 2 tests that failed once and passed on the next run of the same commit (flaky) |
+| Quality gate | Sonar way, unchanged. NONE (a fresh project) -> **OK at 04:28:25Z**. Red for one analysis at 09:12:32Z (the fix that was rolled back), and OK at the end on `111011d` |
+| Code health, whole repository | bugs 7 -> 6, code smells 20 -> 13, coverage 90.8% (unchanged) |
+| Raw evidence | [`runs/night-20261219-0400/`](runs/night-20261219-0400/): run log (`.log` and `.jsonl`), morning report, chaos plan, the saved state of every step, every Tirion session, the fork's git log and the screen recording, with a SHA-256 for every file |
+| Crew code that ran | commit `c412417` |
+| Cost | $0: a free hosted model ([docs/TIRION-SETUP.md](docs/TIRION-SETUP.md)) |
+
+The three kills and what came after, from [the run log](runs/night-20261219-0400/night-20261219-0400.log):
+
+```text
+2026-12-19 05:28:42Z  RESUME       c5 RESUMED cycle 5 from step 3/6 (fix) - steps 1-2 skipped, already done: scan, plan
+2026-12-19 07:40:04Z  RESUME       c12 RESUMED cycle 12 from step 3/6 (fix) - steps 1-2 skipped, already done: scan, plan
+2026-12-19 09:07:28Z  RESUME       c14 RESUMED cycle 14 from step 6/6 (gate) - steps 1-5 skipped, already done: scan, plan, fix (9c47ea8), verify, ship (9c47ea8)
+2026-12-19 09:10:02Z  ROLLBACK     c14 reverted 9c47ea8: it turned the SonarQube gate red
+2026-12-19 09:12:32Z  GATE         c14 gate OK -> ERROR on 9c47ea8 (failed: new_coverage); rolled back; gate OK again on 4e717a9
+```
+
+The third kill hit while the Gatekeeper waited for SonarQube. The crew came back at step 6/6 and did not redo the
+fix, the tests or the push. It finished waiting, saw the gate turn red, and rolled its own push back. The run folder's
+[README](runs/night-20261219-0400/README.md) lists every number with the file it comes from, and the known gaps (for
+example, the readable log is missing the `CHAOS` line of the first kill, which the JSON log has).
+
+SonarQube Cloud project of the night: [`swiftbotlabs_axios-night-shift`](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_axios-night-shift).
+
+## 2. Pull the plug yourself (about 2 minutes, no accounts, no keys)
 
 ```bash
 npm ci
@@ -27,77 +68,62 @@ PASS  quality gate ended green (ERROR -> OK)
 PLUG TEST PASSED
 ```
 
-Keyless mode swaps Tirion and SonarQube Cloud for small scripted stand-ins (`src/keyless/`), so anyone can re-run it. Everything else (Omega workflow, checkpoints, supervisor, git effects, log) is the same code the overnight run uses.
+Keyless mode swaps Tirion and SonarQube Cloud for small scripted stand-ins (`src/keyless/`), so anyone can re-run it. Everything else (Omega workflow, checkpoints, supervisor, git effects, log) is the same code the overnight runs use.
 
-## 2. The official overnight run
+## 3. The first night: a seeded app
 
 > **Worked 6 h 15 m unattended, 25 cycles, crashed 3x, resumed 3x from the saved step, 12 item(s) fixed, gate ERROR -> OK at 06:52Z.**
-> (the morning report's own headline, 2026-12-18)
+> (morning report, 18 Dec 2026, crew code `743e477`)
 
-| | |
-|---|---|
-| Unattended | 04:05:40Z -> 10:20:40Z on 2026-12-18, no human input (Tirion runs with `--prompt-permission-mode fail-on-ask`) |
-| Pulled the plug | 3 `kill -9`s pre-armed at random times before the start; they fired at 04:50:43Z (cycle 4, mid-fix), 08:20:42Z and 08:50:42Z |
-| Resumed | 3 of 3, back at work 10-19 s after each kill, from the saved step (`RESUMED cycle 4 from step 3/6 (fix) - steps 1-2 skipped`); no `Night-Shift-Step` trailer appears twice on `main` |
-| Work done | 12 items fixed, each by Tirion on the first attempt: 4 failing tests, 3 bugs, 2 vulnerabilities, 3 coverage gaps |
-| Quality gate (patient repo) | ERROR -> **OK at 06:52:21Z**: reliability C -> A, security D -> A, new-code coverage 55.8% -> 83.7% |
-| Raw log | [`runs/night-20261218-0405/`](runs/night-20261218-0405/): `run-night-20261218-0405.log` and `.jsonl`, copied unedited, with SHA-256 sums |
-| Morning report | [`morning-night-20261218-0405.md`](runs/night-20261218-0405/morning-night-20261218-0405.md) |
-| Tirion sessions | [`runs/night-20261218-0405/tirion/`](runs/night-20261218-0405/tirion/): every session's jsonl stream and stderr |
-| Crew code that ran | commit `743e477` |
-| Cost | $0: free hosted model ([docs/TIRION-SETUP.md](docs/TIRION-SETUP.md)) |
+The first official night ran on [`night-shift-patient`](https://github.com/swiftbotlabs/night-shift-patient), a small
+bar-tab app whose "end of day" commit we **seeded on purpose** with real problems: 4 failing tests, 3 bugs, 2
+vulnerabilities and 55.8% coverage on new code, so its gate started red. Tirion fixed all 12 items, each on the first
+attempt, and the gate turned green at 06:52:21Z (reliability C -> A, security D -> A, new-code coverage 83.7%). Raw
+evidence: [`runs/night-20261218-0405/`](runs/night-20261218-0405/).
 
-After the gate turned green the crew kept its cycle every 15 minutes, found nothing new, and watched `main` until the
-end of the shift; two of the three kills landed in that quiet stretch.
+That night also showed what to change. After the gate went green the crew had nothing left to do for its last 3.5
+hours, and two of the three kills landed in idle scan steps. So the chaos runner now waits until the crew is mid-work
+on a real item (`172751f`), and the second night ran on a real repository with a backlog nobody planted.
 
-**How the night was set up.** The patient starts from a clean first version, which SonarQube Cloud analyses as the
-baseline. Then one "end of day" commit lands on `main`: a day of feature work (menu board, happy hour, tips, receipt
-tokens and fingerprints, splitting the tab, tab lookup) with real problems in it. That commit is the night's new code:
-SonarQube found 3 bugs and 2 vulnerabilities in it, 4 tests fail, and new-code coverage is 55.8%, so the gate starts
-red (reliability C, security D). Nothing was added to the patient after that except by the crew.
-
-During the night the patient's `origin` was a bare git repository on the same machine, and the crew uploaded an
-analysis of every commit it shipped with the SonarQube scanner CLI (with lcov coverage from `node --test`). After the
-night the full history was pushed unchanged to GitHub, so every commit hash in the log can be checked there.
-
-The crew and its chaos runner ran as one systemd user service inside a bubblewrap sandbox (internet only, no access
-to the host's other services). The chaos runner sends `kill -9` to the crew only while it is inside a working step
-(fix, verify, ship or gate), so each kill lands mid-work; systemd then restarts the service.
-
-## 3. How resume works
+## 4. How resume works
 
 - **One Omega workflow per cycle, one step per crew role.** Omega takes a checkpoint after every superstep; the crew writes it to disk (temp file, fsync, rename, fsync dir) **before the next step starts** (`src/engine/omega.ts`).
-- **On restart** the supervisor reads the saved checkpoint and calls `AgentWorkflowRunner.resume`: finished steps are not run again, and the log says so in one line: `RESUMED cycle 7 from step 4/6`.
-- **The step in flight at the kill runs again, and is idempotent.** Every effect checks before it acts: every crew commit carries a `Night-Shift-Step: <cycle>/fix` trailer; the Fixer looks for it before calling Tirion, the Shipper checks `main` and `origin/main` before merging or pushing. So a kill between "commit" and "checkpoint" costs a few seconds, not a duplicate commit.
+- **On restart** the supervisor reads the saved checkpoint and calls `AgentWorkflowRunner.resume`: finished steps are not run again, and the log says so in one line: `RESUMED cycle 14 from step 6/6 (gate) - steps 1-5 skipped`.
+- **The step in flight at the kill runs again, and is idempotent.** Every effect checks before it acts: every crew commit carries a `Night-Shift-Step: <cycle>/fix` trailer; the Fixer looks for it before calling Tirion, the Shipper checks the branch and its remote before merging or pushing. So a kill between "commit" and "checkpoint" costs a few seconds, not a duplicate commit.
 - **Between cycles** the shift state (`state/shift.json`) records cycles done and the next start time, so a kill while idle repeats nothing.
-- **systemd** (`deploy/nightshift.service`): `Restart=on-failure`, `RestartSec=5`, `KillMode=control-group` (Tirion children die with the crew), `ExecStopPost` records how the process ended, which is where `CRASH ... exit killed/KILL` comes from. With `loginctl enable-linger` the crew comes back after a **VM reboot**; `deploy/reboot-recover.sh` is a cron fallback.
+- **systemd** (`deploy/nightshift.service`): `Restart=on-failure`, `RestartSec=5`, `KillMode=control-group` (Tirion's processes die with the crew), `ExecStopPost` records how the process ended, which is where `PROCESS_EXIT ... exited/137` comes from. With `loginctl enable-linger` the crew comes back after a **VM reboot**; `deploy/reboot-recover.sh` is a cron fallback.
 - **A lock** (`state/lock.json`) stops two supervisors running one shift, and is how a restart knows the last one died. It carries a per-process run id, not just a pid: in a fresh pid namespace (a sandbox or a container) every restart gets the same low pid again.
 - **A cycle that keeps failing** (SonarQube down, provider out of quota) is retried from its checkpoint 3 times, two minutes apart, then set aside; the shift goes on.
 
-## 4. Quality you can trust
+## 5. Quality you can trust
 
 - Tirion works on a branch; the **Verifier** runs the tests on it, and nothing ships with a new failing test.
-- The **Gatekeeper** waits for SonarQube Cloud to analyse the exact pushed commit, reads the quality gate, and **reverts its own push if the push turned the gate red**.
-- This repository itself is analysed by SonarQube Cloud with the default **Sonar way** gate, passing on `main` (badge above).
+- The **Gatekeeper** waits for SonarQube Cloud to analyse the exact pushed commit and reads the quality gate. **If the push turned the gate red it reverts the push**, has the revert analysed, keeps the red moment in the gate history, and tells the next attempt why its fix was rolled back. The axios night shows all of it (cycles 14 and 15).
+- Tirion may answer that a finding is a **false positive**, with its reason. The crew then stops working that finding and lists it under "Needs you" for a person, instead of bending working code to please the analyser.
+- A Tirion run whose provider stream stalls is retried; every attempt's session log is kept.
+- Both night projects and this repository use SonarQube Cloud's default **Sonar way** gate, unchanged. This repository passes it on `main` (badge above).
 
-## 5. The crew
+## 6. The crew
 
 | Step | Role | Does |
 |---|---|---|
 | 1/6 | Dispatcher | reads SonarQube Cloud issues, hotspots and the gate, and runs the tests |
 | 2/6 | Planner | picks the most severe open item that has attempts left |
-| 3/6 | Fixer | has **Tirion** fix the item on a branch (headless, no questions allowed) and commits it with the step id |
+| 3/6 | Fixer | has **Tirion** fix the item on a branch (headless, it never waits for a person) and commits it with the step id |
 | 4/6 | Verifier | runs the tests on the fix branch; no new failures allowed |
-| 5/6 | Shipper | fast-forwards `main` and pushes, only if the Verifier passed |
+| 5/6 | Shipper | fast-forwards the branch and pushes, only if the Verifier passed |
 | 6/6 | Gatekeeper | waits for the analysis of the push, reads the gate, rolls back a regression |
 
-At the end of the shift the crew writes `reports/morning-<shift>.md` from its own log.
+At the end of the shift the crew writes `reports/morning-<shift>.md` from its own log: the headline, "Needs you", a
+code health table (SonarQube measures of the whole repository at the start and the end), what happened overnight, every
+work item and the gate history. `nightshift evidence <outDir> <crewCommit>` then packs the run log, the morning report,
+the chaos plan, the Tirion sessions and the patient's git log into one folder with a SHA-256 for every file.
 
-The Planner works the most severe item first: failing tests, then bugs, vulnerabilities and hotspots, then code smells, then coverage gaps (for those Tirion writes tests; when a new test exposes a real bug, it keeps the test and fixes the bug).
+The Planner works the most severe item first: failing tests, then bugs, vulnerabilities and hotspots, then code smells,
+then coverage gaps (for those Tirion writes tests; when a new test exposes a real bug, it keeps the test and fixes the
+bug).
 
-The workload is [`night-shift-patient`](https://github.com/swiftbotlabs/night-shift-patient), a small bar-tab ledger **seeded on purpose** with real problems so its gate starts the night red. A copy of both commits is in `fixtures/patient-night/` (`base/` = the clean first version, `day/` = the end-of-day commit). The keyless plug test uses its own smaller seed, `fixtures/patient-seed/`.
-
-## 6. Run it live
+## 7. Run it live
 
 ```bash
 npm ci
@@ -107,13 +133,36 @@ deploy/start-night.sh /srv/nightshift/nightshift.env 2              # doctor, ar
 node src/cli.ts status                                               # what it is doing now
 ```
 
-Needs Node >= 22.18, git, the Tirion CLI with a model set up ([docs/TIRION-SETUP.md](docs/TIRION-SETUP.md)), the SonarQube scanner CLI, and a SonarQube Cloud project with an analysis token (`SONAR_TOKEN` in the environment).
+Needs Node >= 22.18, git, the Tirion CLI with a model set up ([docs/TIRION-SETUP.md](docs/TIRION-SETUP.md)), the
+SonarQube scanner CLI, and a SonarQube Cloud project with an analysis token (`SONAR_TOKEN` in the environment). For a
+real repository, set its test and coverage commands (`NIGHTSHIFT_TEST_ARGV`, `NIGHTSHIFT_COVERAGE_ARGV`, TAP output),
+its source dirs (`NIGHTSHIFT_SOURCE_DIRS`) and the scanner arguments (`NIGHTSHIFT_SCANNER`); the axios night's values
+are in [docs/TIRION-SETUP.md](docs/TIRION-SETUP.md).
 
-## 7. Tools
+## 8. Built with
 
-- **Tirion** (Sonar): the crew's hands: every fix in the overnight run is made by Tirion headless, on a free hosted Qwen model.
-- **Omega** (Future AGI), `@future-agi/omega-core` 1.4.2: the crew's workflow, checkpoints and resume.
-- **SonarQube Cloud** + the scanner CLI: issues, hotspots, coverage and the quality gate, for the patient and for this repository.
-- Other AI tools used (listed as the rules require): Claude Code (Anthropic) helped write the harness (this repository). It took no part in the overnight run: there, every code change was made by Tirion.
+- **Tirion** (Sonar) does the fixing. On the axios night it ran 19 times, headless, one session per cycle, and made
+  every change to the fork (session logs in `runs/night-20261219-0400/tirion/`).
+- **Tirion also builds this crew.** Every change to the crew's code from commit `10e5e55` (18 Dec) on was made by
+  Tirion: the last 14 commits that touch code, each marked "made by Tirion" in its subject. They include the rule that
+  kills only mid-work (`172751f`), the false-positive path (`9250a32`), the code health table (`ae15ce8`), the evidence
+  packer that packed the axios night (`d2428b8`), the re-analysis of a revert and the hand-over of its reason to
+  the next attempt, both seen in cycles 14 and 15 (`c412417`), and four of the seven test files, written whole. Tirion also fixed this repository's own SonarQube
+  findings (`10e5e55`). By `git blame` at `c412417`, 1,449 of the 3,801 lines of TypeScript in `src/`, `test/` and
+  `scripts/` (38.1%) were last written by a Tirion commit, and 14 of the 22 commits that change code are Tirion's.
+  Every Tirion session on the crew, including the ones that failed, is in [`evidence/tirion-crew/`](evidence/tirion-crew/):
+  its jsonl stream and stderr, and from `193aa05` on also the exact prompt.
+- **Omega** (Future AGI), `@future-agi/omega-core` 1.4.2, runs the crew. Each cycle is one `AgentWorkflowRunner`
+  workflow with six steps. Omega checkpoints after every step, and `AgentWorkflowRunner.resume` continues from the saved
+  checkpoint after a kill. The checkpoints of the axios night are in `runs/night-20261219-0400/state/cycles/`.
+- **SonarQube Cloud** with the scanner CLI keeps score. The Dispatcher reads issues, hotspots and the gate through the
+  Web API. The crew uploads an analysis of every commit it ships, with lcov coverage, and the Gatekeeper waits for the
+  analysis of that exact commit. The gate is the default Sonar way, unchanged, on both night projects and on this
+  repository.
+- Node.js and systemd.
+- Other AI tools used (listed as the rules require): Claude Code (Anthropic) wrote the first version of this harness
+  (`cd51480` and the 7 code commits before `10e5e55`) and helps with the docs and the evidence write-ups. It took no
+  part in either night, where every code change was made by Tirion. The demo video's narration is a local
+  text-to-speech voice (Kokoro).
 
 MIT licence.
