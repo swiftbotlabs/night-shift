@@ -1,0 +1,18 @@
+Keep your private reasoning short at every step: decide, then act; make one edit at a time.
+
+Fix one wrong label in the morning report's "Needs you" section. Read AGENTS.md first and follow it. Your context is small: read only src/needs-you.ts and test/report-needs-you.test.ts.
+
+Items whose WorkItem source is "test" are failing tests found by the crew's own test run (src/tools/tests.ts makes them with rule "failing-test", file "test" as a placeholder, message `test "<name>" fails`, and a type and severity the crew assigns). They are not SonarQube findings, but renderNeedsYou prints them as
+  ### 4. `failing-test` in `test`: open after 1 attempt(s)
+  - SonarQube: BUG, CRITICAL, "test "tests/unit/x.test.js > y" fails" (cycle 8, scanned on `b6ca021`)
+For them it must print
+  ### 4. `failing-test`: open after 1 attempt(s)
+  - Failing test: "tests/unit/x.test.js > y" (cycle 8, tests run on `b6ca021`)
+that is: no " in `test`" part in the heading, the label "Failing test:", the test name in quotes taken from the message (the text between `test "` and the final `" fails`; if the message does not have that shape, the whole message), no type or severity, and "tests run on" in place of "scanned on". Everything else (sonar-issue, sonar-hotspot and coverage items, which do come from SonarQube) stays exactly as it is.
+
+To do this, add `source?: string` to NeedsYouDetail, fill it from the plan output's item (WorkItem.source) in collectNeedsYou, and use it in renderNeedsYou.
+
+Test: in test/report-needs-you.test.ts add a test of renderNeedsYou alone with a detail { key: "test:tests/unit/x.test.js > y", status: "open", attempts: 1, cycle: 8, rule: "failing-test", file: "test", source: "test", message: 'test "tests/unit/x.test.js > y" fails', type: "BUG", severity: "CRITICAL", scannedSha: "b6ca0210000000000000000000000000000000ab", lastAttempt: "Tirion changed nothing; nothing to verify" } and check the exact heading and Failing test lines above (with cycle 8 and b6ca021), that no line contains "SonarQube", and that the Last attempt line is there. Keep every existing test passing.
+
+Rules: change only src/needs-you.ts and test/report-needs-you.test.ts; do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

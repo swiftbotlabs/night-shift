@@ -17,6 +17,8 @@ export interface NeedsYouDetail {
   readonly cycle?: number;
   readonly rule?: string;
   readonly file?: string;
+  /** Where the item came from: "sonar-issue", "sonar-hotspot", "coverage" or "test". */
+  readonly source?: string;
   readonly line?: number;
   readonly message?: string;
   readonly type?: string;
@@ -109,6 +111,7 @@ export async function collectNeedsYou(config: Config, state: ShiftState): Promis
       Object.assign(detail, {
         rule: work.rule,
         file: work.file,
+        source: work.source,
         line: work.line,
         message: work.message,
         type: work.type,
@@ -156,26 +159,41 @@ function codeSpan(text: string): string {
   return `${fence}${pad}${text}${pad}${fence}`;
 }
 
+/** The test name from a failing-test message `test "<name>" fails`, or the whole message when it does not have that shape. */
+function testNameOf(message: string): string {
+  const match = /^test "([\s\S]*)" fails$/.exec(message);
+  return match === null ? message : match[1];
+}
+
 /** Markdown lines for the report's "Needs you" section: one numbered block per detail. */
 export function renderNeedsYou(details: readonly NeedsYouDetail[]): string[] {
   const lines: string[] = [];
   details.forEach((detail, index) => {
-    const where = detail.file === undefined ? "" : ` in \`${detail.file}${detail.line === undefined ? "" : `:${detail.line}`}\``;
+    const isTest = detail.source === "test";
+    const where = isTest || detail.file === undefined ? "" : ` in \`${detail.file}${detail.line === undefined ? "" : `:${detail.line}`}\``;
     const verdict = detail.status === "needs-review"
       ? "Tirion says false positive"
       : detail.status === "gave-up" ? `gave up after ${detail.attempts} attempt(s)` : `open after ${detail.attempts} attempt(s)`;
     lines.push(`### ${index + 1}. \`${detail.rule ?? detail.key}\`${where}: ${verdict}`);
 
-    const sonar: string[] = [];
-    if (detail.type !== undefined && detail.severity !== undefined) sonar.push(`${detail.type}, ${detail.severity}`);
-    if (detail.message !== undefined) sonar.push(`"${oneLine(detail.message)}"`);
     const tail: string[] = [];
     if (detail.cycle !== undefined) tail.push(`cycle ${detail.cycle}`);
-    if (detail.scannedSha !== undefined) tail.push(`scanned on \`${short(detail.scannedSha)}\``);
-    const head = sonar.join(", ");
+    if (detail.scannedSha !== undefined) tail.push(`${isTest ? "tests run on" : "scanned on"} \`${short(detail.scannedSha)}\``);
     const paren = tail.length > 0 ? `(${tail.join(", ")})` : "";
-    const sonarParts = [head, paren].filter((part) => part !== "").join(" ");
-    if (sonarParts !== "") lines.push(`- SonarQube: ${sonarParts}`);
+    if (isTest) {
+      const parts: string[] = [];
+      if (detail.message !== undefined) parts.push(`"${oneLine(testNameOf(detail.message))}"`);
+      if (paren !== "") parts.push(paren);
+      const head = parts.join(" ");
+      lines.push(head === "" ? "- Failing test:" : `- Failing test: ${head}`);
+    } else {
+      const sonar: string[] = [];
+      if (detail.type !== undefined && detail.severity !== undefined) sonar.push(`${detail.type}, ${detail.severity}`);
+      if (detail.message !== undefined) sonar.push(`"${oneLine(detail.message)}"`);
+      const head = sonar.join(", ");
+      const sonarParts = [head, paren].filter((part) => part !== "").join(" ");
+      if (sonarParts !== "") lines.push(`- SonarQube: ${sonarParts}`);
+    }
 
     if (detail.link !== undefined) {
       lines.push(`- Code: [${detail.file} line ${detail.link.line} at ${short(detail.link.rev)}](${detail.link.url})`);

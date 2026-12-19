@@ -160,3 +160,12 @@ test("renderNeedsYou writes the flagged line as a code span that survives inner 
   const lines = renderNeedsYou([{ key: "javascript:S1128", status: "open", attempts: 1, flaggedLine: "const s = `x`;" }]);
   assert.ok(lines.includes("- The flagged line: ``const s = `x`;``"), `got: ${lines.join("\n")}`);
 });
+
+test("renderNeedsYou labels a failing-test item as a failing test, not a SonarQube finding", () => {
+  const lines = renderNeedsYou([{ key: "test:tests/unit/x.test.js > y", status: "open", attempts: 1, cycle: 8, rule: "failing-test", file: "test", source: "test", message: 'test "tests/unit/x.test.js > y" fails', type: "BUG", severity: "CRITICAL", scannedSha: "b6ca0210000000000000000000000000000000ab", lastAttempt: "Tirion changed nothing; nothing to verify" }]);
+  const text = lines.join("\n");
+  assert.ok(lines.includes("### 1. `failing-test`: open after 1 attempt(s)"), `got: ${text}`);
+  assert.ok(lines.includes('- Failing test: "tests/unit/x.test.js > y" (cycle 8, tests run on `b6ca021`)'), `got: ${text}`);
+  assert.ok(!text.includes("SonarQube"), `no SonarQube line for a failing test: ${text}`);
+  assert.ok(lines.includes("- Last attempt: Tirion changed nothing; nothing to verify"), `got: ${text}`);
+});
