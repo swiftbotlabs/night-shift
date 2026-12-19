@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S5332",
+    "file": "lib/helpers/shouldBypassProxy.js",
+    "line": 328,
+    "message": "Using http protocol is insecure. Use https instead.",
+    "severity": "MINOR",
+    "type": "VULNERABILITY"
+  },
+  "open": 7,
+  "summary": "next: javascript:S5332 in lib/helpers/shouldBypassProxy.js (MINOR); 7 open"
+}

@@ -1,0 +1,1149 @@
+{
+  "engine": "omega",
+  "workflowRunId": "workflow_run_d2c43126-b30a-45d2-b6af-c5490608e638",
+  "checkpoint": {
+    "id": "workflow_checkpoint_f90587c1-a932-45e9-83ca-3d79bae5a939",
+    "phase": "finished",
+    "superstep": 7,
+    "createdAt": "2026-12-19T06:58:53.599Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "plan",
+      "fix",
+      "verify",
+      "ship",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "plan",
+      "fix",
+      "verify",
+      "ship",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-plan",
+      "plan-fix",
+      "fix-verify",
+      "verify-ship",
+      "ship-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycleId": "night-20261219-0400-c09",
+        "cycle": 9
+      },
+      "nodes": {
+        "input": {
+          "cycleId": "night-20261219-0400-c09",
+          "cycle": 9
+        },
+        "scan": {
+          "id": "tool_call_67a58b19-8432-42ca-a5d6-eb7974140aa2",
+          "name": "nightshift_scan",
+          "ok": true,
+          "content": {
+            "headSha": "b6ca021485dbcaad2881a4839e6f61091d28682f",
+            "items": [
+              {
+                "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/proxyFromEnv.js",
+                "line": 105,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/adapters/http.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/adapters/http.js",
+                "line": 1360,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/fromDataURI.js",
+                "line": 58,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S5332",
+                "file": "lib/helpers/shouldBypassProxy.js",
+                "line": 328,
+                "message": "Using http protocol is insecure. Use https instead.",
+                "severity": "MINOR",
+                "type": "VULNERABILITY"
+              },
+              {
+                "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/shouldBypassProxy.js",
+                "line": 47,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S8786:lib/core/buildFullPath.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S8786",
+                "file": "lib/core/buildFullPath.js",
+                "line": 34,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "severity": "MAJOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S3403:lib/helpers/validator.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/validator.js",
+                "line": 82,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S7773:lib/adapters/fetch.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/adapters/fetch.js",
+                "line": 432,
+                "message": "Prefer `Number.isFinite` over `isFinite`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/resolveConfig.js",
+                "line": 22,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S2699",
+                "file": "tests/unit/adapters/http.test.js",
+                "line": 7161,
+                "message": "Add at least one assertion to this test case.",
+                "severity": "BLOCKER",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7739",
+                "file": "lib/cancel/CancelToken.js",
+                "line": 27,
+                "message": "Do not add `then` to an object.",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S8786:lib/utils.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S8786",
+                "file": "lib/utils.js",
+                "line": 479,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "severity": "MAJOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S3403:lib/utils.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/utils.js",
+                "line": 499,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S2189:lib/utils.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S2189",
+                "file": "lib/utils.js",
+                "line": 773,
+                "message": "'filter' is not modified in this loop.",
+                "severity": "BLOCKER",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S3403:lib/adapters/adapters.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/adapters/adapters.js",
+                "line": 83,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/fromDataURI.js",
+                "line": 28,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              }
+            ],
+            "gate": "OK",
+            "testsPassed": true,
+            "failingTests": [],
+            "summary": "main b6ca021: 16 SonarQube item(s), 0 failing test(s), gate OK"
+          },
+          "metadata": {
+            "durationMs": 97445
+          }
+        },
+        "plan": {
+          "id": "tool_call_c8983401-88c8-43f9-a2bf-d952970a1dfa",
+          "name": "nightshift_plan",
+          "ok": true,
+          "content": {
+            "item": {
+              "key": "javascript:S3403:lib/helpers/validator.js",
+              "source": "sonar-issue",
+              "rule": "javascript:S3403",
+              "file": "lib/helpers/validator.js",
+              "line": 82,
+              "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+              "severity": "MAJOR",
+              "type": "BUG"
+            },
+            "open": 12,
+            "summary": "next: javascript:S3403 in lib/helpers/validator.js (MAJOR); 12 open"
+          },
+          "metadata": {
+            "durationMs": 4
+          }
+        },
+        "fix": {
+          "id": "tool_call_b437ec7a-190f-45f9-979b-3896947fae78",
+          "name": "nightshift_fix",
+          "ok": true,
+          "content": {
+            "status": "false-positive",
+            "branch": "nightshift/night-20261219-0400-c09",
+            "reason": "`typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false.",
+            "summary": "Tirion says false positive: `typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false."
+          },
+          "metadata": {
+            "durationMs": 663735
+          }
+        },
+        "verify": {
+          "id": "tool_call_31a02a35-409f-4396-907c-e1b19e208dcf",
+          "name": "nightshift_verify",
+          "ok": true,
+          "content": {
+            "status": "skipped",
+            "newFailures": [],
+            "summary": "nothing to verify"
+          },
+          "metadata": {
+            "durationMs": 7
+          }
+        },
+        "ship": {
+          "id": "tool_call_564a671e-b15e-46a1-b89e-5675d7900a9f",
+          "name": "nightshift_ship",
+          "ok": true,
+          "content": {
+            "shipped": false,
+            "summary": "not shipped (skipped)"
+          },
+          "metadata": {
+            "durationMs": 6
+          }
+        },
+        "gate": {
+          "id": "tool_call_fc04cb1d-774f-4b98-8793-e9cff1d6acbf",
+          "name": "nightshift_gate",
+          "ok": true,
+          "content": {
+            "before": "OK",
+            "after": "OK",
+            "rolledBack": false,
+            "summary": "gate OK"
+          },
+          "metadata": {
+            "durationMs": 561
+          }
+        },
+        "final": {
+          "before": "OK",
+          "after": "OK",
+          "rolledBack": false,
+          "summary": "gate OK"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-19T06:46:11.819Z",
+          "endedAt": "2026-12-19T06:46:11.820Z",
+          "input": {
+            "cycleId": "night-20261219-0400-c09",
+            "cycle": 9
+          },
+          "output": {
+            "cycleId": "night-20261219-0400-c09",
+            "cycle": 9
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-19T06:46:11.820Z",
+          "endedAt": "2026-12-19T06:47:49.266Z",
+          "input": {
+            "cycleId": "night-20261219-0400-c09",
+            "cycle": 9
+          },
+          "output": {
+            "id": "tool_call_67a58b19-8432-42ca-a5d6-eb7974140aa2",
+            "name": "nightshift_scan",
+            "ok": true,
+            "content": {
+              "headSha": "b6ca021485dbcaad2881a4839e6f61091d28682f",
+              "items": [
+                {
+                  "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "line": 105,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/http.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/http.js",
+                  "line": 1360,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 58,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S5332",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 328,
+                  "message": "Using http protocol is insecure. Use https instead.",
+                  "severity": "MINOR",
+                  "type": "VULNERABILITY"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 47,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S8786:lib/core/buildFullPath.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/core/buildFullPath.js",
+                  "line": 34,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/validator.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/validator.js",
+                  "line": 82,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/fetch.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/fetch.js",
+                  "line": 432,
+                  "message": "Prefer `Number.isFinite` over `isFinite`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "line": 22,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2699",
+                  "file": "tests/unit/adapters/http.test.js",
+                  "line": 7161,
+                  "message": "Add at least one assertion to this test case.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7739",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Do not add `then` to an object.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S8786:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/utils.js",
+                  "line": 479,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/utils.js",
+                  "line": 499,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S2189:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2189",
+                  "file": "lib/utils.js",
+                  "line": 773,
+                  "message": "'filter' is not modified in this loop.",
+                  "severity": "BLOCKER",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/adapters/adapters.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/adapters/adapters.js",
+                  "line": 83,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 28,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                }
+              ],
+              "gate": "OK",
+              "testsPassed": true,
+              "failingTests": [],
+              "summary": "main b6ca021: 16 SonarQube item(s), 0 failing test(s), gate OK"
+            },
+            "metadata": {
+              "durationMs": 97445
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_67a58b19-8432-42ca-a5d6-eb7974140aa2",
+            "name": "nightshift_scan",
+            "ok": true,
+            "content": {
+              "headSha": "b6ca021485dbcaad2881a4839e6f61091d28682f",
+              "items": [
+                {
+                  "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "line": 105,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/http.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/http.js",
+                  "line": 1360,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 58,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S5332",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 328,
+                  "message": "Using http protocol is insecure. Use https instead.",
+                  "severity": "MINOR",
+                  "type": "VULNERABILITY"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 47,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S8786:lib/core/buildFullPath.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/core/buildFullPath.js",
+                  "line": 34,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/validator.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/validator.js",
+                  "line": 82,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/fetch.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/fetch.js",
+                  "line": 432,
+                  "message": "Prefer `Number.isFinite` over `isFinite`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "line": 22,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2699",
+                  "file": "tests/unit/adapters/http.test.js",
+                  "line": 7161,
+                  "message": "Add at least one assertion to this test case.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7739",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Do not add `then` to an object.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S8786:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/utils.js",
+                  "line": 479,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/utils.js",
+                  "line": 499,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S2189:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2189",
+                  "file": "lib/utils.js",
+                  "line": 773,
+                  "message": "'filter' is not modified in this loop.",
+                  "severity": "BLOCKER",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/adapters/adapters.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/adapters/adapters.js",
+                  "line": 83,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 28,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                }
+              ],
+              "gate": "OK",
+              "testsPassed": true,
+              "failingTests": [],
+              "summary": "main b6ca021: 16 SonarQube item(s), 0 failing test(s), gate OK"
+            },
+            "metadata": {
+              "durationMs": 97445
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-19T06:47:49.268Z",
+          "endedAt": "2026-12-19T06:47:49.272Z",
+          "input": {
+            "id": "tool_call_67a58b19-8432-42ca-a5d6-eb7974140aa2",
+            "name": "nightshift_scan",
+            "ok": true,
+            "content": {
+              "headSha": "b6ca021485dbcaad2881a4839e6f61091d28682f",
+              "items": [
+                {
+                  "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "line": 105,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/http.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/http.js",
+                  "line": 1360,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 58,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S5332",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 328,
+                  "message": "Using http protocol is insecure. Use https instead.",
+                  "severity": "MINOR",
+                  "type": "VULNERABILITY"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 47,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S8786:lib/core/buildFullPath.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/core/buildFullPath.js",
+                  "line": 34,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/validator.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/validator.js",
+                  "line": 82,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/fetch.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/fetch.js",
+                  "line": 432,
+                  "message": "Prefer `Number.isFinite` over `isFinite`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "line": 22,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2699",
+                  "file": "tests/unit/adapters/http.test.js",
+                  "line": 7161,
+                  "message": "Add at least one assertion to this test case.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7739",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Do not add `then` to an object.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S8786:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/utils.js",
+                  "line": 479,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/utils.js",
+                  "line": 499,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S2189:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2189",
+                  "file": "lib/utils.js",
+                  "line": 773,
+                  "message": "'filter' is not modified in this loop.",
+                  "severity": "BLOCKER",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/adapters/adapters.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/adapters/adapters.js",
+                  "line": 83,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 28,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                }
+              ],
+              "gate": "OK",
+              "testsPassed": true,
+              "failingTests": [],
+              "summary": "main b6ca021: 16 SonarQube item(s), 0 failing test(s), gate OK"
+            },
+            "metadata": {
+              "durationMs": 97445
+            }
+          },
+          "output": {
+            "id": "tool_call_c8983401-88c8-43f9-a2bf-d952970a1dfa",
+            "name": "nightshift_plan",
+            "ok": true,
+            "content": {
+              "item": {
+                "key": "javascript:S3403:lib/helpers/validator.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/validator.js",
+                "line": 82,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              "open": 12,
+              "summary": "next: javascript:S3403 in lib/helpers/validator.js (MAJOR); 12 open"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c8983401-88c8-43f9-a2bf-d952970a1dfa",
+            "name": "nightshift_plan",
+            "ok": true,
+            "content": {
+              "item": {
+                "key": "javascript:S3403:lib/helpers/validator.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/validator.js",
+                "line": 82,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              "open": 12,
+              "summary": "next: javascript:S3403 in lib/helpers/validator.js (MAJOR); 12 open"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-19T06:47:49.275Z",
+          "endedAt": "2026-12-19T06:58:53.010Z",
+          "input": {
+            "id": "tool_call_c8983401-88c8-43f9-a2bf-d952970a1dfa",
+            "name": "nightshift_plan",
+            "ok": true,
+            "content": {
+              "item": {
+                "key": "javascript:S3403:lib/helpers/validator.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/validator.js",
+                "line": 82,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              "open": 12,
+              "summary": "next: javascript:S3403 in lib/helpers/validator.js (MAJOR); 12 open"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "output": {
+            "id": "tool_call_b437ec7a-190f-45f9-979b-3896947fae78",
+            "name": "nightshift_fix",
+            "ok": true,
+            "content": {
+              "status": "false-positive",
+              "branch": "nightshift/night-20261219-0400-c09",
+              "reason": "`typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false.",
+              "summary": "Tirion says false positive: `typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false."
+            },
+            "metadata": {
+              "durationMs": 663735
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b437ec7a-190f-45f9-979b-3896947fae78",
+            "name": "nightshift_fix",
+            "ok": true,
+            "content": {
+              "status": "false-positive",
+              "branch": "nightshift/night-20261219-0400-c09",
+              "reason": "`typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false.",
+              "summary": "Tirion says false positive: `typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false."
+            },
+            "metadata": {
+              "durationMs": 663735
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-19T06:58:53.012Z",
+          "endedAt": "2026-12-19T06:58:53.021Z",
+          "input": {
+            "id": "tool_call_b437ec7a-190f-45f9-979b-3896947fae78",
+            "name": "nightshift_fix",
+            "ok": true,
+            "content": {
+              "status": "false-positive",
+              "branch": "nightshift/night-20261219-0400-c09",
+              "reason": "`typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false.",
+              "summary": "Tirion says false positive: `typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false."
+            },
+            "metadata": {
+              "durationMs": 663735
+            }
+          },
+          "output": {
+            "id": "tool_call_31a02a35-409f-4396-907c-e1b19e208dcf",
+            "name": "nightshift_verify",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "newFailures": [],
+              "summary": "nothing to verify"
+            },
+            "metadata": {
+              "durationMs": 7
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_31a02a35-409f-4396-907c-e1b19e208dcf",
+            "name": "nightshift_verify",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "newFailures": [],
+              "summary": "nothing to verify"
+            },
+            "metadata": {
+              "durationMs": 7
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "ship",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-19T06:58:53.025Z",
+          "endedAt": "2026-12-19T06:58:53.032Z",
+          "input": {
+            "id": "tool_call_31a02a35-409f-4396-907c-e1b19e208dcf",
+            "name": "nightshift_verify",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "newFailures": [],
+              "summary": "nothing to verify"
+            },
+            "metadata": {
+              "durationMs": 7
+            }
+          },
+          "output": {
+            "id": "tool_call_564a671e-b15e-46a1-b89e-5675d7900a9f",
+            "name": "nightshift_ship",
+            "ok": true,
+            "content": {
+              "shipped": false,
+              "summary": "not shipped (skipped)"
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_564a671e-b15e-46a1-b89e-5675d7900a9f",
+            "name": "nightshift_ship",
+            "ok": true,
+            "content": {
+              "shipped": false,
+              "summary": "not shipped (skipped)"
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-19T06:58:53.033Z",
+          "endedAt": "2026-12-19T06:58:53.596Z",
+          "input": {
+            "id": "tool_call_564a671e-b15e-46a1-b89e-5675d7900a9f",
+            "name": "nightshift_ship",
+            "ok": true,
+            "content": {
+              "shipped": false,
+              "summary": "not shipped (skipped)"
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "output": {
+            "id": "tool_call_fc04cb1d-774f-4b98-8793-e9cff1d6acbf",
+            "name": "nightshift_gate",
+            "ok": true,
+            "content": {
+              "before": "OK",
+              "after": "OK",
+              "rolledBack": false,
+              "summary": "gate OK"
+            },
+            "metadata": {
+              "durationMs": 561
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_fc04cb1d-774f-4b98-8793-e9cff1d6acbf",
+            "name": "nightshift_gate",
+            "ok": true,
+            "content": {
+              "before": "OK",
+              "after": "OK",
+              "rolledBack": false,
+              "summary": "gate OK"
+            },
+            "metadata": {
+              "durationMs": 561
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-19T06:58:53.597Z",
+          "endedAt": "2026-12-19T06:58:53.598Z",
+          "input": {
+            "before": "OK",
+            "after": "OK",
+            "rolledBack": false,
+            "summary": "gate OK"
+          },
+          "output": {
+            "before": "OK",
+            "after": "OK",
+            "rolledBack": false,
+            "summary": "gate OK"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "f2b18804006957af5179fac6c59b6586fb759a2ced233196a99a65bf8885a6c4"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "headSha": "241509ad9e1a9bb385cfcafdd2976be010af8134",
+  "items": [
+    {
+      "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7773",
+      "file": "lib/helpers/proxyFromEnv.js",
+      "line": 105,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S7773:lib/adapters/http.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7773",
+      "file": "lib/adapters/http.js",
+      "line": 1360,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7773",
+      "file": "lib/helpers/fromDataURI.js",
+      "line": 58,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S5332",
+      "file": "lib/helpers/shouldBypassProxy.js",
+      "line": 328,
+      "message": "Using http protocol is insecure. Use https instead.",
+      "severity": "MINOR",
+      "type": "VULNERABILITY"
+    },
+    {
+      "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7773",
+      "file": "lib/helpers/shouldBypassProxy.js",
+      "line": 47,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S3403:lib/helpers/validator.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S3403",
+      "file": "lib/helpers/validator.js",
+      "line": 82,
+      "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+      "severity": "MAJOR",
+      "type": "BUG"
+    },
+    {
+      "key": "javascript:S7773:lib/adapters/fetch.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7773",
+      "file": "lib/adapters/fetch.js",
+      "line": 45,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7773",
+      "file": "lib/helpers/resolveConfig.js",
+      "line": 22,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S2699",
+      "file": "tests/unit/adapters/http.test.js",
+      "line": 7161,
+      "message": "Add at least one assertion to this test case.",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S7739:lib/cancel/CancelToken.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S7739",
+      "file": "lib/cancel/CancelToken.js",
+      "line": 27,
+      "message": "Do not add `then` to an object.",
+      "severity": "MAJOR",
+      "type": "BUG"
+    },
+    {
+      "key": "javascript:S8786:lib/utils.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S8786",
+      "file": "lib/utils.js",
+      "line": 479,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "javascript:S3403:lib/utils.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S3403",
+      "file": "lib/utils.js",
+      "line": 499,
+      "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+      "severity": "MAJOR",
+      "type": "BUG"
+    },
+    {
+      "key": "javascript:S2189:lib/utils.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S2189",
+      "file": "lib/utils.js",
+      "line": 773,
+      "message": "'filter' is not modified in this loop.",
+      "severity": "BLOCKER",
+      "type": "BUG"
+    },
+    {
+      "key": "javascript:S3403:lib/adapters/adapters.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S3403",
+      "file": "lib/adapters/adapters.js",
+      "line": 83,
+      "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+      "severity": "MAJOR",
+      "type": "BUG"
+    },
+    {
+      "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+      "source": "sonar-issue",
+      "rule": "javascript:S3403",
+      "file": "lib/helpers/fromDataURI.js",
+      "line": 28,
+      "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+      "severity": "MAJOR",
+      "type": "BUG"
+    }
+  ],
+  "gate": "OK",
+  "testsPassed": true,
+  "failingTests": [],
+  "summary": "main 241509a: 15 SonarQube item(s), 0 failing test(s), gate OK"
+}

@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S2699",
+    "file": "tests/unit/adapters/http.test.js",
+    "line": 1434,
+    "message": "Add at least one assertion to this test case.",
+    "severity": "BLOCKER",
+    "type": "CODE_SMELL"
+  },
+  "open": 17,
+  "summary": "next: javascript:S2699 in tests/unit/adapters/http.test.js (BLOCKER); 17 open"
+}

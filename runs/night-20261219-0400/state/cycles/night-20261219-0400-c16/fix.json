@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261219-0400-c16",
+  "reason": "The `http://` scheme at line 328 is only a syntactic wrapper for the WHATWG URL parser to normalize an IPv6 hostname string (bracket stripping and compression expansion) — no HTTP request is ever made, and the scheme has no effect on the parsed result (verified identical output for `http://` and `ht",
+  "summary": "Tirion says false positive: The `http://` scheme at line 328 is only a syntactic wrapper for the WHATWG URL parser to normalize an IPv6 hostname string (bracket stripping and compression expansion) — no HTTP request is ever made, and the scheme has no effect on the parsed result (verified identical output for `http://` and `ht"
+}

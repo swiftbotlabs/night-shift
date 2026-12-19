@@ -1,0 +1,12 @@
+{
+  "before": "OK",
+  "after": "OK",
+  "analysedSha": "4e717a96f657ea585b58550379b3fbec72a7a98c",
+  "rolledBack": true,
+  "redAfter": "ERROR",
+  "failed": [
+    "new_coverage"
+  ],
+  "revertSha": "4e717a96f657ea585b58550379b3fbec72a7a98c",
+  "summary": "gate OK"
+}

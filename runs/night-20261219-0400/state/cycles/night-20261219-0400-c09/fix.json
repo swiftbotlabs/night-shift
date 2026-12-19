@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261219-0400-c09",
+  "reason": "`typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false.",
+  "summary": "Tirion says false positive: `typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false."
+}

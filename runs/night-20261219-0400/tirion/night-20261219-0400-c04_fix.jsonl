@@ -1,0 +1,769 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_00489e125fc47160","provider":"openai_compatible","model":"qwen/qwen4-35b-a3b","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_responses","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797655617335}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797655617335}
+{"type":"accepted","ts_unix_ms":1797655617339}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655617673}
+{"type":"started","ts_unix_ms":1797655618234}
+{"type":"reasoning_delta","data":"Let's take ","ts_unix_ms":1797655621717}
+{"type":"reasoning_delta","data":"a look ","ts_unix_ms":1797655621733}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797655621775}
+{"type":"reasoning_delta","data":"the test ","ts_unix_ms":1797655621796}
+{"type":"reasoning_delta","data":"case on ","ts_unix_ms":1797655621850}
+{"type":"reasoning_delta","data":"line 1434 of tests/unit/adapters/http.test.js.","ts_unix_ms":1797655622056}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655623748}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-b6b1061f13deb2e7","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1380,"end_line":1480,"limit":120}},"ts_unix_ms":1797655623759}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-b6b1061f13deb2e7","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":40180,"end_byte":43667,"limit_unit":"lines","requested_line_bounds":{"start_line":1380,"end_line":1480},"served_line_bounds":{"start_line":1380,"end_line":1480},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1380,"line_numbered":true,"bytes_returned":3487,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1380\t              async (req, res) => {\n1381\t                res.setHeader('Content-Encoding', type);\n1382\t                res.removeHeader('Content-Length');\n1383\t                res.end(await zipped);\n1384\t              },\n1385\t              { port: SERVER_PORT }\n1386\t            );\n1387\t\n1388\t            try {\n1389\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1390\t              assert.strictEqual(data, responseBody);\n1391\t            } finally {\n1392\t              await stopHTTPServer(server);\n1393\t            }\n1394\t          });\n1395\t\n1396\t          it('should not fail with chunked responses (without Content-Length header)', async () => {\n1397\t            const server = await startHTTPServer(\n1398\t              async (req, res) => {\n1399\t                res.setHeader('Content-Encoding', type);\n1400\t                res.setHeader('Transfer-Encoding', 'chunked');\n1401\t                res.removeHeader('Content-Length');\n1402\t                res.write(await zipped);\n1403\t                res.end();\n1404\t              },\n1405\t              { port: SERVER_PORT }\n1406\t            );\n1407\t\n1408\t            try {\n1409\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1410\t              assert.strictEqual(data, responseBody);\n1411\t            } finally {\n1412\t              await stopHTTPServer(server);\n1413\t            }\n1414\t          });\n1415\t\n1416\t          it('should not fail with an empty response without content-length header (Z_BUF_ERROR)', async () => {\n1417\t            const server = await startHTTPServer(\n1418\t              (req, res) => {\n1419\t                res.setHeader('Content-Encoding', type);\n1420\t                res.removeHeader('Content-Length');\n1421\t                res.end();\n1422\t              },\n1423\t              { port: SERVER_PORT }\n1424\t            );\n1425\t\n1426\t            try {\n1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n1444\t              await axios.get(`http://localhost:${server.address().port}`);\n1445\t            } finally {\n1446\t              await stopHTTPServer(server);\n1447\t            }\n1448\t          });\n1449\t\n1450\t          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {\n1451\t            const server = await startHTTPServer(\n1452\t              async (req, res) => {\n1453\t                res.setHeader('Content-Encoding', type);\n1454\t                res.setHeader('Transfer-Encoding', 'chunked');\n1455\t                res.removeHeader('Content-Length');\n1456\t                res.write(await zipped);\n1457\t                setTimeout(() => res.socket.destroy(), 10);\n1458\t              },\n1459\t              { port: SERVER_PORT }\n1460\t            );\n1461\t\n1462\t            try {\n1463\t              await assert.rejects(\n1464\t                axios.get(`http://localhost:${server.address().port}`, { maxRedirects: 0 }),\n1465\t                (err) => err && err.code === 'ECONNRESET'\n1466\t              );\n1467\t            } finally {\n1468\t              await stopHTTPServer(server);\n1469\t            }\n1470\t          });\n1471\t        });\n1472\t      }\n1473\t    });\n1474\t  });\n1475\t\n1476\t  it('should support UTF8', async () => {\n1477\t    const str = Array(100000).join('ж');\n1478\t\n1479\t    const server = await startHTTPServer(\n1480\t      (req, res) => {\n"},"cost_hint":{"files_scanned":0,"bytes_read":3487,"matches_returned":0,"output_bytes":4651,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"c72dc37ac3d33a4a843be2af6b10fafa5b89563562f50ff3ad832665b1c68ef0","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797655623764}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655623802}
+{"type":"started","ts_unix_ms":1797655624261}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655624618}
+{"type":"reasoning_delta","data":"test on ","ts_unix_ms":1797655624748}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797655624772}
+{"type":"reasoning_delta","data":"1434 ","ts_unix_ms":1797655624803}
+{"type":"reasoning_delta","data":"has ","ts_unix_ms":1797655624846}
+{"type":"reasoning_delta","data":"no assertions. ","ts_unix_ms":1797655624879}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797655624900}
+{"type":"reasoning_delta","data":"just calling ","ts_unix_ms":1797655624924}
+{"type":"reasoning_delta","data":"axios.get ","ts_unix_ms":1797655624963}
+{"type":"reasoning_delta","data":"and expecting ","ts_unix_ms":1797655624987}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797655625018}
+{"type":"reasoning_delta","data":"not to ","ts_unix_ms":1797655625049}
+{"type":"reasoning_delta","data":"fail. The ","ts_unix_ms":1797655625081}
+{"type":"reasoning_delta","data":"fix is ","ts_unix_ms":1797655625135}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797655625161}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797655625184}
+{"type":"reasoning_delta","data":"an assertion. ","ts_unix_ms":1797655625214}
+{"type":"reasoning_delta","data":"What's ","ts_unix_ms":1797655625250}
+{"type":"reasoning_delta","data":"the expected ","ts_unix_ms":1797655625276}
+{"type":"reasoning_delta","data":"behavior? ","ts_unix_ms":1797655625299}
+{"type":"reasoning_delta","data":"The server ","ts_unix_ms":1797655625326}
+{"type":"reasoning_delta","data":"sets ","ts_unix_ms":1797655625368}
+{"type":"reasoning_delta","data":"Content-Encoding ","ts_unix_ms":1797655625396}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797655625427}
+{"type":"reasoning_delta","data":"ends ","ts_unix_ms":1797655625445}
+{"type":"reasoning_delta","data":"without ","ts_unix_ms":1797655625469}
+{"type":"reasoning_delta","data":"writing ","ts_unix_ms":1797655625518}
+{"type":"reasoning_delta","data":"anything. ","ts_unix_ms":1797655625547}
+{"type":"reasoning_delta","data":"With content-length... ","ts_unix_ms":1797655625633}
+{"type":"reasoning_delta","data":"actually, ","ts_unix_ms":1797655625662}
+{"type":"reasoning_delta","data":"res.end() ","ts_unix_ms":1797655625691}
+{"type":"reasoning_delta","data":"without ","ts_unix_ms":1797655625717}
+{"type":"reasoning_delta","data":"content-length ","ts_unix_ms":1797655625760}
+{"type":"reasoning_delta","data":"— ","ts_unix_ms":1797655625818}
+{"type":"reasoning_delta","data":"Node ","ts_unix_ms":1797655625873}
+{"type":"reasoning_delta","data":"computes Content-Length: ","ts_unix_ms":1797655625914}
+{"type":"reasoning_delta","data":"0. ","ts_unix_ms":1797655625952}
+{"type":"reasoning_delta","data":"So the ","ts_unix_ms":1797655626036}
+{"type":"reasoning_delta","data":"response data ","ts_unix_ms":1797655626062}
+{"type":"reasoning_delta","data":"should be ","ts_unix_ms":1797655626090}
+{"type":"reasoning_delta","data":"''. ","ts_unix_ms":1797655626125}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655626173}
+{"type":"reasoning_delta","data":"sibling ","ts_unix_ms":1797655626219}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797655626268}
+{"type":"reasoning_delta","data":"(without ","ts_unix_ms":1797655626294}
+{"type":"reasoning_delta","data":"content-length) ","ts_unix_ms":1797655626327}
+{"type":"reasoning_delta","data":"asserts `data ","ts_unix_ms":1797655626348}
+{"type":"reasoning_delta","data":"=== ","ts_unix_ms":1797655626365}
+{"type":"reasoning_delta","data":"''`. ","ts_unix_ms":1797655626420}
+{"type":"reasoning_delta","data":"So ","ts_unix_ms":1797655626442}
+{"type":"reasoning_delta","data":"add `assert.strictEqual(data, ","ts_unix_ms":1797655626465}
+{"type":"reasoning_delta","data":"'')` ","ts_unix_ms":1797655626497}
+{"type":"reasoning_delta","data":"— but ","ts_unix_ms":1797655626519}
+{"type":"reasoning_delta","data":"wait, ","ts_unix_ms":1797655626541}
+{"type":"reasoning_delta","data":"does the ","ts_unix_ms":1797655626567}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797655626587}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797655626610}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797655626629}
+{"type":"reasoning_delta","data":"Content-Encoding header? ","ts_unix_ms":1797655626654}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655626730}
+{"type":"reasoning_delta","data":"server sets ","ts_unix_ms":1797655626761}
+{"type":"reasoning_delta","data":"Content-Encoding: ","ts_unix_ms":1797655626790}
+{"type":"reasoning_delta","data":"type, ","ts_unix_ms":1797655626820}
+{"type":"reasoning_delta","data":"but doesn't ","ts_unix_ms":1797655626843}
+{"type":"reasoning_delta","data":"write ","ts_unix_ms":1797655626886}
+{"type":"reasoning_delta","data":"anything. ","ts_unix_ms":1797655626954}
+{"type":"reasoning_delta","data":"The decompression ","ts_unix_ms":1797655626979}
+{"type":"reasoning_delta","data":"transform might ","ts_unix_ms":1797655627016}
+{"type":"reasoning_delta","data":"return ''. ","ts_unix_ms":1797655627045}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655627078}
+{"type":"reasoning_delta","data":"sibling test ","ts_unix_ms":1797655627102}
+{"type":"reasoning_delta","data":"asserts ''. ","ts_unix_ms":1797655627134}
+{"type":"reasoning_delta","data":"So ","ts_unix_ms":1797655627157}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797655627185}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655627208}
+{"type":"reasoning_delta","data":"same ","ts_unix_ms":1797655627232}
+{"type":"reasoning_delta","data":"assertion.\n\n","ts_unix_ms":1797655627265}
+{"type":"reasoning_delta","data":"But note: ","ts_unix_ms":1797655627287}
+{"type":"reasoning_delta","data":"\"keep behavior ","ts_unix_ms":1797655627313}
+{"type":"reasoning_delta","data":"the same ","ts_unix_ms":1797655627341}
+{"type":"reasoning_delta","data":"unless the ","ts_unix_ms":1797655627365}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797655627389}
+{"type":"reasoning_delta","data":"is a ","ts_unix_ms":1797655627426}
+{"type":"reasoning_delta","data":"bug\" — ","ts_unix_ms":1797655627459}
+{"type":"reasoning_delta","data":"adding ","ts_unix_ms":1797655627498}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797655627523}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797655627548}
+{"type":"reasoning_delta","data":"is the ","ts_unix_ms":1797655627574}
+{"type":"reasoning_delta","data":"fix. Let ","ts_unix_ms":1797655627596}
+{"type":"reasoning_delta","data":"me check ","ts_unix_ms":1797655627618}
+{"type":"reasoning_delta","data":"the surrounding ","ts_unix_ms":1797655627659}
+{"type":"reasoning_delta","data":"context ","ts_unix_ms":1797655627699}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797655627718}
+{"type":"reasoning_delta","data":"see what ","ts_unix_ms":1797655627751}
+{"type":"reasoning_delta","data":"`type` is ","ts_unix_ms":1797655627780}
+{"type":"reasoning_delta","data":"and how ","ts_unix_ms":1797655627808}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655627830}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797655627846}
+{"type":"reasoning_delta","data":"are structured. ","ts_unix_ms":1797655627878}
+{"type":"reasoning_delta","data":"I'll ","ts_unix_ms":1797655627932}
+{"type":"reasoning_delta","data":"read a ","ts_unix_ms":1797655627954}
+{"type":"reasoning_delta","data":"bit ","ts_unix_ms":1797655628040}
+{"type":"reasoning_delta","data":"above line ","ts_unix_ms":1797655628064}
+{"type":"reasoning_delta","data":"1380 to ","ts_unix_ms":1797655628084}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797655628118}
+{"type":"reasoning_delta","data":"the describe ","ts_unix_ms":1797655628141}
+{"type":"reasoning_delta","data":"block ","ts_unix_ms":1797655628234}
+{"type":"reasoning_delta","data":"and the zipped/responseBody setup.","ts_unix_ms":1797655628373}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655629814}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-87fb7fcfb39d7e4f","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1300,"end_line":1380,"limit":90}},"ts_unix_ms":1797655629820}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-87fb7fcfb39d7e4f","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":37819,"end_byte":40216,"limit_unit":"lines","requested_line_bounds":{"start_line":1300,"end_line":1380},"served_line_bounds":{"start_line":1300,"end_line":1380},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1300,"line_numbered":true,"bytes_returned":2397,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1300\t\n1301\t      const deflate = (value) =>\n1302\t        new Promise((resolve, reject) => {\n1303\t          zlib.deflate(value, (error, compressed) => {\n1304\t            if (error) {\n1305\t              reject(error);\n1306\t              return;\n1307\t            }\n1308\t\n1309\t            resolve(compressed);\n1310\t          });\n1311\t        });\n1312\t\n1313\t      const deflateRaw = (value) =>\n1314\t        new Promise((resolve, reject) => {\n1315\t          zlib.deflateRaw(value, (error, compressed) => {\n1316\t            if (error) {\n1317\t              reject(error);\n1318\t              return;\n1319\t            }\n1320\t\n1321\t            resolve(compressed);\n1322\t          });\n1323\t        });\n1324\t\n1325\t      const brotliCompress = (value) =>\n1326\t        new Promise((resolve, reject) => {\n1327\t          zlib.brotliCompress(value, (error, compressed) => {\n1328\t            if (error) {\n1329\t              reject(error);\n1330\t              return;\n1331\t            }\n1332\t\n1333\t            resolve(compressed);\n1334\t          });\n1335\t        });\n1336\t\n1337\t      const zstdCompress = (value) =>\n1338\t        new Promise((resolve, reject) => {\n1339\t          zlib.zstdCompress(value, (error, compressed) => {\n1340\t            if (error) {\n1341\t              reject(error);\n1342\t              return;\n1343\t            }\n1344\t\n1345\t            resolve(compressed);\n1346\t          });\n1347\t        });\n1348\t\n1349\t      for (const [typeName, zipped] of Object.entries({\n1350\t        gzip: gzip(responseBody),\n1351\t        GZIP: gzip(responseBody),\n1352\t        compress: gzip(responseBody),\n1353\t        deflate: deflate(responseBody),\n1354\t        'deflate-raw': deflateRaw(responseBody),\n1355\t        br: brotliCompress(responseBody),\n1356\t        ...(isZstdSupported ? { zstd: zstdCompress(responseBody) } : {}),\n1357\t      })) {\n1358\t        const type = typeName.split('-')[0];\n1359\t\n1360\t        describe(`${typeName} decompression`, () => {\n1361\t          it('should support decompression', async () => {\n1362\t            const server = await startHTTPServer(\n1363\t              async (req, res) => {\n1364\t                res.setHeader('Content-Encoding', type);\n1365\t                res.end(await zipped);\n1366\t              },\n1367\t              { port: SERVER_PORT }\n1368\t            );\n1369\t\n1370\t            try {\n1371\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1372\t              assert.strictEqual(data, responseBody);\n1373\t            } finally {\n1374\t              await stopHTTPServer(server);\n1375\t            }\n1376\t          });\n1377\t\n1378\t          it(`should not fail if response content-length header is missing (${type})`, async () => {\n1379\t            const server = await startHTTPServer(\n1380\t              async (req, res) => {\n"},"cost_hint":{"files_scanned":0,"bytes_read":2397,"matches_returned":0,"output_bytes":3421,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"e1e98367393cc4dd0b14705f3ad509444b10d7518ab4150906d86e8e9e03afca","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797655629824}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655629856}
+{"type":"started","ts_unix_ms":1797655630305}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655630799}
+{"type":"reasoning_delta","data":"test on ","ts_unix_ms":1797655630887}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797655630921}
+{"type":"reasoning_delta","data":"1434 is ","ts_unix_ms":1797655630955}
+{"type":"reasoning_delta","data":"\"should not ","ts_unix_ms":1797655630983}
+{"type":"reasoning_delta","data":"fail with ","ts_unix_ms":1797655631033}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797655631062}
+{"type":"reasoning_delta","data":"empty response ","ts_unix_ms":1797655631093}
+{"type":"reasoning_delta","data":"with content-length ","ts_unix_ms":1797655631226}
+{"type":"reasoning_delta","data":"header ","ts_unix_ms":1797655631264}
+{"type":"reasoning_delta","data":"(Z_BUF_ERROR)\". ","ts_unix_ms":1797655631294}
+{"type":"reasoning_delta","data":"The server ","ts_unix_ms":1797655631315}
+{"type":"reasoning_delta","data":"sets ","ts_unix_ms":1797655631330}
+{"type":"reasoning_delta","data":"Content-Encoding ","ts_unix_ms":1797655631420}
+{"type":"reasoning_delta","data":"and calls ","ts_unix_ms":1797655631474}
+{"type":"reasoning_delta","data":"res.end() without ","ts_unix_ms":1797655631540}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797655631574}
+{"type":"reasoning_delta","data":"body. ","ts_unix_ms":1797655631609}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655631641}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797655631669}
+{"type":"reasoning_delta","data":"awaits axios.get ","ts_unix_ms":1797655631695}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797655631740}
+{"type":"reasoning_delta","data":"has ","ts_unix_ms":1797655631775}
+{"type":"reasoning_delta","data":"no assertion. ","ts_unix_ms":1797655631800}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655631837}
+{"type":"reasoning_delta","data":"sibling ","ts_unix_ms":1797655631972}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797655632001}
+{"type":"reasoning_delta","data":"(line 1417) ","ts_unix_ms":1797655632081}
+{"type":"reasoning_delta","data":"asserts ","ts_unix_ms":1797655632178}
+{"type":"reasoning_delta","data":"`data === ","ts_unix_ms":1797655632242}
+{"type":"reasoning_delta","data":"''`.\n\n","ts_unix_ms":1797655632274}
+{"type":"reasoning_delta","data":"What's the ","ts_unix_ms":1797655632295}
+{"type":"reasoning_delta","data":"expected behavior? ","ts_unix_ms":1797655632326}
+{"type":"reasoning_delta","data":"The server ","ts_unix_ms":1797655632404}
+{"type":"reasoning_delta","data":"sets ","ts_unix_ms":1797655632426}
+{"type":"reasoning_delta","data":"Content-Encoding: ","ts_unix_ms":1797655632473}
+{"type":"reasoning_delta","data":"gzip (or ","ts_unix_ms":1797655632503}
+{"type":"reasoning_delta","data":"whatever type) ","ts_unix_ms":1797655632530}
+{"type":"reasoning_delta","data":"and ends ","ts_unix_ms":1797655632559}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797655632584}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797655632604}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797655632654}
+{"type":"reasoning_delta","data":"body. ","ts_unix_ms":1797655632671}
+{"type":"reasoning_delta","data":"The decompression ","ts_unix_ms":1797655632707}
+{"type":"reasoning_delta","data":"adapter ","ts_unix_ms":1797655632725}
+{"type":"reasoning_delta","data":"tries to ","ts_unix_ms":1797655632774}
+{"type":"reasoning_delta","data":"decompress ","ts_unix_ms":1797655632797}
+{"type":"reasoning_delta","data":"an empty ","ts_unix_ms":1797655632822}
+{"type":"reasoning_delta","data":"buffer. In ","ts_unix_ms":1797655632863}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655632942}
+{"type":"reasoning_delta","data":"sibling ","ts_unix_ms":1797655632990}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797655633014}
+{"type":"reasoning_delta","data":"(without content-length), ","ts_unix_ms":1797655633044}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655633082}
+{"type":"reasoning_delta","data":"result ","ts_unix_ms":1797655633121}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797655633191}
+{"type":"reasoning_delta","data":"`data ","ts_unix_ms":1797655633222}
+{"type":"reasoning_delta","data":"=== ","ts_unix_ms":1797655633293}
+{"type":"reasoning_delta","data":"''`. With ","ts_unix_ms":1797655633420}
+{"type":"reasoning_delta","data":"content-length... res.end() ","ts_unix_ms":1797655634342}
+{"type":"reasoning_delta","data":"without a ","ts_unix_ms":1797655634431}
+{"type":"reasoning_delta","data":"body — ","ts_unix_ms":1797655634482}
+{"type":"reasoning_delta","data":"does ","ts_unix_ms":1797655634627}
+{"type":"reasoning_delta","data":"Node ","ts_unix_ms":1797655634676}
+{"type":"reasoning_delta","data":"set ","ts_unix_ms":1797655634762}
+{"type":"reasoning_delta","data":"Content-Length: 0? ","ts_unix_ms":1797655634816}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797655634870}
+{"type":"reasoning_delta","data":"when ","ts_unix_ms":1797655634930}
+{"type":"reasoning_delta","data":"you ","ts_unix_ms":1797655635012}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797655635182}
+{"type":"reasoning_delta","data":"res.end() ","ts_unix_ms":1797655635228}
+{"type":"reasoning_delta","data":"without ","ts_unix_ms":1797655635286}
+{"type":"reasoning_delta","data":"writing, ","ts_unix_ms":1797655635332}
+{"type":"reasoning_delta","data":"Node ","ts_unix_ms":1797655635368}
+{"type":"reasoning_delta","data":"sends ","ts_unix_ms":1797655635420}
+{"type":"reasoning_delta","data":"Content-Length: ","ts_unix_ms":1797655635477}
+{"type":"reasoning_delta","data":"0 ","ts_unix_ms":1797655635550}
+{"type":"reasoning_delta","data":"(if headers ","ts_unix_ms":1797655635604}
+{"type":"reasoning_delta","data":"haven't ","ts_unix_ms":1797655635659}
+{"type":"reasoning_delta","data":"been sent ","ts_unix_ms":1797655635715}
+{"type":"reasoning_delta","data":"yet). ","ts_unix_ms":1797655635764}
+{"type":"reasoning_delta","data":"So ","ts_unix_ms":1797655635851}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655635928}
+{"type":"reasoning_delta","data":"response has ","ts_unix_ms":1797655635969}
+{"type":"reasoning_delta","data":"Content-Length: ","ts_unix_ms":1797655636044}
+{"type":"reasoning_delta","data":"0 and ","ts_unix_ms":1797655636092}
+{"type":"reasoning_delta","data":"Content-Encoding: ","ts_unix_ms":1797655636163}
+{"type":"reasoning_delta","data":"gzip. The ","ts_unix_ms":1797655636203}
+{"type":"reasoning_delta","data":"decompression logic: ","ts_unix_ms":1797655636236}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797655636273}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797655636369}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797655636413}
+{"type":"reasoning_delta","data":"body, decompression ","ts_unix_ms":1797655636456}
+{"type":"reasoning_delta","data":"is... let ","ts_unix_ms":1797655636495}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797655636529}
+{"type":"reasoning_delta","data":"check the ","ts_unix_ms":1797655636569}
+{"type":"reasoning_delta","data":"decompression ","ts_unix_ms":1797655636733}
+{"type":"reasoning_delta","data":"handling ","ts_unix_ms":1797655636834}
+{"type":"reasoning_delta","data":"in lib/adapters/http.js.\n\n","ts_unix_ms":1797655636877}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797655636911}
+{"type":"reasoning_delta","data":"the safest ","ts_unix_ms":1797655636949}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797655636983}
+{"type":"reasoning_delta","data":"that preserves ","ts_unix_ms":1797655637016}
+{"type":"reasoning_delta","data":"behavior is: ","ts_unix_ms":1797655637074}
+{"type":"reasoning_delta","data":"add an ","ts_unix_ms":1797655637130}
+{"type":"reasoning_delta","data":"assertion that ","ts_unix_ms":1797655637156}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655637210}
+{"type":"reasoning_delta","data":"request resolves ","ts_unix_ms":1797655637253}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797655637281}
+{"type":"reasoning_delta","data":"data is ","ts_unix_ms":1797655637315}
+{"type":"reasoning_delta","data":"''. But ","ts_unix_ms":1797655637346}
+{"type":"reasoning_delta","data":"wait ","ts_unix_ms":1797655637379}
+{"type":"reasoning_delta","data":"— ","ts_unix_ms":1797655637410}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797655637443}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797655637483}
+{"type":"reasoning_delta","data":"correct? If ","ts_unix_ms":1797655637518}
+{"type":"reasoning_delta","data":"decompression ","ts_unix_ms":1797655637580}
+{"type":"reasoning_delta","data":"of an ","ts_unix_ms":1797655637613}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797655637639}
+{"type":"reasoning_delta","data":"gzip ","ts_unix_ms":1797655637679}
+{"type":"reasoning_delta","data":"body fails, ","ts_unix_ms":1797655637709}
+{"type":"reasoning_delta","data":"axios.get would ","ts_unix_ms":1797655637738}
+{"type":"reasoning_delta","data":"reject and ","ts_unix_ms":1797655637768}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655637791}
+{"type":"reasoning_delta","data":"test would ","ts_unix_ms":1797655637821}
+{"type":"reasoning_delta","data":"fail. The ","ts_unix_ms":1797655637851}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797655637890}
+{"type":"reasoning_delta","data":"name is ","ts_unix_ms":1797655637927}
+{"type":"reasoning_delta","data":"\"should not ","ts_unix_ms":1797655637963}
+{"type":"reasoning_delta","data":"fail with ","ts_unix_ms":1797655638026}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797655638059}
+{"type":"reasoning_delta","data":"empty response ","ts_unix_ms":1797655638102}
+{"type":"reasoning_delta","data":"with content-length ","ts_unix_ms":1797655638206}
+{"type":"reasoning_delta","data":"header ","ts_unix_ms":1797655638230}
+{"type":"reasoning_delta","data":"(Z_BUF_ERROR)\" — ","ts_unix_ms":1797655638290}
+{"type":"reasoning_delta","data":"meaning ","ts_unix_ms":1797655638320}
+{"type":"reasoning_delta","data":"it should ","ts_unix_ms":1797655638384}
+{"type":"reasoning_delta","data":"not fail. ","ts_unix_ms":1797655638420}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655638447}
+{"type":"reasoning_delta","data":"sibling test ","ts_unix_ms":1797655638491}
+{"type":"reasoning_delta","data":"asserts data ","ts_unix_ms":1797655638529}
+{"type":"reasoning_delta","data":"=== ","ts_unix_ms":1797655638568}
+{"type":"reasoning_delta","data":"''. ","ts_unix_ms":1797655638629}
+{"type":"reasoning_delta","data":"So ","ts_unix_ms":1797655638662}
+{"type":"reasoning_delta","data":"adding `assert.strictEqual(data, ","ts_unix_ms":1797655638695}
+{"type":"reasoning_delta","data":"'')` should ","ts_unix_ms":1797655638768}
+{"type":"reasoning_delta","data":"be consistent... ","ts_unix_ms":1797655638807}
+{"type":"reasoning_delta","data":"but I ","ts_unix_ms":1797655638837}
+{"type":"reasoning_delta","data":"need to ","ts_unix_ms":1797655638866}
+{"type":"reasoning_delta","data":"verify ","ts_unix_ms":1797655638895}
+{"type":"reasoning_delta","data":"the actual ","ts_unix_ms":1797655638924}
+{"type":"reasoning_delta","data":"behavior. Let ","ts_unix_ms":1797655638964}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797655638998}
+{"type":"reasoning_delta","data":"check the ","ts_unix_ms":1797655639026}
+{"type":"reasoning_delta","data":"decompression code in lib/adapters/http.js.","ts_unix_ms":1797655639321}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655641201}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-87fade1732f5043e","name":"grep","arguments":{"pattern":"Z_BUF_ERROR|decompress|flush","path":"lib/adapters/http.js","context":6,"max_matches":60,"include_ignored":false}},"ts_unix_ms":1797655641208}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-87fade1732f5043e","tool_name":"grep","status":"Success","content":{"matches":[{"path":"lib/adapters/http.js","line":45,"text":"  flush: zlib.constants.Z_SYNC_FLUSH,","context_before":[{"line":39,"text":"  progressEventDecorator,"},{"line":40,"text":"  asyncDecorator,"},{"line":41,"text":"} from '../helpers/progressEventReducer.js';"},{"line":42,"text":"import { estimateDataURLBufferAllocation } from '../helpers/estimateDataURLDecodedBytes.js';"},{"line":43,"text":""},{"line":44,"text":"const zlibOptions = {"}],"context_after":[{"line":46,"text":"  finishFlush: zlib.constants.Z_SYNC_FLUSH,"},{"line":47,"text":"};"},{"line":48,"text":""},{"line":49,"text":"const brotliOptions = {"},{"line":50,"text":"  flush: zlib.constants.BROTLI_OPERATION_FLUSH,"},{"line":51,"text":"  finishFlush: zlib.constants.BROTLI_OPERATION_FLUSH,"}]},{"path":"lib/adapters/http.js","line":50,"text":"  flush: zlib.constants.BROTLI_OPERATION_FLUSH,","context_before":[{"line":44,"text":"const zlibOptions = {"},{"line":45,"text":"  flush: zlib.constants.Z_SYNC_FLUSH,"},{"line":46,"text":"  finishFlush: zlib.constants.Z_SYNC_FLUSH,"},{"line":47,"text":"};"},{"line":48,"text":""},{"line":49,"text":"const brotliOptions = {"}],"context_after":[{"line":51,"text":"  finishFlush: zlib.constants.BROTLI_OPERATION_FLUSH,"},{"line":52,"text":"};"},{"line":53,"text":""},{"line":54,"text":"const zstdOptions = {"},{"line":55,"text":"  flush: zlib.constants.ZSTD_e_flush,"},{"line":56,"text":"  finishFlush: zlib.constants.ZSTD_e_flush,"}]},{"path":"lib/adapters/http.js","line":55,"text":"  flush: zlib.constants.ZSTD_e_flush,","context_before":[{"line":49,"text":"const brotliOptions = {"},{"line":50,"text":"  flush: zlib.constants.BROTLI_OPERATION_FLUSH,"},{"line":51,"text":"  finishFlush: zlib.constants.BROTLI_OPERATION_FLUSH,"},{"line":52,"text":"};"},{"line":53,"text":""},{"line":54,"text":"const zstdOptions = {"}],"context_after":[{"line":56,"text":"  finishFlush: zlib.constants.ZSTD_e_flush,"},{"line":57,"text":"};"},{"line":58,"text":""},{"line":59,"text":"const isBrotliSupported = utils.isFunction(zlib.createBrotliDecompress);"},{"line":60,"text":"const isZstdSupported = utils.isFunction(zlib.createZstdDecompress);"},{"line":61,"text":"const ACCEPT_ENCODING = 'gzip, compress, deflate' + (isBrotliSupported ? ', br' : '');"}]},{"path":"lib/adapters/http.js","line":56,"text":"  finishFlush: zlib.constants.ZSTD_e_flush,","context_before":[{"line":50,"text":"  flush: zlib.constants.BROTLI_OPERATION_FLUSH,"},{"line":51,"text":"  finishFlush: zlib.constants.BROTLI_OPERATION_FLUSH,"},{"line":52,"text":"};"},{"line":53,"text":""},{"line":54,"text":"const zstdOptions = {"},{"line":55,"text":"  flush: zlib.constants.ZSTD_e_flush,"}],"context_after":[{"line":57,"text":"};"},{"line":58,"text":""},{"line":59,"text":"const isBrotliSupported = utils.isFunction(zlib.createBrotliDecompress);"},{"line":60,"text":"const isZstdSupported = utils.isFunction(zlib.createZstdDecompress);"},{"line":61,"text":"const ACCEPT_ENCODING = 'gzip, compress, deflate' + (isBrotliSupported ? ', br' : '');"},{"line":62,"text":"const ACCEPT_ENCODING_WITH_ZSTD = ACCEPT_ENCODING + (isZstdSupported ? ', zstd' : '');"}]},{"path":"lib/adapters/http.js","line":328,"text":"const flushOnFinish = (stream, [throttled, flush]) => {","context_before":[{"line":322,"text":"    return decodeURIComponent(value);"},{"line":323,"text":"  } catch (error) {"},{"line":324,"text":"    return value;"},{"line":325,"text":"  }"},{"line":326,"text":"};"},{"line":327,"text":""}],"context_after":[{"line":329,"text":"  stream.on('end', flush).on('error', flush);"},{"line":330,"text":""},{"line":331,"text":"  return throttled;"},{"line":332,"text":"};"},{"line":333,"text":""},{"line":334,"text":"const http2Sessions = new Http2Sessions();"}]},{"path":"lib/adapters/http.js","line":329,"text":"  stream.on('end', flush).on('error', flush);","context_before":[{"line":323,"text":"  } catch (error) {"},{"line":324,"text":"    return value;"},{"line":325,"text":"  }"},{"line":326,"text":"};"},{"line":327,"text":""},{"line":328,"text":"const flushOnFinish = (stream, [throttled, flush]) => {"}],"context_after":[{"line":330,"text":""},{"line":331,"text":"  return throttled;"},{"line":332,"text":"};"},{"line":333,"text":""},{"line":334,"text":"const http2Sessions = new Http2Sessions();"},{"line":335,"text":""}]},{"path":"lib/adapters/http.js","line":802,"text":"      const decompress = own('decompress');","context_before":[{"line":796,"text":"      const responseEncoding = own('responseEncoding');"},{"line":797,"text":"      const socketPath = own('socketPath');"},{"line":798,"text":"      const method = own('method').toUpperCase();"},{"line":799,"text":"      const maxRedirects = own('maxRedirects');"},{"line":800,"text":"      const maxBodyLength = own('maxBodyLength');"},{"line":801,"text":"      const maxContentLength = own('maxContentLength');"}],"context_after":[{"line":803,"text":"      let isDone;"},{"line":804,"text":"      let rejected = false;"},{"line":805,"text":"      let req;"},{"line":806,"text":"      let connectPhaseTimer;"},{"line":807,"text":""},{"line":808,"text":"      try {"}]},{"path":"lib/adapters/http.js","line":1387,"text":"            flushOnFinish(","context_before":[{"line":1381,"text":"          utils.noop"},{"line":1382,"text":"        );"},{"line":1383,"text":""},{"line":1384,"text":"        onUploadProgress &&"},{"line":1385,"text":"          data.on("},{"line":1386,"text":"            'progress',"}],"context_after":[{"line":1388,"text":"              data,"},{"line":1389,"text":"              progressEventDecorator("},{"line":1390,"text":"                contentLength,"},{"line":1391,"text":"                progressEventReducer(asyncDecorator(onUploadProgress, scheduleProgress), false, 3)"},{"line":1392,"text":"              )"},{"line":1393,"text":"            )"}]},{"path":"lib/adapters/http.js","line":1452,"text":"              flushOnFinish(","context_before":[{"line":1446,"text":"            maxRate: utils.toFiniteNumber(maxDownloadRate),"},{"line":1447,"text":"          });"},{"line":1448,"text":""},{"line":1449,"text":"          onDownloadProgress &&"},{"line":1450,"text":"            transformStream.on("},{"line":1451,"text":"              'progress',"}],"context_after":[{"line":1453,"text":"                transformStream,"},{"line":1454,"text":"                progressEventDecorator("},{"line":1455,"text":"                  responseLength,"},{"line":1456,"text":"                  progressEventReducer("},{"line":1457,"text":"                    asyncDecorator(onDownloadProgress, scheduleProgress),"},{"line":1458,"text":"                    true,"}]},{"path":"lib/adapters/http.js","line":1468,"text":"        // decompress the response body transparently if required","context_before":[{"line":1462,"text":"              )"},{"line":1463,"text":"            );"},{"line":1464,"text":""},{"line":1465,"text":"          streams.push(transformStream);"},{"line":1466,"text":"        }"},{"line":1467,"text":""}],"context_after":[{"line":1469,"text":"        let responseStream = res;"},{"line":1470,"text":""},{"line":1471,"text":"        // return the last request in case of redirects"},{"line":1472,"text":"        const lastRequest = res.req || req;"},{"line":1473,"text":""},{"line":1474,"text":"        // if decompress disabled we should not decompress"}]},{"path":"lib/adapters/http.js","line":1474,"text":"        // if decompress disabled we should not decompress","context_before":[{"line":1468,"text":"        // decompress the response body transparently if required"},{"line":1469,"text":"        let responseStream = res;"},{"line":1470,"text":""},{"line":1471,"text":"        // return the last request in case of redirects"},{"line":1472,"text":"        const lastRequest = res.req || req;"},{"line":1473,"text":""}],"context_after":[{"line":1475,"text":"        if (decompress !== false && res.headers['content-encoding']) {"},{"line":1476,"text":"          // if no content, but headers still say that it is encoded,"},{"line":1477,"text":"          // remove the header not confuse downstream operations"},{"line":1478,"text":"          if (method === 'HEAD' || res.statusCode === 204) {"},{"line":1479,"text":"            delete res.headers['content-encoding'];"},{"line":1480,"text":"          }"}]},{"path":"lib/adapters/http.js","line":1475,"text":"        if (decompress !== false && res.headers['content-encoding']) {","context_before":[{"line":1469,"text":"        let responseStream = res;"},{"line":1470,"text":""},{"line":1471,"text":"        // return the last request in case of redirects"},{"line":1472,"text":"        const lastRequest = res.req || req;"},{"line":1473,"text":""},{"line":1474,"text":"        // if decompress disabled we should not decompress"}],"context_after":[{"line":1476,"text":"          // if no content, but headers still say that it is encoded,"},{"line":1477,"text":"          // remove the header not confuse downstream operations"},{"line":1478,"text":"          if (method === 'HEAD' || res.statusCode === 204) {"},{"line":1479,"text":"            delete res.headers['content-encoding'];"},{"line":1480,"text":"          }"},{"line":1481,"text":""}]}],"metadata":{"context":6,"diff_only":false,"dirs_visited":0,"elapsed_ms":1,"exclude_tests":false,"files_scanned":1,"follow_symlinks":false,"graph_augment_status":"not_applicable","hint":"ignored paths were skipped; retry with include_ignored=true only when needed","include_ignored":false,"max_bytes_per_file":2000000,"max_matches":60,"offset":0,"output_byte_cap":27154,"output_mode":"content","path":"lib/adapters/http.js","pattern":"Z_BUF_ERROR|decompress|flush","read_errors":0,"scan_complete":true,"scan_end_byte":64409,"scan_start_byte":0,"skipped_secret_files":0,"symlink_skipped_count":0,"symlinks_not_followed":true,"tests_only":false,"truncated":false,"walk_errors":0}},"cost_hint":{"files_scanned":1,"bytes_read":64409,"matches_returned":12,"output_bytes":9871,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing"},"receipt":{"output_sha256":"ce9b77bfc823eba850b1335e0d53190e050362757642f0d9511f862f8c946371"}},"ts_unix_ms":1797655641212}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655641255}
+{"type":"started","ts_unix_ms":1797655641712}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655643206}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-8da80bc2f4b96746","name":"read_slice","arguments":{"path":"lib/adapters/http.js","start_line":1468,"end_line":1560,"limit":100}},"ts_unix_ms":1797655643216}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-8da80bc2f4b96746","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"lib/adapters/http.js","offset":52440,"end_byte":56031,"limit_unit":"lines","requested_line_bounds":{"start_line":1468,"end_line":1560},"served_line_bounds":{"start_line":1468,"end_line":1560},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1468,"line_numbered":true,"bytes_returned":3591,"total_bytes":64409,"sha256":"feb0543b52535fe2ed47bd3daf21fe231b1f02c0c8b0c9f594a485fc49798185","content":"1468\t        // decompress the response body transparently if required\n1469\t        let responseStream = res;\n1470\t\n1471\t        // return the last request in case of redirects\n1472\t        const lastRequest = res.req || req;\n1473\t\n1474\t        // if decompress disabled we should not decompress\n1475\t        if (decompress !== false && res.headers['content-encoding']) {\n1476\t          // if no content, but headers still say that it is encoded,\n1477\t          // remove the header not confuse downstream operations\n1478\t          if (method === 'HEAD' || res.statusCode === 204) {\n1479\t            delete res.headers['content-encoding'];\n1480\t          }\n1481\t\n1482\t          switch ((res.headers['content-encoding'] || '').toLowerCase()) {\n1483\t            /*eslint default-case:0*/\n1484\t            case 'gzip':\n1485\t            case 'x-gzip':\n1486\t            case 'compress':\n1487\t            case 'x-compress':\n1488\t              // add the unzipper to the body stream processing pipeline\n1489\t              streams.push(zlib.createUnzip(zlibOptions));\n1490\t\n1491\t              // remove the content-encoding in order to not confuse downstream operations\n1492\t              delete res.headers['content-encoding'];\n1493\t              break;\n1494\t            case 'deflate':\n1495\t              streams.push(new ZlibHeaderTransformStream());\n1496\t\n1497\t              // add the unzipper to the body stream processing pipeline\n1498\t              streams.push(zlib.createUnzip(zlibOptions));\n1499\t\n1500\t              // remove the content-encoding in order to not confuse downstream operations\n1501\t              delete res.headers['content-encoding'];\n1502\t              break;\n1503\t            case 'br':\n1504\t              if (isBrotliSupported) {\n1505\t                streams.push(zlib.createBrotliDecompress(brotliOptions));\n1506\t                delete res.headers['content-encoding'];\n1507\t              }\n1508\t              break;\n1509\t            case 'zstd':\n1510\t              if (isZstdSupported) {\n1511\t                streams.push(zlib.createZstdDecompress(zstdOptions));\n1512\t                delete res.headers['content-encoding'];\n1513\t              }\n1514\t              break;\n1515\t          }\n1516\t        }\n1517\t\n1518\t        responseStream = streams.length > 1 ? stream.pipeline(streams, utils.noop) : streams[0];\n1519\t\n1520\t        const response = {\n1521\t          status: res.statusCode,\n1522\t          statusText: res.statusMessage,\n1523\t          headers: new AxiosHeaders(res.headers),\n1524\t          config,\n1525\t          request: lastRequest,\n1526\t        };\n1527\t\n1528\t        if (responseType === 'stream') {\n1529\t          // Enforce maxContentLength on streamed responses; previously this\n1530\t          // was applied only to buffered responses.\n1531\t          if (maxContentLength > -1) {\n1532\t            const limit = maxContentLength;\n1533\t            const source = responseStream;\n1534\t            async function* enforceMaxContentLength() {\n1535\t              let totalResponseBytes = 0;\n1536\t              for await (const chunk of source) {\n1537\t                totalResponseBytes += chunk.length;\n1538\t                if (totalResponseBytes > limit) {\n1539\t                  throw new AxiosError(\n1540\t                    'maxContentLength size of ' + limit + ' exceeded',\n1541\t                    AxiosError.ERR_BAD_RESPONSE,\n1542\t                    config,\n1543\t                    lastRequest\n1544\t                  );\n1545\t                }\n1546\t                yield chunk;\n1547\t              }\n1548\t            }\n1549\t            responseStream = stream.Readable.from(enforceMaxContentLength(), {\n1550\t              objectMode: false,\n1551\t            });\n1552\t          }\n1553\t          response.data = responseStream;\n1554\t          settle(resolve, reject, response);\n1555\t        } else {\n1556\t          const responseBuffer = [];\n1557\t          let totalResponseBytes = 0;\n1558\t\n1559\t          responseStream.on('data', function handleStreamData(chunk) {\n1560\t            responseBuffer.push(chunk);\n"},"cost_hint":{"files_scanned":0,"bytes_read":3591,"matches_returned":0,"output_bytes":4686,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"2e2cee9b33fcfda0cc5ede95e04f5a3cae5be834557315a8ed0729f07456da59","content_sha256":"feb0543b52535fe2ed47bd3daf21fe231b1f02c0c8b0c9f594a485fc49798185"}},"ts_unix_ms":1797655643219}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655643257}
+{"type":"started","ts_unix_ms":1797655643631}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655646921}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-98c840b9d43d6c7f","name":"shell","arguments":{"command":"node -e \"\nconst zlib=require('zlib');\nconst s=zlib.createUnzip({flush:zlib.constants.Z_SYNC_FLUSH,finishFlush:zlib.constants.Z_SYNC_FLUSH});\nlet out=[];\ns.on('data',c=>out.push(c));\ns.on('end',()=>console.log('end, data=',JSON.stringify(Buffer.concat(out).toString())));\ns.on('error',e=>console.log('error',e.code,e.message));\ns.end();\n\"","description":"Check unzip behavior on empty input","workdir":"/data/nightshift/run-axios-night/patient","yield_time_ms":15000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Verify runtime behavior of empty gzip stream"}},"ts_unix_ms":1797655646976}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-98c840b9d43d6c7f","tool_name":"shell","status":"Success","content":{"command":"node -e \"\nconst zlib=require('zlib');\nconst s=zlib.createUnzip({flush:zlib.constants.Z_SYNC_FLUSH,finishFlush:zlib.constants.Z_SYNC_FLUSH});\nlet out=[];\ns.on('data',c=>out.push(c));\ns.on('end',()=>console.log('end, data=',JSON.stringify(Buffer.concat(out).toString())));\ns.on('error',e=>console.log('error',e.code,e.message));\ns.end();\n\"","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"end, data= \"\"\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":727,"process_output_bytes":14,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"992de972373b97fd38946164ded1baf290454c0ed8411aad3c4292bf11682394"}},"ts_unix_ms":1797655647543}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655647572}
+{"type":"started","ts_unix_ms":1797655647897}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655651589}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263","name":"apply_patch","arguments":{"operations":[{"kind":"search_replace","path":"tests/unit/adapters/http.test.js","search":"            try {\n              await axios.get(`http://localhost:${server.address().port}`);\n            } finally {\n              await stopHTTPServer(server);\n            }\n          });\n\n          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {","replace":"            try {\n              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n              assert.strictEqual(data, '');\n            } finally {\n              await stopHTTPServer(server);\n            }\n          });\n\n          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {","allow_multiple":false,"start_line":1444}],"then_run":"npx vitest run --project unit tests/unit/adapters/http.test.js 2>&1 | tail -25"}},"ts_unix_ms":1797655651605}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","name":"shell","arguments":{"command":"npx vitest run --project unit tests/unit/adapters/http.test.js 2>&1 | tail -25","description":"Check the edit before it"}},"ts_unix_ms":1797655651663}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":1001},"ts_unix_ms":1797655652687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":2000},"ts_unix_ms":1797655653686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":3000},"ts_unix_ms":1797655654686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":4000},"ts_unix_ms":1797655655686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":5002},"ts_unix_ms":1797655656688}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":6000},"ts_unix_ms":1797655657686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":7000},"ts_unix_ms":1797655658686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":8000},"ts_unix_ms":1797655659686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":9000},"ts_unix_ms":1797655660686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":10001},"ts_unix_ms":1797655661687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":11001},"ts_unix_ms":1797655662687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":12000},"ts_unix_ms":1797655663686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":13000},"ts_unix_ms":1797655664686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":14000},"ts_unix_ms":1797655665686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":15000},"ts_unix_ms":1797655666686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":16001},"ts_unix_ms":1797655667687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":17001},"ts_unix_ms":1797655668687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":18000},"ts_unix_ms":1797655669686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":19000},"ts_unix_ms":1797655670687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":20000},"ts_unix_ms":1797655671686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":21001},"ts_unix_ms":1797655672687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":22000},"ts_unix_ms":1797655673686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":23000},"ts_unix_ms":1797655674686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":24001},"ts_unix_ms":1797655675687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":25000},"ts_unix_ms":1797655676686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":26000},"ts_unix_ms":1797655677686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":27000},"ts_unix_ms":1797655678686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":28000},"ts_unix_ms":1797655679686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":29000},"ts_unix_ms":1797655680687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":30000},"ts_unix_ms":1797655681686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":31001},"ts_unix_ms":1797655682687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":32000},"ts_unix_ms":1797655683686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":33000},"ts_unix_ms":1797655684686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":34000},"ts_unix_ms":1797655685686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":35000},"ts_unix_ms":1797655686687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":36001},"ts_unix_ms":1797655687687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":37000},"ts_unix_ms":1797655688686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":38000},"ts_unix_ms":1797655689686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":39000},"ts_unix_ms":1797655690686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":40001},"ts_unix_ms":1797655691687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":41000},"ts_unix_ms":1797655692686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":42000},"ts_unix_ms":1797655693686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":43000},"ts_unix_ms":1797655694687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":44000},"ts_unix_ms":1797655695686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":45000},"ts_unix_ms":1797655696686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":46000},"ts_unix_ms":1797655697686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":47000},"ts_unix_ms":1797655698686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":48001},"ts_unix_ms":1797655699687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":49001},"ts_unix_ms":1797655700687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":50000},"ts_unix_ms":1797655701686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":51000},"ts_unix_ms":1797655702686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":52001},"ts_unix_ms":1797655703687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":53000},"ts_unix_ms":1797655704686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":54000},"ts_unix_ms":1797655705686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":55000},"ts_unix_ms":1797655706686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":56000},"ts_unix_ms":1797655707686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":57000},"ts_unix_ms":1797655708686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":58001},"ts_unix_ms":1797655709687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":59000},"ts_unix_ms":1797655710686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":60001},"ts_unix_ms":1797655711687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":61000},"ts_unix_ms":1797655712687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":62000},"ts_unix_ms":1797655713686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":63000},"ts_unix_ms":1797655714686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":64001},"ts_unix_ms":1797655715687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":65000},"ts_unix_ms":1797655716686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":66001},"ts_unix_ms":1797655717687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":67000},"ts_unix_ms":1797655718686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":68000},"ts_unix_ms":1797655719686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":69000},"ts_unix_ms":1797655720686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":70000},"ts_unix_ms":1797655721686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":71000},"ts_unix_ms":1797655722687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":72000},"ts_unix_ms":1797655723686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":73000},"ts_unix_ms":1797655724686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":74001},"ts_unix_ms":1797655725687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":75000},"ts_unix_ms":1797655726686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":76000},"ts_unix_ms":1797655727686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":77000},"ts_unix_ms":1797655728686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":78000},"ts_unix_ms":1797655729686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":79001},"ts_unix_ms":1797655730687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":80000},"ts_unix_ms":1797655731686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":81001},"ts_unix_ms":1797655732687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":82000},"ts_unix_ms":1797655733686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":83000},"ts_unix_ms":1797655734686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":84001},"ts_unix_ms":1797655735687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":85000},"ts_unix_ms":1797655736686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":86000},"ts_unix_ms":1797655737686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":87000},"ts_unix_ms":1797655738687}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":88000},"ts_unix_ms":1797655739686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":89000},"ts_unix_ms":1797655740686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":90000},"ts_unix_ms":1797655741686}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","elapsed_ms":91000},"ts_unix_ms":1797655742687}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263_then_run","tool_name":"shell","status":"Success","content":{"command":"npx vitest run --project unit tests/unit/adapters/http.test.js 2>&1 | tail -25","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"family=vitest total=284 passed=284 failed=0 skipped=0 Test Files  1 passed (1) Duration  89.69s (tests 99%, import 1%)","stderr":"","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"captured_exit_success","validation_note":"npx vitest run exited 0","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"exit_code_note":"exit 0 is `tail`'s status; `npx` exited 0","pipeline_exit":{"reported_by":"tail","discarded":"npx","producer_failed":false},"memory":{"pressure_at_end":"memory stalls at 0.0% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"output_shape":{"mode":"shaped","family":"vitest","kind":"structured","captured_stdout_bytes":2051,"captured_stderr_bytes":0,"shaped_stdout_bytes":118,"shaped_stderr_bytes":0,"raw_output_sha256":"efacff940721e63456ce1836edd0afd0fb8a829313eb2670e76ffe16281f7cc2","savings_mechanism":"shell_shaper","command_family":"vitest","command_intent":"test","shaping_support":"exact","permission_target":"npx"}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":2051,"process_output_bytes":2051,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":2328,"emitted_output_bytes":423,"saved_output_bytes":1905,"preview_bytes":118},"receipt":{"output_sha256":"efacff940721e63456ce1836edd0afd0fb8a829313eb2670e76ffe16281f7cc2"}},"ts_unix_ms":1797655743508}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-baaa4f7c7209d263","tool_name":"apply_patch","status":"Success","content":{"dry_run":false,"plan_id":null,"patch_format":"search_replace","operations":[{"patch_index":0,"kind":"search_replace","path":"tests/unit/adapters/http.test.js","matches":1,"allow_multiple":false,"bytes_delta":61}],"files":[{"path":"tests/unit/adapters/http.test.js","before_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","after_sha256":"3994af36ac36bcefbddd0e2e7e101798679ea24de0faea6b957c682588b821ca","bytes_before":258832,"bytes_after":258893,"changed":true,"line_changes":[[1444,1,1444,2]]}],"locality":{"checked":false,"status":"unchecked","source":"impact_paths","reason":"no impact paths were supplied and no plan neighborhood was in force; pass impact_paths, or apply with the plan_id plan_patch issued","inside_paths":[],"outside_paths":[],"patch_paths":["tests/unit/adapters/http.test.js"]},"warnings":[],"applied_delta":{"exact":true,"operations":[{"kind":"search_replace","status":"applied","path":"tests/unit/adapters/http.test.js","exact":true,"patch_index":0}]},"delta":[{"path":"tests/unit/adapters/http.test.js","status":"applied","exact":true}],"unified_diff":"--- a/tests/unit/adapters/http.test.js\n+++ b/tests/unit/adapters/http.test.js\n@@ -1441,7 +1441,8 @@\n             );\n \n             try {\n-              await axios.get(`http://localhost:${server.address().port}`);\n+              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n+              assert.strictEqual(data, '');\n             } finally {\n               await stopHTTPServer(server);\n             }\n","post_edit_context":{"files":[{"path":"tests/unit/adapters/http.test.js","start_line":1442,"content":"\n            try {\n              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n              assert.strictEqual(data, '');\n            } finally {\n              await stopHTTPServer(server);\n","partial":true}],"omitted_files":0},"model_receipt_version":1,"then_run":{"command":"npx vitest run --project unit tests/unit/adapters/http.test.js 2>&1 | tail -25","covers":["chatcmpl-tool-baaa4f7c7209d263"],"status":"Success","output":"Exit code: 0\nvalidation: confirmed_pass - npx vitest run exited 0\nexit_code_note: exit 0 is `tail`'s status; `npx` exited 0\npipeline_exit: {\"reported_by\":\"tail\",\"discarded\":\"npx\",\"producer_failed\":false}\nmemory: {\"pressure_at_end\":\"memory stalls at 0.0% (full avg10)\"}\noutput shaped as structured\nOutput:\nfamily=vitest total=284 passed=284 failed=0 skipped=0 Test Files  1 passed (1) Duration  89.69s (tests 99%, import 1%)","exit_code":0},"edit_reminder":"This edit changed lines of tests/unit/adapters/http.test.js that the repository already had (should not fail with an empty response with content-length header (Z_BUF_ERROR)). Existing tests encode current behaviour: change one only where the request changes that behaviour; if your change broke it, fix the code instead."},"cost_hint":{"files_scanned":0,"bytes_read":258832,"matches_returned":0,"output_bytes":2932,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"e1a0572327ee5f0e59d6665c86656f8755416c282b8ea2fea7923d764eb757f2"}},"ts_unix_ms":1797655743527}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655743564}
+{"type":"started","ts_unix_ms":1797655743897}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655746550}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","name":"shell","arguments":{"command":"npx vitest run --project unit 2>&1 | tail -12","description":"Run full unit suite","workdir":"/data/nightshift/run-axios-night/patient","yield_time_ms":30000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Required verification command"}},"ts_unix_ms":1797655746574}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":1001},"ts_unix_ms":1797655747599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":2001},"ts_unix_ms":1797655748599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":3002},"ts_unix_ms":1797655749602}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":4000},"ts_unix_ms":1797655750598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":5001},"ts_unix_ms":1797655751599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":6000},"ts_unix_ms":1797655752598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":7001},"ts_unix_ms":1797655753599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":8001},"ts_unix_ms":1797655754600}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":9000},"ts_unix_ms":1797655755598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":10000},"ts_unix_ms":1797655756598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":11001},"ts_unix_ms":1797655757599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":12002},"ts_unix_ms":1797655758600}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":13001},"ts_unix_ms":1797655759599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":14003},"ts_unix_ms":1797655760601}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":15000},"ts_unix_ms":1797655761598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":16000},"ts_unix_ms":1797655762598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":17001},"ts_unix_ms":1797655763599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":18001},"ts_unix_ms":1797655764599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":19000},"ts_unix_ms":1797655765598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":20001},"ts_unix_ms":1797655766599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":21001},"ts_unix_ms":1797655767599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":22000},"ts_unix_ms":1797655768598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":23000},"ts_unix_ms":1797655769598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":24001},"ts_unix_ms":1797655770599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":25001},"ts_unix_ms":1797655771599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":26001},"ts_unix_ms":1797655772598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":27001},"ts_unix_ms":1797655773599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":28000},"ts_unix_ms":1797655774598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":29000},"ts_unix_ms":1797655775598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":30000},"ts_unix_ms":1797655776598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":31001},"ts_unix_ms":1797655777599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":32000},"ts_unix_ms":1797655778598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":33001},"ts_unix_ms":1797655779599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":34000},"ts_unix_ms":1797655780598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":35000},"ts_unix_ms":1797655781598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":36001},"ts_unix_ms":1797655782598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":37001},"ts_unix_ms":1797655783599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":38001},"ts_unix_ms":1797655784599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":39001},"ts_unix_ms":1797655785599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":40000},"ts_unix_ms":1797655786598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":41001},"ts_unix_ms":1797655787599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":42001},"ts_unix_ms":1797655788599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":43000},"ts_unix_ms":1797655789598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":44001},"ts_unix_ms":1797655790599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":45001},"ts_unix_ms":1797655791599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":46000},"ts_unix_ms":1797655792598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":47000},"ts_unix_ms":1797655793598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":48000},"ts_unix_ms":1797655794598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":49001},"ts_unix_ms":1797655795599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":50000},"ts_unix_ms":1797655796598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":51001},"ts_unix_ms":1797655797599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":52000},"ts_unix_ms":1797655798598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":53000},"ts_unix_ms":1797655799598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":54000},"ts_unix_ms":1797655800598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":55000},"ts_unix_ms":1797655801598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":56000},"ts_unix_ms":1797655802598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":57000},"ts_unix_ms":1797655803598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":58001},"ts_unix_ms":1797655804598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":59000},"ts_unix_ms":1797655805598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":60000},"ts_unix_ms":1797655806598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":61001},"ts_unix_ms":1797655807599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":62001},"ts_unix_ms":1797655808599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":63001},"ts_unix_ms":1797655809599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":64000},"ts_unix_ms":1797655810598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":65001},"ts_unix_ms":1797655811599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":66000},"ts_unix_ms":1797655812599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":67001},"ts_unix_ms":1797655813599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":68000},"ts_unix_ms":1797655814598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":69001},"ts_unix_ms":1797655815599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":70000},"ts_unix_ms":1797655816598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":71000},"ts_unix_ms":1797655817598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":72000},"ts_unix_ms":1797655818598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":73001},"ts_unix_ms":1797655819599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":74000},"ts_unix_ms":1797655820598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":75001},"ts_unix_ms":1797655821599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":76000},"ts_unix_ms":1797655822598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":77001},"ts_unix_ms":1797655823599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":78000},"ts_unix_ms":1797655824598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":79000},"ts_unix_ms":1797655825598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":80000},"ts_unix_ms":1797655826598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":81001},"ts_unix_ms":1797655827599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":82000},"ts_unix_ms":1797655828598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":83000},"ts_unix_ms":1797655829598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":84001},"ts_unix_ms":1797655830599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":85001},"ts_unix_ms":1797655831599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":86000},"ts_unix_ms":1797655832598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":87001},"ts_unix_ms":1797655833599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":88000},"ts_unix_ms":1797655834598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":89001},"ts_unix_ms":1797655835599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":90000},"ts_unix_ms":1797655836598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":91000},"ts_unix_ms":1797655837598}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":92001},"ts_unix_ms":1797655838599}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","elapsed_ms":93001},"ts_unix_ms":1797655839599}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-81132de9da5d7a88","tool_name":"shell","status":"Success","content":{"command":"npx vitest run --project unit 2>&1 | tail -12","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"family=vitest total=1927 passed=1926 failed=0 skipped=1 Test Files  78 passed (78) Duration  91.38s (tests 84%, import 13%, transform 2%, worker 1%)","stderr":"","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"captured_exit_success","validation_note":"npx vitest run exited 0","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"exit_code_note":"exit 0 is `tail`'s status; `npx` exited 0","pipeline_exit":{"reported_by":"tail","discarded":"npx","producer_failed":false},"memory":{"pressure_at_start":"memory stalls at 0.0% (full avg10)","pressure_at_end":"memory stalls at 0.0% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"output_shape":{"mode":"shaped","family":"vitest","kind":"structured","captured_stdout_bytes":948,"captured_stderr_bytes":0,"shaped_stdout_bytes":148,"shaped_stderr_bytes":0,"raw_output_sha256":"1f8f5911bac057da945abc8ea7787ec01d1ac2af8d114a9d562b6e6b826ead30","savings_mechanism":"shell_shaper","command_family":"vitest","command_intent":"test","shaping_support":"exact","permission_target":"npx"}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1346,"process_output_bytes":948,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":1282,"emitted_output_bytes":510,"saved_output_bytes":772,"preview_bytes":148},"receipt":{"output_sha256":"1f8f5911bac057da945abc8ea7787ec01d1ac2af8d114a9d562b6e6b826ead30"}},"ts_unix_ms":1797655840416}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655840447}
+{"type":"started","ts_unix_ms":1797655840979}
+{"type":"reasoning_delta","data":"Full suite ","ts_unix_ms":1797655841382}
+{"type":"reasoning_delta","data":"passed. Should ","ts_unix_ms":1797655841431}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797655841490}
+{"type":"reasoning_delta","data":"add a ","ts_unix_ms":1797655841507}
+{"type":"reasoning_delta","data":"PRE_RELEASE_CHANGELOG entry? ","ts_unix_ms":1797655841527}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655841552}
+{"type":"reasoning_delta","data":"rules ","ts_unix_ms":1797655841597}
+{"type":"reasoning_delta","data":"say \"change ","ts_unix_ms":1797655841615}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797655841631}
+{"type":"reasoning_delta","data":"needed for ","ts_unix_ms":1797655841679}
+{"type":"reasoning_delta","data":"the fix,\" ","ts_unix_ms":1797655841697}
+{"type":"reasoning_delta","data":"and the ","ts_unix_ms":1797655841716}
+{"type":"reasoning_delta","data":"fix is ","ts_unix_ms":1797655841737}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797655841753}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655841766}
+{"type":"reasoning_delta","data":"test file ","ts_unix_ms":1797655841798}
+{"type":"reasoning_delta","data":"itself. ","ts_unix_ms":1797655841814}
+{"type":"reasoning_delta","data":"AGENTS.md requires ","ts_unix_ms":1797655841830}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797655841841}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797655841867}
+{"type":"reasoning_delta","data":"entry for ","ts_unix_ms":1797655841896}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797655841908}
+{"type":"reasoning_delta","data":"changes... but ","ts_unix_ms":1797655841924}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655841938}
+{"type":"reasoning_delta","data":"user's rules ","ts_unix_ms":1797655841954}
+{"type":"reasoning_delta","data":"say ","ts_unix_ms":1797655841973}
+{"type":"reasoning_delta","data":"to change ","ts_unix_ms":1797655841994}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797655842036}
+{"type":"reasoning_delta","data":"needed ","ts_unix_ms":1797655842052}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797655842069}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655842086}
+{"type":"reasoning_delta","data":"fix. The ","ts_unix_ms":1797655842099}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797655842116}
+{"type":"reasoning_delta","data":"requirement is ","ts_unix_ms":1797655842136}
+{"type":"reasoning_delta","data":"repo ","ts_unix_ms":1797655842143}
+{"type":"reasoning_delta","data":"convention, and ","ts_unix_ms":1797655842163}
+{"type":"reasoning_delta","data":"the user's ","ts_unix_ms":1797655842177}
+{"type":"reasoning_delta","data":"instructions ","ts_unix_ms":1797655842186}
+{"type":"reasoning_delta","data":"take ","ts_unix_ms":1797655842199}
+{"type":"reasoning_delta","data":"precedence (\"change ","ts_unix_ms":1797655842234}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797655842248}
+{"type":"reasoning_delta","data":"needed ","ts_unix_ms":1797655842259}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797655842273}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655842303}
+{"type":"reasoning_delta","data":"fix\"). Hmm, ","ts_unix_ms":1797655842315}
+{"type":"reasoning_delta","data":"AGENTS.md says ","ts_unix_ms":1797655842326}
+{"type":"reasoning_delta","data":"every ","ts_unix_ms":1797655842337}
+{"type":"reasoning_delta","data":"PR ","ts_unix_ms":1797655842350}
+{"type":"reasoning_delta","data":"must add ","ts_unix_ms":1797655842364}
+{"type":"reasoning_delta","data":"an entry. ","ts_unix_ms":1797655842378}
+{"type":"reasoning_delta","data":"But this ","ts_unix_ms":1797655842408}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797655842416}
+{"type":"reasoning_delta","data":"a local ","ts_unix_ms":1797655842425}
+{"type":"reasoning_delta","data":"fix, ","ts_unix_ms":1797655842438}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797655842447}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797655842454}
+{"type":"reasoning_delta","data":"PR. ","ts_unix_ms":1797655842474}
+{"type":"reasoning_delta","data":"The user's ","ts_unix_ms":1797655842486}
+{"type":"reasoning_delta","data":"explicit ","ts_unix_ms":1797655842495}
+{"type":"reasoning_delta","data":"rules ","ts_unix_ms":1797655842499}
+{"type":"reasoning_delta","data":"take precedence. ","ts_unix_ms":1797655842502}
+{"type":"reasoning_delta","data":"I'll ","ts_unix_ms":1797655842505}
+{"type":"reasoning_delta","data":"skip the ","ts_unix_ms":1797655842509}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797655842515}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797655842520}
+{"type":"reasoning_delta","data":"mention it. ","ts_unix_ms":1797655842522}
+{"type":"reasoning_delta","data":"Actually, to ","ts_unix_ms":1797655842549}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797655842562}
+{"type":"reasoning_delta","data":"safe: ","ts_unix_ms":1797655842578}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655842607}
+{"type":"reasoning_delta","data":"user's rules ","ts_unix_ms":1797655842623}
+{"type":"reasoning_delta","data":"explicitly ","ts_unix_ms":1797655842641}
+{"type":"reasoning_delta","data":"limit ","ts_unix_ms":1797655842650}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655842664}
+{"type":"reasoning_delta","data":"scope ","ts_unix_ms":1797655842680}
+{"type":"reasoning_delta","data":"of changes. ","ts_unix_ms":1797655842693}
+{"type":"reasoning_delta","data":"I'll ","ts_unix_ms":1797655842710}
+{"type":"reasoning_delta","data":"mention that ","ts_unix_ms":1797655842727}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797655842743}
+{"type":"reasoning_delta","data":"skipped the ","ts_unix_ms":1797655842763}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797655842778}
+{"type":"reasoning_delta","data":"per ","ts_unix_ms":1797655842794}
+{"type":"reasoning_delta","data":"the scope ","ts_unix_ms":1797655842826}
+{"type":"reasoning_delta","data":"rules.\n\nAlso, ","ts_unix_ms":1797655842843}
+{"type":"reasoning_delta","data":"should I ","ts_unix_ms":1797655842860}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797655842878}
+{"type":"reasoning_delta","data":"lint ","ts_unix_ms":1797655842894}
+{"type":"reasoning_delta","data":"on the ","ts_unix_ms":1797655842911}
+{"type":"reasoning_delta","data":"changed ","ts_unix_ms":1797655842931}
+{"type":"reasoning_delta","data":"files? ","ts_unix_ms":1797655842949}
+{"type":"reasoning_delta","data":"A quick eslint check.","ts_unix_ms":1797655843063}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655844308}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-be593383d941c5a3","name":"shell","arguments":{"command":"npx eslint tests/unit/adapters/http.test.js && git diff --stat","description":"Lint changed test file and show diff stat","workdir":"/data/nightshift/run-axios-night/patient","yield_time_ms":30000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Lint the changed file"}},"ts_unix_ms":1797655844334}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-be593383d941c5a3","tool_name":"shell","elapsed_ms":1001},"ts_unix_ms":1797655845352}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-be593383d941c5a3","tool_name":"shell","elapsed_ms":2001},"ts_unix_ms":1797655846351}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-be593383d941c5a3","tool_name":"shell","status":"Success","content":{"command":"npx eslint tests/unit/adapters/http.test.js && git diff --stat","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"\n/data/nightshift/run-axios-night/patient/tests/unit/adapters/http.test.js\n  7137:11  warning  Unused eslint-disable directive (no problems were reported from 'no-await-in-loop')\n  7242:9   warning  Unused eslint-disable directive (no problems were reported from 'no-await-in-loop')\n  7247:9   warning  Unused eslint-disable directive (no problems were reported from 'no-await-in-loop')\n\n✖ 3 problems (0 errors, 3 warnings)\n  0 errors and 3 warnings potentially fixable with the `--fix` option.\n\n tests/unit/adapters/http.test.js | 3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)\n","stderr":"","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"validation_exit_success","validation_note":"the recognized validation command completed successfully","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"memory":{"pressure_at_start":"memory stalls at 0.0% (full avg10)","pressure_at_end":"memory stalls at 0.0% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1308,"process_output_bytes":588,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"1fdfd33c3e38db81d72c99bafe77e7d2c8819bb743e936c11495228c2a3b26dc"}},"ts_unix_ms":1797655846610}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655846638}
+{"type":"started","ts_unix_ms":1797655847136}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655847580}
+{"type":"reasoning_delta","data":"warnings ","ts_unix_ms":1797655847647}
+{"type":"reasoning_delta","data":"are ","ts_unix_ms":1797655847733}
+{"type":"reasoning_delta","data":"pre-existing ","ts_unix_ms":1797655847771}
+{"type":"reasoning_delta","data":"(line 7137 ","ts_unix_ms":1797655847809}
+{"type":"reasoning_delta","data":"etc., ","ts_unix_ms":1797655847847}
+{"type":"reasoning_delta","data":"unrelated ","ts_unix_ms":1797655847919}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797655848760}
+{"type":"reasoning_delta","data":"my edits). ","ts_unix_ms":1797655848795}
+{"type":"reasoning_delta","data":"Done. ","ts_unix_ms":1797655848839}
+{"type":"reasoning_delta","data":"Should I ","ts_unix_ms":1797655848901}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797655848996}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797655849089}
+{"type":"reasoning_delta","data":"entry to ","ts_unix_ms":1797655849140}
+{"type":"reasoning_delta","data":"PRE_RELEASE_CHANGELOG.md? ","ts_unix_ms":1797655849163}
+{"type":"reasoning_delta","data":"The rules ","ts_unix_ms":1797655849194}
+{"type":"reasoning_delta","data":"say ","ts_unix_ms":1797655849263}
+{"type":"reasoning_delta","data":"\"only change ","ts_unix_ms":1797655849353}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797655849396}
+{"type":"reasoning_delta","data":"necessary for ","ts_unix_ms":1797655849436}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655849489}
+{"type":"reasoning_delta","data":"fix\" and ","ts_unix_ms":1797655849508}
+{"type":"reasoning_delta","data":"\"the ","ts_unix_ms":1797655849557}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797655849771}
+{"type":"reasoning_delta","data":"belongs ","ts_unix_ms":1797655849836}
+{"type":"reasoning_delta","data":"in tests/unit/adapters/http.test.js ","ts_unix_ms":1797655849918}
+{"type":"reasoning_delta","data":"itself.\" ","ts_unix_ms":1797655849961}
+{"type":"reasoning_delta","data":"AGENTS.md ","ts_unix_ms":1797655850004}
+{"type":"reasoning_delta","data":"requires a ","ts_unix_ms":1797655850053}
+{"type":"reasoning_delta","data":"pre-release ","ts_unix_ms":1797655850106}
+{"type":"reasoning_delta","data":"entry ","ts_unix_ms":1797655850156}
+{"type":"reasoning_delta","data":"for test ","ts_unix_ms":1797655850207}
+{"type":"reasoning_delta","data":"changes, ","ts_unix_ms":1797655850254}
+{"type":"reasoning_delta","data":"but the ","ts_unix_ms":1797655850306}
+{"type":"reasoning_delta","data":"user's explicit ","ts_unix_ms":1797655850345}
+{"type":"reasoning_delta","data":"rule limits ","ts_unix_ms":1797655850372}
+{"type":"reasoning_delta","data":"the scope ","ts_unix_ms":1797655850411}
+{"type":"reasoning_delta","data":"of changes ","ts_unix_ms":1797655850450}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797655850518}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797655850572}
+{"type":"reasoning_delta","data":"test file. ","ts_unix_ms":1797655850612}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797655850662}
+{"type":"reasoning_delta","data":"user's ","ts_unix_ms":1797655850707}
+{"type":"reasoning_delta","data":"instructions take ","ts_unix_ms":1797655850777}
+{"type":"reasoning_delta","data":"precedence. ","ts_unix_ms":1797655850809}
+{"type":"reasoning_delta","data":"I'll mention this point.","ts_unix_ms":1797655850872}
+{"type":"text_delta","data":"Fixed ","ts_unix_ms":1797655851259}
+{"type":"text_delta","data":"S2699 in ","ts_unix_ms":1797655851292}
+{"type":"text_delta","data":"`tests/unit/adapters/http.test.js:1434` ","ts_unix_ms":1797655851329}
+{"type":"text_delta","data":"— the ","ts_unix_ms":1797655851376}
+{"type":"text_delta","data":"test \"should ","ts_unix_ms":1797655851433}
+{"type":"text_delta","data":"not fail ","ts_unix_ms":1797655851483}
+{"type":"text_delta","data":"with an ","ts_unix_ms":1797655851511}
+{"type":"text_delta","data":"empty ","ts_unix_ms":1797655851544}
+{"type":"text_delta","data":"response ","ts_unix_ms":1797655851582}
+{"type":"text_delta","data":"with ","ts_unix_ms":1797655851655}
+{"type":"text_delta","data":"content-length ","ts_unix_ms":1797655851693}
+{"type":"text_delta","data":"header ","ts_unix_ms":1797655851728}
+{"type":"text_delta","data":"(Z_BUF_ERROR)\" ","ts_unix_ms":1797655851779}
+{"type":"text_delta","data":"only awaited ","ts_unix_ms":1797655851812}
+{"type":"text_delta","data":"`axios.get(...)` ","ts_unix_ms":1797655851855}
+{"type":"text_delta","data":"without ","ts_unix_ms":1797655851927}
+{"type":"text_delta","data":"asserting ","ts_unix_ms":1797655851969}
+{"type":"text_delta","data":"anything.\n\n","ts_unix_ms":1797655852011}
+{"type":"text_delta","data":"Change ","ts_unix_ms":1797655852043}
+{"type":"text_delta","data":"(2 ","ts_unix_ms":1797655852105}
+{"type":"text_delta","data":"lines, ","ts_unix_ms":1797655852159}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797655852253}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797655852292}
+{"type":"text_delta","data":"only):\n- ","ts_unix_ms":1797655852364}
+{"type":"text_delta","data":"Captured ","ts_unix_ms":1797655852395}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797655852442}
+{"type":"text_delta","data":"response ","ts_unix_ms":1797655852554}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797655852596}
+{"type":"text_delta","data":"added `assert.strictEqual(data, ","ts_unix_ms":1797655852642}
+{"type":"text_delta","data":"'')`, matching ","ts_unix_ms":1797655852739}
+{"type":"text_delta","data":"the sibling ","ts_unix_ms":1797655852791}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797655852868}
+{"type":"text_delta","data":"for ","ts_unix_ms":1797655852904}
+{"type":"text_delta","data":"the no-content-length ","ts_unix_ms":1797655852949}
+{"type":"text_delta","data":"case. This ","ts_unix_ms":1797655852995}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797655853063}
+{"type":"text_delta","data":"a real ","ts_unix_ms":1797655853111}
+{"type":"text_delta","data":"assertion, ","ts_unix_ms":1797655853163}
+{"type":"text_delta","data":"not a ","ts_unix_ms":1797655853253}
+{"type":"text_delta","data":"placeholder: ","ts_unix_ms":1797655853297}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797655853391}
+{"type":"text_delta","data":"server sends ","ts_unix_ms":1797655853416}
+{"type":"text_delta","data":"`Content-Encoding: gzip` ","ts_unix_ms":1797655853448}
+{"type":"text_delta","data":"with ","ts_unix_ms":1797655853495}
+{"type":"text_delta","data":"an empty ","ts_unix_ms":1797655853521}
+{"type":"text_delta","data":"body, ","ts_unix_ms":1797655853549}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797655853576}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797655853622}
+{"type":"text_delta","data":"adapter's unzip ","ts_unix_ms":1797655853657}
+{"type":"text_delta","data":"stream resolves ","ts_unix_ms":1797655853756}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797655853788}
+{"type":"text_delta","data":"an ","ts_unix_ms":1797655853826}
+{"type":"text_delta","data":"empty ","ts_unix_ms":1797655853863}
+{"type":"text_delta","data":"buffer ","ts_unix_ms":1797655853922}
+{"type":"text_delta","data":"(verified ","ts_unix_ms":1797655854034}
+{"type":"text_delta","data":"directly against ","ts_unix_ms":1797655854067}
+{"type":"text_delta","data":"`zlib.createUnzip` ","ts_unix_ms":1797655854111}
+{"type":"text_delta","data":"with ","ts_unix_ms":1797655854216}
+{"type":"text_delta","data":"the adapter's ","ts_unix_ms":1797655854242}
+{"type":"text_delta","data":"`Z_SYNC_FLUSH` options), ","ts_unix_ms":1797655854268}
+{"type":"text_delta","data":"so the ","ts_unix_ms":1797655854299}
+{"type":"text_delta","data":"request ","ts_unix_ms":1797655854337}
+{"type":"text_delta","data":"resolves ","ts_unix_ms":1797655854371}
+{"type":"text_delta","data":"with `data ","ts_unix_ms":1797655854411}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1797655854485}
+{"type":"text_delta","data":"''` ","ts_unix_ms":1797655854522}
+{"type":"text_delta","data":"rather ","ts_unix_ms":1797655854592}
+{"type":"text_delta","data":"than ","ts_unix_ms":1797655854626}
+{"type":"text_delta","data":"rejecting.\n\n","ts_unix_ms":1797655854651}
+{"type":"text_delta","data":"Verification:\n","ts_unix_ms":1797655854701}
+{"type":"text_delta","data":"- ","ts_unix_ms":1797655854731}
+{"type":"text_delta","data":"`npx ","ts_unix_ms":1797655854783}
+{"type":"text_delta","data":"vitest run ","ts_unix_ms":1797655854833}
+{"type":"text_delta","data":"--project ","ts_unix_ms":1797655854975}
+{"type":"text_delta","data":"unit` ","ts_unix_ms":1797655855006}
+{"type":"text_delta","data":"→ ","ts_unix_ms":1797655855097}
+{"type":"text_delta","data":"1927 ","ts_unix_ms":1797655855137}
+{"type":"text_delta","data":"tests, ","ts_unix_ms":1797655855166}
+{"type":"text_delta","data":"1926 ","ts_unix_ms":1797655855217}
+{"type":"text_delta","data":"passed, 1 ","ts_unix_ms":1797655855246}
+{"type":"text_delta","data":"skipped, ","ts_unix_ms":1797655855315}
+{"type":"text_delta","data":"0 ","ts_unix_ms":1797655855337}
+{"type":"text_delta","data":"failed ","ts_unix_ms":1797655855362}
+{"type":"text_delta","data":"(78 ","ts_unix_ms":1797655855391}
+{"type":"text_delta","data":"files).\n","ts_unix_ms":1797655855417}
+{"type":"text_delta","data":"- `npx ","ts_unix_ms":1797655855559}
+{"type":"text_delta","data":"eslint ","ts_unix_ms":1797655855586}
+{"type":"text_delta","data":"tests/unit/adapters/http.test.js` ","ts_unix_ms":1797655855619}
+{"type":"text_delta","data":"→ ","ts_unix_ms":1797655855657}
+{"type":"text_delta","data":"0 errors; ","ts_unix_ms":1797655855688}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797655855714}
+{"type":"text_delta","data":"3 ","ts_unix_ms":1797655855750}
+{"type":"text_delta","data":"warnings are ","ts_unix_ms":1797655855775}
+{"type":"text_delta","data":"pre-existing unused-disable ","ts_unix_ms":1797655855803}
+{"type":"text_delta","data":"directives ","ts_unix_ms":1797655856267}
+{"type":"text_delta","data":"at lines ","ts_unix_ms":1797655856309}
+{"type":"text_delta","data":"7137/7242/7247, ","ts_unix_ms":1797655856344}
+{"type":"text_delta","data":"untouched ","ts_unix_ms":1797655856380}
+{"type":"text_delta","data":"by this ","ts_unix_ms":1797655856444}
+{"type":"text_delta","data":"change.\n\n","ts_unix_ms":1797655856489}
+{"type":"text_delta","data":"Note: ","ts_unix_ms":1797655856525}
+{"type":"text_delta","data":"per ","ts_unix_ms":1797655856567}
+{"type":"text_delta","data":"your rule ","ts_unix_ms":1797655856596}
+{"type":"text_delta","data":"the fix ","ts_unix_ms":1797655856625}
+{"type":"text_delta","data":"is confined ","ts_unix_ms":1797655856650}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797655856693}
+{"type":"text_delta","data":"the test ","ts_unix_ms":1797655856728}
+{"type":"text_delta","data":"file, so ","ts_unix_ms":1797655856757}
+{"type":"text_delta","data":"I did ","ts_unix_ms":1797655856782}
+{"type":"text_delta","data":"not ","ts_unix_ms":1797655856971}
+{"type":"text_delta","data":"add a ","ts_unix_ms":1797655857018}
+{"type":"text_delta","data":"`PRE_RELEASE_CHANGELOG.md` ","ts_unix_ms":1797655857048}
+{"type":"text_delta","data":"entry, which ","ts_unix_ms":1797655857082}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797655857110}
+{"type":"text_delta","data":"repo's ","ts_unix_ms":1797655857168}
+{"type":"text_delta","data":"contributor guide ","ts_unix_ms":1797655857210}
+{"type":"text_delta","data":"would normally ","ts_unix_ms":1797655857263}
+{"type":"text_delta","data":"require ","ts_unix_ms":1797655857293}
+{"type":"text_delta","data":"for ","ts_unix_ms":1797655857329}
+{"type":"text_delta","data":"a test-only ","ts_unix_ms":1797655857384}
+{"type":"text_delta","data":"change ","ts_unix_ms":1797655857425}
+{"type":"text_delta","data":"— a ","ts_unix_ms":1797655857469}
+{"type":"text_delta","data":"maintainer should ","ts_unix_ms":1797655857501}
+{"type":"text_delta","data":"add that ","ts_unix_ms":1797655857600}
+{"type":"text_delta","data":"entry (Maintenance) ","ts_unix_ms":1797655857641}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797655857835}
+{"type":"text_delta","data":"before opening the PR.","ts_unix_ms":1797655857840}
+{"type":"completed","data":{"response_id":null,"cost":{"input_tokens":140520,"output_tokens":2391,"reasoning_output_tokens":856,"cached_input_tokens":114048,"cache_write_input_tokens":0,"estimated_usd_micros":null,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"unpriced_provider_calls":9,"pricing_coverage_unknown":true,"provider_request_attempts":9,"provider_tool_items_raw":16,"provider_tool_calls_effective":8,"provider_tool_aliases_reconciled":8,"provider_requests":[{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12367,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":125,"reasoning_output_tokens":25,"estimated_input_tokens":11256,"gate_input_tokens":9864,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":26359,"actual_context_utilization_millionths":11913,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13320,"cached_input_tokens":10560,"cache_write_input_tokens":0,"output_tokens":315,"reasoning_output_tokens":216,"estimated_input_tokens":13399,"gate_input_tokens":13422,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28403,"actual_context_utilization_millionths":13003,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":14080,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":432,"reasoning_output_tokens":333,"estimated_input_tokens":14591,"gate_input_tokens":14550,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":29540,"actual_context_utilization_millionths":13839,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":15373,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":98,"reasoning_output_tokens":0,"estimated_input_tokens":16132,"gate_input_tokens":15811,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31009,"actual_context_utilization_millionths":14754,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16329,"cached_input_tokens":14784,"cache_write_input_tokens":0,"output_tokens":248,"reasoning_output_tokens":0,"estimated_input_tokens":16327,"gate_input_tokens":16373,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31195,"actual_context_utilization_millionths":15809,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16603,"cached_input_tokens":14784,"cache_write_input_tokens":0,"output_tokens":263,"reasoning_output_tokens":0,"estimated_input_tokens":16591,"gate_input_tokens":16518,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31447,"actual_context_utilization_millionths":16084,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":7,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":17128,"cached_input_tokens":14784,"cache_write_input_tokens":0,"output_tokens":155,"reasoning_output_tokens":0,"estimated_input_tokens":17146,"gate_input_tokens":17078,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31976,"actual_context_utilization_millionths":16482,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":8,"logical_request_sequence":8,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":17467,"cached_input_tokens":16896,"cache_write_input_tokens":0,"output_tokens":338,"reasoning_output_tokens":180,"estimated_input_tokens":17453,"gate_input_tokens":17352,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":32269,"actual_context_utilization_millionths":16980,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":9,"logical_request_sequence":9,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":17853,"cached_input_tokens":16896,"cache_write_input_tokens":0,"output_tokens":417,"reasoning_output_tokens":102,"estimated_input_tokens":18256,"gate_input_tokens":18183,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":33035,"actual_context_utilization_millionths":17423,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served"}]},"cost_scope":"turn","text":"Fixed S2699 in `tests/unit/adapters/http.test.js:1434` — the test \"should not fail with an empty response with content-length header (Z_BUF_ERROR)\" only awaited `axios.get(...)` without asserting anything.\n\nChange (2 lines, test file only):\n- Captured the response and added `assert.strictEqual(data, '')`, matching the sibling test for the no-content-length case. This is a real assertion, not a placeholder: the server sends `Content-Encoding: gzip` with an empty body, and the adapter's unzip stream resolves to an empty buffer (verified directly against `zlib.createUnzip` with the adapter's `Z_SYNC_FLUSH` options), so the request resolves with `data === ''` rather than rejecting.\n\nVerification:\n- `npx vitest run --project unit` → 1927 tests, 1926 passed, 1 skipped, 0 failed (78 files).\n- `npx eslint tests/unit/adapters/http.test.js` → 0 errors; the 3 warnings are pre-existing unused-disable directives at lines 7137/7242/7247, untouched by this change.\n\nNote: per your rule the fix is confined to the test file, so I did not add a `PRE_RELEASE_CHANGELOG.md` entry, which the repo's contributor guide would normally require for a test-only change — a maintainer should add that entry (Maintenance) before opening the PR.","effective_model":"qwen/qwen4-35b-a3b","outcome":{"status":"completed"}},"ts_unix_ms":1797655857881}
+{"type":"session_usage","data":{"cost":{"input_tokens":140520,"output_tokens":2391,"reasoning_output_tokens":856,"cached_input_tokens":114048,"cache_write_input_tokens":0,"estimated_usd_micros":null,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"unpriced_provider_calls":9,"pricing_coverage_unknown":true,"provider_request_attempts":9,"provider_tool_items_raw":16,"provider_tool_calls_effective":8,"provider_tool_aliases_reconciled":8,"provider_requests":[{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12367,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":125,"reasoning_output_tokens":25,"estimated_input_tokens":11256,"gate_input_tokens":9864,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":26359,"actual_context_utilization_millionths":11913,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13320,"cached_input_tokens":10560,"cache_write_input_tokens":0,"output_tokens":315,"reasoning_output_tokens":216,"estimated_input_tokens":13399,"gate_input_tokens":13422,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28403,"actual_context_utilization_millionths":13003,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":14080,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":432,"reasoning_output_tokens":333,"estimated_input_tokens":14591,"gate_input_tokens":14550,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":29540,"actual_context_utilization_millionths":13839,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":15373,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":98,"reasoning_output_tokens":0,"estimated_input_tokens":16132,"gate_input_tokens":15811,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31009,"actual_context_utilization_millionths":14754,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16329,"cached_input_tokens":14784,"cache_write_input_tokens":0,"output_tokens":248,"reasoning_output_tokens":0,"estimated_input_tokens":16327,"gate_input_tokens":16373,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31195,"actual_context_utilization_millionths":15809,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16603,"cached_input_tokens":14784,"cache_write_input_tokens":0,"output_tokens":263,"reasoning_output_tokens":0,"estimated_input_tokens":16591,"gate_input_tokens":16518,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31447,"actual_context_utilization_millionths":16084,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":7,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":17128,"cached_input_tokens":14784,"cache_write_input_tokens":0,"output_tokens":155,"reasoning_output_tokens":0,"estimated_input_tokens":17146,"gate_input_tokens":17078,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":31976,"actual_context_utilization_millionths":16482,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":8,"logical_request_sequence":8,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":17467,"cached_input_tokens":16896,"cache_write_input_tokens":0,"output_tokens":338,"reasoning_output_tokens":180,"estimated_input_tokens":17453,"gate_input_tokens":17352,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":32269,"actual_context_utilization_millionths":16980,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"3a156d15b14a03f9111a77c9f6fd16d7","sequence":9,"logical_request_sequence":9,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":17853,"cached_input_tokens":16896,"cache_write_input_tokens":0,"output_tokens":417,"reasoning_output_tokens":102,"estimated_input_tokens":18256,"gate_input_tokens":18183,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":33035,"actual_context_utilization_millionths":17423,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served"}]},"cost_scope":"session"},"ts_unix_ms":1797655857898}
+{"type":"run_outcome","data":{"outcome":{"status":"completed"}},"ts_unix_ms":1797655857898}

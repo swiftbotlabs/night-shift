@@ -1,0 +1,26 @@
+{
+  "armedAt": "2026-12-19T04:00:17.037Z",
+  "kills": [
+    {
+      "at": "2026-12-19T05:28:17.033Z",
+      "done": true,
+      "firedAt": "2026-12-19T05:28:17.121Z",
+      "pid": 2,
+      "step": "cycle 5 step fix on javascript:S7059:lib/cancel/CancelToken.js"
+    },
+    {
+      "at": "2026-12-19T07:39:41.536Z",
+      "done": true,
+      "firedAt": "2026-12-19T07:39:41.620Z",
+      "pid": 2,
+      "step": "cycle 12 step fix on javascript:S8786:lib/core/buildFullPath.js"
+    },
+    {
+      "at": "2026-12-19T09:07:17.334Z",
+      "done": true,
+      "firedAt": "2026-12-19T09:07:17.359Z",
+      "pid": 2,
+      "step": "cycle 14 step gate on javascript:S8786:lib/utils.js"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261219-0400-c01",
+  "reason": "The loop variable `sourceObj` is reassigned each iteration via `getPrototypeOf`, so the loop terminates; `filter` is a predicate parameter, not a loop counter, and S2189 does not apply.",
+  "summary": "Tirion says false positive: The loop variable `sourceObj` is reassigned each iteration via `getPrototypeOf`, so the loop terminates; `filter` is a predicate parameter, not a loop counter, and S2189 does not apply."
+}

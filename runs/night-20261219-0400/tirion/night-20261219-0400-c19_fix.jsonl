@@ -1,0 +1,613 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_17a0d1d4f7b11229","provider":"openai_compatible","model":"qwen/qwen4-35b-a3b","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_responses","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797675248994}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797675248995}
+{"type":"accepted","ts_unix_ms":1797675248998}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675249333}
+{"type":"started","ts_unix_ms":1797675250009}
+{"type":"reasoning_delta","data":"Let's take ","ts_unix_ms":1797675250707}
+{"type":"reasoning_delta","data":"a look ","ts_unix_ms":1797675250746}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797675250827}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675250849}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797675250873}
+{"type":"reasoning_delta","data":"lib/helpers/fromDataURI.js, particularly line 58.","ts_unix_ms":1797675251057}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675252613}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-b5b0d35765a58925","name":"read_slice","arguments":{"path":"lib/helpers/fromDataURI.js","start_line":1,"end_line":120,"limit":120,"pages":"None"}},"ts_unix_ms":1797675252627}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-b5b0d35765a58925","tool_name":"read_slice","status":"Error","content":{"error":"invalid tool arguments: Use pages with the PDF path alone. Remove symbol, span, diff, line, byte, padding, offset, limit, whitespace and reveal options.","retry":"correct the arguments to match the tool schema, then retry","retry_kind":"invalid_arguments"},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":266,"redactions":0,"truncated":false,"tool_execution_attempts":1,"graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"c47801421e8b9f6ed85a33f91c2a7b1703136567f496c9d9f6a0079a7e8e333d"}},"ts_unix_ms":1797675252633}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675252665}
+{"type":"started","ts_unix_ms":1797675253012}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675254430}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-866ecb1c0e5facda","name":"read_slice","arguments":{"path":"lib/helpers/fromDataURI.js","start_line":1,"end_line":120,"limit":120,"pages":""}},"ts_unix_ms":1797675254443}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-866ecb1c0e5facda","tool_name":"read_slice","status":"Error","content":{"error":"invalid tool arguments: Use pages with the PDF path alone. Remove symbol, span, diff, line, byte, padding, offset, limit, whitespace and reveal options.","retry":"correct the arguments to match the tool schema, then retry","retry_kind":"invalid_arguments"},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":266,"redactions":0,"truncated":false,"tool_execution_attempts":1,"graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"c47801421e8b9f6ed85a33f91c2a7b1703136567f496c9d9f6a0079a7e8e333d"}},"ts_unix_ms":1797675254455}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675254491}
+{"type":"started","ts_unix_ms":1797675254793}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675256064}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-8775641ef14fb9c2","name":"read_slice","arguments":{"path":"lib/helpers/fromDataURI.js","start_line":1,"end_line":120,"limit":120}},"ts_unix_ms":1797675256074}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-8775641ef14fb9c2","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"lib/helpers/fromDataURI.js","offset":0,"end_byte":2258,"limit_unit":"lines","requested_line_bounds":{"start_line":1,"end_line":120},"served_line_bounds":{"start_line":1,"end_line":75},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1,"line_numbered":true,"bytes_returned":2258,"total_bytes":2258,"sha256":"b346acaba8b52c6f24376b0bf35a72ce584df47e61dfc5424142dd847a312cf4","content":"1\t'use strict';\n2\t\n3\timport AxiosError from '../core/AxiosError.js';\n4\timport parseProtocol from './parseProtocol.js';\n5\timport platform from '../platform/index.js';\n6\t\n7\t// RFC 2397: data:[<mediatype>][;base64],<data>\n8\t// mediatype = type/subtype followed by optional ;name=value parameters\n9\t// The `i` flag makes the `;base64` token case-insensitive, matching the WHATWG\n10\t// URL/Fetch data URL processor (and therefore the fetch adapter and browsers).\n11\t// The remaining character classes do not depend on letter case.\n12\tconst DATA_URL_PATTERN = /^([^,;/]+\\/[^,;/]+)?((?:;[^,;=]+=[^,;]+)*)(;base64)?,([\\s\\S]*)$/i;\n13\t\n14\t/**\n15\t * Parse data uri to a Buffer or Blob\n16\t *\n17\t * @param {String} uri\n18\t * @param {?Boolean} asBlob\n19\t * @param {?Object} options\n20\t * @param {?Function} options.Blob\n21\t *\n22\t * @returns {Buffer|Blob}\n23\t */\n24\texport default function fromDataURI(uri, asBlob, options) {\n25\t  const _Blob = (options && options.Blob) || platform.classes.Blob;\n26\t  const protocol = parseProtocol(uri);\n27\t\n28\t  if (asBlob === undefined && _Blob) {\n29\t    asBlob = true;\n30\t  }\n31\t\n32\t  if (protocol === 'data') {\n33\t    uri = protocol.length ? uri.slice(protocol.length + 1) : uri;\n34\t\n35\t    const match = DATA_URL_PATTERN.exec(uri);\n36\t\n37\t    if (!match) {\n38\t      throw new AxiosError('Invalid URL', AxiosError.ERR_INVALID_URL);\n39\t    }\n40\t\n41\t    const type = match[1];\n42\t    const params = match[2];\n43\t    const encoding = match[3] ? 'base64' : 'utf8';\n44\t    const body = match[4];\n45\t\n46\t    // RFC 2397 section 3: default mediatype is text/plain;charset=US-ASCII\n47\t    // Bare `data:,` leaves mime undefined; Blob normalises that to \"\" per spec.\n48\t    let mime = '';\n49\t    if (type) {\n50\t      mime = params ? type + params : type;\n51\t    } else if (params) {\n52\t      mime = 'text/plain' + params;\n53\t    }\n54\t\n55\t    const buffer =\n56\t      encoding === 'base64'\n57\t        ? Buffer.from(\n58\t            body.replace(/%([\\da-f]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))),\n59\t            'base64'\n60\t          )\n61\t        : Buffer.from(decodeURIComponent(body), encoding);\n62\t\n63\t    if (asBlob) {\n64\t      if (!_Blob) {\n65\t        throw new AxiosError('Blob is not supported', AxiosError.ERR_NOT_SUPPORT);\n66\t      }\n67\t\n68\t      return new _Blob([buffer], { type: mime });\n69\t    }\n70\t\n71\t    return buffer;\n72\t  }\n73\t\n74\t  throw new AxiosError('Unsupported protocol ' + protocol, AxiosError.ERR_NOT_SUPPORT);\n75\t}\n"},"cost_hint":{"files_scanned":0,"bytes_read":2258,"matches_returned":0,"output_bytes":3062,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"0b63979e50012deafd28faa5ef56da6373378f698735b099942c756bef9fad8d","content_sha256":"b346acaba8b52c6f24376b0bf35a72ce584df47e61dfc5424142dd847a312cf4"}},"ts_unix_ms":1797675256079}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675256120}
+{"type":"started","ts_unix_ms":1797675256468}
+{"type":"reasoning_delta","data":"The fix ","ts_unix_ms":1797675257716}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675257748}
+{"type":"reasoning_delta","data":"simple: ","ts_unix_ms":1797675257788}
+{"type":"reasoning_delta","data":"replace ","ts_unix_ms":1797675257845}
+{"type":"reasoning_delta","data":"`parseInt(hex, ","ts_unix_ms":1797675257894}
+{"type":"reasoning_delta","data":"16)` with ","ts_unix_ms":1797675257952}
+{"type":"reasoning_delta","data":"`Number.parseInt(hex, 16)`. ","ts_unix_ms":1797675257971}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797675257986}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797675258004}
+{"type":"reasoning_delta","data":"is identical. ","ts_unix_ms":1797675258022}
+{"type":"reasoning_delta","data":"After ","ts_unix_ms":1797675258040}
+{"type":"reasoning_delta","data":"that, run the tests.","ts_unix_ms":1797675258210}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675259354}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-80dac7937aa7b5eb","name":"apply_patch","arguments":{"operations":[{"kind":"search_replace","path":"lib/helpers/fromDataURI.js","search":"String.fromCharCode(parseInt(hex, 16))","replace":"String.fromCharCode(Number.parseInt(hex, 16))","allow_multiple":false,"start_line":58}]}},"ts_unix_ms":1797675259387}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-80dac7937aa7b5eb","tool_name":"apply_patch","status":"Success","content":{"dry_run":false,"plan_id":null,"patch_format":"search_replace","operations":[{"patch_index":0,"kind":"search_replace","path":"lib/helpers/fromDataURI.js","matches":1,"allow_multiple":false,"bytes_delta":7}],"files":[{"path":"lib/helpers/fromDataURI.js","before_sha256":"b346acaba8b52c6f24376b0bf35a72ce584df47e61dfc5424142dd847a312cf4","after_sha256":"8be1418a04450d17bf525977594ee2261622e0f0af14fc3bb175fff91f7eb01d","bytes_before":2258,"bytes_after":2265,"changed":true,"line_changes":[[58,1,58,1]]}],"locality":{"checked":false,"status":"unchecked","source":"impact_paths","reason":"no impact paths were supplied and no plan neighborhood was in force; pass impact_paths, or apply with the plan_id plan_patch issued","inside_paths":[],"outside_paths":[],"patch_paths":["lib/helpers/fromDataURI.js"]},"warnings":[],"applied_delta":{"exact":true,"operations":[{"kind":"search_replace","status":"applied","path":"lib/helpers/fromDataURI.js","exact":true,"patch_index":0}]},"delta":[{"path":"lib/helpers/fromDataURI.js","status":"applied","exact":true}],"unified_diff":"--- a/lib/helpers/fromDataURI.js\n+++ b/lib/helpers/fromDataURI.js\n@@ -55,7 +55,7 @@\n     const buffer =\n       encoding === 'base64'\n         ? Buffer.from(\n-            body.replace(/%([\\da-f]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))),\n+            body.replace(/%([\\da-f]{2})/gi, (_, hex) => String.fromCharCode(Number.parseInt(hex, 16))),\n             'base64'\n           )\n         : Buffer.from(decodeURIComponent(body), encoding);\n","post_edit_context":{"files":[{"path":"lib/helpers/fromDataURI.js","start_line":56,"content":"      encoding === 'base64'\n        ? Buffer.from(\n            body.replace(/%([\\da-f]{2})/gi, (_, hex) => String.fromCharCode(Number.parseInt(hex, 16))),\n            'base64'\n          )\n        : Buffer.from(decodeURIComponent(body), encoding);\n","partial":true}],"omitted_files":0},"model_receipt_version":1},"cost_hint":{"files_scanned":0,"bytes_read":2258,"matches_returned":0,"output_bytes":1951,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"4891dc1493b84bd9be65bdcdb9bb724ec41dceb336bf14a4269f1ade374202ff"}},"ts_unix_ms":1797675259437}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675259466}
+{"type":"started","ts_unix_ms":1797675259881}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675265522}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","name":"shell","arguments":{"command":"npx vitest run --project unit 2>&1 | tail -20","description":"Run unit tests","workdir":"/data/nightshift/run-axios-night/patient","yield_time_ms":30000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Run unit tests to verify the change"}},"ts_unix_ms":1797675265585}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":1001},"ts_unix_ms":1797675266610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":2001},"ts_unix_ms":1797675267610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":3001},"ts_unix_ms":1797675268611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":4001},"ts_unix_ms":1797675269610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":5000},"ts_unix_ms":1797675270609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":6001},"ts_unix_ms":1797675271613}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":7001},"ts_unix_ms":1797675272611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":8000},"ts_unix_ms":1797675273610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":9002},"ts_unix_ms":1797675274612}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":10000},"ts_unix_ms":1797675275609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":11001},"ts_unix_ms":1797675276611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":12000},"ts_unix_ms":1797675277610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":13000},"ts_unix_ms":1797675278609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":14001},"ts_unix_ms":1797675279610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":15001},"ts_unix_ms":1797675280611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":16002},"ts_unix_ms":1797675281611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":17001},"ts_unix_ms":1797675282610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":18000},"ts_unix_ms":1797675283609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":19001},"ts_unix_ms":1797675284611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":20001},"ts_unix_ms":1797675285610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":21000},"ts_unix_ms":1797675286609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":22000},"ts_unix_ms":1797675287610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":23000},"ts_unix_ms":1797675288610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":24001},"ts_unix_ms":1797675289610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":25000},"ts_unix_ms":1797675290610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":26000},"ts_unix_ms":1797675291609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":27001},"ts_unix_ms":1797675292611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":28000},"ts_unix_ms":1797675293609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":29000},"ts_unix_ms":1797675294609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":30000},"ts_unix_ms":1797675295609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":31000},"ts_unix_ms":1797675296609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":32000},"ts_unix_ms":1797675297610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":33000},"ts_unix_ms":1797675298609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":34000},"ts_unix_ms":1797675299610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":35003},"ts_unix_ms":1797675300613}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":36001},"ts_unix_ms":1797675301610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":37000},"ts_unix_ms":1797675302610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":38000},"ts_unix_ms":1797675303610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":39001},"ts_unix_ms":1797675304610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":40000},"ts_unix_ms":1797675305611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":41000},"ts_unix_ms":1797675306610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":42000},"ts_unix_ms":1797675307609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":43001},"ts_unix_ms":1797675308613}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":44000},"ts_unix_ms":1797675309609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":45000},"ts_unix_ms":1797675310609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":46000},"ts_unix_ms":1797675311609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":47001},"ts_unix_ms":1797675312612}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":48001},"ts_unix_ms":1797675313610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":49001},"ts_unix_ms":1797675314610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":50000},"ts_unix_ms":1797675315609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":51001},"ts_unix_ms":1797675316610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":52000},"ts_unix_ms":1797675317610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":53000},"ts_unix_ms":1797675318610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":54001},"ts_unix_ms":1797675319610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":55000},"ts_unix_ms":1797675320609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":56000},"ts_unix_ms":1797675321609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":57000},"ts_unix_ms":1797675322609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":58000},"ts_unix_ms":1797675323610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":59001},"ts_unix_ms":1797675324611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":60000},"ts_unix_ms":1797675325610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":61000},"ts_unix_ms":1797675326611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":62001},"ts_unix_ms":1797675327611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":63000},"ts_unix_ms":1797675328609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":64000},"ts_unix_ms":1797675329610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":65000},"ts_unix_ms":1797675330610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":66002},"ts_unix_ms":1797675331612}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":67001},"ts_unix_ms":1797675332610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":68001},"ts_unix_ms":1797675333610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":69000},"ts_unix_ms":1797675334610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":70002},"ts_unix_ms":1797675335611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":71000},"ts_unix_ms":1797675336609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":72000},"ts_unix_ms":1797675337609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":73000},"ts_unix_ms":1797675338610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":74001},"ts_unix_ms":1797675339610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":75001},"ts_unix_ms":1797675340610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":76001},"ts_unix_ms":1797675341610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":77001},"ts_unix_ms":1797675342610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":78000},"ts_unix_ms":1797675343609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":79000},"ts_unix_ms":1797675344609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":80001},"ts_unix_ms":1797675345610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":81000},"ts_unix_ms":1797675346610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":82000},"ts_unix_ms":1797675347609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":83001},"ts_unix_ms":1797675348610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":84000},"ts_unix_ms":1797675349610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":85000},"ts_unix_ms":1797675350609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":86000},"ts_unix_ms":1797675351610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":87000},"ts_unix_ms":1797675352610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":88001},"ts_unix_ms":1797675353611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":89000},"ts_unix_ms":1797675354609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":90000},"ts_unix_ms":1797675355609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":91002},"ts_unix_ms":1797675356611}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":92000},"ts_unix_ms":1797675357609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":93000},"ts_unix_ms":1797675358609}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":94001},"ts_unix_ms":1797675359610}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","elapsed_ms":95000},"ts_unix_ms":1797675360609}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-baa3592f9303ac86","tool_name":"shell","status":"Success","content":{"command":"npx vitest run --project unit 2>&1 | tail -20","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"family=vitest total=1927 passed=1926 failed=0 skipped=1 Test Files  78 passed (78) Duration  93.04s (tests 81%, import 16%, transform 3%, worker 1%)","stderr":"","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"captured_exit_success","validation_note":"npx vitest run exited 0","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"exit_code_note":"exit 0 is `tail`'s status; `npx` exited 0","pipeline_exit":{"reported_by":"tail","discarded":"npx","producer_failed":false},"memory":{"pressure_at_end":"memory stalls at 0.4% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"output_shape":{"mode":"shaped","family":"vitest","kind":"structured","captured_stdout_bytes":1658,"captured_stderr_bytes":0,"shaped_stdout_bytes":148,"shaped_stderr_bytes":0,"raw_output_sha256":"3eaaf4573a5d16dcb72fb6e5ba7c030a491f08da3d59a3280c461be769568d3b","savings_mechanism":"shell_shaper","command_family":"vitest","command_intent":"test","shaping_support":"exact","permission_target":"npx"}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1658,"process_output_bytes":1658,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":1935,"emitted_output_bytes":453,"saved_output_bytes":1482,"preview_bytes":148},"receipt":{"output_sha256":"3eaaf4573a5d16dcb72fb6e5ba7c030a491f08da3d59a3280c461be769568d3b"}},"ts_unix_ms":1797675361432}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675361465}
+{"type":"started","ts_unix_ms":1797675361815}
+{"type":"reasoning_delta","data":"Tests ","ts_unix_ms":1797675362619}
+{"type":"reasoning_delta","data":"passed. ","ts_unix_ms":1797675362670}
+{"type":"reasoning_delta","data":"Also, ","ts_unix_ms":1797675362696}
+{"type":"reasoning_delta","data":"per AGENTS.md, ","ts_unix_ms":1797675362760}
+{"type":"reasoning_delta","data":"a PRE_RELEASE_CHANGELOG ","ts_unix_ms":1797675362783}
+{"type":"reasoning_delta","data":"entry is ","ts_unix_ms":1797675362815}
+{"type":"reasoning_delta","data":"required for ","ts_unix_ms":1797675362861}
+{"type":"reasoning_delta","data":"all PRs. ","ts_unix_ms":1797675362886}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797675362914}
+{"type":"reasoning_delta","data":"is a ","ts_unix_ms":1797675362935}
+{"type":"reasoning_delta","data":"small fix, ","ts_unix_ms":1797675362959}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797675362990}
+{"type":"reasoning_delta","data":"the rules ","ts_unix_ms":1797675363010}
+{"type":"reasoning_delta","data":"say \"change ","ts_unix_ms":1797675363060}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675363081}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675363101}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675363122}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675363143}
+{"type":"reasoning_delta","data":"fix.\" The ","ts_unix_ms":1797675363166}
+{"type":"reasoning_delta","data":"repo ","ts_unix_ms":1797675363191}
+{"type":"reasoning_delta","data":"conventions ","ts_unix_ms":1797675363214}
+{"type":"reasoning_delta","data":"require ","ts_unix_ms":1797675363236}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797675363256}
+{"type":"reasoning_delta","data":"pre-release changelog ","ts_unix_ms":1797675363274}
+{"type":"reasoning_delta","data":"entry for ","ts_unix_ms":1797675363392}
+{"type":"reasoning_delta","data":"all PRs. ","ts_unix_ms":1797675363406}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797675363426}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675363508}
+{"type":"reasoning_delta","data":"a maintenance ","ts_unix_ms":1797675363636}
+{"type":"reasoning_delta","data":"change. ","ts_unix_ms":1797675363665}
+{"type":"reasoning_delta","data":"Should ","ts_unix_ms":1797675363685}
+{"type":"reasoning_delta","data":"I add ","ts_unix_ms":1797675363705}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797675363730}
+{"type":"reasoning_delta","data":"entry? The ","ts_unix_ms":1797675363749}
+{"type":"reasoning_delta","data":"task ","ts_unix_ms":1797675363771}
+{"type":"reasoning_delta","data":"rules ","ts_unix_ms":1797675363790}
+{"type":"reasoning_delta","data":"say \"change ","ts_unix_ms":1797675363871}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675363894}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675363914}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675363936}
+{"type":"reasoning_delta","data":"the fix,\" ","ts_unix_ms":1797675363983}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797675364000}
+{"type":"reasoning_delta","data":"AGENTS.md requires ","ts_unix_ms":1797675364017}
+{"type":"reasoning_delta","data":"a changelog ","ts_unix_ms":1797675364037}
+{"type":"reasoning_delta","data":"entry ","ts_unix_ms":1797675364082}
+{"type":"reasoning_delta","data":"for all ","ts_unix_ms":1797675364099}
+{"type":"reasoning_delta","data":"PRs. ","ts_unix_ms":1797675364117}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797675364135}
+{"type":"reasoning_delta","data":"is a ","ts_unix_ms":1797675364156}
+{"type":"reasoning_delta","data":"judgment ","ts_unix_ms":1797675364169}
+{"type":"reasoning_delta","data":"call. The ","ts_unix_ms":1797675364194}
+{"type":"reasoning_delta","data":"user's ","ts_unix_ms":1797675364232}
+{"type":"reasoning_delta","data":"instructions take ","ts_unix_ms":1797675364263}
+{"type":"reasoning_delta","data":"precedence: ","ts_unix_ms":1797675364274}
+{"type":"reasoning_delta","data":"\"change only ","ts_unix_ms":1797675364300}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797675364318}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675364334}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675364351}
+{"type":"reasoning_delta","data":"the fix.\" ","ts_unix_ms":1797675364369}
+{"type":"reasoning_delta","data":"The changelog ","ts_unix_ms":1797675364409}
+{"type":"reasoning_delta","data":"entry ","ts_unix_ms":1797675364494}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675364525}
+{"type":"reasoning_delta","data":"a repo ","ts_unix_ms":1797675364550}
+{"type":"reasoning_delta","data":"convention, ","ts_unix_ms":1797675364575}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797675364591}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675364617}
+{"type":"reasoning_delta","data":"user's instructions ","ts_unix_ms":1797675364638}
+{"type":"reasoning_delta","data":"say ","ts_unix_ms":1797675364661}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797675364702}
+{"type":"reasoning_delta","data":"keep ","ts_unix_ms":1797675364745}
+{"type":"reasoning_delta","data":"changes ","ts_unix_ms":1797675364802}
+{"type":"reasoning_delta","data":"minimal. ","ts_unix_ms":1797675364855}
+{"type":"reasoning_delta","data":"Hmm. ","ts_unix_ms":1797675364882}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797675364919}
+{"type":"reasoning_delta","data":"AGENTS.md convention ","ts_unix_ms":1797675364955}
+{"type":"reasoning_delta","data":"says ","ts_unix_ms":1797675364984}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797675365008}
+{"type":"reasoning_delta","data":"use it ","ts_unix_ms":1797675365040}
+{"type":"reasoning_delta","data":"when ","ts_unix_ms":1797675365081}
+{"type":"reasoning_delta","data":"applicable. The ","ts_unix_ms":1797675365119}
+{"type":"reasoning_delta","data":"user's ","ts_unix_ms":1797675365163}
+{"type":"reasoning_delta","data":"explicit ","ts_unix_ms":1797675365213}
+{"type":"reasoning_delta","data":"rule \"change ","ts_unix_ms":1797675365254}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675365319}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675365355}
+{"type":"reasoning_delta","data":"for the ","ts_unix_ms":1797675365386}
+{"type":"reasoning_delta","data":"fix\" takes ","ts_unix_ms":1797675365454}
+{"type":"reasoning_delta","data":"precedence ","ts_unix_ms":1797675365483}
+{"type":"reasoning_delta","data":"over the ","ts_unix_ms":1797675365516}
+{"type":"reasoning_delta","data":"convention. ","ts_unix_ms":1797675365568}
+{"type":"reasoning_delta","data":"But the ","ts_unix_ms":1797675365599}
+{"type":"reasoning_delta","data":"changelog entry ","ts_unix_ms":1797675365624}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675365670}
+{"type":"reasoning_delta","data":"part of ","ts_unix_ms":1797675365699}
+{"type":"reasoning_delta","data":"the repo's ","ts_unix_ms":1797675365756}
+{"type":"reasoning_delta","data":"PR ","ts_unix_ms":1797675365820}
+{"type":"reasoning_delta","data":"requirements... ","ts_unix_ms":1797675365852}
+{"type":"reasoning_delta","data":"The user's ","ts_unix_ms":1797675365884}
+{"type":"reasoning_delta","data":"instructions ","ts_unix_ms":1797675365915}
+{"type":"reasoning_delta","data":"are the ","ts_unix_ms":1797675365945}
+{"type":"reasoning_delta","data":"latest ","ts_unix_ms":1797675365965}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797675365992}
+{"type":"reasoning_delta","data":"take precedence. ","ts_unix_ms":1797675366014}
+{"type":"reasoning_delta","data":"I'll ","ts_unix_ms":1797675366053}
+{"type":"reasoning_delta","data":"skip the ","ts_unix_ms":1797675366080}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797675366123}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797675366141}
+{"type":"reasoning_delta","data":"mention it. ","ts_unix_ms":1797675366162}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797675366178}
+{"type":"reasoning_delta","data":"to be ","ts_unix_ms":1797675366197}
+{"type":"reasoning_delta","data":"safe, I ","ts_unix_ms":1797675366235}
+{"type":"reasoning_delta","data":"could add ","ts_unix_ms":1797675366255}
+{"type":"reasoning_delta","data":"a concise ","ts_unix_ms":1797675366304}
+{"type":"reasoning_delta","data":"entry too—but ","ts_unix_ms":1797675366341}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675366374}
+{"type":"reasoning_delta","data":"user ","ts_unix_ms":1797675366463}
+{"type":"reasoning_delta","data":"said \"change ","ts_unix_ms":1797675366510}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675366532}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675366576}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675366606}
+{"type":"reasoning_delta","data":"the fix.\" ","ts_unix_ms":1797675366645}
+{"type":"reasoning_delta","data":"I'll ","ts_unix_ms":1797675366700}
+{"type":"reasoning_delta","data":"follow the ","ts_unix_ms":1797675366760}
+{"type":"reasoning_delta","data":"user's instructions ","ts_unix_ms":1797675366787}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797675366826}
+{"type":"reasoning_delta","data":"mention that ","ts_unix_ms":1797675366866}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797675366902}
+{"type":"reasoning_delta","data":"skipped the ","ts_unix_ms":1797675366934}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797675367011}
+{"type":"reasoning_delta","data":"per ","ts_unix_ms":1797675367042}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675367067}
+{"type":"reasoning_delta","data":"minimal-change ","ts_unix_ms":1797675367091}
+{"type":"reasoning_delta","data":"rule. Hmm, ","ts_unix_ms":1797675367133}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797675367168}
+{"type":"reasoning_delta","data":"AGENTS.md ","ts_unix_ms":1797675367202}
+{"type":"reasoning_delta","data":"says ","ts_unix_ms":1797675367227}
+{"type":"reasoning_delta","data":"\"use it ","ts_unix_ms":1797675367269}
+{"type":"reasoning_delta","data":"when ","ts_unix_ms":1797675367309}
+{"type":"reasoning_delta","data":"applicable, including ","ts_unix_ms":1797675367331}
+{"type":"reasoning_delta","data":"things ","ts_unix_ms":1797675367372}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797675367400}
+{"type":"reasoning_delta","data":"asks to ","ts_unix_ms":1797675367424}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797675367443}
+{"type":"reasoning_delta","data":"communicated to ","ts_unix_ms":1797675367470}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675367488}
+{"type":"reasoning_delta","data":"user.\" The ","ts_unix_ms":1797675367504}
+{"type":"reasoning_delta","data":"changelog requirement ","ts_unix_ms":1797675367536}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675367557}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797675367580}
+{"type":"reasoning_delta","data":"repo ","ts_unix_ms":1797675367657}
+{"type":"reasoning_delta","data":"convention for ","ts_unix_ms":1797675367690}
+{"type":"reasoning_delta","data":"PRs, and ","ts_unix_ms":1797675367734}
+{"type":"reasoning_delta","data":"this task ","ts_unix_ms":1797675367751}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675367777}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797675367812}
+{"type":"reasoning_delta","data":"direct fix, ","ts_unix_ms":1797675367836}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797675367870}
+{"type":"reasoning_delta","data":"necessarily ","ts_unix_ms":1797675367895}
+{"type":"reasoning_delta","data":"a PR. ","ts_unix_ms":1797675367921}
+{"type":"reasoning_delta","data":"I'll ","ts_unix_ms":1797675367945}
+{"type":"reasoning_delta","data":"mention it ","ts_unix_ms":1797675368030}
+{"type":"reasoning_delta","data":"briefly.\n\nAlso, ","ts_unix_ms":1797675368067}
+{"type":"reasoning_delta","data":"should I ","ts_unix_ms":1797675368117}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797675368142}
+{"type":"reasoning_delta","data":"lint ","ts_unix_ms":1797675368182}
+{"type":"reasoning_delta","data":"on ","ts_unix_ms":1797675368220}
+{"type":"reasoning_delta","data":"the changed ","ts_unix_ms":1797675368247}
+{"type":"reasoning_delta","data":"file? A ","ts_unix_ms":1797675368283}
+{"type":"reasoning_delta","data":"quick eslint ","ts_unix_ms":1797675368304}
+{"type":"reasoning_delta","data":"check would be good.","ts_unix_ms":1797675368453}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675370850}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-ad99458c8a697eca","name":"shell","arguments":{"command":"npx eslint lib/helpers/fromDataURI.js && git diff --stat","description":"Lint changed file and show diff stat","workdir":"/data/nightshift/run-axios-night/patient","yield_time_ms":30000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Lint the changed file"}},"ts_unix_ms":1797675370873}
+{"type":"tool_progress","data":{"call_id":"chatcmpl-tool-ad99458c8a697eca","tool_name":"shell","elapsed_ms":1001},"ts_unix_ms":1797675371891}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-ad99458c8a697eca","tool_name":"shell","status":"Success","content":{"command":"npx eslint lib/helpers/fromDataURI.js && git diff --stat","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":" lib/helpers/fromDataURI.js | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n","stderr":"","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"validation_exit_success","validation_note":"the recognized validation command completed successfully","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"memory":{"pressure_at_start":"memory stalls at 0.2% (full avg10)","pressure_at_end":"memory stalls at 0.1% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":787,"process_output_bytes":82,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"728bfdefb6f9029ba027772a1fdf8fac310aad8fba56e5fba348628ebbc2d747"}},"ts_unix_ms":1797675372867}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675372893}
+{"type":"started","ts_unix_ms":1797675373288}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797675373651}
+{"type":"reasoning_delta","data":"fix is ","ts_unix_ms":1797675373672}
+{"type":"reasoning_delta","data":"complete. ","ts_unix_ms":1797675373727}
+{"type":"reasoning_delta","data":"According ","ts_unix_ms":1797675373757}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797675373789}
+{"type":"reasoning_delta","data":"AGENTS.md, all ","ts_unix_ms":1797675373841}
+{"type":"reasoning_delta","data":"PRs require ","ts_unix_ms":1797675373863}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797675373925}
+{"type":"reasoning_delta","data":"entry in ","ts_unix_ms":1797675373947}
+{"type":"reasoning_delta","data":"PRE_RELEASE_CHANGELOG.md. ","ts_unix_ms":1797675373994}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797675374037}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675374059}
+{"type":"reasoning_delta","data":"a maintenance/internal ","ts_unix_ms":1797675374073}
+{"type":"reasoning_delta","data":"change. ","ts_unix_ms":1797675374094}
+{"type":"reasoning_delta","data":"The rules ","ts_unix_ms":1797675374117}
+{"type":"reasoning_delta","data":"say \"change ","ts_unix_ms":1797675374154}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675374183}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675374204}
+{"type":"reasoning_delta","data":"for the ","ts_unix_ms":1797675374225}
+{"type":"reasoning_delta","data":"fix,\" ","ts_unix_ms":1797675374243}
+{"type":"reasoning_delta","data":"but the ","ts_unix_ms":1797675374253}
+{"type":"reasoning_delta","data":"repository ","ts_unix_ms":1797675374267}
+{"type":"reasoning_delta","data":"conventions ","ts_unix_ms":1797675374292}
+{"type":"reasoning_delta","data":"require a ","ts_unix_ms":1797675374344}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797675374365}
+{"type":"reasoning_delta","data":"entry. ","ts_unix_ms":1797675374386}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797675374410}
+{"type":"reasoning_delta","data":"task rules ","ts_unix_ms":1797675374430}
+{"type":"reasoning_delta","data":"say ","ts_unix_ms":1797675374458}
+{"type":"reasoning_delta","data":"to change ","ts_unix_ms":1797675374477}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675374507}
+{"type":"reasoning_delta","data":"necessary for ","ts_unix_ms":1797675374550}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675374574}
+{"type":"reasoning_delta","data":"fix, ","ts_unix_ms":1797675374602}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797675374633}
+{"type":"reasoning_delta","data":"the repository ","ts_unix_ms":1797675374649}
+{"type":"reasoning_delta","data":"conventions ","ts_unix_ms":1797675374686}
+{"type":"reasoning_delta","data":"require ","ts_unix_ms":1797675374716}
+{"type":"reasoning_delta","data":"a PRE_RELEASE_CHANGELOG ","ts_unix_ms":1797675374739}
+{"type":"reasoning_delta","data":"entry ","ts_unix_ms":1797675374787}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675374806}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797675374836}
+{"type":"reasoning_delta","data":"changes. Hmm. ","ts_unix_ms":1797675374860}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797675374888}
+{"type":"reasoning_delta","data":"user's ","ts_unix_ms":1797675374909}
+{"type":"reasoning_delta","data":"instructions ","ts_unix_ms":1797675374940}
+{"type":"reasoning_delta","data":"take ","ts_unix_ms":1797675374965}
+{"type":"reasoning_delta","data":"precedence: \"change ","ts_unix_ms":1797675374980}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675375000}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675375019}
+{"type":"reasoning_delta","data":"for the ","ts_unix_ms":1797675375041}
+{"type":"reasoning_delta","data":"fix.\" ","ts_unix_ms":1797675375064}
+{"type":"reasoning_delta","data":"But ","ts_unix_ms":1797675375079}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675375095}
+{"type":"reasoning_delta","data":"repository conventions ","ts_unix_ms":1797675375110}
+{"type":"reasoning_delta","data":"are also ","ts_unix_ms":1797675375126}
+{"type":"reasoning_delta","data":"part ","ts_unix_ms":1797675375151}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797675375178}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675375205}
+{"type":"reasoning_delta","data":"task ","ts_unix_ms":1797675375228}
+{"type":"reasoning_delta","data":"context. The ","ts_unix_ms":1797675375243}
+{"type":"reasoning_delta","data":"changelog entry ","ts_unix_ms":1797675375261}
+{"type":"reasoning_delta","data":"is a ","ts_unix_ms":1797675375285}
+{"type":"reasoning_delta","data":"repository ","ts_unix_ms":1797675375343}
+{"type":"reasoning_delta","data":"requirement for ","ts_unix_ms":1797675375372}
+{"type":"reasoning_delta","data":"PRs. This ","ts_unix_ms":1797675375396}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675375413}
+{"type":"reasoning_delta","data":"a small ","ts_unix_ms":1797675375491}
+{"type":"reasoning_delta","data":"internal ","ts_unix_ms":1797675375510}
+{"type":"reasoning_delta","data":"change, ","ts_unix_ms":1797675375534}
+{"type":"reasoning_delta","data":"and the ","ts_unix_ms":1797675375552}
+{"type":"reasoning_delta","data":"user's ","ts_unix_ms":1797675375574}
+{"type":"reasoning_delta","data":"explicit ","ts_unix_ms":1797675375600}
+{"type":"reasoning_delta","data":"rule \"change ","ts_unix_ms":1797675375616}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675375646}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675375662}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675375681}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675375699}
+{"type":"reasoning_delta","data":"fix\" suggests ","ts_unix_ms":1797675375718}
+{"type":"reasoning_delta","data":"minimal ","ts_unix_ms":1797675375754}
+{"type":"reasoning_delta","data":"changes. ","ts_unix_ms":1797675375773}
+{"type":"reasoning_delta","data":"But ","ts_unix_ms":1797675375792}
+{"type":"reasoning_delta","data":"AGENTS.md ","ts_unix_ms":1797675375820}
+{"type":"reasoning_delta","data":"says all ","ts_unix_ms":1797675375837}
+{"type":"reasoning_delta","data":"PRs ","ts_unix_ms":1797675375853}
+{"type":"reasoning_delta","data":"must add ","ts_unix_ms":1797675375872}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797675375908}
+{"type":"reasoning_delta","data":"entry. The ","ts_unix_ms":1797675375929}
+{"type":"reasoning_delta","data":"user's instructions ","ts_unix_ms":1797675375951}
+{"type":"reasoning_delta","data":"take precedence ","ts_unix_ms":1797675375978}
+{"type":"reasoning_delta","data":"over ","ts_unix_ms":1797675376008}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675376032}
+{"type":"reasoning_delta","data":"conventions they ","ts_unix_ms":1797675376068}
+{"type":"reasoning_delta","data":"created. ","ts_unix_ms":1797675376095}
+{"type":"reasoning_delta","data":"The user ","ts_unix_ms":1797675376115}
+{"type":"reasoning_delta","data":"said ","ts_unix_ms":1797675376140}
+{"type":"reasoning_delta","data":"\"change only ","ts_unix_ms":1797675376160}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797675376185}
+{"type":"reasoning_delta","data":"necessary for ","ts_unix_ms":1797675376209}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675376235}
+{"type":"reasoning_delta","data":"fix\" — ","ts_unix_ms":1797675376259}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797675376283}
+{"type":"reasoning_delta","data":"changelog entry ","ts_unix_ms":1797675376309}
+{"type":"reasoning_delta","data":"isn't ","ts_unix_ms":1797675376331}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675376350}
+{"type":"reasoning_delta","data":"for the ","ts_unix_ms":1797675376372}
+{"type":"reasoning_delta","data":"fix. ","ts_unix_ms":1797675376395}
+{"type":"reasoning_delta","data":"But ","ts_unix_ms":1797675376418}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675376436}
+{"type":"reasoning_delta","data":"repository ","ts_unix_ms":1797675376465}
+{"type":"reasoning_delta","data":"conventions are ","ts_unix_ms":1797675376486}
+{"type":"reasoning_delta","data":"also ","ts_unix_ms":1797675376513}
+{"type":"reasoning_delta","data":"instructions ","ts_unix_ms":1797675376532}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797675376554}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675376568}
+{"type":"reasoning_delta","data":"repository. ","ts_unix_ms":1797675376589}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797675376606}
+{"type":"reasoning_delta","data":"ambiguous. ","ts_unix_ms":1797675376627}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797675376652}
+{"type":"reasoning_delta","data":"safest thing ","ts_unix_ms":1797675376684}
+{"type":"reasoning_delta","data":"is: ","ts_unix_ms":1797675376701}
+{"type":"reasoning_delta","data":"add a ","ts_unix_ms":1797675376721}
+{"type":"reasoning_delta","data":"concise ","ts_unix_ms":1797675376749}
+{"type":"reasoning_delta","data":"Maintenance ","ts_unix_ms":1797675376809}
+{"type":"reasoning_delta","data":"entry ","ts_unix_ms":1797675376830}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797675376878}
+{"type":"reasoning_delta","data":"PRE_RELEASE_CHANGELOG.md. ","ts_unix_ms":1797675376909}
+{"type":"reasoning_delta","data":"Because AGENTS.md ","ts_unix_ms":1797675376934}
+{"type":"reasoning_delta","data":"explicitly requires ","ts_unix_ms":1797675376953}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797675376967}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675376986}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797675377035}
+{"type":"reasoning_delta","data":"changes ","ts_unix_ms":1797675377094}
+{"type":"reasoning_delta","data":"including internal ","ts_unix_ms":1797675377118}
+{"type":"reasoning_delta","data":"refactoring. ","ts_unix_ms":1797675377160}
+{"type":"reasoning_delta","data":"But ","ts_unix_ms":1797675377187}
+{"type":"reasoning_delta","data":"the user's ","ts_unix_ms":1797675377212}
+{"type":"reasoning_delta","data":"rule ","ts_unix_ms":1797675377234}
+{"type":"reasoning_delta","data":"\"change only ","ts_unix_ms":1797675377257}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797675377276}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675377291}
+{"type":"reasoning_delta","data":"for the ","ts_unix_ms":1797675377309}
+{"type":"reasoning_delta","data":"fix\" ","ts_unix_ms":1797675377330}
+{"type":"reasoning_delta","data":"— the ","ts_unix_ms":1797675377354}
+{"type":"reasoning_delta","data":"changelog ","ts_unix_ms":1797675377376}
+{"type":"reasoning_delta","data":"is a ","ts_unix_ms":1797675377397}
+{"type":"reasoning_delta","data":"repository requirement, ","ts_unix_ms":1797675377429}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797675377446}
+{"type":"reasoning_delta","data":"part ","ts_unix_ms":1797675377460}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797675377481}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675377519}
+{"type":"reasoning_delta","data":"fix. ","ts_unix_ms":1797675377533}
+{"type":"reasoning_delta","data":"Hmm.\n\nThe ","ts_unix_ms":1797675377557}
+{"type":"reasoning_delta","data":"user's instructions ","ts_unix_ms":1797675377583}
+{"type":"reasoning_delta","data":"take precedence ","ts_unix_ms":1797675377611}
+{"type":"reasoning_delta","data":"over ","ts_unix_ms":1797675377638}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675377666}
+{"type":"reasoning_delta","data":"conventions ","ts_unix_ms":1797675377688}
+{"type":"reasoning_delta","data":"they ","ts_unix_ms":1797675377744}
+{"type":"reasoning_delta","data":"created. \"Change ","ts_unix_ms":1797675377770}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675377812}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675377827}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675377846}
+{"type":"reasoning_delta","data":"the fix\" ","ts_unix_ms":1797675377872}
+{"type":"reasoning_delta","data":"— I'll ","ts_unix_ms":1797675377919}
+{"type":"reasoning_delta","data":"interpret ","ts_unix_ms":1797675377950}
+{"type":"reasoning_delta","data":"this as ","ts_unix_ms":1797675377979}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797675378067}
+{"type":"reasoning_delta","data":"making unrelated ","ts_unix_ms":1797675378073}
+{"type":"reasoning_delta","data":"code ","ts_unix_ms":1797675378110}
+{"type":"reasoning_delta","data":"changes. The ","ts_unix_ms":1797675378242}
+{"type":"reasoning_delta","data":"changelog entry ","ts_unix_ms":1797675378273}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675378306}
+{"type":"reasoning_delta","data":"a repository ","ts_unix_ms":1797675378348}
+{"type":"reasoning_delta","data":"process ","ts_unix_ms":1797675378370}
+{"type":"reasoning_delta","data":"requirement. ","ts_unix_ms":1797675378418}
+{"type":"reasoning_delta","data":"But ","ts_unix_ms":1797675378442}
+{"type":"reasoning_delta","data":"adding it ","ts_unix_ms":1797675378461}
+{"type":"reasoning_delta","data":"would ","ts_unix_ms":1797675378491}
+{"type":"reasoning_delta","data":"mean ","ts_unix_ms":1797675378517}
+{"type":"reasoning_delta","data":"touching ","ts_unix_ms":1797675378534}
+{"type":"reasoning_delta","data":"another file. ","ts_unix_ms":1797675378560}
+{"type":"reasoning_delta","data":"Given ","ts_unix_ms":1797675378583}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797675378605}
+{"type":"reasoning_delta","data":"explicit user ","ts_unix_ms":1797675378630}
+{"type":"reasoning_delta","data":"rule, I'll ","ts_unix_ms":1797675378654}
+{"type":"reasoning_delta","data":"keep it ","ts_unix_ms":1797675378685}
+{"type":"reasoning_delta","data":"minimal ","ts_unix_ms":1797675378727}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797675378758}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797675378781}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797675378806}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797675378834}
+{"type":"reasoning_delta","data":"changelog entry... ","ts_unix_ms":1797675378880}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797675378934}
+{"type":"reasoning_delta","data":"AGENTS.md is ","ts_unix_ms":1797675378959}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797675378983}
+{"type":"reasoning_delta","data":"convention ","ts_unix_ms":1797675379000}
+{"type":"reasoning_delta","data":"the user ","ts_unix_ms":1797675379024}
+{"type":"reasoning_delta","data":"created, and ","ts_unix_ms":1797675379041}
+{"type":"reasoning_delta","data":"the current ","ts_unix_ms":1797675379070}
+{"type":"reasoning_delta","data":"user ","ts_unix_ms":1797675379092}
+{"type":"reasoning_delta","data":"instructions take ","ts_unix_ms":1797675379119}
+{"type":"reasoning_delta","data":"precedence. ","ts_unix_ms":1797675379134}
+{"type":"reasoning_delta","data":"The user ","ts_unix_ms":1797675379176}
+{"type":"reasoning_delta","data":"said ","ts_unix_ms":1797675379200}
+{"type":"reasoning_delta","data":"to change ","ts_unix_ms":1797675379222}
+{"type":"reasoning_delta","data":"only what's ","ts_unix_ms":1797675379253}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675379273}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797675379308}
+{"type":"reasoning_delta","data":"the fix. ","ts_unix_ms":1797675379345}
+{"type":"reasoning_delta","data":"A ","ts_unix_ms":1797675379370}
+{"type":"reasoning_delta","data":"changelog entry ","ts_unix_ms":1797675379399}
+{"type":"reasoning_delta","data":"isn't ","ts_unix_ms":1797675379428}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797675379450}
+{"type":"reasoning_delta","data":"for the ","ts_unix_ms":1797675379470}
+{"type":"reasoning_delta","data":"fix. I'll ","ts_unix_ms":1797675379511}
+{"type":"reasoning_delta","data":"skip ","ts_unix_ms":1797675379533}
+{"type":"reasoning_delta","data":"it, ","ts_unix_ms":1797675379556}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797675379581}
+{"type":"reasoning_delta","data":"mention it. ","ts_unix_ms":1797675379599}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797675379626}
+{"type":"reasoning_delta","data":"mentioning ","ts_unix_ms":1797675379647}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797675379679}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797675379691}
+{"type":"reasoning_delta","data":"fine.\n\n","ts_unix_ms":1797675379716}
+{"type":"reasoning_delta","data":"Done. I'll report back.","ts_unix_ms":1797675379774}
+{"type":"text_delta","data":"Fixed. ","ts_unix_ms":1797675379967}
+{"type":"text_delta","data":"`lib/helpers/fromDataURI.js:58` ","ts_unix_ms":1797675380012}
+{"type":"text_delta","data":"now ","ts_unix_ms":1797675380049}
+{"type":"text_delta","data":"uses `Number.parseInt(hex, ","ts_unix_ms":1797675380069}
+{"type":"text_delta","data":"16)` instead ","ts_unix_ms":1797675380096}
+{"type":"text_delta","data":"of the ","ts_unix_ms":1797675380136}
+{"type":"text_delta","data":"global ","ts_unix_ms":1797675380171}
+{"type":"text_delta","data":"`parseInt`, ","ts_unix_ms":1797675380191}
+{"type":"text_delta","data":"resolving ","ts_unix_ms":1797675380305}
+{"type":"text_delta","data":"SonarQube rule ","ts_unix_ms":1797675380333}
+{"type":"text_delta","data":"javascript:S7773. ","ts_unix_ms":1797675380358}
+{"type":"text_delta","data":"Behavior ","ts_unix_ms":1797675380400}
+{"type":"text_delta","data":"is identical ","ts_unix_ms":1797675380430}
+{"type":"text_delta","data":"(`Number.parseInt` is ","ts_unix_ms":1797675380478}
+{"type":"text_delta","data":"the same ","ts_unix_ms":1797675380499}
+{"type":"text_delta","data":"function ","ts_unix_ms":1797675380523}
+{"type":"text_delta","data":"as the ","ts_unix_ms":1797675380634}
+{"type":"text_delta","data":"global `parseInt`), ","ts_unix_ms":1797675380665}
+{"type":"text_delta","data":"and no ","ts_unix_ms":1797675380694}
+{"type":"text_delta","data":"other ","ts_unix_ms":1797675380719}
+{"type":"text_delta","data":"code ","ts_unix_ms":1797675380942}
+{"type":"text_delta","data":"was ","ts_unix_ms":1797675380972}
+{"type":"text_delta","data":"touched.\n\n","ts_unix_ms":1797675381028}
+{"type":"text_delta","data":"Verification:\n","ts_unix_ms":1797675381078}
+{"type":"text_delta","data":"- ","ts_unix_ms":1797675381107}
+{"type":"text_delta","data":"`npx ","ts_unix_ms":1797675381152}
+{"type":"text_delta","data":"vitest run ","ts_unix_ms":1797675381184}
+{"type":"text_delta","data":"--project ","ts_unix_ms":1797675381308}
+{"type":"text_delta","data":"unit` ","ts_unix_ms":1797675381353}
+{"type":"text_delta","data":"— ","ts_unix_ms":1797675381383}
+{"type":"text_delta","data":"1926 ","ts_unix_ms":1797675381408}
+{"type":"text_delta","data":"passed, 0 ","ts_unix_ms":1797675381432}
+{"type":"text_delta","data":"failed, ","ts_unix_ms":1797675381499}
+{"type":"text_delta","data":"1 ","ts_unix_ms":1797675381525}
+{"type":"text_delta","data":"skipped ","ts_unix_ms":1797675381557}
+{"type":"text_delta","data":"(78 ","ts_unix_ms":1797675381592}
+{"type":"text_delta","data":"files)\n","ts_unix_ms":1797675381619}
+{"type":"text_delta","data":"- ","ts_unix_ms":1797675381729}
+{"type":"text_delta","data":"`npx eslint ","ts_unix_ms":1797675381766}
+{"type":"text_delta","data":"lib/helpers/fromDataURI.js` — ","ts_unix_ms":1797675381841}
+{"type":"text_delta","data":"clean\n\n","ts_unix_ms":1797675381868}
+{"type":"text_delta","data":"Note: ","ts_unix_ms":1797675381898}
+{"type":"text_delta","data":"per ","ts_unix_ms":1797675381945}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797675381978}
+{"type":"text_delta","data":"repo's ","ts_unix_ms":1797675382044}
+{"type":"text_delta","data":"contributor guide, ","ts_unix_ms":1797675382094}
+{"type":"text_delta","data":"PRs normally ","ts_unix_ms":1797675382119}
+{"type":"text_delta","data":"also add ","ts_unix_ms":1797675382223}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797675382252}
+{"type":"text_delta","data":"`PRE_RELEASE_CHANGELOG.md` ","ts_unix_ms":1797675382273}
+{"type":"text_delta","data":"entry (Maintenance ","ts_unix_ms":1797675382297}
+{"type":"text_delta","data":"section); I ","ts_unix_ms":1797675382320}
+{"type":"text_delta","data":"left it ","ts_unix_ms":1797675382337}
+{"type":"text_delta","data":"out here ","ts_unix_ms":1797675382359}
+{"type":"text_delta","data":"since the ","ts_unix_ms":1797675382380}
+{"type":"text_delta","data":"task scoped ","ts_unix_ms":1797675382431}
+{"type":"text_delta","data":"changes to ","ts_unix_ms":1797675382452}
+{"type":"text_delta","data":"the fix ","ts_unix_ms":1797675382473}
+{"type":"text_delta","data":"itself — ","ts_unix_ms":1797675382503}
+{"type":"text_delta","data":"add ","ts_unix_ms":1797675382527}
+{"type":"text_delta","data":"one ","ts_unix_ms":1797675382552}
+{"type":"text_delta","data":"if this ","ts_unix_ms":1797675382592}
+{"type":"text_delta","data":"goes ","ts_unix_ms":1797675382615}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797675382653}
+{"type":"text_delta","data":"out as a PR.","ts_unix_ms":1797675382657}
+{"type":"completed","data":{"response_id":null,"cost":{"input_tokens":93281,"output_tokens":1700,"reasoning_output_tokens":815,"cached_input_tokens":59136,"cache_write_input_tokens":0,"estimated_usd_micros":null,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"unpriced_provider_calls":7,"pricing_coverage_unknown":true,"provider_request_attempts":7,"provider_tool_items_raw":12,"provider_tool_calls_effective":6,"provider_tool_aliases_reconciled":6,"provider_requests":[{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12422,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":116,"reasoning_output_tokens":21,"estimated_input_tokens":11311,"gate_input_tokens":10618,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":26412,"actual_context_utilization_millionths":11957,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12578,"cached_input_tokens":10560,"cache_write_input_tokens":0,"output_tokens":93,"reasoning_output_tokens":0,"estimated_input_tokens":12663,"gate_input_tokens":12597,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":27701,"actual_context_utilization_millionths":12084,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12732,"cached_input_tokens":10560,"cache_write_input_tokens":0,"output_tokens":95,"reasoning_output_tokens":0,"estimated_input_tokens":12732,"gate_input_tokens":12681,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":27767,"actual_context_utilization_millionths":12232,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13578,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":151,"reasoning_output_tokens":37,"estimated_input_tokens":13581,"gate_input_tokens":13386,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28576,"actual_context_utilization_millionths":13092,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13693,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":158,"reasoning_output_tokens":0,"estimated_input_tokens":13813,"gate_input_tokens":13758,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28798,"actual_context_utilization_millionths":13209,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":14017,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":490,"reasoning_output_tokens":334,"estimated_input_tokens":14001,"gate_input_tokens":13903,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28977,"actual_context_utilization_millionths":13834,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":7,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":14261,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":597,"reasoning_output_tokens":423,"estimated_input_tokens":15047,"gate_input_tokens":14964,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":29974,"actual_context_utilization_millionths":14169,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served"}]},"cost_scope":"turn","text":"Fixed. `lib/helpers/fromDataURI.js:58` now uses `Number.parseInt(hex, 16)` instead of the global `parseInt`, resolving SonarQube rule javascript:S7773. Behavior is identical (`Number.parseInt` is the same function as the global `parseInt`), and no other code was touched.\n\nVerification:\n- `npx vitest run --project unit` — 1926 passed, 0 failed, 1 skipped (78 files)\n- `npx eslint lib/helpers/fromDataURI.js` — clean\n\nNote: per the repo's contributor guide, PRs normally also add a `PRE_RELEASE_CHANGELOG.md` entry (Maintenance section); I left it out here since the task scoped changes to the fix itself — add one if this goes out as a PR.","effective_model":"qwen/qwen4-35b-a3b","outcome":{"status":"completed"}},"ts_unix_ms":1797675382709}
+{"type":"session_usage","data":{"cost":{"input_tokens":93281,"output_tokens":1700,"reasoning_output_tokens":815,"cached_input_tokens":59136,"cache_write_input_tokens":0,"estimated_usd_micros":null,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"unpriced_provider_calls":7,"pricing_coverage_unknown":true,"provider_request_attempts":7,"provider_tool_items_raw":12,"provider_tool_calls_effective":6,"provider_tool_aliases_reconciled":6,"provider_requests":[{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12422,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":116,"reasoning_output_tokens":21,"estimated_input_tokens":11311,"gate_input_tokens":10618,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":26412,"actual_context_utilization_millionths":11957,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12578,"cached_input_tokens":10560,"cache_write_input_tokens":0,"output_tokens":93,"reasoning_output_tokens":0,"estimated_input_tokens":12663,"gate_input_tokens":12597,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":27701,"actual_context_utilization_millionths":12084,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12732,"cached_input_tokens":10560,"cache_write_input_tokens":0,"output_tokens":95,"reasoning_output_tokens":0,"estimated_input_tokens":12732,"gate_input_tokens":12681,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":27767,"actual_context_utilization_millionths":12232,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13578,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":151,"reasoning_output_tokens":37,"estimated_input_tokens":13581,"gate_input_tokens":13386,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28576,"actual_context_utilization_millionths":13092,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13693,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":158,"reasoning_output_tokens":0,"estimated_input_tokens":13813,"gate_input_tokens":13758,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28798,"actual_context_utilization_millionths":13209,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":14017,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":490,"reasoning_output_tokens":334,"estimated_input_tokens":14001,"gate_input_tokens":13903,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":28977,"actual_context_utilization_millionths":13834,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served","provider_tool_items_raw":2,"provider_tool_calls_effective":1,"provider_tool_aliases_reconciled":1},{"process_scope_id":"7cabd0d91766d65ba9c9dea9b3e5a888","sequence":7,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","wire_protocol":"open_ai_responses","reasoning_effort":"low","requested_service_tier":"standard","served_model":"qwen/qwen4-35b-a3b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":14261,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":597,"reasoning_output_tokens":423,"estimated_input_tokens":15047,"gate_input_tokens":14964,"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"estimated_context_utilization_millionths":29974,"actual_context_utilization_millionths":14169,"pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"cost_unavailable_reason":"pricing_unavailable","service_tier":"auto","service_tier_source":"served"}]},"cost_scope":"session"},"ts_unix_ms":1797675382748}
+{"type":"run_outcome","data":{"outcome":{"status":"completed"}},"ts_unix_ms":1797675382748}

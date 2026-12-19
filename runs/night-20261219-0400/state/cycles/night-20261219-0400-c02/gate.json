@@ -1,0 +1,7 @@
+{
+  "before": "NONE",
+  "after": "OK",
+  "analysedSha": "9316cfd48357fdd903552965cc3acd11d4bb8de5",
+  "rolledBack": false,
+  "summary": "gate NONE -> OK"
+}

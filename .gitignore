@@ -8,3 +8,4 @@ nightshift.env
 .plug-test/
 .test-scratch/
 .dev/
+!runs/*/state/

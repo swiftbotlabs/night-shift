@@ -1,0 +1,4 @@
+2026-12-19 07:39:41Z  CHAOS        pulled the plug: kill -9 pid 2 during cycle 12 step fix on javascript:S8786:lib/core/buildFullPath.js (pre-armed at 2026-12-19T04:00:17.037Z)
+2026-12-19 09:07:17Z  CHAOS        pulled the plug: kill -9 pid 2 during cycle 14 step gate on javascript:S8786:lib/utils.js (pre-armed at 2026-12-19T04:00:17.037Z)
+chaos fired 1 kill(s)
+chaos fired 0 kill(s)

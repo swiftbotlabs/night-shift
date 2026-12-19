@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261219-0400-c10",
+  "reason": "The `===` checks are a correct, necessary null/undefined guard on a dynamically-typed parameter that can genuinely be null or undefined at runtime (confirmed by the passing `forEach(undefined)` test), so SonarQube's \"always false\" claim is a static-analysis false positive.",
+  "summary": "Tirion says false positive: The `===` checks are a correct, necessary null/undefined guard on a dynamically-typed parameter that can genuinely be null or undefined at runtime (confirmed by the passing `forEach(undefined)` test), so SonarQube's \"always false\" claim is a static-analysis false positive."
+}

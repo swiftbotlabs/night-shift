@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S7773:lib/adapters/http.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S7773",
+    "file": "lib/adapters/http.js",
+    "line": 1360,
+    "message": "Prefer `Number.parseInt` over `parseInt`.",
+    "severity": "MINOR",
+    "type": "CODE_SMELL"
+  },
+  "open": 5,
+  "summary": "next: javascript:S7773 in lib/adapters/http.js (MINOR); 5 open"
+}

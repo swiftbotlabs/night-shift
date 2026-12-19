@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261219-0400-c07",
+  "reason": "The `asBlob === undefined` check is an intentional default (JSDoc `@param {?Boolean} asBlob`) that makes `asBlob` default to `true` when the optional argument is omitted, so the comparison is meaningful and not always false.",
+  "summary": "Tirion says false positive: The `asBlob === undefined` check is an intentional default (JSDoc `@param {?Boolean} asBlob`) that makes `asBlob` default to `true` when the optional argument is omitted, so the comparison is meaningful and not always false."
+}

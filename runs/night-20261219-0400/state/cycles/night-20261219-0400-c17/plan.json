@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S7773:lib/adapters/fetch.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S7773",
+    "file": "lib/adapters/fetch.js",
+    "line": 432,
+    "message": "Prefer `Number.isFinite` over `isFinite`.",
+    "severity": "MINOR",
+    "type": "CODE_SMELL"
+  },
+  "open": 6,
+  "summary": "next: javascript:S7773 in lib/adapters/fetch.js (MINOR); 6 open"
+}

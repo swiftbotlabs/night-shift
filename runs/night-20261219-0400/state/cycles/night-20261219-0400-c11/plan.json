@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S7739:lib/cancel/CancelToken.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S7739",
+    "file": "lib/cancel/CancelToken.js",
+    "line": 27,
+    "message": "Do not add `then` to an object.",
+    "severity": "MAJOR",
+    "type": "BUG"
+  },
+  "open": 10,
+  "summary": "next: javascript:S7739 in lib/cancel/CancelToken.js (MAJOR); 10 open"
+}

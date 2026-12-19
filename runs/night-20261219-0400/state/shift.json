@@ -1,0 +1,217 @@
+{
+  "shiftId": "night-20261219-0400",
+  "status": "finished",
+  "startedAt": "2026-12-19T04:00:22.438Z",
+  "deadline": "2026-12-19T10:15:22.438Z",
+  "cyclesDone": 19,
+  "items": {
+    "javascript:S2189:lib/utils.js": {
+      "key": "javascript:S2189:lib/utils.js",
+      "rule": "javascript:S2189",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The loop variable `sourceObj` is reassigned each iteration via `getPrototypeOf`, so the loop terminates; `filter` is a predicate parameter, not a loop counter, and S2189 does not apply.",
+      "cycle": 1
+    },
+    "javascript:S2187:tests/unit/adapters/formBodyLength.test.js": {
+      "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+      "rule": "javascript:S2187",
+      "file": "tests/unit/adapters/formBodyLength.test.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "9316cfd48357fdd903552965cc3acd11d4bb8de5",
+      "cycle": 2
+    },
+    "javascript:S2699:tests/unit/adapters/http.test.js": {
+      "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+      "rule": "javascript:S2699",
+      "file": "tests/unit/adapters/http.test.js",
+      "attempts": 2,
+      "status": "fixed",
+      "cycle": 4,
+      "sha": "75af3fefe54834c6b56b192a893c818dbfe0d19c"
+    },
+    "javascript:S7059:lib/cancel/CancelToken.js": {
+      "key": "javascript:S7059:lib/cancel/CancelToken.js",
+      "rule": "javascript:S7059",
+      "file": "lib/cancel/CancelToken.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "b6ca021485dbcaad2881a4839e6f61091d28682f",
+      "cycle": 5
+    },
+    "javascript:S3403:lib/adapters/adapters.js": {
+      "key": "javascript:S3403:lib/adapters/adapters.js",
+      "rule": "javascript:S3403",
+      "file": "lib/adapters/adapters.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The `=== undefined` check guards a dynamic `knownAdapters[...]` lookup that returns `undefined` for unknown adapter names (verified at runtime: `getAdapter('nonexistent')` throws `Unknown adapter`), so it is reachable and required; `==` would wrongly reroute documented `null`-entry adapters into the",
+      "cycle": 6
+    },
+    "javascript:S3403:lib/helpers/fromDataURI.js": {
+      "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+      "rule": "javascript:S3403",
+      "file": "lib/helpers/fromDataURI.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The `asBlob === undefined` check is an intentional default (JSDoc `@param {?Boolean} asBlob`) that makes `asBlob` default to `true` when the optional argument is omitted, so the comparison is meaningful and not always false.",
+      "cycle": 7
+    },
+    "test:tests/unit/adapters/runtimeConsistency.test.js > runtime option consistency > services a timer after the leading byte at a rate of 0.5": {
+      "key": "test:tests/unit/adapters/runtimeConsistency.test.js > runtime option consistency > services a timer after the leading byte at a rate of 0.5",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "open",
+      "cycle": 8
+    },
+    "javascript:S3403:lib/helpers/validator.js": {
+      "key": "javascript:S3403:lib/helpers/validator.js",
+      "rule": "javascript:S3403",
+      "file": "lib/helpers/validator.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "`typeof null` is `'object'`, so the `options === null` comparison is a required null guard (exercised by the \"should reject null options\" test) and is not always false.",
+      "cycle": 9
+    },
+    "javascript:S3403:lib/utils.js": {
+      "key": "javascript:S3403:lib/utils.js",
+      "rule": "javascript:S3403",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The `===` checks are a correct, necessary null/undefined guard on a dynamically-typed parameter that can genuinely be null or undefined at runtime (confirmed by the passing `forEach(undefined)` test), so SonarQube's \"always false\" claim is a static-analysis false positive.",
+      "cycle": 10
+    },
+    "javascript:S7739:lib/cancel/CancelToken.js": {
+      "key": "javascript:S7739:lib/cancel/CancelToken.js",
+      "rule": "javascript:S7739",
+      "file": "lib/cancel/CancelToken.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The `then` assignment is on `this.promise` — a genuine Promise instance — and intentionally overrides it to implement the documented cancelable-promises pattern (returning a promise with a `.cancel()` that unsubscribes the cancellation listener); this is the deliberate, tested behavior of the deprec",
+      "cycle": 11
+    },
+    "javascript:S8786:lib/core/buildFullPath.js": {
+      "key": "javascript:S8786:lib/core/buildFullPath.js",
+      "rule": "javascript:S8786",
+      "file": "lib/core/buildFullPath.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "1d2e38acc16164bba9f13eb6cee395a3d0229ba3",
+      "cycle": 12
+    },
+    "test:tests/unit/core/Axios.test.js > core::Axios > request error stack decoration > preserves the caller when the reconstructed stack has two frames": {
+      "key": "test:tests/unit/core/Axios.test.js > core::Axios > request error stack decoration > preserves the caller when the reconstructed stack has two frames",
+      "rule": "failing-test",
+      "file": "test",
+      "attempts": 1,
+      "status": "open",
+      "cycle": 13
+    },
+    "javascript:S8786:lib/utils.js": {
+      "key": "javascript:S8786:lib/utils.js",
+      "rule": "javascript:S8786",
+      "file": "lib/utils.js",
+      "attempts": 2,
+      "status": "fixed",
+      "cycle": 15,
+      "sha": "fd37bd5281a3409cd5eb7208ea4dca67464a0b8f"
+    },
+    "javascript:S5332:lib/helpers/shouldBypassProxy.js": {
+      "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+      "rule": "javascript:S5332",
+      "file": "lib/helpers/shouldBypassProxy.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The `http://` scheme at line 328 is only a syntactic wrapper for the WHATWG URL parser to normalize an IPv6 hostname string (bracket stripping and compression expansion) — no HTTP request is ever made, and the scheme has no effect on the parsed result (verified identical output for `http://` and `ht",
+      "cycle": 16
+    },
+    "javascript:S7773:lib/adapters/fetch.js": {
+      "key": "javascript:S7773:lib/adapters/fetch.js",
+      "rule": "javascript:S7773",
+      "file": "lib/adapters/fetch.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "241509ad9e1a9bb385cfcafdd2976be010af8134",
+      "cycle": 17
+    },
+    "javascript:S7773:lib/adapters/http.js": {
+      "key": "javascript:S7773:lib/adapters/http.js",
+      "rule": "javascript:S7773",
+      "file": "lib/adapters/http.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "0263ea88c091edfbef65ca039e73cbe00e6366b8",
+      "cycle": 18
+    },
+    "javascript:S7773:lib/helpers/fromDataURI.js": {
+      "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+      "rule": "javascript:S7773",
+      "file": "lib/helpers/fromDataURI.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "111011df443a5b70940cadd387e8f21dc9b2c3c1",
+      "cycle": 19
+    }
+  },
+  "gate": [
+    {
+      "at": "2026-12-19T04:06:58.173Z",
+      "status": "NONE",
+      "cycle": 1
+    },
+    {
+      "at": "2026-12-19T04:28:25.011Z",
+      "status": "OK",
+      "cycle": 2
+    },
+    {
+      "at": "2026-12-19T09:12:32.400Z",
+      "status": "ERROR",
+      "cycle": 14
+    },
+    {
+      "at": "2026-12-19T09:12:32.400Z",
+      "status": "OK",
+      "cycle": 14
+    }
+  ],
+  "crashes": 3,
+  "resumes": 3,
+  "rollbacks": 1,
+  "current": {
+    "cycle": 19,
+    "cycleId": "night-20261219-0400-c19",
+    "startedAt": "2026-12-19T10:12:32.418Z",
+    "done": true
+  },
+  "nextCycleAt": "2026-12-19T10:27:32.418Z",
+  "health": {
+    "start": {
+      "coverage": "90.8",
+      "reliability_rating": "5.0",
+      "bugs": "7",
+      "code_smells": "20",
+      "security_rating": "2.0",
+      "ncloc": "6987",
+      "vulnerabilities": "1",
+      "security_hotspots": "0",
+      "sqale_rating": "1.0"
+    },
+    "end": {
+      "coverage": "90.8",
+      "reliability_rating": "5.0",
+      "bugs": "6",
+      "code_smells": "13",
+      "security_rating": "2.0",
+      "ncloc": "6986",
+      "vulnerabilities": "1",
+      "security_hotspots": "0",
+      "sqale_rating": "1.0"
+    }
+  },
+  "finishedAt": "2026-12-19T10:20:22.414Z"
+}

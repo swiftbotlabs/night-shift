@@ -1,0 +1,13 @@
+{
+  "item": {
+    "key": "test:tests/unit/core/Axios.test.js > core::Axios > request error stack decoration > preserves the caller when the reconstructed stack has two frames",
+    "source": "test",
+    "rule": "failing-test",
+    "file": "test",
+    "message": "test \"tests/unit/core/Axios.test.js > core::Axios > request error stack decoration > preserves the caller when the reconstructed stack has two frames\" fails",
+    "severity": "CRITICAL",
+    "type": "BUG"
+  },
+  "open": 9,
+  "summary": "next: failing-test in test (CRITICAL); 9 open"
+}

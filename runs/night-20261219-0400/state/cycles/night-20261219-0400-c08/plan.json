@@ -1,0 +1,13 @@
+{
+  "item": {
+    "key": "test:tests/unit/adapters/runtimeConsistency.test.js > runtime option consistency > services a timer after the leading byte at a rate of 0.5",
+    "source": "test",
+    "rule": "failing-test",
+    "file": "test",
+    "message": "test \"tests/unit/adapters/runtimeConsistency.test.js > runtime option consistency > services a timer after the leading byte at a rate of 0.5\" fails",
+    "severity": "CRITICAL",
+    "type": "BUG"
+  },
+  "open": 13,
+  "summary": "next: failing-test in test (CRITICAL); 13 open"
+}

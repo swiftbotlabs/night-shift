@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261219-0400-c06",
+  "reason": "The `=== undefined` check guards a dynamic `knownAdapters[...]` lookup that returns `undefined` for unknown adapter names (verified at runtime: `getAdapter('nonexistent')` throws `Unknown adapter`), so it is reachable and required; `==` would wrongly reroute documented `null`-entry adapters into the",
+  "summary": "Tirion says false positive: The `=== undefined` check guards a dynamic `knownAdapters[...]` lookup that returns `undefined` for unknown adapter names (verified at runtime: `getAdapter('nonexistent')` throws `Unknown adapter`), so it is reachable and required; `==` would wrongly reroute documented `null`-entry adapters into the"
+}

@@ -1,0 +1,13 @@
+{
+  "item": {
+    "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S2187",
+    "file": "tests/unit/adapters/formBodyLength.test.js",
+    "message": "Add some tests to this file or delete it.",
+    "severity": "BLOCKER",
+    "type": "CODE_SMELL"
+  },
+  "open": 18,
+  "summary": "next: javascript:S2187 in tests/unit/adapters/formBodyLength.test.js (BLOCKER); 18 open"
+}
