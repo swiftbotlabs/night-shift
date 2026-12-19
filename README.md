@@ -79,7 +79,9 @@ PLUG TEST PASSED
 ```
 
 The full output of a run on 19 Dec 2026, on `c412417` (the crew code that ran the axios night), is in
-[`runs/plugtest-20261219-c412417.txt`](runs/plugtest-20261219-c412417.txt).
+[`runs/plugtest-20261219-c412417.txt`](runs/plugtest-20261219-c412417.txt). The same day, after the post-night fixes (sections 4 and 5)
+(`npm ci && npm run plug-test` from a clean clone of `e3a2d0b`, all 8 checks passed):
+[`runs/plugtest-20261219-e3a2d0b.txt`](runs/plugtest-20261219-e3a2d0b.txt).
 
 Keyless mode swaps Tirion and SonarQube Cloud for small scripted stand-ins (`src/keyless/`), so anyone can re-run it. Everything else (Omega workflow, checkpoints, supervisor, git effects, log) is the same code the overnight runs use.
 
