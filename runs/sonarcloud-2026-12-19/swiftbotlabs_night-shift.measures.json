@@ -1,0 +1,1 @@
+{"component":{"id":"AaKHE1NsWjjalCENEy5j","key":"swiftbotlabs_night-shift","name":"night-shift","qualifier":"TRK","measures":[{"metric":"alert_status","value":"OK"},{"metric":"bugs","value":"0","bestValue":true},{"metric":"code_smells","value":"2","bestValue":false},{"metric":"ncloc","value":"2265"},{"metric":"vulnerabilities","value":"0","bestValue":true}]}}

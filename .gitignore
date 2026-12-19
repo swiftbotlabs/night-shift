@@ -9,3 +9,4 @@ nightshift.env
 .test-scratch/
 .dev/
 !runs/*/state/
+__pycache__/

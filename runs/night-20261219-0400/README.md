@@ -111,8 +111,10 @@ real time from start to finish (`startedAt` 04:00:22.438Z and `finishedAt` 10:20
 - Tirion did not finish 2 of its 19 runs: in cycle 3 it stopped on invalid tool arguments (cycle 4 then fixed that
   finding), and in cycle 13 it hit the 45-minute limit on a flaky test.
 - Commit times in `patient-git-log.txt` carry the VM's time zone (+05:30). The run log is in UTC.
-- There are no gate-before/gate-after API dumps for this night. The crew's own record of the gate is in the `GATE`
-  lines, `state/shift.json` (`gate`, `health`) and `state/cycles/*/gate.json`.
+- There are no gate-before/gate-after API dumps taken during this night. The crew's own record of the gate is in the
+  `GATE` lines, `state/shift.json` (`gate`, `health`) and `state/cycles/*/gate.json`. The public API's answers from
+  after the night (19 Dec, 11:43Z: gate OK on `111011d`, the same end measures as the morning report) are in
+  [`runs/sonarcloud-2026-12-19/`](../sonarcloud-2026-12-19/).
 
 ## Files added after packing
 

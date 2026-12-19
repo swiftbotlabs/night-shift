@@ -1,0 +1,1 @@
+fetched 2026-12-19T11:43Z from https://sonarcloud.io/api (public, no token): qualitygates/project_status + measures/component

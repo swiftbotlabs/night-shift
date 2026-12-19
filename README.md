@@ -26,7 +26,7 @@ SonarQube backlog axios really has.
 | Rolled back | 1. Tirion's first fix for the regex in `lib/utils.js` turned the gate red (coverage on new code). The Gatekeeper read the red gate and reverted the fix at 09:10:02Z, then had the revert analysed (green again at 09:12:32Z). In the next cycle Tirion was told why, and fixed it with a one-line change |
 | Flagged for a person | 7 findings (6 bugs, 1 vulnerability) that Tirion argued are false positives, each with its reason, are listed under "Needs you" in the morning report. The crew does not change working code to silence a finding |
 | Left open | 2 tests that failed once and passed on the next run of the same commit (flaky) |
-| Quality gate | Sonar way, unchanged. NONE (a fresh project) -> **OK at 04:28:25Z**. Red once: the analysis of the fix `9c47ea8` failed it (read just before the revert at 09:10:02Z); OK again on the revert `4e717a9` at 09:12:32Z, and OK at the end on `111011d` |
+| Quality gate | Sonar way, unchanged. NONE (a fresh project) -> **OK at 04:28:25Z**. Red once: the analysis of the fix `9c47ea8` failed it (read just before the revert at 09:10:02Z); OK again on the revert `4e717a9` at 09:12:32Z, and OK at the end on `111011d`. Public API answers and a screenshot from 19 Dec: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/) |
 | Code health, whole repository | bugs 7 -> 6, code smells 20 -> 13, coverage 90.8% (unchanged) |
 | Raw evidence | [`runs/night-20261219-0400/`](runs/night-20261219-0400/): run log (`.log` and `.jsonl`), morning report, chaos plan, the saved state of every step, every Tirion session, the fork's git log and the screen recording, with a SHA-256 for every file |
 | Crew code that ran | commit `c412417` |
@@ -52,6 +52,8 @@ gaps. [`TIMELINE.md`](runs/night-20261219-0400/TIMELINE.md), generated from the 
 every kill, resume, rollback and gate event with its line in both.
 
 SonarQube Cloud project of the night: [`swiftbotlabs_axios-night-shift`](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_axios-night-shift).
+Its quality gate and measures as the public API gave them on 19 Dec (gate OK, the same end values as the morning
+report), with a screenshot of the summary page: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/).
 
 ## 2. Pull the plug yourself (about 2 minutes, no accounts, no keys)
 
@@ -110,7 +112,7 @@ on a real item (`172751f`), and the second night ran on a real repository with a
 - The **Gatekeeper** waits for SonarQube Cloud to analyse the exact pushed commit and reads the quality gate. **If the push turned the gate red it reverts the push**, has the revert analysed, keeps the red moment in the gate history, and tells the next attempt why its fix was rolled back. The axios night shows all of it (cycles 14 and 15).
 - Tirion may answer that a finding is a **false positive**, with its reason. The crew then stops working that finding and lists it under "Needs you" for a person, instead of bending working code to please the analyser.
 - A Tirion run whose provider stream stalls is retried; every attempt's session log is kept.
-- Both night projects and this repository use SonarQube Cloud's default **Sonar way** gate, unchanged. This repository passes it on `main` (badge above).
+- Both night projects and this repository use SonarQube Cloud's default **Sonar way** gate, unchanged. This repository passes it on `main` (badge above). The gate status and measures of all three projects, as the public API returned them on 19 Dec 2026, with SHA-256 sums: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/).
 
 ## 6. The crew
 
