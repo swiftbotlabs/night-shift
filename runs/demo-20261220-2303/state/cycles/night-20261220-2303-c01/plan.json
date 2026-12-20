@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S2189:lib/utils.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S2189",
+    "file": "lib/utils.js",
+    "line": 773,
+    "message": "'filter' is not modified in this loop.",
+    "severity": "BLOCKER",
+    "type": "BUG"
+  },
+  "open": 19,
+  "summary": "next: javascript:S2189 in lib/utils.js (BLOCKER); 19 open"
+}

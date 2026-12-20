@@ -1,0 +1,14 @@
+2026-12-20T23:03:44Z TYPE # DEMO RUN, recorded 2026-12-20 23:03Z (not an official night): the crew on branch demo-20261220 of the axios fork
+2026-12-20T23:03:52Z TYPE systemctl --user start nightshift.service
+2026-12-20T23:07:53Z SEEN fix start c1: 2026-12-20 23:07:53Z  STEP_START   c1 [3/6 Fixer] has Tirion fix the item on a branch and commits it with the step id
+2026-12-20T23:07:53Z c1 is S2189, wait for next cycle
+2026-12-20T23:24:56Z SEEN fix start c2: 2026-12-20 23:24:55Z  STEP_START   c2 [3/6 Fixer] has Tirion fix the item on a branch and commits it with the step id
+2026-12-20T23:25:46Z TYPE # Tirion is in the middle of a fix. Pull the plug:
+2026-12-20T23:25:50Z TYPE systemctl --user kill -s SIGKILL nightshift.service
+2026-12-20T23:26:06Z SEEN resume: 2026-12-20 23:26:05Z  RESUME       c2 RESUMED cycle 2 from step 3/6 (fix) - steps 1-2 skipped, already done: scan, plan
+2026-12-20T23:41:37Z SEEN cycle done: 2026-12-20 23:41:37Z  CYCLE_DONE   c2 cycle 2 done: javascript:S2187:tests/unit/adapters/formBodyLength.test.js -> fixed
+2026-12-20T23:41:41Z TYPE # one commit per step, never twice:
+2026-12-20T23:41:44Z TYPE git -C patient.git log --format='%h %(trailers:key=Night-Shift-Step,valueonly,separator=) %s' -3 demo-20261220
+2026-12-20T23:41:53Z TYPE git -C patient.git log --format='%(trailers:key=Night-Shift-Step,valueonly)' demo-20261220 | grep . | sort | uniq -d | wc -l
+2026-12-20T23:42:03Z TYPE systemctl --user stop nightshift.service
+2026-12-20T23:42:17Z DONE

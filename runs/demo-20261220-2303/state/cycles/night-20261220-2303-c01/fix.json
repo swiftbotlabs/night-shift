@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261220-2303-c01",
+  "reason": "The loop terminates because `sourceObj` is reassigned to `getPrototypeOf(sourceObj)` each iteration, walking the finite prototype chain to `Object.prototype`/`null`, while `filter` is only a predicate/flag parameter and not a loop counter, so S2189 misidentifies it as the unmodified loop variable.",
+  "summary": "Tirion says false positive: The loop terminates because `sourceObj` is reassigned to `getPrototypeOf(sourceObj)` each iteration, walking the finite prototype chain to `Object.prototype`/`null`, while `filter` is only a predicate/flag parameter and not a loop counter, so S2189 misidentifies it as the unmodified loop variable."
+}

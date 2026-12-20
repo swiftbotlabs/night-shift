@@ -1,0 +1,11 @@
+2026-12-20T23:03:54+00:00 Started nightshift.service - Night Shift crew (Omega agents + Tirion, resumes from the last saved step).
+2026-12-20T23:25:53+00:00 nightshift.service: Sent signal SIGKILL to main process 1891226 (pasta.avx2) on client request.
+2026-12-20T23:25:53+00:00 nightshift.service: Killed unit cgroup '/user.slice/user-501.slice/user@501.service/app.slice/nightshift.service' with SIGKILL on client request.
+2026-12-20T23:25:53+00:00 nightshift.service: Main process exited, code=killed, status=9/KILL
+2026-12-20T23:25:54+00:00 nightshift.service: Failed with result 'signal'.
+2026-12-20T23:25:54+00:00 nightshift.service: Consumed 8min 56.469s CPU time over 21min 59.565s wall clock time, 3G memory peak, 7.5M memory swap peak.
+2026-12-20T23:25:59+00:00 nightshift.service: Scheduled restart job, restart counter is at 1.
+2026-12-20T23:25:59+00:00 Started nightshift.service - Night Shift crew (Omega agents + Tirion, resumes from the last saved step).
+2026-12-20T23:42:05+00:00 Stopping nightshift.service - Night Shift crew (Omega agents + Tirion, resumes from the last saved step)...
+2026-12-20T23:42:06+00:00 Stopped nightshift.service - Night Shift crew (Omega agents + Tirion, resumes from the last saved step).
+2026-12-20T23:42:06+00:00 nightshift.service: Consumed 8min 47.733s CPU time over 16min 12.283s wall clock time, 3G memory peak.

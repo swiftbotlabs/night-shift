@@ -6,7 +6,7 @@
 
 Built for the WeMakeDevs **Night Shift** hackathon (Dec 2026, prizes from Sonar and Future AGI).
 
-**Demo video:** [https://youtu.be/_vCLJ14il-s](https://youtu.be/_vCLJ14il-s). It replays the screen recording of the axios night below (`runs/night-20261219-0400/`); every kill in it is one of that night's three pre-armed kills. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+**Demo video:** [https://youtu.be/fvSTd7sCbnM](https://youtu.be/fvSTd7sCbnM) (2:51). It opens with a demo run, labelled as one on screen (20 Dec, [`runs/demo-20261220-2303/`](runs/demo-20261220-2303/)): the whole service is killed with SIGKILL while Tirion is mid-fix, systemd restarts it, the crew resumes from step 3/6 11.2 s later and commits the fix once. Then it replays the screen recording of the axios night below (`runs/night-20261219-0400/`), where every kill is one of that night's three pre-armed kills. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
 
 ## 1. A night on a real repository: axios
 

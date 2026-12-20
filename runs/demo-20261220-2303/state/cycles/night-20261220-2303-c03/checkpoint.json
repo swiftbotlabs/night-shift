@@ -1,0 +1,53 @@
+{
+  "engine": "omega",
+  "workflowRunId": "workflow_run_ef539744-d9ae-4e58-beea-c89af802039b",
+  "checkpoint": {
+    "id": "workflow_checkpoint_88d7c557-23f8-40e4-ac09-a55761b100a1",
+    "phase": "after_superstep",
+    "superstep": 0,
+    "createdAt": "2026-12-20T23:41:37.151Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input"
+    ],
+    "matchedEdgeIds": [
+      "input-scan"
+    ],
+    "nextNodeIds": [
+      "scan"
+    ],
+    "state": {
+      "input": {
+        "cycleId": "night-20261220-2303-c03",
+        "cycle": 3
+      },
+      "nodes": {
+        "input": {
+          "cycleId": "night-20261220-2303-c03",
+          "cycle": 3
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-20T23:41:37.150Z",
+          "endedAt": "2026-12-20T23:41:37.150Z",
+          "input": {
+            "cycleId": "night-20261220-2303-c03",
+            "cycle": 3
+          },
+          "output": {
+            "cycleId": "night-20261220-2303-c03",
+            "cycle": 3
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "f2b18804006957af5179fac6c59b6586fb759a2ced233196a99a65bf8885a6c4"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "shiftId": "night-20261220-2303",
+  "status": "running",
+  "startedAt": "2026-12-20T23:03:59.104Z",
+  "deadline": "2026-12-21T00:18:59.104Z",
+  "cyclesDone": 2,
+  "items": {
+    "javascript:S2189:lib/utils.js": {
+      "key": "javascript:S2189:lib/utils.js",
+      "rule": "javascript:S2189",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The loop terminates because `sourceObj` is reassigned to `getPrototypeOf(sourceObj)` each iteration, walking the finite prototype chain to `Object.prototype`/`null`, while `filter` is only a predicate/flag parameter and not a loop counter, so S2189 misidentifies it as the unmodified loop variable.",
+      "cycle": 1
+    },
+    "javascript:S2187:tests/unit/adapters/formBodyLength.test.js": {
+      "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+      "rule": "javascript:S2187",
+      "file": "tests/unit/adapters/formBodyLength.test.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "6458fef6b9825ea877817d572bf69f2d68f59ae2",
+      "cycle": 2
+    }
+  },
+  "gate": [
+    {
+      "at": "2026-12-20T23:23:22.002Z",
+      "status": "OK",
+      "cycle": 1
+    }
+  ],
+  "crashes": 1,
+  "resumes": 1,
+  "rollbacks": 0,
+  "current": {
+    "cycle": 3,
+    "cycleId": "night-20261220-2303-c03",
+    "startedAt": "2026-12-20T23:41:37.147Z",
+    "done": false
+  },
+  "nextCycleAt": "2026-12-20T23:49:37.147Z",
+  "health": {
+    "start": {
+      "coverage": "90.8",
+      "reliability_rating": "5.0",
+      "bugs": "7",
+      "code_smells": "20",
+      "security_rating": "2.0",
+      "ncloc": "6987",
+      "vulnerabilities": "1",
+      "security_hotspots": "0",
+      "sqale_rating": "1.0"
+    }
+  }
+}

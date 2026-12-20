@@ -1,0 +1,10 @@
+6458fef6b9825ea877817d572bf69f2d68f59ae2 2026-12-21T05:07:45+05:30 fix(javascript:S2187): tests/unit/adapters/formBodyLength.test.js
+Night-Shift-Step: night-20261220-2303-c02/fix
+Night-Shift-Item: javascript:S2187:tests/unit/adapters/formBodyLength.test.js
+
+d0b4227ce75fd93ff069aecda4b45361db4371cb 2026-12-15T21:05:43+05:30 fix(core): bound AxiosError.toJSON by labeling agents instead of serializing them (#11362)
+
+7a148cf691d39093bcc64e1203e067fa04c89f59 2026-12-15T19:02:59+03:30 docs: point the README AngularJS link at docs.angularjs.org (#11546)
+
+4cfaea9071f122e209abad8622b302fc406bd46a 2026-12-15T23:30:49+08:00 docs: clarify validateStatus return values (#11551)
+

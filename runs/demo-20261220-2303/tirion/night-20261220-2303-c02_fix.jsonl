@@ -1,0 +1,779 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_94d3d59614439263","provider":"openai_compatible","model":"qwen/qwen4-35b-a3b","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"qwen/qwen4-35b-a3b","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_responses","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"raw_context_window_tokens":1048576,"effective_input_window_tokens":64000,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797809096395}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797809096395}
+{"type":"accepted","ts_unix_ms":1797809096398}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809096689}
+{"type":"started","ts_unix_ms":1797809097192}
+{"type":"reasoning_delta","data":"Let's take ","ts_unix_ms":1797809097775}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809097807}
+{"type":"reasoning_delta","data":"look at ","ts_unix_ms":1797809097839}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809097876}
+{"type":"reasoning_delta","data":"test file ","ts_unix_ms":1797809097897}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797809097939}
+{"type":"reasoning_delta","data":"order ","ts_unix_ms":1797809097988}
+{"type":"reasoning_delta","data":"to understand what's there.","ts_unix_ms":1797809098115}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809099120}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-8ae6541fadc8b242","name":"read_slice","arguments":{"path":"tests/unit/adapters/formBodyLength.test.js","start_line":1,"end_line":400,"limit":400}},"ts_unix_ms":1797809099130}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-8ae6541fadc8b242","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/formBodyLength.test.js","offset":0,"end_byte":94,"limit_unit":"lines","requested_line_bounds":{"start_line":1,"end_line":400},"served_line_bounds":{"start_line":1,"end_line":3},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1,"line_numbered":true,"bytes_returned":94,"total_bytes":94,"sha256":"723d990e60e954e6670a2a90c737128b40830d13a417cd1664b5b647198ce816","content":"1\timport formBodyLengthCases from '../../setup/formBodyLengthCases.js';\n2\t\n3\tformBodyLengthCases();\n"},"cost_hint":{"files_scanned":0,"bytes_read":94,"matches_returned":0,"output_bytes":547,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"c2ea443ff042107dd47950d3a4804a52a857552706657a39577bf26d50195d61","content_sha256":"723d990e60e954e6670a2a90c737128b40830d13a417cd1664b5b647198ce816"}},"ts_unix_ms":1797809099134}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809099159}
+{"type":"started","ts_unix_ms":1797809099616}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809099836}
+{"type":"reasoning_delta","data":"file only ","ts_unix_ms":1797809099854}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797809099868}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809099882}
+{"type":"reasoning_delta","data":"shared ","ts_unix_ms":1797809099929}
+{"type":"reasoning_delta","data":"case function. ","ts_unix_ms":1797809099960}
+{"type":"reasoning_delta","data":"S2187: \"Tests ","ts_unix_ms":1797809099976}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797809099991}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797809100007}
+{"type":"reasoning_delta","data":"be empty\" ","ts_unix_ms":1797809100028}
+{"type":"reasoning_delta","data":"— this ","ts_unix_ms":1797809100038}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809100150}
+{"type":"reasoning_delta","data":"has no ","ts_unix_ms":1797809100166}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797809100191}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797809100200}
+{"type":"reasoning_delta","data":"its own. ","ts_unix_ms":1797809100213}
+{"type":"reasoning_delta","data":"Let's take ","ts_unix_ms":1797809100231}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809100245}
+{"type":"reasoning_delta","data":"look ","ts_unix_ms":1797809100260}
+{"type":"reasoning_delta","data":"at the setup file.","ts_unix_ms":1797809100361}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809101663}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-a4407e7118deeb3d","name":"read_slice","arguments":{"path":"tests/setup/formBodyLengthCases.js","start_line":1,"end_line":200,"limit":200}},"ts_unix_ms":1797809101670}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-a4407e7118deeb3d","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/setup/formBodyLengthCases.js","offset":0,"end_byte":7680,"limit_unit":"lines","requested_line_bounds":{"start_line":1,"end_line":200},"served_line_bounds":{"start_line":1,"end_line":200},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1,"line_numbered":true,"bytes_returned":7680,"total_bytes":20524,"sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc","content":"1\timport { describe, expect, it, vi } from 'vitest';\n2\timport platform from '../../lib/platform/index.js';\n3\timport axios from '../../index.js';\n4\timport createMultipartBody from '../../lib/core/createMultipartBody.js';\n5\timport formDataToBlob from '../../lib/helpers/formDataToBlob.js';\n6\timport estimateDataURLDecodedBytes from '../../lib/helpers/estimateDataURLDecodedBytes.js';\n7\t\n8\texport default function formBodyLengthCases() {\n9\t  describe('fetch multipart body length', () => {\n10\t    class StreamingRequest extends Request {\n11\t      arrayBuffer() {\n12\t        throw new Error('Multipart measurement must not buffer the complete body');\n13\t      }\n14\t    }\n15\t\n16\t    const makeForm = () => {\n17\t      const form = new FormData();\n18\t      form.append('message', 'café\\nsecond line');\n19\t      form.append('file', new Blob(['contents'], { type: 'text/plain' }), 'note.txt');\n20\t      return form;\n21\t    };\n22\t\n23\t    it('uses each configured Blob constructor when reusing a fetch implementation', async () => {\n24\t      const created = [];\n25\t      class FirstBlob extends Blob {\n26\t        constructor(parts, options) {\n27\t          super(parts, options);\n28\t          created.push(this);\n29\t        }\n30\t      }\n31\t      class SecondBlob extends FirstBlob {}\n32\t      const envFetch = async (request) => {\n33\t        const form = await request.formData();\n34\t        expect(form.get('message')).toBe('café\\r\\nsecond line');\n35\t        expect(await form.get('file').text()).toBe('contents');\n36\t        return new Response('ok');\n37\t      };\n38\t      for (const BlobConstructor of [FirstBlob, SecondBlob, FirstBlob]) {\n39\t        const before = created.length;\n40\t        const response = await axios.post('http://localhost/form', makeForm(), {\n41\t          adapter: 'fetch',\n42\t          maxBodyLength: 4096,\n43\t          env: { fetch: envFetch, Blob: BlobConstructor },\n44\t        });\n45\t        expect(response.data).toBe('ok');\n46\t        expect(created.length).toBeGreaterThan(before);\n47\t        expect(created[created.length - 1].constructor).toBe(BlobConstructor);\n48\t      }\n49\t    });\n50\t\n51\t    [false, true].forEach((progress) => {\n52\t      it(\n53\t        'uses a configured Blob without the global constructor with progress=' + progress,\n54\t        async () => {\n55\t          const NativeBlob = Blob;\n56\t          const form = makeForm();\n57\t          let constructed = false;\n58\t          class CustomBlob extends NativeBlob {\n59\t            constructor(parts, options) {\n60\t              super(parts, options);\n61\t              constructed = true;\n62\t            }\n63\t          }\n64\t          vi.stubGlobal('Blob', undefined);\n65\t          try {\n66\t            const response = await axios.post('http://localhost/form', form, {\n67\t              adapter: 'fetch',\n68\t              maxBodyLength: 4096,\n69\t              onUploadProgress: progress ? () => {} : undefined,\n70\t              env: {\n71\t                Blob: CustomBlob,\n72\t                async fetch(request) {\n73\t                  const decoded = await request.formData();\n74\t                  expect(decoded.get('message')).toBe('café\\r\\nsecond line');\n75\t                  expect(await decoded.get('file').text()).toBe('contents');\n76\t                  return new Response('ok');\n77\t                },\n78\t              },\n79\t            });\n80\t            expect(response.data).toBe('ok');\n81\t            expect(constructed).toBe(true);\n82\t          } finally {\n83\t            vi.unstubAllGlobals();\n84\t          }\n85\t        }\n86\t      );\n87\t    });\n88\t\n89\t    it('falls back to the global Blob only when the configured value is undefined', async () => {\n90\t      const env = {\n91\t        Blob: undefined,\n92\t        async fetch(request) {\n93\t          expect((await request.formData()).get('message')).toBe('café\\r\\nsecond line');\n94\t          return new Response('ok');\n95\t        },\n96\t      };\n97\t      const config = { adapter: 'fetch', maxBodyLength: 4096, env };\n98\t      expect((await axios.post('http://localhost/form', makeForm(), config)).data).toBe('ok');\n99\t      env.Blob = null;\n100\t      await expect(axios.post('http://localhost/form', makeForm(), config)).rejects.toMatchObject({\n101\t        code: 'ERR_NOT_SUPPORT',\n102\t      });\n103\t    });\n104\t\n105\t    [false, true].forEach((progress) => {\n106\t      [undefined, 4096].forEach((limit) => {\n107\t        it(`preserves multipart content with progress=${progress} and limit=${limit}`, async () => {\n108\t          const events = [];\n109\t          const response = await axios.post('http://localhost/form', makeForm(), {\n110\t            adapter: 'fetch',\n111\t            headers: { 'Content-Type': 'multipart/form-data' },\n112\t            maxBodyLength: limit,\n113\t            onUploadProgress: progress ? (event) => events.push(event) : undefined,\n114\t            env: {\n115\t              Request: StreamingRequest,\n116\t              async fetch(request) {\n117\t                const form = await request.formData();\n118\t                expect(form.get('message')).toBe('café\\r\\nsecond line');\n119\t                expect(form.get('file').name).toBe('note.txt');\n120\t                expect(await form.get('file').text()).toBe('contents');\n121\t                return new Response('ok');\n122\t              },\n123\t            },\n124\t          });\n125\t          expect(response.data).toBe('ok');\n126\t          // Browsers without request streaming do not emit upload progress.\n127\t          if (events.length) {\n128\t            const last = events[events.length - 1];\n129\t            expect(last.loaded).toBe(last.total);\n130\t            expect(last.total).toBeGreaterThan(20);\n131\t          }\n132\t        });\n133\t      });\n134\t    });\n135\t\n136\t    [false, true].forEach((progress) => {\n137\t      [undefined, 4096].forEach((limit) => {\n138\t        ['BoundaryMiXeD42', 'MiXeD boundary,+42'].forEach((boundary) => {\n139\t          it(`retains the explicit ${boundary} boundary with progress=${progress} and limit=${limit}`, async () => {\n140\t            const contentType = `multipart/form-data; boundary=\"${boundary}\"`;\n141\t            const response = await axios.post('http://localhost/form', makeForm(), {\n142\t              adapter: 'fetch',\n143\t              headers: { 'Content-Type': contentType },\n144\t              maxBodyLength: limit,\n145\t              onUploadProgress: progress ? () => {} : undefined,\n146\t              env: {\n147\t                async fetch(request) {\n148\t                  expect(request.headers.get('content-type')).toBe(contentType);\n149\t                  const body = await request.text();\n150\t                  expect(body).toBe(\n151\t                    [\n152\t                      '--' + boundary,\n153\t                      'Content-Disposition: form-data; name=\"message\"',\n154\t                      '',\n155\t                      'café',\n156\t                      'second line',\n157\t                      '--' + boundary,\n158\t                      'Content-Disposition: form-data; name=\"file\"; filename=\"note.txt\"',\n159\t                      'Content-Type: text/plain',\n160\t                      '',\n161\t                      'contents',\n162\t                      '--' + boundary + '--',\n163\t                      '',\n164\t                    ].join('\\r\\n')\n165\t                  );\n166\t                  return new Response('ok');\n167\t                },\n168\t              },\n169\t            });\n170\t            expect(response.data).toBe('ok');\n171\t          });\n172\t        });\n173\t      });\n174\t    });\n175\t\n176\t    it('checks explicit boundary length as part of the exact body limit', async () => {\n177\t      const form = makeForm();\n178\t      const boundary = 'MiXeD-12345';\n179\t      const size = createMultipartBody(\n180\t        form,\n181\t        Blob,\n182\t        Infinity,\n183\t        () => new Error('Too long'),\n184\t        boundary\n185\t      ).size;\n186\t      let calls = 0;\n187\t      const options = {\n188\t        adapter: 'fetch',\n189\t        headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}` },\n190\t        env: {\n191\t          async fetch(request) {\n192\t            calls++;\n193\t            const decoded = await request.formData();\n194\t            expect(await decoded.get('file').text()).toBe('contents');\n195\t            return new Response('ok');\n196\t          },\n197\t        },\n198\t      };\n199\t      await expect(\n200\t        axios.post(\n"},"cost_hint":{"files_scanned":0,"bytes_read":7680,"matches_returned":0,"output_bytes":9233,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"1556b8319e67be932b4a099a2d5e8379f06118a08f1e6923e9dbcc1dd1059a06","content_sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc"}},"ts_unix_ms":1797809101674}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-bc2689e6bae5f1a9","name":"grep","arguments":{"pattern":"formBodyLengthCases","path":"tests","context":2,"max_matches":50,"include_ignored":false}},"ts_unix_ms":1797809101679}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-bc2689e6bae5f1a9","tool_name":"grep","status":"Success","content":{"matches":[{"path":"tests/browser/formBodyLength.browser.test.js","line":1,"text":"import formBodyLengthCases from '../setup/formBodyLengthCases.js';","context_before":[],"context_after":[{"line":2,"text":""},{"line":3,"text":"formBodyLengthCases();"}]},{"path":"tests/browser/formBodyLength.browser.test.js","line":3,"text":"formBodyLengthCases();","context_before":[{"line":1,"text":"import formBodyLengthCases from '../setup/formBodyLengthCases.js';"},{"line":2,"text":""}],"context_after":[]},{"path":"tests/setup/formBodyLengthCases.js","line":8,"text":"export default function formBodyLengthCases() {","context_before":[{"line":6,"text":"import estimateDataURLDecodedBytes from '../../lib/helpers/estimateDataURLDecodedBytes.js';"},{"line":7,"text":""}],"context_after":[{"line":9,"text":"  describe('fetch multipart body length', () => {"},{"line":10,"text":"    class StreamingRequest extends Request {"}]},{"path":"tests/unit/adapters/formBodyLength.test.js","line":1,"text":"import formBodyLengthCases from '../../setup/formBodyLengthCases.js';","context_before":[],"context_after":[{"line":2,"text":""},{"line":3,"text":"formBodyLengthCases();"}]},{"path":"tests/unit/adapters/formBodyLength.test.js","line":3,"text":"formBodyLengthCases();","context_before":[{"line":1,"text":"import formBodyLengthCases from '../../setup/formBodyLengthCases.js';"},{"line":2,"text":""}],"context_after":[]}],"protected_matches":[{"path":"tests/unit/adapters/cert.pem","protected_content":true,"reveal_reference":"content:a0df1366-9e88-4ab8-8f60-0080da765730","content_searched":false},{"path":"tests/unit/adapters/key.pem","protected_content":true,"reveal_reference":"content:f38dc05c-4f36-4254-bff1-a573b076dacf","content_searched":false}],"protected_matches_note":"Protected files in scope, listed without searching their contents; a reveal_reference covers a file's first 16384 bytes.","metadata":{"context":2,"diff_only":false,"dirs_visited":25,"elapsed_ms":8,"exclude_tests":false,"excluded_ignored_files":{"binary":1,"lockfile":5},"files_scanned":197,"follow_symlinks":false,"graph_augment_status":"not_applicable","hint":"ignored paths were skipped; retry with include_ignored=true only when needed","include_ignored":false,"max_bytes_per_file":2000000,"max_matches":50,"offset":0,"output_byte_cap":27154,"output_mode":"content","path":"tests","pattern":"formBodyLengthCases","read_errors":0,"skipped_secret_files":0,"symlink_skipped_count":0,"symlinks_not_followed":true,"tests_only":false,"truncated":false,"walk_errors":0}},"cost_hint":{"files_scanned":197,"bytes_read":1295741,"matches_returned":5,"output_bytes":2530,"redactions":2,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing"},"receipt":{"output_sha256":"21e21238854c62f2ab8b5156d5bceeca7e20934967c49c05b7163936dd7c3fd3"}},"ts_unix_ms":1797809101698}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809101740}
+{"type":"started","ts_unix_ms":1797809102065}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809102394}
+{"type":"reasoning_delta","data":"unit ","ts_unix_ms":1797809102410}
+{"type":"reasoning_delta","data":"test file ","ts_unix_ms":1797809102427}
+{"type":"reasoning_delta","data":"is just ","ts_unix_ms":1797809102444}
+{"type":"reasoning_delta","data":"a thin ","ts_unix_ms":1797809102457}
+{"type":"reasoning_delta","data":"wrapper that ","ts_unix_ms":1797809102472}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797809102485}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809102501}
+{"type":"reasoning_delta","data":"shared ","ts_unix_ms":1797809102540}
+{"type":"reasoning_delta","data":"case function. ","ts_unix_ms":1797809102586}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797809102602}
+{"type":"reasoning_delta","data":"S2187 is ","ts_unix_ms":1797809102618}
+{"type":"reasoning_delta","data":"flagging that ","ts_unix_ms":1797809102632}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809102653}
+{"type":"reasoning_delta","data":"file has ","ts_unix_ms":1797809102666}
+{"type":"reasoning_delta","data":"no tests. ","ts_unix_ms":1797809102688}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809102708}
+{"type":"reasoning_delta","data":"shared ","ts_unix_ms":1797809102724}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797809102763}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809102783}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797809102806}
+{"type":"reasoning_delta","data":"describe/it ","ts_unix_ms":1797809102848}
+{"type":"reasoning_delta","data":"blocks, but ","ts_unix_ms":1797809102879}
+{"type":"reasoning_delta","data":"SonarQube's ","ts_unix_ms":1797809102894}
+{"type":"reasoning_delta","data":"static ","ts_unix_ms":1797809102930}
+{"type":"reasoning_delta","data":"analysis ","ts_unix_ms":1797809102945}
+{"type":"reasoning_delta","data":"can't ","ts_unix_ms":1797809102958}
+{"type":"reasoning_delta","data":"recognize ","ts_unix_ms":1797809102977}
+{"type":"reasoning_delta","data":"that. The ","ts_unix_ms":1797809102991}
+{"type":"reasoning_delta","data":"fix should ","ts_unix_ms":1797809103004}
+{"type":"reasoning_delta","data":"be made ","ts_unix_ms":1797809103019}
+{"type":"reasoning_delta","data":"within ","ts_unix_ms":1797809103034}
+{"type":"reasoning_delta","data":"the test ","ts_unix_ms":1797809103048}
+{"type":"reasoning_delta","data":"file itself: ","ts_unix_ms":1797809103063}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809103078}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797809103093}
+{"type":"reasoning_delta","data":"to the ","ts_unix_ms":1797809103108}
+{"type":"reasoning_delta","data":"file. The ","ts_unix_ms":1797809103139}
+{"type":"reasoning_delta","data":"rules say ","ts_unix_ms":1797809103153}
+{"type":"reasoning_delta","data":"to keep ","ts_unix_ms":1797809103175}
+{"type":"reasoning_delta","data":"all existing ","ts_unix_ms":1797809103191}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809103208}
+{"type":"reasoning_delta","data":"cases and ","ts_unix_ms":1797809103227}
+{"type":"reasoning_delta","data":"assertions, and ","ts_unix_ms":1797809103246}
+{"type":"reasoning_delta","data":"not to ","ts_unix_ms":1797809103261}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809103284}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797809103305}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797809103323}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797809103342}
+{"type":"reasoning_delta","data":"tests.\n\n","ts_unix_ms":1797809103360}
+{"type":"reasoning_delta","data":"Options: add ","ts_unix_ms":1797809103408}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797809103432}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797809103449}
+{"type":"reasoning_delta","data":"to the ","ts_unix_ms":1797809103468}
+{"type":"reasoning_delta","data":"file. ","ts_unix_ms":1797809103486}
+{"type":"reasoning_delta","data":"But the ","ts_unix_ms":1797809103504}
+{"type":"reasoning_delta","data":"shared cases ","ts_unix_ms":1797809103535}
+{"type":"reasoning_delta","data":"are ","ts_unix_ms":1797809103554}
+{"type":"reasoning_delta","data":"already ","ts_unix_ms":1797809103575}
+{"type":"reasoning_delta","data":"being executed. ","ts_unix_ms":1797809103591}
+{"type":"reasoning_delta","data":"Adding duplicate ","ts_unix_ms":1797809103622}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797809103637}
+{"type":"reasoning_delta","data":"would ","ts_unix_ms":1797809103653}
+{"type":"reasoning_delta","data":"be redundant. ","ts_unix_ms":1797809103668}
+{"type":"reasoning_delta","data":"Better approach: ","ts_unix_ms":1797809103682}
+{"type":"reasoning_delta","data":"add tests ","ts_unix_ms":1797809103698}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797809103717}
+{"type":"reasoning_delta","data":"directly ","ts_unix_ms":1797809103735}
+{"type":"reasoning_delta","data":"verify something ","ts_unix_ms":1797809103757}
+{"type":"reasoning_delta","data":"related ","ts_unix_ms":1797809103815}
+{"type":"reasoning_delta","data":"— for ","ts_unix_ms":1797809103832}
+{"type":"reasoning_delta","data":"example, ","ts_unix_ms":1797809103847}
+{"type":"reasoning_delta","data":"a test ","ts_unix_ms":1797809103866}
+{"type":"reasoning_delta","data":"that the ","ts_unix_ms":1797809103877}
+{"type":"reasoning_delta","data":"shared case ","ts_unix_ms":1797809103894}
+{"type":"reasoning_delta","data":"module ","ts_unix_ms":1797809103917}
+{"type":"reasoning_delta","data":"exports ","ts_unix_ms":1797809103939}
+{"type":"reasoning_delta","data":"a function, ","ts_unix_ms":1797809103953}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797809103971}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809104001}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809104016}
+{"type":"reasoning_delta","data":"small ","ts_unix_ms":1797809104040}
+{"type":"reasoning_delta","data":"direct ","ts_unix_ms":1797809104063}
+{"type":"reasoning_delta","data":"test. But ","ts_unix_ms":1797809104083}
+{"type":"reasoning_delta","data":"\"don't ","ts_unix_ms":1797809104120}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809104136}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797809104155}
+{"type":"reasoning_delta","data":"SonarQube issues\" ","ts_unix_ms":1797809104172}
+{"type":"reasoning_delta","data":"— adding ","ts_unix_ms":1797809104188}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809104204}
+{"type":"reasoning_delta","data":"trivial ","ts_unix_ms":1797809104248}
+{"type":"reasoning_delta","data":"test like ","ts_unix_ms":1797809104343}
+{"type":"reasoning_delta","data":"`expect(typeof ","ts_unix_ms":1797809104358}
+{"type":"reasoning_delta","data":"formBodyLengthCases).toBe('function')` ","ts_unix_ms":1797809104392}
+{"type":"reasoning_delta","data":"would ","ts_unix_ms":1797809104407}
+{"type":"reasoning_delta","data":"satisfy ","ts_unix_ms":1797809104422}
+{"type":"reasoning_delta","data":"S2187 ","ts_unix_ms":1797809105087}
+{"type":"reasoning_delta","data":"(the ","ts_unix_ms":1797809105110}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809105142}
+{"type":"reasoning_delta","data":"contains tests).\n\n","ts_unix_ms":1797809105174}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797809105204}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809105261}
+{"type":"reasoning_delta","data":"cleaner ","ts_unix_ms":1797809105284}
+{"type":"reasoning_delta","data":"approach: S2187 ","ts_unix_ms":1797809105307}
+{"type":"reasoning_delta","data":"requires test ","ts_unix_ms":1797809105325}
+{"type":"reasoning_delta","data":"files ","ts_unix_ms":1797809105341}
+{"type":"reasoning_delta","data":"to contain ","ts_unix_ms":1797809105357}
+{"type":"reasoning_delta","data":"tests. The ","ts_unix_ms":1797809105384}
+{"type":"reasoning_delta","data":"file is ","ts_unix_ms":1797809105445}
+{"type":"reasoning_delta","data":"calling formBodyLengthCases(), ","ts_unix_ms":1797809105459}
+{"type":"reasoning_delta","data":"which ","ts_unix_ms":1797809105488}
+{"type":"reasoning_delta","data":"registers ","ts_unix_ms":1797809105500}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797809105537}
+{"type":"reasoning_delta","data":"at runtime. ","ts_unix_ms":1797809105550}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797809105599}
+{"type":"reasoning_delta","data":"can't detect ","ts_unix_ms":1797809105637}
+{"type":"reasoning_delta","data":"that. Adding ","ts_unix_ms":1797809105666}
+{"type":"reasoning_delta","data":"a simple ","ts_unix_ms":1797809105683}
+{"type":"reasoning_delta","data":"test to ","ts_unix_ms":1797809105709}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809105728}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809105747}
+{"type":"reasoning_delta","data":"would fix ","ts_unix_ms":1797809105792}
+{"type":"reasoning_delta","data":"it.\n\nLet ","ts_unix_ms":1797809105813}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797809105833}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797809105851}
+{"type":"reasoning_delta","data":"the vitest ","ts_unix_ms":1797809105873}
+{"type":"reasoning_delta","data":"configuration to ","ts_unix_ms":1797809105894}
+{"type":"reasoning_delta","data":"see how ","ts_unix_ms":1797809105915}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809105936}
+{"type":"reasoning_delta","data":"unit ","ts_unix_ms":1797809105962}
+{"type":"reasoning_delta","data":"project is ","ts_unix_ms":1797809105980}
+{"type":"reasoning_delta","data":"set ","ts_unix_ms":1797809105992}
+{"type":"reasoning_delta","data":"up, ","ts_unix_ms":1797809106034}
+{"type":"reasoning_delta","data":"and check ","ts_unix_ms":1797809106053}
+{"type":"reasoning_delta","data":"whether there ","ts_unix_ms":1797809106066}
+{"type":"reasoning_delta","data":"are similar ","ts_unix_ms":1797809106114}
+{"type":"reasoning_delta","data":"patterns ","ts_unix_ms":1797809106137}
+{"type":"reasoning_delta","data":"elsewhere. Also ","ts_unix_ms":1797809106152}
+{"type":"reasoning_delta","data":"check whether ","ts_unix_ms":1797809106166}
+{"type":"reasoning_delta","data":"the browser ","ts_unix_ms":1797809106185}
+{"type":"reasoning_delta","data":"test file ","ts_unix_ms":1797809106202}
+{"type":"reasoning_delta","data":"has the ","ts_unix_ms":1797809106225}
+{"type":"reasoning_delta","data":"same issue ","ts_unix_ms":1797809106244}
+{"type":"reasoning_delta","data":"— ","ts_unix_ms":1797809106276}
+{"type":"reasoning_delta","data":"but the ","ts_unix_ms":1797809106350}
+{"type":"reasoning_delta","data":"fix should ","ts_unix_ms":1797809106372}
+{"type":"reasoning_delta","data":"be made ","ts_unix_ms":1797809106390}
+{"type":"reasoning_delta","data":"only ","ts_unix_ms":1797809106418}
+{"type":"reasoning_delta","data":"within ","ts_unix_ms":1797809106452}
+{"type":"reasoning_delta","data":"the unit ","ts_unix_ms":1797809106468}
+{"type":"reasoning_delta","data":"file.\n\nLet ","ts_unix_ms":1797809106491}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797809106507}
+{"type":"reasoning_delta","data":"check the ","ts_unix_ms":1797809106521}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809106537}
+{"type":"reasoning_delta","data":"script in ","ts_unix_ms":1797809106558}
+{"type":"reasoning_delta","data":"package.json ","ts_unix_ms":1797809106573}
+{"type":"reasoning_delta","data":"and the vitest configuration.","ts_unix_ms":1797809106725}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809109085}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-994123dfd27264bc","name":"read_slice","arguments":{"path":"vitest.config.js","start_line":1,"end_line":120,"limit":120}},"ts_unix_ms":1797809109091}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-994123dfd27264bc","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"vitest.config.js","offset":0,"end_byte":1200,"limit_unit":"lines","requested_line_bounds":{"start_line":1,"end_line":120},"served_line_bounds":{"start_line":1,"end_line":46},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1,"line_numbered":true,"bytes_returned":1200,"total_bytes":1200,"sha256":"80edd21efbbbb2ddec80e6a448da21e4565ff1d25eccbd1cd35ea141c2f22661","content":"1\timport { defineConfig } from 'vitest/config';\n2\timport { playwright } from '@vitest/browser-playwright';\n3\t\n4\texport default defineConfig({\n5\t  test: {\n6\t    testTimeout: 10000,\n7\t    projects: [\n8\t      {\n9\t        test: {\n10\t          name: 'unit',\n11\t          environment: 'node',\n12\t          include: ['tests/unit/**/*.test.js'],\n13\t          setupFiles: [],\n14\t        },\n15\t      },\n16\t      {\n17\t        test: {\n18\t          name: 'browser',\n19\t          include: ['tests/browser/**/*.browser.test.js'],\n20\t          browser: {\n21\t            enabled: true,\n22\t            provider: playwright(),\n23\t            instances: [{ browser: 'chromium' }],\n24\t          },\n25\t          setupFiles: ['tests/setup/browser.setup.js'],\n26\t        },\n27\t      },\n28\t      {\n29\t        test: {\n30\t          name: 'browser-headless',\n31\t          include: ['tests/browser/**/*.browser.test.js'],\n32\t          browser: {\n33\t            enabled: true,\n34\t            provider: playwright(),\n35\t            instances: [\n36\t              { browser: 'chromium', headless: true },\n37\t              { browser: 'firefox', headless: true },\n38\t              { browser: 'webkit', headless: true },\n39\t            ],\n40\t          },\n41\t          setupFiles: ['tests/setup/browser.setup.js'],\n42\t        },\n43\t      },\n44\t    ],\n45\t  },\n46\t});\n"},"cost_hint":{"files_scanned":0,"bytes_read":1200,"matches_returned":0,"output_bytes":1843,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"ac9f5f5f8c37fa8f371458faca18af26765d7abd3691599c3618d8dbb3dcaed0","content_sha256":"80edd21efbbbb2ddec80e6a448da21e4565ff1d25eccbd1cd35ea141c2f22661"}},"ts_unix_ms":1797809109095}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-a05177c88963aa57","name":"grep","arguments":{"pattern":"formBodyLength","path":".","include":["package.json","vitest.config.js","tests/setup/*.js"],"context":3,"max_matches":30,"include_ignored":false}},"ts_unix_ms":1797809109097}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-a05177c88963aa57","tool_name":"grep","status":"Success","content":{"matches":[{"path":"tests/setup/formBodyLengthCases.js","line":8,"text":"export default function formBodyLengthCases() {","context_before":[{"line":5,"text":"import formDataToBlob from '../../lib/helpers/formDataToBlob.js';"},{"line":6,"text":"import estimateDataURLDecodedBytes from '../../lib/helpers/estimateDataURLDecodedBytes.js';"},{"line":7,"text":""}],"context_after":[{"line":9,"text":"  describe('fetch multipart body length', () => {"},{"line":10,"text":"    class StreamingRequest extends Request {"},{"line":11,"text":"      arrayBuffer() {"}]}],"metadata":{"context":3,"diff_only":false,"dirs_visited":90,"elapsed_ms":5,"exclude_tests":false,"files_scanned":16,"follow_symlinks":false,"graph_augment_status":"not_applicable","hint":"ignored paths were skipped; retry with include_ignored=true only when needed","include":["package.json","vitest.config.js","tests/setup/*.js"],"include_ignored":false,"max_bytes_per_file":2000000,"max_matches":30,"offset":0,"output_byte_cap":27154,"output_mode":"content","path":".","pattern":"formBodyLength","read_errors":0,"skipped_secret_files":0,"symlink_skipped_count":0,"symlinks_not_followed":true,"tests_only":false,"truncated":false,"walk_errors":0}},"cost_hint":{"files_scanned":16,"bytes_read":40382,"matches_returned":1,"output_bytes":1208,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing"},"receipt":{"output_sha256":"ad91934ea2060a22dd199bb695100b71a9c2898526cb626ec27b8c5928288c74"}},"ts_unix_ms":1797809109109}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809109139}
+{"type":"started","ts_unix_ms":1797809109592}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809114491}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-99e14e173200ac56","name":"read_slice","arguments":{"path":"tests/setup/formBodyLengthCases.js","start_line":200,"end_line":560,"limit":360}},"ts_unix_ms":1797809114498}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-99e14e173200ac56","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/setup/formBodyLengthCases.js","offset":7660,"end_byte":20524,"limit_unit":"lines","requested_line_bounds":{"start_line":200,"end_line":559},"served_line_bounds":{"start_line":200,"end_line":540},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":200,"line_numbered":true,"bytes_returned":12864,"total_bytes":20524,"sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc","content":"200\t        axios.post(\n201\t          'http://localhost/form',\n202\t          form,\n203\t          Object.assign({}, options, { maxBodyLength: size - 1 })\n204\t        )\n205\t      ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n206\t      expect(calls).toBe(0);\n207\t      expect(\n208\t        (\n209\t          await axios.post(\n210\t            'http://localhost/form',\n211\t            form,\n212\t            Object.assign({}, options, { maxBodyLength: size })\n213\t          )\n214\t        ).data\n215\t      ).toBe('ok');\n216\t      expect(calls).toBe(1);\n217\t    });\n218\t\n219\t    ['', 'a'.repeat(71), 'trailing ', 'line\\nbreak'].forEach((boundary) => {\n220\t      it('rejects invalid boundary ' + JSON.stringify(boundary), () => {\n221\t        expect(() =>\n222\t          createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'), boundary)\n223\t        ).toThrowError(expect.objectContaining({ code: 'ERR_BAD_OPTION_VALUE' }));\n224\t      });\n225\t    });\n226\t\n227\t    const withoutPlatformRandom = (run) => {\n228\t      const descriptor = Object.getOwnPropertyDescriptor(platform, 'generateString');\n229\t      Object.defineProperty(platform, 'generateString', { value: undefined, configurable: true });\n230\t      try {\n231\t        run();\n232\t      } finally {\n233\t        if (descriptor) Object.defineProperty(platform, 'generateString', descriptor);\n234\t        else delete platform.generateString;\n235\t        vi.unstubAllGlobals();\n236\t      }\n237\t    };\n238\t\n239\t    it('serializes with supplied dependencies without selecting a random source', async () => {\n240\t      let body;\n241\t      withoutPlatformRandom(() => {\n242\t        vi.stubGlobal('crypto', undefined);\n243\t        const form = makeForm();\n244\t        const limitError = new Error('Caller size limit');\n245\t        body = formDataToBlob(form, Blob, Infinity, () => limitError, 'caller-boundary');\n246\t        expect(() =>\n247\t          formDataToBlob(form, Blob, body.size - 1, () => limitError, 'caller-boundary')\n248\t        ).toThrow(limitError);\n249\t      });\n250\t      const decoded = await new Response(body).formData();\n251\t      expect(decoded.get('message')).toBe('café\\r\\nsecond line');\n252\t      expect(await decoded.get('file').text()).toBe('contents');\n253\t    });\n254\t\n255\t    [\n256\t      { input: 'Blob', code: 'ERR_NOT_SUPPORT' },\n257\t      { input: 'boundary', code: 'ERR_BAD_OPTION_VALUE' },\n258\t      { input: 'part size', code: 'ERR_BAD_REQUEST' },\n259\t    ].forEach(({ input, code }) => {\n260\t      it('maps generic ' + input + ' failures to request errors in core', () => {\n261\t        const args = [makeForm(), Blob, Infinity, () => new Error('Too long'), 'caller-boundary'];\n262\t        if (input === 'Blob') args[1] = null;\n263\t        if (input === 'boundary') args[4] = '';\n264\t        if (input === 'part size') args[0] = [['file', { size: NaN }]];\n265\t        let error;\n266\t        try {\n267\t          formDataToBlob(...args);\n268\t        } catch (caught) {\n269\t          error = caught;\n270\t        }\n271\t        expect(error).toBeInstanceOf(TypeError);\n272\t        expect(error.code).toBeUndefined();\n273\t        expect(error.isAxiosError).toBeUndefined();\n274\t        expect(() => createMultipartBody(...args)).toThrowError(\n275\t          expect.objectContaining({ name: 'AxiosError', code, isAxiosError: true })\n276\t        );\n277\t      });\n278\t    });\n279\t\n280\t    it('uses Web Crypto for generated boundaries when no platform generator is present', () => {\n281\t      withoutPlatformRandom(() => {\n282\t        let entropy = 17;\n283\t        const getRandomValues = vi.fn((bytes) => {\n284\t          bytes.fill(entropy);\n285\t          return bytes;\n286\t        });\n287\t        vi.stubGlobal('crypto', { getRandomValues });\n288\t        const generateType = () => {\n289\t          const body = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n290\t          const match = /^multipart\\/form-data; boundary=(axios-[a-z0-9'()+_,./:=?-]+)$/.exec(\n291\t            body.type\n292\t          );\n293\t          expect(match).not.toBeNull();\n294\t          expect(match[1].length).toBeLessThanOrEqual(70);\n295\t          return body.type;\n296\t        };\n297\t        const first = generateType();\n298\t        expect(generateType()).toBe(first);\n299\t        entropy = 34;\n300\t        expect(generateType()).not.toBe(first);\n301\t        expect(getRandomValues).toHaveBeenCalled();\n302\t      });\n303\t    });\n304\t\n305\t    it('reports unavailable random generation instead of choosing a fallback boundary', () => {\n306\t      withoutPlatformRandom(() => {\n307\t        vi.stubGlobal('crypto', undefined);\n308\t        expect(() =>\n309\t          createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'))\n310\t        ).toThrowError(expect.objectContaining({ code: 'ERR_NOT_SUPPORT' }));\n311\t        const explicit = createMultipartBody(\n312\t          makeForm(),\n313\t          Blob,\n314\t          4096,\n315\t          () => new Error('Too long'),\n316\t          'caller-boundary'\n317\t        );\n318\t        expect(explicit.size).toBeGreaterThan(0);\n319\t      });\n320\t    });\n321\t\n322\t    it.skipIf(typeof platform.generateString !== 'function')(\n323\t      'retains the Node random source without global Web Crypto',\n324\t      () => {\n325\t        vi.stubGlobal('crypto', undefined);\n326\t        try {\n327\t          const first = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n328\t          const second = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n329\t          expect(first.type).toMatch(/^multipart\\/form-data; boundary=axios-[a-f0-9]{36}$/);\n330\t          expect(second.type).not.toBe(first.type);\n331\t        } finally {\n332\t          vi.unstubAllGlobals();\n333\t        }\n334\t      }\n335\t    );\n336\t\n337\t    [0, 16, 256].forEach((limit) => {\n338\t      it(`rejects multipart data above a ${limit} byte limit before dispatch`, async () => {\n339\t        let calls = 0;\n340\t        await expect(\n341\t          axios.post('http://localhost/form', makeForm(), {\n342\t            adapter: 'fetch',\n343\t            headers: { 'Content-Type': 'multipart/form-data' },\n344\t            maxBodyLength: limit,\n345\t            env: {\n346\t              Request: StreamingRequest,\n347\t              fetch() {\n348\t                calls++;\n349\t                return Promise.resolve(new Response('unexpected'));\n350\t              },\n351\t            },\n352\t          })\n353\t        ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n354\t        expect(calls).toBe(0);\n355\t      });\n356\t    });\n357\t\n358\t    [false, true].forEach((empty) => {\n359\t      it(\n360\t        'uses an exact multipart limit for ' + (empty ? 'empty' : 'encoded') + ' fields',\n361\t        async () => {\n362\t          const form = new FormData();\n363\t          if (!empty) {\n364\t            form.append('line\\nname', 'café\\n\\r\\r\\n😀');\n365\t            form.append('upload', new Blob(['bytes']), '');\n366\t          }\n367\t          const blob = createMultipartBody(form, Blob, Infinity, () => new Error('Too long'));\n368\t          let constructions = 0;\n369\t          class CountedBlob extends Blob {\n370\t            constructor(parts, options) {\n371\t              constructions++;\n372\t              super(parts, options);\n373\t            }\n374\t          }\n375\t          expect(() =>\n376\t            createMultipartBody(form, CountedBlob, blob.size - 1, () => new Error('Too long'))\n377\t          ).toThrow('Too long');\n378\t          expect(constructions).toBe(0);\n379\t          const exact = createMultipartBody(\n380\t            form,\n381\t            CountedBlob,\n382\t            blob.size,\n383\t            () => new Error('Too long')\n384\t          );\n385\t          expect(exact.size).toBe(blob.size);\n386\t          expect(constructions).toBe(1);\n387\t          const decoded = await new Response(exact).formData();\n388\t          expect(Array.from(decoded.keys()).length).toBe(empty ? 0 : 2);\n389\t          if (!empty) expect(decoded.get('upload').name).toBe('');\n390\t        }\n391\t      );\n392\t    });\n393\t\n394\t    it('checks multipart size before native serialization or file reads', async () => {\n395\t      class SizedRequest extends StreamingRequest {\n396\t        constructor(url, init) {\n397\t          if (init && init.body instanceof FormData) {\n398\t            throw new Error('Unexpected native multipart serialization');\n399\t          }\n400\t          super(url, init);\n401\t        }\n402\t      }\n403\t      const form = makeForm();\n404\t      const file = form.get('file');\n405\t      file.arrayBuffer = file.stream = () => {\n406\t        throw new Error('Unexpected file read');\n407\t      };\n408\t      await expect(\n409\t        axios.post('http://localhost/form', form, {\n410\t          adapter: 'fetch',\n411\t          headers: { 'Content-Type': 'multipart/form-data' },\n412\t          maxBodyLength: 16,\n413\t          env: {\n414\t            Request: SizedRequest,\n415\t            fetch() {\n416\t              throw new Error('Unexpected dispatch');\n417\t            },\n418\t          },\n419\t        })\n420\t      ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n421\t      const response = await axios.post('http://localhost/form', form, {\n422\t        adapter: 'fetch',\n423\t        maxBodyLength: 4096,\n424\t        env: {\n425\t          Request: SizedRequest,\n426\t          async fetch(request) {\n427\t            const decoded = await request.formData();\n428\t            expect(await decoded.get('file').text()).toBe('contents');\n429\t            return new Response('ok');\n430\t          },\n431\t        },\n432\t      });\n433\t      expect(response.data).toBe('ok');\n434\t    });\n435\t\n436\t    it('passes a sized multipart Blob when Request is unavailable', async () => {\n437\t      class StreamingResponse extends Response {\n438\t        arrayBuffer() {\n439\t          throw new Error('Unexpected body buffering');\n440\t        }\n441\t      }\n442\t      const response = await axios.post('http://localhost/form', makeForm(), {\n443\t        adapter: 'fetch',\n444\t        headers: { 'Content-Type': 'multipart/form-data' },\n445\t        maxBodyLength: 4096,\n446\t        env: {\n447\t          Request: null,\n448\t          Response: StreamingResponse,\n449\t          fetch(_url, options) {\n450\t            expect(options.body instanceof Blob).toBe(true);\n451\t            expect(options.body.size).toBeLessThan(4096);\n452\t            return Promise.resolve(new Response('ok'));\n453\t          },\n454\t        },\n455\t      });\n456\t      expect(response.data).toBe('ok');\n457\t    });\n458\t\n459\t    it('keeps multipart data measurable without Request or Response constructors', async () => {\n460\t      const response = await axios.post('http://localhost/form', makeForm(), {\n461\t        adapter: 'fetch',\n462\t        maxBodyLength: 4096,\n463\t        env: {\n464\t          Request: null,\n465\t          Response: null,\n466\t          async fetch(_url, options) {\n467\t            const decoded = await new Response(options.body).formData();\n468\t            expect(await decoded.get('file').text()).toBe('contents');\n469\t            return new Response('ok');\n470\t          },\n471\t        },\n472\t      });\n473\t      expect(response.data).toBe('ok');\n474\t    });\n475\t  });\n476\t\n477\t  describe('fetch data URL byte estimates', () => {\n478\t    ['base64=x', 'BASE64=x', 'base64note=x', 'base64;note=x'].forEach((metadata) => {\n479\t      it('counts ' + metadata + ' as an ordinary text parameter', async () => {\n480\t        const url = 'data:text/plain;' + metadata + ',abcd';\n481\t        expect(estimateDataURLDecodedBytes(url)).toBe(4);\n482\t        let calls = 0;\n483\t        await expect(\n484\t          axios.get(url, {\n485\t            adapter: 'fetch',\n486\t            maxContentLength: 3,\n487\t            env: {\n488\t              fetch() {\n489\t                calls++;\n490\t                return Promise.resolve(new Response('unexpected'));\n491\t              },\n492\t            },\n493\t          })\n494\t        ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n495\t        expect(calls).toBe(0);\n496\t        expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 4 })).data).toBe('abcd');\n497\t      });\n498\t    });\n499\t    ['\\t', '\\n', '\\r', ' \\t\\r\\n '].forEach((whitespace) => {\n500\t      it('handles URL preprocessing before base64 for ' + JSON.stringify(whitespace), async () => {\n501\t        const url = 'data:text/plain;' + whitespace + 'base64,TQ==';\n502\t        // URL runtimes either remove these characters or percent-encode them.\n503\t        // Match the resulting native Fetch body in either case.\n504\t        const nativeBody = await (await fetch(url)).text();\n505\t        expect(['M', 'TQ==']).toContain(nativeBody);\n506\t        expect(estimateDataURLDecodedBytes(new URL(url).href)).toBe(nativeBody.length);\n507\t        expect(\n508\t          (await axios.get(url, { adapter: 'fetch', maxContentLength: nativeBody.length })).data\n509\t        ).toBe(nativeBody);\n510\t        await expect(\n511\t          axios.get(url, { adapter: 'fetch', maxContentLength: nativeBody.length - 1 })\n512\t        ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n513\t      });\n514\t    });\n515\t\n516\t    ['\\f', '\\v', '\\u00a0'].forEach((whitespace) => {\n517\t      it(\n518\t        'keeps non-marker whitespace as MIME metadata for ' + JSON.stringify(whitespace),\n519\t        async () => {\n520\t          const url = 'data:text/plain;' + whitespace + 'base64,TQ==';\n521\t          expect(estimateDataURLDecodedBytes(new URL(url).href)).toBe(4);\n522\t          expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 4 })).data).toBe(\n523\t            'TQ=='\n524\t          );\n525\t          await expect(\n526\t            axios.get(url, { adapter: 'fetch', maxContentLength: 1 })\n527\t          ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n528\t        }\n529\t      );\n530\t    });\n531\t\n532\t    ['base64', 'BASE64', ' BaSe64 '].forEach((encoding) => {\n533\t      it('preserves the native ' + encoding + ' encoding suffix', async () => {\n534\t        const url = 'data:text/plain;' + encoding + ',TQ==';\n535\t        expect(estimateDataURLDecodedBytes(url)).toBe(1);\n536\t        expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 1 })).data).toBe('M');\n537\t      });\n538\t    });\n539\t  });\n540\t}\n"},"cost_hint":{"files_scanned":0,"bytes_read":12864,"matches_returned":0,"output_bytes":15382,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"f462a13b5ba7fb9a0ddba368f20fd2da7e728aff5b1c032bf8751177cc64a930","content_sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc"}},"ts_unix_ms":1797809114503}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809114552}
+{"type":"started","ts_unix_ms":1797809115135}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809118000}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-92289803300f09dc","name":"shell","arguments":{"command":"git log --oneline -5 -- tests/unit/adapters/formBodyLength.test.js tests/setup/formBodyLengthCases.js tests/browser/formBodyLength.browser.test.js; echo ---; git log --oneline -3; echo ---; git status --short | head -20","description":"Check history of the test file","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":10000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Inspect git history for the flagged test file"}},"ts_unix_ms":1797809118072}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-92289803300f09dc","tool_name":"shell","status":"Success","content":{"command":"git log --oneline -5 -- tests/unit/adapters/formBodyLength.test.js tests/setup/formBodyLengthCases.js tests/browser/formBodyLength.browser.test.js; echo ---; git log --oneline -3; echo ---; git status --short | head -20","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"2498c233 fix: align request handling across runtimes (v1.x) (#11242)\n---\nd0b4227c fix(core): bound AxiosError.toJSON by labeling agents instead of serializing them (#11362)\n7a148cf6 docs: point the README AngularJS link at docs.angularjs.org (#11546)\n4cfaea90 docs: clarify validateStatus return values (#11551)\n---\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":904,"process_output_bytes":316,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"18d338dae3de33209950eb49a73627822b10081e7ebb1157522844eff7cee389"}},"ts_unix_ms":1797809118165}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-b90131a86939778c","name":"shell","arguments":{"command":"ls node_modules/.bin | head -40; ls node_modules | grep -i sonar","description":"Check for sonar tooling","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":10000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Check available tooling"}},"ts_unix_ms":1797809118180}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-b90131a86939778c","tool_name":"shell","status":"Error","content":{"command":"ls node_modules/.bin | head -40; ls node_modules | grep -i sonar","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"acorn\nbaseline-browser-mapping\nbrowserslist\ncommitlint\nconventional-commits-parser\ncross-env\ncross-env-shell\neslint\ngulp\nhusky\njiti\njs-yaml\njsesc\njson5\nlint-staged\nnanoid\nnode-which\nparser\nplaywright\nplaywright-core\nprettier\nregjsparser\nresolve\nrolldown\nrollup\nsemver\nterser\nthrottleproxy\ntsc\nupdate-browserslist-db\nvite\nvitest\nwhy-is-node-running\nyaml\n","stderr":"","truncated":false,"exit_code":1,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":814,"process_output_bytes":353,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"1894eb8e831452e8a4f9e9d3610ef13f2fee76e0b0f641c1b7a9074cf36ebdf7"}},"ts_unix_ms":1797809118229}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809118259}
+{"type":"started","ts_unix_ms":1797809118889}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809123111}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-aa71275afe000c20","name":"shell","arguments":{"command":"git show --stat 2498c233 | head -60; echo ===; git show 2498c233 -- tests/unit/adapters/formBodyLength.test.js | head -40","description":"Inspect commit that added the test file","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":15000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Understand how the flagged file was introduced"}},"ts_unix_ms":1797809123152}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-aa71275afe000c20","tool_name":"shell","status":"Success","content":{"command":"git show --stat 2498c233 | head -60; echo ===; git show 2498c233 -- tests/unit/adapters/formBodyLength.test.js | head -40","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"commit 2498c233438eb72c9a9ee8540ded19c6ef4224fa\nAuthor: Jay <jasonsaayman@gmail.com>\nDate:   Sun Sep 27 13:08:53 2026 +0200\n\n    fix: align request handling across runtimes (v1.x) (#11242)\n\n PRE_RELEASE_CHANGELOG.md                        |   1 +\n lib/adapters/fetch.js                           |  64 ++-\n... 28 unchanged context lines omitted ...\n tests/unit/runModuleInChildProcess.test.js      |  72 ++++\n 31 files changed, 3183 insertions(+), 63 deletions(-)\n===\ncommit 2498c233438eb72c9a9ee8540ded19c6ef4224fa\nAuthor: Jay <jasonsaayman@gmail.com>\nDate:   Sun Sep 27 13:08:53 2026 +0200\n\n    fix: align request handling across runtimes (v1.x) (#11242)\n\ndiff --git a/tests/unit/adapters/formBodyLength.test.js b/tests/unit/adapters/formBodyLength.test.js\nnew file mode 100644\nindex 00000000..1a88473b\n--- /dev/null\n+++ b/tests/unit/adapters/formBodyLength.test.js\n@@ -0,0 +1,3 @@\n+import formBodyLengthCases from '../../setup/formBodyLengthCases.js';\n+\n+formBodyLengthCases();","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"inline_reduction":{"tier":"diff_context","field":"stdout","raw_bytes":2683,"shaped_bytes":1097}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1587,"process_output_bytes":2662,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":2683,"emitted_output_bytes":1097,"saved_output_bytes":1586},"receipt":{"output_sha256":"3febcb06c34bf099946b2a67494876e149acdb2cbe924d425e7c51cc6e66b97d"}},"ts_unix_ms":1797809123209}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-9f22da04683fd432","name":"shell","arguments":{"command":"grep -rn \"formBodyLength\\|formBodyLengthCases\" --include=\"*.js\" --include=\"*.json\" --include=\"*.md\" --include=\"*.yml\" . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=coverage | head -30","description":"Find all references to the shared cases","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":15000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Locate references before changing test wiring"}},"ts_unix_ms":1797809123239}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-9f22da04683fd432","tool_name":"shell","status":"Success","content":{"command":"grep -rn \"formBodyLength\\|formBodyLengthCases\" --include=\"*.js\" --include=\"*.json\" --include=\"*.md\" --include=\"*.yml\" . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=coverage | head -30","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"./tests/browser/formBodyLength.browser.test.js:1:import formBodyLengthCases from '../setup/formBodyLengthCases.js';\n./tests/browser/formBodyLength.browser.test.js:3:formBodyLengthCases();\n./tests/unit/adapters/formBodyLength.test.js:1:import formBodyLengthCases from '../../setup/formBodyLengthCases.js';\n./tests/unit/adapters/formBodyLength.test.js:3:formBodyLengthCases();\n./tests/setup/formBodyLengthCases.js:8:export default function formBodyLengthCases() {\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1040,"process_output_bytes":462,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"144257f9c27308cbd47b6fc6748e46253dfa339fe6e2353716eb382e609b005d"}},"ts_unix_ms":1797809123291}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809123327}
+{"type":"started","ts_unix_ms":1797809123634}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809126625}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-83a0e4566692b3c0","name":"shell","arguments":{"command":"grep -rn \"setup/\" tests/unit --include=\"*.test.js\" | head -20; echo ===; ls tests/setup; echo ===; grep -rln \"from '../../setup\" tests/unit | head","description":"Check conventions for shared test setup imports","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":15000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Confirm repo conventions for shared test case modules"}},"ts_unix_ms":1797809126668}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-83a0e4566692b3c0","tool_name":"shell","status":"Success","content":{"command":"grep -rn \"setup/\" tests/unit --include=\"*.test.js\" | head -20; echo ===; ls tests/setup; echo ===; grep -rln \"from '../../setup\" tests/unit | head","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"tests/unit/query.test.js:4:import { startHTTPServer, stopHTTPServer } from '../setup/server.js';\ntests/unit/prototypePollution.test.js:13:import { startHTTPServer, stopHTTPServer } from '../setup/server.js';\ntests/unit/runModuleInChildProcess.test.js:3:import { runModuleInChildProcess } from '../setup/runModuleInChildProcess.js';\ntests/unit/helpers/AxiosTransformStream.test.js:3:import { runModuleInChildProcess } from '../../setup/runModuleInChildProcess.js';\ntests/unit/helpers/proxyFromEnv.test.js:12:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/core/AxiosError.test.js:8:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/adapters/responseDuration.test.js:4:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/adapters/cancellationLifecycle.test.js:4:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/adapters/http.test.js:10:} from '../../setup/server.js';\ntests/unit/adapters/formBodyLength.test.js:1:import formBodyLengthCases from '../../setup/formBodyLengthCases.js';\ntests/unit/adapters/basicAuth.test.js:4:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/adapters/fetch.test.js:10:} from '../../setup/server.js';\ntests/unit/adapters/directAgent.test.js:12:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/adapters/http2Session.test.js:5:import { startHTTPServer, stopHTTPServer } from '../../setup/server.js';\ntests/unit/adapters/runtimeConsistency.test.js:3:import { runModuleInChildProcess } from '../../setup/runModuleInChildProcess.js';\ntests/unit/axios.test.js:8:import { echoHeaders } from '../setup/adapters.js';\n===\nadapters.js\nbrowser.setup.js\nformBodyLengthCases.js\nnativeCookieStore.js\nrunModuleInChildProcess.js\nserver.js\n===\ntests/unit/helpers/AxiosTransformStream.test.js\ntests/unit/helpers/proxyFromEnv.test.js\ntests/unit/core/AxiosError.test.js\ntests/unit/adapters/responseDuration.test.js\ntests/unit/adapters/cancellationLifecycle.test.js\ntests/unit/adapters/http.test.js\ntests/unit/adapters/formBodyLength.test.js\ntests/unit/adapters/basicAuth.test.js\ntests/unit/adapters/fetch.test.js\ntests/unit/adapters/directAgent.test.js\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":2815,"process_output_bytes":2266,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"4b1eef3d5900d6db99d99e77d9e8a0144ba23e2bd878c394fc834613265551e4"}},"ts_unix_ms":1797809126732}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-91cb212305121457","name":"shell","arguments":{"command":"grep -rn \"describe\\|it(\" tests/unit/adapters/fetch.test.js | head -10; echo ===; ls tests/unit/adapters | head -40","description":"Look at sibling adapter tests","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":15000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Compare with sibling test structure"}},"ts_unix_ms":1797809126761}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-91cb212305121457","tool_name":"shell","status":"Success","content":{"command":"grep -rn \"describe\\|it(\" tests/unit/adapters/fetch.test.js | head -10; echo ===; ls tests/unit/adapters | head -40","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"1:import { describe, it, vi } from 'vitest';\n54:describe.runIf(typeof fetch === 'function')('supports fetch with nodejs', () => {\n55:  it('rejects malformed HTTP URLs before fetch normalization and preserves config', async () => {\n77:  it('should sanitize request headers containing CRLF characters', async () => {\n107:  it('should not use inherited Symbol.iterator for request headers', async ({ skip }) => {\n150:  it('should pass request headers to Request without an inherited Symbol.iterator', async () => {\n196:  it('should allow request interceptors to encode Unicode header values before fetch sends them', async () => {\n234:  it('should sanitize unencoded Unicode headers before passing them to fetch', async () => {\n262:  it('should pass a fully resolved Request and safe options to a custom fetch implementation', async () => {\n316:  it('should ignore Request options inherited only from Object.prototype', async () => {\n===\nadapters.test.js\naxios.png\nbasicAuth.test.js\nbodyLength.test.js\ncancellationLifecycle.test.js\ncert.pem\ndataURLProtocol.test.js\ndirectAgent.test.js\nerrorDetails.test.js\nfetch.test.js\nfetchStreamCleanup.test.js\nformBodyLength.test.js\nhttp.test.js\nhttp2Session.test.js\nkey.pem\nresponseDuration.test.js\nroutingConsistency.test.js\nruntimeConsistency.test.js\nxhr.test.js\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1810,"process_output_bytes":1300,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"2ea447bf3c2daf9ed786b48bf19a696f8455a4de623b2b859fd766e12bd811a8"}},"ts_unix_ms":1797809126811}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809126853}
+{"type":"started","ts_unix_ms":1797809127442}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809138558}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-8d41bbb57ac3a336","name":"shell","arguments":{"command":"grep -rn \"formBodyLength\" PRE_RELEASE_CHANGELOG.md PRE_RELEASE_DOCS.md 2>/dev/null | head; echo ===; sed -n '1,40p' PRE_RELEASE_CHANGELOG.md","description":"Check prerelease changelog for related entry","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":10000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Check changelog conventions for test changes"}},"ts_unix_ms":1797809138592}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-8d41bbb57ac3a336","tool_name":"shell","status":"Success","content":{"command":"grep -rn \"formBodyLength\" PRE_RELEASE_CHANGELOG.md PRE_RELEASE_DOCS.md 2>/dev/null | head; echo ===; sed -n '1,40p' PRE_RELEASE_CHANGELOG.md","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"===\n# Pre-Release Changelog\n\n## Unreleased\n\n## Features\n\n## Bug Fixes\n\n- **Fetch adapter - native FormData Content-Type outside browsers:** Native `FormData` bodies sent through the fetch adapter outside browsers (Node.js, Bun, Deno) are now sent with a generated `multipart/form-data; boundary=...` header that matches the body. Previously the request kept the `application/x-www-form-urlencoded` default, or any other non-multipart `Content-Type` such as `text/plain`, while fetch serialized a multipart body, so servers could not parse it. This matches the Node HTTP adapter and axios in browsers. An explicit `multipart/form-data` type with a `boundary` parameter is still preserved and used to serialize the body; a `boundary=` that only appears inside another parameter's quoted value no longer counts. For a native `FormData` body, an empty `boundary=` (or `boundary=\"\"`) now counts as no boundary in every environment, including browsers, so the request is sent with a generated boundary instead of rejecting with `ERR_BAD_OPTION_VALUE`; a non-empty invalid boundary, such as one longer than 70 characters, still rejects. No public API or type changes. (**[#11351](https://github.com/axios/axios/pull/11351)**, related to **[#6993](https://github.com/axios/axios/issues/6993)**)\n- **Blob and File request bodies:** A POST, PUT or PATCH with a `Blob` or `File` body and no `Content-Type` is now sent with the Blob's own `type` as `Content-Type`, or `application/octet-stream` when the type is empty, instead of the default `application/x-www-form-urlencoded`. Previously the fetch and XHR adapters sent that default as an explicit header, which overrode the Blob's type; for example, an upload to a presigned URL got the wrong content type. The default is chosen in `dispatchRequest` after `transformRequest` runs, so it also applies when a custom `transformRequest` replaces the default and returns the Blob, and it never overwrites a `Content-Type` that the request sets. Other methods, such as a GET or DELETE with a Blob body, are unchanged. Behavior changes: in browsers, a cross-origin POST with a Blob or File body whose resulting type is not CORS-safelisted, such as `application/json` or the `application/octet-stream` fallback, now triggers a preflight `OPTIONS` request, as PUT and PATCH already did, so the server must answer the preflight and list `Content-Type` in `Access-Control-Allow-Headers`. A Blob whose type is still CORS-safelisted, such as `text/plain` or `text/plain;charset=utf-8`, does not add a preflight. On the Node HTTP adapter, a POST, PUT or PATCH with an empty Blob or File body now gets its type or `application/octet-stream` instead of `application/x-www-form-urlencoded`. With the fetch and XHR adapters, a `Content-Type` set on the request still wins, and `'Content-Type': false` leaves the header to the runtime; the Node HTTP adapter still replaces an explicit `Content-Type` string with the type of a non-empty Blob, as before, and keeps `'Content-Type': false`. No public API or type changes. ([#11532](https://github.com/axios/axios/pull/11532))\n- **Node HTTP adapter - timeout while the response body downloads:** With the built-in follow-redirects transport (the default when redirects are enabled), a `timeout` that fires after the response headers arrive but while the body is still downloading now reports the configured timeout. follow-redirects removes the request-level timeout callback once the response arrives but keeps a socket timeout that destroys the socket, so axios previously surfaced the stall as a generic stream failure: buffered responses rejected with `ERR_BAD_RESPONSE` \"stream has been aborted\" and the partial response attached, or, when the body was decompressed (gzip is requested by default) or passed through `onDownloadProgress` or `maxRate`, with `ECONNRESET` \"aborted\"; streamed responses emitted a plain `Error` with code `ECONNRESET`. The adapter now attaches a timeout listener to the response socket: buffered responses reject with `ECONNABORTED` (or `ETIMEDOUT` with `transitional.clarifyTimeoutError`) and `timeoutErrorMessage`, and streamed responses emit the same `AxiosError` on the response stream. A timeout that fires after the whole body has arrived is ignored, so a stream read later or a response throttled by `maxRate` is not cut short. The listener is removed once the response finishes, so a reused keep-alive socket does not collect stale listeners. Because the error is now a timeout error, it no longer carries `error.response`; code that checked `ERR_BAD_RESPONSE` or `ECONNRESET` for a stalled body should check the timeout codes instead. With `transitional.clarifyTimeoutError`, these errors are `ETIMEDOUT` with no response, which retry helpers such as axios-retry retry by default. The timeout is still the socket idle timeout that follow-redirects already applied, so streams that previously survived are not cut short. `maxRedirects: 0` and custom `transport` configurations are unchanged; with `maxRedirects: 0`, a streamed body that stalls after the headers arrive is still not timed out, as before. New CJS smoke tests cover the stalled-body timeout and the keep-alive listener cleanup on Node.js 12 to 18. No public API or type changes. ([#11533](https://github.com/axios/axios/issues/11533), [#11534](https://github.com/axios/axios/pull/11534))\n- **AxiosError toJSON agent serialization:** `error.toJSON()` and `JSON.stringify(error)` now replace a Node agent in the config snapshot with a `[ClassName]` label such as `[Agent]` instead of serializing it. An agent's socket pool holds sockets and requests that share subgraphs, and the snapshot serialized each shared subgraph once for every path that reached it, so logging a failed request could produce megabytes per error or exhaust the heap, even when the agent was reached only through a response stream passed as `data`. Three cases are labeled: a class instance under an `httpAgent` or `httpsAgent` key at any depth; any other reference to the agent set as an own data property at `config.httpAgent` or `config.httpsAgent`; and a class instance without a `toJSON` method that has a Node agent's shape (an `addRequest()` method and own `sockets`, `freeSockets`, and `requests` data properties), which is checked without invoking getters. Under the agent keys, plain objects, arrays, `Date`, `RegExp`, `URLSearchParams`, and values with a `toJSON` method keep their usual serialization, while other class instances such as `Map`, `Set`, and `Error` are labeled. The label falls back to `[Agent]` when the constructor name is empty or longer than 100 characters. The live config is not mutated, and a `toJSON` method on the config or on a nested value still controls its own output. Behavior changes: the snapshot no longer includes an agent's fields, such as its `options`, and a non-agent object with exactly the agent shape is also labeled. When `redact` is set, a redacted key's value is no longer read, so a getter there is not invoked; previously a throwing getter there made `toJSON()` throw. No public API or type changes. (**[#11362](https://github.com/axios/axios/pull/11362)**, closes **[#11145](https://github.com/axios/axios/issues/11145)**)\n\n## Documentation\n\n- **AngularJS link:** The README's \"Credits\" sentence now links AngularJS to `https://docs.angularjs.org/` instead of `https://angularjs.org/`, which returns 404. Documentation only; no runtime, public API, or type changes. ([#11545](https://github.com/axios/axios/issues/11545), [#11546](https://github.com/axios/axios/pull/11546))\n\n- **Status validation in error handling:** Clarified that, for responses with an HTTP status code, `validateStatus` returns `true` to resolve the response promise and `false` to reject it, and explained the `status < 500` example: a 404 response resolves while a 500 response rejects. Updated the README and the English, Spanish, French, and Chinese error-handling guides. Documentation only; no runtime, default status handling, public API, or type changes. ([#11551](https://github.com/axios/axios/pull/11551), [related discussion #5818](https://github.com/axios/axios/discussions/5818))\n\n- **README HTTP/2 example:** Consolidated the HTTP/2 guidance into one section and showed how to opt in with `adapter: 'http'` and `httpVersion: 2`. The section now notes that `http2Options` is adapter-specific and that HTTP/2 redirects are not supported, and keeps the notes that HTTP/2 arrived in v1.13.0 and may not work outside Node.js. Documentation only; no API or behavior changes. ([#11552](https://github.com/axios/axios/pull/11552))\n\n- **Interceptor execution order:** Clarified how `transitional.legacyInterceptorReqResOrdering` affects request interceptors and added the missing request to the README example. Response interceptor order is unchanged. Documentation only.\n\n- **v1.21.1 and v1.22.0 release notes and docs:** Added the published v1.22.0 and v1.21.1 release notes to `CHANGELOG.md`, along with the v1.20.0 and v1.18.1 notes that were missing from it. Cleared the entries those releases shipped from `PRE_RELEASE_CHANGELOG.md`, leaving only changes merged after v1.22.0. Applied every pending `PRE_RELEASE_DOCS.md` entry and emptied its Unreleased section. In the English, Spanish, French, and Chinese docs site: `getUri` now documents the nullish url check and that request interceptors do not run, `getAdapter` shows its full signature and the optional `config` argument, `response.duration` is described as measured with `performance.now()`, `allowedSocketPaths` explains path normalization, the fetch adapter page covers the capability probe's `cancel()` call, the `AxiosHeaders` shortcut list adds the `Accept-Encoding` and `Authorization` shortcuts and a `getSetCookie()` section, the security page no longer lists `proxy-from-env`, and the upgrade guide has a v1.22.0 section. The README gets the same `getUri`, `allowedSocketPaths`, and shortcut updates, plus the README-only updates left over from v1.20.0 and v1.21.0: response duration, XHR `cookieStore` reads for the XSRF cookie, `transitional.encodeBasicAuthUsername`, `https.globalAgent` TLS options for CONNECT-tunneled origins, method-named header defaults, opaque interceptor IDs, RFC 9110 `HttpStatusCode` names, incremental reads from download progress events, and wrapped error stacks. Documentation only; no runtime, public API, or type changes.\n- **README CI badge:** Removed a build badge pointing to a workflow that no longer exists. Documentation only; no API or behavior changes. ([#11545](https://github.com/axios/axios/issues/11545), [#11553](https://github.com/axios/axios/pull/11553))\n\n## Maintenance\n\n- **Unit tests on Node 22, 24 and 26:** CI now runs the unit suite in its own job on Node 22, 24 and 26 instead of only on Node 26 inside the build job, so failures that depend on the Node release show up before release. Node 20 is not included because Vitest 5 requires Node 22.12 or later; the ESM smoke and module test jobs still cover the packed package on Node 20. The fetch adapter test for inherited `Symbol.iterator` request headers now skips itself when the runtime's own built-in fetch, called without axios, is already affected, as seen on Node 20 and 22, because axios cannot change that behavior; it still runs on unaffected releases. A companion test captures the headers axios passes to `Request` and checks that they do not expose an inherited `Symbol.iterator`, so axios's own header handling stays covered on every Node version in the matrix. No runtime or public API changes. ([#11539](https://github.com/axios/axios/pull/11539))\n- **Request preparation performance:** Cut per-request CPU time in a no-I/O benchmark by about 10-15% for `axios.create()` instances and about 5% for the default `axios` instance. `mergeConfig` no longer spreads the defaults into a temporary object to collect keys, and `utils.merge` iterates object sources directly instead of through `forEach`. For configs made of plain data properties, merge results, key order, prototype-pollution guards, and the public API and types are unchanged. Only getter or Proxy configs can notice a difference: key collection no longer runs getters, so each getter runs one time fewer and keys a getter adds mid-merge are not picked up; reserved-key getters never run; request-only keys are read after default keys; and Proxy traps fire in a different order, so a Proxy with inconsistent enumerability can have a key skipped or merged twice. (**[#11329](https://github.com/axios/axios/pull/11329)**)\n\n<!-- Record test-only changes, internal refactors, tooling, dependency updates, and CI changes without a user-visible behavior change here. -->\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":13244,"process_output_bytes":12698,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"e8d6496c9c36c2154a484710fe1af17b4ef18e9a4db9342dc4e6fe5b9595976c"}},"ts_unix_ms":1797809138645}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-8b4762446c7c6794","name":"shell","arguments":{"command":"grep -rn \"S2187\\|sonar\" -i .github/workflows/*.yml package.json 2>/dev/null | head -20","description":"Look for SonarQube config in CI","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":10000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Check whether SonarQube is configured in repo"}},"ts_unix_ms":1797809138665}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-8b4762446c7c6794","tool_name":"shell","status":"Success","content":{"command":"grep -rn \"S2187\\|sonar\" -i .github/workflows/*.yml package.json 2>/dev/null | head -20","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"(Command executed successfully with no output)","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":498,"process_output_bytes":0,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"0ac3a88cc3e2b4b797d0e1c1db6c9170d9b5e1e151559ab068d49749c937bdcf"}},"ts_unix_ms":1797809138707}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809138759}
+{"type":"started","ts_unix_ms":1797809139364}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"serviceTier":"auto","unpricedReason":"the response has no bill or usable rate for service tier \"auto\"","accountingAvailable":false,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809142244}
+{"type":"tool_call_started","data":{"call_id":"chatcmpl-tool-922445273404e7d5","name":"shell","arguments":{"command":"grep -rn \"runModuleInChildProcess\\|formBodyLengthCases\" tests/browser tests/unit --include=\"*.js\" | head; echo ===; sed -n '1,20p' tests/unit/helpers/AxiosTransformStream.test.js; echo ===; sed -n '1,12p' tests/browser/formBodyLength.browser.test.js","description":"Compare shared-case usage patterns","workdir":"/data/nightshift/run-demo3/patient","yield_time_ms":10000,"run_in_background":false,"sandbox_permissions":"use_default","sandbox_write_paths":[],"justification":"Confirm the shared-case pattern used elsewhere"}},"ts_unix_ms":1797809142293}
+{"type":"tool_call_completed","data":{"call_id":"chatcmpl-tool-922445273404e7d5","tool_name":"shell","status":"Success","content":{"command":"grep -rn \"runModuleInChildProcess\\|formBodyLengthCases\" tests/browser tests/unit --include=\"*.js\" | head; echo ===; sed -n '1,20p' tests/unit/helpers/AxiosTransformStream.test.js; echo ===; sed -n '1,12p' tests/browser/formBodyLength.browser.test.js","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"tests/browser/formBodyLength.browser.test.js:1:import formBodyLengthCases from '../setup/formBodyLengthCases.js';\ntests/browser/formBodyLength.browser.test.js:3:formBodyLengthCases();\ntests/unit/runModuleInChildProcess.test.js:3:import { runModuleInChildProcess } from '../setup/runModuleInChildProcess.js';\ntests/unit/runModuleInChildProcess.test.js:11:describe('runModuleInChildProcess', function () {\ntests/unit/runModuleInChildProcess.test.js:13:    assert.strictEqual(await runModuleInChildProcess(outputSource), 'module output\\n');\ntests/unit/runModuleInChildProcess.test.js:18:      runModuleInChildProcess(outputSource + '\\nprocess.exitCode = 7;'),\ntests/unit/runModuleInChildProcess.test.js:34:      runModuleInChildProcess(outputSource + \"\\nthrow new Error('module stopped');\"),\ntests/unit/runModuleInChildProcess.test.js:47:      runModuleInChildProcess(outputSource + '\\nprocess.exitCode = 7;', { encoding: 'buffer' }),\ntests/unit/runModuleInChildProcess.test.js:61:      runModuleInChildProcess(outputSource + '\\nsetInterval(function () {}, 1000);'),\ntests/unit/helpers/AxiosTransformStream.test.js:3:import { runModuleInChildProcess } from '../../setup/runModuleInChildProcess.js';\n===\nimport { describe, it } from 'vitest';\nimport assert from 'assert';\nimport { runModuleInChildProcess } from '../../setup/runModuleInChildProcess.js';\nimport AxiosTransformStream from '../../../lib/helpers/AxiosTransformStream.js';\n\nfunction collectChunks(options, size) {\n  return new Promise(function (resolve, reject) {\n    var stream = new AxiosTransformStream(options);\n    var chunks = [];\n    var progress = [];\n    stream.on('data', function (chunk) {\n      chunks.push(chunk.length);\n    });\n    stream.on('progress', function (loaded) {\n      progress.push(loaded);\n    });\n    stream.on('error', reject);\n    stream.on('end', function () {\n      resolve({ chunks: chunks, progress: progress });\n    });\n===\nimport formBodyLengthCases from '../setup/formBodyLengthCases.js';\n\nformBodyLengthCases();\n","stderr":"","truncated":false,"exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":2667,"process_output_bytes":2008,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"0a3f2d1a9c9ca779dffdab714964add19d8c5f33d368b11ca0ab4afedc2ef12b"}},"ts_unix_ms":1797809142349}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"qwen/qwen4-35b-a3b","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:qwen/qwen4-35b-a3b"]}},"ts_unix_ms":1797809142380}
+{"type":"started","ts_unix_ms":1797809142971}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797809143209}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797809143219}
+{"type":"reasoning_delta","data":"think ","ts_unix_ms":1797809143235}
+{"type":"reasoning_delta","data":"about ","ts_unix_ms":1797809143262}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797809143312}
+{"type":"reasoning_delta","data":"task.\n\n","ts_unix_ms":1797809143339}
+{"type":"reasoning_delta","data":"SonarQube rule ","ts_unix_ms":1797809143356}
+{"type":"reasoning_delta","data":"javascript:S2187: ","ts_unix_ms":1797809143370}
+{"type":"reasoning_delta","data":"\"Tests ","ts_unix_ms":1797809143387}
+{"type":"reasoning_delta","data":"should be ","ts_unix_ms":1797809143404}
+{"type":"reasoning_delta","data":"combined\" — ","ts_unix_ms":1797809143456}
+{"type":"reasoning_delta","data":"actually ","ts_unix_ms":1797809143473}
+{"type":"reasoning_delta","data":"S2187 is ","ts_unix_ms":1797809143489}
+{"type":"reasoning_delta","data":"\"Test ","ts_unix_ms":1797809144355}
+{"type":"reasoning_delta","data":"classes ","ts_unix_ms":1797809144366}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797809144376}
+{"type":"reasoning_delta","data":"contain tests\" ","ts_unix_ms":1797809144386}
+{"type":"reasoning_delta","data":"/ \"Add ","ts_unix_ms":1797809144396}
+{"type":"reasoning_delta","data":"some tests ","ts_unix_ms":1797809144404}
+{"type":"reasoning_delta","data":"to this ","ts_unix_ms":1797809144415}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809144427}
+{"type":"reasoning_delta","data":"or delete ","ts_unix_ms":1797809144436}
+{"type":"reasoning_delta","data":"it\". This ","ts_unix_ms":1797809144445}
+{"type":"reasoning_delta","data":"rule fires ","ts_unix_ms":1797809144455}
+{"type":"reasoning_delta","data":"when a ","ts_unix_ms":1797809144469}
+{"type":"reasoning_delta","data":"test file ","ts_unix_ms":1797809144479}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797809144506}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797809144514}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809144525}
+{"type":"reasoning_delta","data":"methods/assertions — ","ts_unix_ms":1797809144541}
+{"type":"reasoning_delta","data":"i.e., ","ts_unix_ms":1797809144553}
+{"type":"reasoning_delta","data":"a file ","ts_unix_ms":1797809144565}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797809144585}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797809144596}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797809144614}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797809144629}
+{"type":"reasoning_delta","data":"tests.\n\n","ts_unix_ms":1797809144692}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809144706}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809144719}
+{"type":"reasoning_delta","data":"`tests/unit/adapters/formBodyLength.test.js` ","ts_unix_ms":1797809144741}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797809144753}
+{"type":"reasoning_delta","data":"only:\n","ts_unix_ms":1797809144768}
+{"type":"reasoning_delta","data":"```js\n","ts_unix_ms":1797809144778}
+{"type":"reasoning_delta","data":"import ","ts_unix_ms":1797809144821}
+{"type":"reasoning_delta","data":"formBodyLengthCases ","ts_unix_ms":1797809144850}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797809144863}
+{"type":"reasoning_delta","data":"'../../setup/formBodyLengthCases.js';\n\n","ts_unix_ms":1797809144895}
+{"type":"reasoning_delta","data":"formBodyLengthCases();\n```\n\n","ts_unix_ms":1797809144904}
+{"type":"reasoning_delta","data":"SonarQube's ","ts_unix_ms":1797809144917}
+{"type":"reasoning_delta","data":"JS ","ts_unix_ms":1797809144928}
+{"type":"reasoning_delta","data":"analyzer doesn't ","ts_unix_ms":1797809144944}
+{"type":"reasoning_delta","data":"follow imports, ","ts_unix_ms":1797809144952}
+{"type":"reasoning_delta","data":"so ","ts_unix_ms":1797809144960}
+{"type":"reasoning_delta","data":"it sees ","ts_unix_ms":1797809144971}
+{"type":"reasoning_delta","data":"a test ","ts_unix_ms":1797809144979}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809145049}
+{"type":"reasoning_delta","data":"with no ","ts_unix_ms":1797809145060}
+{"type":"reasoning_delta","data":"`it`/`describe`/`test` ","ts_unix_ms":1797809145071}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797809145111}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797809145122}
+{"type":"reasoning_delta","data":"flags ","ts_unix_ms":1797809145146}
+{"type":"reasoning_delta","data":"S2187.\n\n","ts_unix_ms":1797809145160}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809145200}
+{"type":"reasoning_delta","data":"task ","ts_unix_ms":1797809145223}
+{"type":"reasoning_delta","data":"says: ","ts_unix_ms":1797809145254}
+{"type":"reasoning_delta","data":"\"Fix SonarQube ","ts_unix_ms":1797809145291}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797809145336}
+{"type":"reasoning_delta","data":"javascript:S2187 at ","ts_unix_ms":1797809145346}
+{"type":"reasoning_delta","data":"tests/unit/adapters/formBodyLength.test.js: Add ","ts_unix_ms":1797809145356}
+{"type":"reasoning_delta","data":"some tests ","ts_unix_ms":1797809145366}
+{"type":"reasoning_delta","data":"to this ","ts_unix_ms":1797809145372}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809145387}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797809145407}
+{"type":"reasoning_delta","data":"delete ","ts_unix_ms":1797809145407}
+{"type":"reasoning_delta","data":"it.\"\n\nRules:\n","ts_unix_ms":1797809145424}
+{"type":"reasoning_delta","data":"- Keep ","ts_unix_ms":1797809145425}
+{"type":"reasoning_delta","data":"behavior the ","ts_unix_ms":1797809145454}
+{"type":"reasoning_delta","data":"same unless ","ts_unix_ms":1797809145488}
+{"type":"reasoning_delta","data":"the issue ","ts_unix_ms":1797809145500}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797809145508}
+{"type":"reasoning_delta","data":"a bug\n","ts_unix_ms":1797809145513}
+{"type":"reasoning_delta","data":"- Only ","ts_unix_ms":1797809145534}
+{"type":"reasoning_delta","data":"change what's ","ts_unix_ms":1797809145546}
+{"type":"reasoning_delta","data":"needed ","ts_unix_ms":1797809145558}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797809145568}
+{"type":"reasoning_delta","data":"the fix\n","ts_unix_ms":1797809145578}
+{"type":"reasoning_delta","data":"- Don't ","ts_unix_ms":1797809145587}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809145596}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797809145607}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797809145616}
+{"type":"reasoning_delta","data":"tests\n- ","ts_unix_ms":1797809145623}
+{"type":"reasoning_delta","data":"Don't ","ts_unix_ms":1797809145649}
+{"type":"reasoning_delta","data":"introduce ","ts_unix_ms":1797809145658}
+{"type":"reasoning_delta","data":"new SonarQube ","ts_unix_ms":1797809145674}
+{"type":"reasoning_delta","data":"issues\n- ","ts_unix_ms":1797809145687}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809145693}
+{"type":"reasoning_delta","data":"fix belongs ","ts_unix_ms":1797809145743}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797809145753}
+{"type":"reasoning_delta","data":"tests/unit/adapters/formBodyLength.test.js itself\n","ts_unix_ms":1797809145766}
+{"type":"reasoning_delta","data":"- Keep ","ts_unix_ms":1797809145779}
+{"type":"reasoning_delta","data":"all existing ","ts_unix_ms":1797809145787}
+{"type":"reasoning_delta","data":"test cases ","ts_unix_ms":1797809145794}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797809145806}
+{"type":"reasoning_delta","data":"their ","ts_unix_ms":1797809145813}
+{"type":"reasoning_delta","data":"assertions\n- ","ts_unix_ms":1797809145824}
+{"type":"reasoning_delta","data":"Don't ","ts_unix_ms":1797809145835}
+{"type":"reasoning_delta","data":"ask questions\n\n","ts_unix_ms":1797809145841}
+{"type":"reasoning_delta","data":"So the ","ts_unix_ms":1797809145848}
+{"type":"reasoning_delta","data":"fix must ","ts_unix_ms":1797809145856}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797809145862}
+{"type":"reasoning_delta","data":"inside ","ts_unix_ms":1797809145869}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809145875}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809145883}
+{"type":"reasoning_delta","data":"itself. Options:\n\n","ts_unix_ms":1797809145885}
+{"type":"reasoning_delta","data":"1. Delete ","ts_unix_ms":1797809145894}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809145896}
+{"type":"reasoning_delta","data":"file — ","ts_unix_ms":1797809145899}
+{"type":"reasoning_delta","data":"but that ","ts_unix_ms":1797809145907}
+{"type":"reasoning_delta","data":"would remove ","ts_unix_ms":1797809145914}
+{"type":"reasoning_delta","data":"the unit ","ts_unix_ms":1797809145918}
+{"type":"reasoning_delta","data":"test coverage ","ts_unix_ms":1797809145922}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797809145926}
+{"type":"reasoning_delta","data":"form body ","ts_unix_ms":1797809145929}
+{"type":"reasoning_delta","data":"length ","ts_unix_ms":1797809145932}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797809145936}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809145944}
+{"type":"reasoning_delta","data":"Node unit ","ts_unix_ms":1797809145948}
+{"type":"reasoning_delta","data":"project. The ","ts_unix_ms":1797809145956}
+{"type":"reasoning_delta","data":"browser ","ts_unix_ms":1797809145978}
+{"type":"reasoning_delta","data":"test file ","ts_unix_ms":1797809145984}
+{"type":"reasoning_delta","data":"`tests/browser/formBodyLength.browser.test.js` ","ts_unix_ms":1797809145999}
+{"type":"reasoning_delta","data":"also calls ","ts_unix_ms":1797809146003}
+{"type":"reasoning_delta","data":"`formBodyLengthCases()`. Deleting ","ts_unix_ms":1797809146007}
+{"type":"reasoning_delta","data":"the unit ","ts_unix_ms":1797809146012}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809146015}
+{"type":"reasoning_delta","data":"would ","ts_unix_ms":1797809146016}
+{"type":"reasoning_delta","data":"lose unit ","ts_unix_ms":1797809146021}
+{"type":"reasoning_delta","data":"coverage. ","ts_unix_ms":1797809146022}
+{"type":"reasoning_delta","data":"The rule ","ts_unix_ms":1797809146023}
+{"type":"reasoning_delta","data":"says \"Add ","ts_unix_ms":1797809146026}
+{"type":"reasoning_delta","data":"some tests ","ts_unix_ms":1797809146028}
+{"type":"reasoning_delta","data":"to this ","ts_unix_ms":1797809146029}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809146037}
+{"type":"reasoning_delta","data":"or delete ","ts_unix_ms":1797809146052}
+{"type":"reasoning_delta","data":"it\" ","ts_unix_ms":1797809146066}
+{"type":"reasoning_delta","data":"— ","ts_unix_ms":1797809146103}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797809146107}
+{"type":"reasoning_delta","data":"deleting would ","ts_unix_ms":1797809146138}
+{"type":"reasoning_delta","data":"lose ","ts_unix_ms":1797809146144}
+{"type":"reasoning_delta","data":"coverage, and ","ts_unix_ms":1797809146153}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809146165}
+{"type":"reasoning_delta","data":"task says ","ts_unix_ms":1797809146183}
+{"type":"reasoning_delta","data":"\"keep all ","ts_unix_ms":1797809146194}
+{"type":"reasoning_delta","data":"existing test ","ts_unix_ms":1797809146209}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797809146237}
+{"type":"reasoning_delta","data":"and their ","ts_unix_ms":1797809146250}
+{"type":"reasoning_delta","data":"assertions\". Deleting ","ts_unix_ms":1797809146263}
+{"type":"reasoning_delta","data":"the file ","ts_unix_ms":1797809146277}
+{"type":"reasoning_delta","data":"would remove ","ts_unix_ms":1797809146301}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809146318}
+{"type":"reasoning_delta","data":"test cases ","ts_unix_ms":1797809146334}
+{"type":"reasoning_delta","data":"(they're in ","ts_unix_ms":1797809146346}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809146359}
+{"type":"reasoning_delta","data":"shared setup ","ts_unix_ms":1797809146373}
+{"type":"reasoning_delta","data":"file, ","ts_unix_ms":1797809146387}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797809146402}
+{"type":"reasoning_delta","data":"the unit ","ts_unix_ms":1797809146414}
+{"type":"reasoning_delta","data":"project would ","ts_unix_ms":1797809146427}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797809146441}
+{"type":"reasoning_delta","data":"longer ","ts_unix_ms":1797809146455}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797809146483}
+{"type":"reasoning_delta","data":"them). Hmm, ","ts_unix_ms":1797809146527}
+{"type":"reasoning_delta","data":"\"keep all ","ts_unix_ms":1797809146528}
+{"type":"reasoning_delta","data":"existing test ","ts_unix_ms":1797809146531}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797809146534}
+{"type":"reasoning_delta","data":"and their ","ts_unix_ms":1797809146566}
+{"type":"reasoning_delta","data":"assertions\" — ","ts_unix_ms":1797809146574}
+{"type":"reasoning_delta","data":"the test ","ts_unix_ms":1797809146579}
+{"type":"reasoning_delta","data":"cases live ","ts_unix_ms":1797809146633}
+{"type":"reasoning_delta","data":"in `tests/setup/formBodyLengthCases.js`. ","ts_unix_ms":1797809146648}
+{"type":"reasoning_delta","data":"If I ","ts_unix_ms":1797809146675}
+{"type":"reasoning_delta","data":"delete ","ts_unix_ms":1797809146681}
+{"type":"reasoning_delta","data":"the unit ","ts_unix_ms":1797809146691}
+{"type":"reasoning_delta","data":"test file, ","ts_unix_ms":1797809146701}
+{"type":"reasoning_delta","data":"the unit ","ts_unix_ms":1797809146713}
+{"type":"reasoning_delta","data":"project no ","ts_unix_ms":1797809146734}
+{"type":"reasoning_delta","data":"longer ","ts_unix_ms":1797809146741}
+{"type":"reasoning_delta","data":"runs those ","ts_unix_ms":1797809146755}
+{"type":"reasoning_delta","data":"cases. That ","ts_unix_ms":1797809146770}
+{"type":"reasoning_delta","data":"would be ","ts_unix_ms":1797809146782}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809146802}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797809146813}
+{"type":"reasoning_delta","data":"change (loss ","ts_unix_ms":1797809146885}
+{"type":"reasoning_delta","data":"of coverage). ","ts_unix_ms":1797809146890}
+{"type":"reasoning_delta","data":"The instructions ","ts_unix_ms":1797809146897}
+{"type":"reasoning_delta","data":"say the ","ts_unix_ms":1797809146908}
+{"type":"reasoning_delta","data":"fix belongs ","ts_unix_ms":1797809146917}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797809146925}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809146927}
+{"type":"reasoning_delta","data":"file itself, ","ts_unix_ms":1797809146949}
+{"type":"reasoning_delta","data":"so ","ts_unix_ms":1797809146956}
+{"type":"reasoning_delta","data":"deletion is ","ts_unix_ms":1797809146959}
+{"type":"reasoning_delta","data":"one ","ts_unix_ms":1797809146988}
+{"type":"reasoning_delta","data":"of the ","ts_unix_ms":1797809146996}
+{"type":"reasoning_delta","data":"suggested ","ts_unix_ms":1797809146998}
+{"type":"reasoning_delta","data":"options, but ","ts_unix_ms":1797809147011}
+{"type":"reasoning_delta","data":"keeping ","ts_unix_ms":1797809147021}
+{"type":"reasoning_delta","data":"coverage is ","ts_unix_ms":1797809147044}
+{"type":"reasoning_delta","data":"better.\n\n2. ","ts_unix_ms":1797809147058}
+{"type":"reasoning_delta","data":"Add ","ts_unix_ms":1797809147073}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797809147085}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809147098}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809147113}
+{"type":"reasoning_delta","data":"file. What ","ts_unix_ms":1797809147129}
+{"type":"reasoning_delta","data":"tests? The ","ts_unix_ms":1797809147149}
+{"type":"reasoning_delta","data":"file currently ","ts_unix_ms":1797809147156}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797809147287}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797809147296}
+{"type":"reasoning_delta","data":"the shared ","ts_unix_ms":1797809147305}
+{"type":"reasoning_delta","data":"cases. ","ts_unix_ms":1797809147343}
+{"type":"reasoning_delta","data":"To satisfy ","ts_unix_ms":1797809147357}
+{"type":"reasoning_delta","data":"S2187, the ","ts_unix_ms":1797809147375}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809147386}
+{"type":"reasoning_delta","data":"needs to ","ts_unix_ms":1797809147411}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797809147442}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809147465}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797809147606}
+{"type":"reasoning_delta","data":"(describe/it) ","ts_unix_ms":1797809147628}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797809147638}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797809147658}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797809147675}
+{"type":"reasoning_delta","data":"detect. ","ts_unix_ms":1797809147691}
+{"type":"reasoning_delta","data":"SonarQube's ","ts_unix_ms":1797809147734}
+{"type":"reasoning_delta","data":"S2187 ","ts_unix_ms":1797809147751}
+{"type":"reasoning_delta","data":"detection: ","ts_unix_ms":1797809147758}
+{"type":"reasoning_delta","data":"for JS, ","ts_unix_ms":1797809147770}
+{"type":"reasoning_delta","data":"it checks ","ts_unix_ms":1797809147775}
+{"type":"reasoning_delta","data":"whether the ","ts_unix_ms":1797809147782}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809147788}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797809147795}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809147821}
+{"type":"reasoning_delta","data":"methods. ","ts_unix_ms":1797809147828}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797809147838}
+{"type":"reasoning_delta","data":"SonarQube's rule ","ts_unix_ms":1797809147853}
+{"type":"reasoning_delta","data":"S2187 ","ts_unix_ms":1797809147861}
+{"type":"reasoning_delta","data":"\"Tests should ","ts_unix_ms":1797809147867}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797809147873}
+{"type":"reasoning_delta","data":"combined\" — ","ts_unix_ms":1797809147886}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797809147901}
+{"type":"reasoning_delta","data":"wait. ","ts_unix_ms":1797809147915}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797809147966}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797809147972}
+{"type":"reasoning_delta","data":"recall: javascript:S2187 ","ts_unix_ms":1797809147984}
+{"type":"reasoning_delta","data":"is \"Test ","ts_unix_ms":1797809147998}
+{"type":"reasoning_delta","data":"classes ","ts_unix_ms":1797809148012}
+{"type":"reasoning_delta","data":"should contain ","ts_unix_ms":1797809148026}
+{"type":"reasoning_delta","data":"tests\". ","ts_unix_ms":1797809148040}
+{"type":"reasoning_delta","data":"The message ","ts_unix_ms":1797809148055}
+{"type":"reasoning_delta","data":"is \"Add ","ts_unix_ms":1797809148069}
+{"type":"reasoning_delta","data":"some tests ","ts_unix_ms":1797809148084}
+{"type":"reasoning_delta","data":"to this ","ts_unix_ms":1797809148097}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809148115}
+{"type":"reasoning_delta","data":"or delete ","ts_unix_ms":1797809148127}
+{"type":"reasoning_delta","data":"it.\" ","ts_unix_ms":1797809148151}
+{"type":"reasoning_delta","data":"It fires ","ts_unix_ms":1797809148157}
+{"type":"reasoning_delta","data":"on files ","ts_unix_ms":1797809148168}
+{"type":"reasoning_delta","data":"that look ","ts_unix_ms":1797809148186}
+{"type":"reasoning_delta","data":"like test ","ts_unix_ms":1797809148210}
+{"type":"reasoning_delta","data":"files ","ts_unix_ms":1797809148224}
+{"type":"reasoning_delta","data":"(matching test ","ts_unix_ms":1797809148238}
+{"type":"reasoning_delta","data":"file patterns) ","ts_unix_ms":1797809148252}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797809148266}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797809148281}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797809148322}
+{"type":"reasoning_delta","data":"test methods.\n\n","ts_unix_ms":1797809148336}
+{"type":"reasoning_delta","data":"SonarQube detects ","ts_unix_ms":1797809148350}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809148365}
+{"type":"reasoning_delta","data":"methods ","ts_unix_ms":1797809148381}
+{"type":"reasoning_delta","data":"in JS ","ts_unix_ms":1797809148393}
+{"type":"reasoning_delta","data":"via calls ","ts_unix_ms":1797809148406}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809148435}
+{"type":"reasoning_delta","data":"functions ","ts_unix_ms":1797809148449}
+{"type":"reasoning_delta","data":"like ","ts_unix_ms":1797809148477}
+{"type":"reasoning_delta","data":"`it`, ","ts_unix_ms":1797809148490}
+{"type":"reasoning_delta","data":"`test`, ","ts_unix_ms":1797809148506}
+{"type":"reasoning_delta","data":"`describe`... ","ts_unix_ms":1797809148547}
+{"type":"reasoning_delta","data":"Actually, ","ts_unix_ms":1797809148587}
+{"type":"reasoning_delta","data":"for S2187, ","ts_unix_ms":1797809148602}
+{"type":"reasoning_delta","data":"SonarSource's implementation ","ts_unix_ms":1797809148617}
+{"type":"reasoning_delta","data":"checks whether ","ts_unix_ms":1797809148631}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809148655}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809148727}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797809148745}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797809148753}
+{"type":"reasoning_delta","data":"\"test ","ts_unix_ms":1797809148764}
+{"type":"reasoning_delta","data":"method\" ","ts_unix_ms":1797809148772}
+{"type":"reasoning_delta","data":"— in ","ts_unix_ms":1797809148779}
+{"type":"reasoning_delta","data":"JS, a ","ts_unix_ms":1797809148795}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809148805}
+{"type":"reasoning_delta","data":"method ","ts_unix_ms":1797809148811}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797809148819}
+{"type":"reasoning_delta","data":"a function ","ts_unix_ms":1797809148827}
+{"type":"reasoning_delta","data":"call to ","ts_unix_ms":1797809148829}
+{"type":"reasoning_delta","data":"a known ","ts_unix_ms":1797809148834}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809148883}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797809148889}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1797809148895}
+{"type":"reasoning_delta","data":"(it, ","ts_unix_ms":1797809148904}
+{"type":"reasoning_delta","data":"test, specify, ","ts_unix_ms":1797809148912}
+{"type":"reasoning_delta","data":"etc.) ","ts_unix_ms":1797809148927}
+{"type":"reasoning_delta","data":"or a ","ts_unix_ms":1797809148938}
+{"type":"reasoning_delta","data":"method ","ts_unix_ms":1797809148947}
+{"type":"reasoning_delta","data":"annotated ","ts_unix_ms":1797809148962}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797809148976}
+{"type":"reasoning_delta","data":"@Test ","ts_unix_ms":1797809148989}
+{"type":"reasoning_delta","data":"(for ","ts_unix_ms":1797809149003}
+{"type":"reasoning_delta","data":"Java). ","ts_unix_ms":1797809149017}
+{"type":"reasoning_delta","data":"For ","ts_unix_ms":1797809149045}
+{"type":"reasoning_delta","data":"JS files, ","ts_unix_ms":1797809149049}
+{"type":"reasoning_delta","data":"the analyzer ","ts_unix_ms":1797809149059}
+{"type":"reasoning_delta","data":"looks ","ts_unix_ms":1797809149073}
+{"type":"reasoning_delta","data":"for calls ","ts_unix_ms":1797809149087}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809149110}
+{"type":"reasoning_delta","data":"test framework ","ts_unix_ms":1797809149129}
+{"type":"reasoning_delta","data":"functions.\n\nHmm, ","ts_unix_ms":1797809149141}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797809149155}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809149196}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809149210}
+{"type":"reasoning_delta","data":"calls `formBodyLengthCases()`, ","ts_unix_ms":1797809149224}
+{"type":"reasoning_delta","data":"which ","ts_unix_ms":1797809149279}
+{"type":"reasoning_delta","data":"internally ","ts_unix_ms":1797809149307}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797809149323}
+{"type":"reasoning_delta","data":"`describe`/`it`. SonarQube ","ts_unix_ms":1797809149336}
+{"type":"reasoning_delta","data":"can't ","ts_unix_ms":1797809149348}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797809149363}
+{"type":"reasoning_delta","data":"through ","ts_unix_ms":1797809149376}
+{"type":"reasoning_delta","data":"that.\n\nSo ","ts_unix_ms":1797809149389}
+{"type":"reasoning_delta","data":"the fix: ","ts_unix_ms":1797809149403}
+{"type":"reasoning_delta","data":"add actual ","ts_unix_ms":1797809149417}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809149433}
+{"type":"reasoning_delta","data":"content ","ts_unix_ms":1797809149444}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809149458}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809149472}
+{"type":"reasoning_delta","data":"file. But ","ts_unix_ms":1797809149486}
+{"type":"reasoning_delta","data":"\"keep ","ts_unix_ms":1797809149498}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797809149512}
+{"type":"reasoning_delta","data":"the same\" ","ts_unix_ms":1797809149526}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797809149542}
+{"type":"reasoning_delta","data":"\"only change ","ts_unix_ms":1797809149555}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797809149569}
+{"type":"reasoning_delta","data":"needed for ","ts_unix_ms":1797809149581}
+{"type":"reasoning_delta","data":"the fix\" ","ts_unix_ms":1797809149608}
+{"type":"reasoning_delta","data":"and \"don't ","ts_unix_ms":1797809149621}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809149635}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797809149663}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797809149677}
+{"type":"reasoning_delta","data":"tests\".\n\nOption ","ts_unix_ms":1797809149692}
+{"type":"reasoning_delta","data":"A: Inline ","ts_unix_ms":1797809149703}
+{"type":"reasoning_delta","data":"the shared ","ts_unix_ms":1797809149716}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797809149730}
+{"type":"reasoning_delta","data":"into the ","ts_unix_ms":1797809149744}
+{"type":"reasoning_delta","data":"file? That ","ts_unix_ms":1797809149757}
+{"type":"reasoning_delta","data":"would be ","ts_unix_ms":1797809149771}
+{"type":"reasoning_delta","data":"a big ","ts_unix_ms":1797809149785}
+{"type":"reasoning_delta","data":"change and ","ts_unix_ms":1797809149798}
+{"type":"reasoning_delta","data":"would ","ts_unix_ms":1797809149812}
+{"type":"reasoning_delta","data":"duplicate ","ts_unix_ms":1797809149826}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809149840}
+{"type":"reasoning_delta","data":"browser ","ts_unix_ms":1797809149853}
+{"type":"reasoning_delta","data":"file. ","ts_unix_ms":1797809149867}
+{"type":"reasoning_delta","data":"Not good.\n\n","ts_unix_ms":1797809149880}
+{"type":"reasoning_delta","data":"Option B: ","ts_unix_ms":1797809149894}
+{"type":"reasoning_delta","data":"Add ","ts_unix_ms":1797809149909}
+{"type":"reasoning_delta","data":"a small ","ts_unix_ms":1797809149922}
+{"type":"reasoning_delta","data":"test to ","ts_unix_ms":1797809149935}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809149949}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797809149963}
+{"type":"reasoning_delta","data":"that verifies ","ts_unix_ms":1797809149977}
+{"type":"reasoning_delta","data":"something about ","ts_unix_ms":1797809149990}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809150006}
+{"type":"reasoning_delta","data":"shared ","ts_unix_ms":1797809150017}
+{"type":"reasoning_delta","data":"cases — ","ts_unix_ms":1797809150031}
+{"type":"reasoning_delta","data":"e.g., a ","ts_unix_ms":1797809150045}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809150058}
+{"type":"reasoning_delta","data":"that the ","ts_unix_ms":1797809150072}
+{"type":"reasoning_delta","data":"shared ","ts_unix_ms":1797809150086}
+{"type":"reasoning_delta","data":"case module ","ts_unix_ms":1797809150099}
+{"type":"reasoning_delta","data":"exports a ","ts_unix_ms":1797809150114}
+{"type":"reasoning_delta","data":"function and ","ts_unix_ms":1797809150127}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797809150141}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797809150155}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797809150168}
+{"type":"reasoning_delta","data":"registers ","ts_unix_ms":1797809150181}
+{"type":"reasoning_delta","data":"tests. ","ts_unix_ms":1797809150222}
+{"type":"reasoning_delta","data":"But ","ts_unix_ms":1797809150237}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797809150250}
+{"type":"reasoning_delta","data":"`formBodyLengthCases()` registers ","ts_unix_ms":1797809150278}
+{"type":"reasoning_delta","data":"describe ","ts_unix_ms":1797809150292}
+{"type":"reasoning_delta","data":"blocks; calling ","ts_unix_ms":1797809150309}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797809150319}
+{"type":"reasoning_delta","data":"twice ","ts_unix_ms":1797809150333}
+{"type":"reasoning_delta","data":"would ","ts_unix_ms":1797809150347}
+{"type":"reasoning_delta","data":"duplicate ","ts_unix_ms":1797809150373}
+{"type":"reasoning_delta","data":"tests. Hmm.\n\n","ts_unix_ms":1797809150387}
+{"type":"reasoning_delta","data":"Actually, wait ","ts_unix_ms":1797809150400}
+{"type":"reasoning_delta","data":"— what ","ts_unix_ms":1797809150428}
+{"type":"reasoning_delta","data":"does \"keep ","ts_unix_ms":1797809150441}
+{"type":"reasoning_delta","data":"all existing ","ts_unix_ms":1797809150455}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809150472}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797809150482}
+{"type":"reasoning_delta","data":"and their ","ts_unix_ms":1797809150497}
+{"type":"reasoning_delta","data":"assertions\" mean? ","ts_unix_ms":1797809150510}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809150523}
+{"type":"reasoning_delta","data":"existing ","ts_unix_ms":1797809150537}
+{"type":"reasoning_delta","data":"test cases ","ts_unix_ms":1797809150550}
+{"type":"reasoning_delta","data":"are ","ts_unix_ms":1797809150564}
+{"type":"reasoning_delta","data":"those ","ts_unix_ms":1797809150605}
+{"type":"reasoning_delta","data":"registered by ","ts_unix_ms":1797809150619}
+{"type":"reasoning_delta","data":"`formBodyLengthCases()`. They ","ts_unix_ms":1797809150633}
+{"type":"reasoning_delta","data":"must ","ts_unix_ms":1797809150654}
+{"type":"reasoning_delta","data":"continue to ","ts_unix_ms":1797809150661}
+{"type":"reasoning_delta","data":"run. So ","ts_unix_ms":1797809150685}
+{"type":"reasoning_delta","data":"the file ","ts_unix_ms":1797809150694}
+{"type":"reasoning_delta","data":"must ","ts_unix_ms":1797809150703}
+{"type":"reasoning_delta","data":"continue ","ts_unix_ms":1797809150744}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809150764}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797809150773}
+{"type":"reasoning_delta","data":"`formBodyLengthCases()`.\n\nTo ","ts_unix_ms":1797809150817}
+{"type":"reasoning_delta","data":"satisfy ","ts_unix_ms":1797809150828}
+{"type":"reasoning_delta","data":"S2187, the ","ts_unix_ms":1797809150841}
+{"type":"reasoning_delta","data":"file itself ","ts_unix_ms":1797809150854}
+{"type":"reasoning_delta","data":"needs ","ts_unix_ms":1797809150871}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809150881}
+{"type":"reasoning_delta","data":"contain test ","ts_unix_ms":1797809150895}
+{"type":"reasoning_delta","data":"calls. So ","ts_unix_ms":1797809150910}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797809150924}
+{"type":"reasoning_delta","data":"could ","ts_unix_ms":1797809150965}
+{"type":"reasoning_delta","data":"add a ","ts_unix_ms":1797809150979}
+{"type":"reasoning_delta","data":"`describe`/`it` block ","ts_unix_ms":1797809150993}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797809151007}
+{"type":"reasoning_delta","data":"the file ","ts_unix_ms":1797809151022}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797809151035}
+{"type":"reasoning_delta","data":"adds ","ts_unix_ms":1797809151049}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809151062}
+{"type":"reasoning_delta","data":"small ","ts_unix_ms":1797809151077}
+{"type":"reasoning_delta","data":"test. But ","ts_unix_ms":1797809151090}
+{"type":"reasoning_delta","data":"\"don't ","ts_unix_ms":1797809151104}
+{"type":"reasoning_delta","data":"add new ","ts_unix_ms":1797809151124}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797809151132}
+{"type":"reasoning_delta","data":"tests\" — ","ts_unix_ms":1797809151146}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809151159}
+{"type":"reasoning_delta","data":"added test ","ts_unix_ms":1797809151174}
+{"type":"reasoning_delta","data":"must pass. ","ts_unix_ms":1797809151202}
+{"type":"reasoning_delta","data":"And ","ts_unix_ms":1797809151215}
+{"type":"reasoning_delta","data":"\"only change ","ts_unix_ms":1797809151231}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797809151243}
+{"type":"reasoning_delta","data":"needed for ","ts_unix_ms":1797809151257}
+{"type":"reasoning_delta","data":"the fix\" ","ts_unix_ms":1797809151272}
+{"type":"reasoning_delta","data":"— the ","ts_unix_ms":1797809151285}
+{"type":"reasoning_delta","data":"added test ","ts_unix_ms":1797809151299}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797809151313}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797809151332}
+{"type":"reasoning_delta","data":"minimal ","ts_unix_ms":1797809151340}
+{"type":"reasoning_delta","data":"and meaningful.\n\n","ts_unix_ms":1797809151354}
+{"type":"reasoning_delta","data":"Hmm, but ","ts_unix_ms":1797809151367}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797809151381}
+{"type":"reasoning_delta","data":"adding a ","ts_unix_ms":1797809151408}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809151422}
+{"type":"reasoning_delta","data":"\"needed for ","ts_unix_ms":1797809151436}
+{"type":"reasoning_delta","data":"the fix\"? ","ts_unix_ms":1797809151450}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797809151466}
+{"type":"reasoning_delta","data":"rule says ","ts_unix_ms":1797809151479}
+{"type":"reasoning_delta","data":"\"Add some ","ts_unix_ms":1797809151492}
+{"type":"reasoning_delta","data":"tests to ","ts_unix_ms":1797809151506}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797809151519}
+{"type":"reasoning_delta","data":"file or ","ts_unix_ms":1797809151537}
+{"type":"reasoning_delta","data":"delete ","ts_unix_ms":1797809151547}
+{"type":"reasoning_delta","data":"it\". So ","ts_unix_ms":1797809151560}
+{"type":"reasoning_delta","data":"adding tests ","ts_unix_ms":1797809151575}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797809151588}
+{"type":"reasoning_delta","data":"one ","ts_unix_ms":1797809151601}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797809151616}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797809151635}
+{"type":"reasoning_delta","data":"sanctioned ","ts_unix_ms":1797809151644}
+{"type":"reasoning_delta","data":"fixes.\n\nWhat ","ts_unix_ms":1797809151658}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797809151670}
+{"type":"reasoning_delta","data":"could I ","ts_unix_ms":1797809151685}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797809151698}
+{"type":"reasoning_delta","data":"that's ","ts_unix_ms":1797809151712}
+{"type":"reasoning_delta","data":"meaningful ","ts_unix_ms":1797809151736}
+{"type":"reasoning_delta","data":"and passes? ","ts_unix_ms":1797809151739}
+{"type":"reasoning_delta","data":"Something that ","ts_unix_ms":1797809151753}
+{"type":"reasoning_delta","data":"verifies ","ts_unix_ms":1797809151766}
+{"type":"reasoning_delta","data":"the shared ","ts_unix_ms":1797809151780}
+{"type":"reasoning_delta","data":"cases module ","ts_unix_ms":1797809151793}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797809151808}
+{"type":"reasoning_delta","data":"wired ","ts_unix_ms":1797809151839}
+{"type":"reasoning_delta","data":"up ","ts_unix_ms":1797809151850}
+{"type":"reasoning_delta","data":"— ","ts_unix_ms":1797809151862}
+{"type":"reasoning_delta","data":"e.g.:\n\n","ts_unix_ms":1797809151877}
+{"type":"reasoning_delta","data":"```js\n","ts_unix_ms":1797809151890}
+{"type":"reasoning_delta","data":"import ","ts_unix_ms":1797809151904}
+{"type":"reasoning_delta","data":"{ describe, ","ts_unix_ms":1797809151918}
+{"type":"reasoning_delta","data":"expect, ","ts_unix_ms":1797809151932}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797809151960}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797809151973}
+{"type":"reasoning_delta","data":"from 'vitest';\n","ts_unix_ms":1797809152000}
+{"type":"reasoning_delta","data":"import ","ts_unix_ms":1797809152089}
+{"type":"reasoning_delta","data":"formBodyLengthCases ","ts_unix_ms":1797809152388}
+{"type":"reasoning_delta","data":"from '../../setup/formBodyLengthCases.js';\n\n","ts_unix_ms":1797809152830}
+{"type":"reasoning_delta","data":"formBodyLengthCases();\n\n","ts_unix_ms":1797809152842}
+{"type":"reasoning_delta","data":"describe('formBodyLength test ","ts_unix_ms":1797809152857}
+{"type":"reasoning_delta","data":"wiring', ","ts_unix_ms":1797809152876}
+{"type":"reasoning_delta","data":"() ","ts_unix_ms":1797809152901}
+{"type":"reasoning_delta","data":"=> {\n  ","ts_unix_ms":1797809152916}
+{"type":"reasoning_delta","data":"it('registers the ","ts_unix_ms":1797809152931}
+{"type":"reasoning_delta","data":"shared ","ts_unix_ms":1797809152945}
+{"type":"reasoning_delta","data":"multipart body ","ts_unix_ms":1797809152961}
+{"type":"reasoning_delta","data":"length cases', ","ts_unix_ms":1797809152977}
+{"type":"reasoning_delta","data":"() ","ts_unix_ms":1797809153005}
+{"type":"reasoning_delta","data":"=> ","ts_unix_ms":1797809153080}
+{"type":"reasoning_delta","data":"{\n    ","ts_unix_ms":1797809153096}
+{"type":"reasoning_delta","data":"expect(typeof ","ts_unix_ms":1797809153109}
+{"type":"reasoning_delta","data":"formBodyLengthCases).toBe('function');\n  ","ts_unix_ms":1797809153124}
+{"type":"reasoning_delta","data":"});\n","ts_unix_ms":1797809153153}
+{"type":"reasoning_delta","data":"});\n```\n\n","ts_unix_ms":1797809153171}
+{"type":"reasoning_delta","data":"Hmm, that's ","ts_unix_ms":1797809153182}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809153198}
+{"type":"reasoning_delta","data":"bit ","ts_unix_ms":1797809153217}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797809153227}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797809153242}
+{"type":"reasoning_delta","data":"tautological ","ts_unix_ms":1797809153255}
