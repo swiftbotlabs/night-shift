@@ -1,0 +1,22 @@
+Keep your private reasoning short at every step: decide, then act. Your context window and your output per answer are
+small: do NOT use grep or search tools at all, read nothing except the files listed here, and write the file in THREE
+parts so that no single answer is long.
+
+You are rewriting one module of this repository from its specification. The file src/shift.ts has been removed from the
+working tree. Write it again from scratch from docs/specs/shift.md, in your own code style. Do NOT look at the old version
+in any way (no git command at all, no copies).
+
+Read exactly these, once each: docs/specs/shift.md, src/engine/types.ts, src/paths.ts, src/store.ts, src/roles.ts,
+src/log.ts (lines 1-75).
+Part 1 (write_file src/shift.ts): imports, the exported ShiftState, SupervisorDeps, newShiftId, isAlive, the constants and
+helpers, and the Supervisor class with its fields, constructor, state getter, start(), opening the shift, the lock, the
+crash report and health; end the class there with a closing brace.
+Part 2 (apply_patch: insert before the class's closing brace): the loop, running a cycle, the cycle-failure handling and
+the three resume messages.
+Part 3 (apply_patch: insert before the class's closing brace): running a step, the context, saving a checkpoint, completing a
+cycle, finishing, the heartbeat and save.
+Then run `npm run typecheck` and fix what it reports (read only the error lines). Then `npm test` (about 90 seconds; 0
+failures needed) and `npm run plug-test` (must print PLUG TEST PASSED); if a test fails, read only that test's failure
+output and the spec section it concerns.
+
+Rules: create only src/shift.ts; do not change any other file; do not commit; do not ask questions.
