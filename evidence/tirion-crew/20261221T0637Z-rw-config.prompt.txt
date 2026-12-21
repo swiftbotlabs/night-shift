@@ -1,0 +1,15 @@
+Read files ONLY with the shell tool, e.g. `cat -n <file>` or `sed -n 1,40p <file>` (do not use read_slice).
+Keep your private reasoning short at every step: decide, then act. Your context window is small: do NOT use grep or
+search tools at all, and read nothing except the files listed here. The spec already tells you everything about who
+calls this module; you do not need to check callers.
+
+You are rewriting one module of this repository from its specification. The file src/config.ts has been removed from the
+working tree. Write it again from scratch from docs/specs/config.md, in your own code style. Do NOT look at the old version in any way
+(no git command at all, no copies).
+
+Read exactly these, once each: docs/specs/config.md. Then write the file in TWO parts so no single answer is long: first write_file
+with the imports, the types, the Config interface and trimTrailingSlashes; then apply_patch to append the rest. Then run `npm run typecheck` and fix what it reports (read only the error
+lines). Then run `npm test` (about 90 seconds; 0 failures needed) and `npm run plug-test` (must print PLUG TEST PASSED);
+if a test fails, read only that test's failure output and the spec section it concerns.
+
+Rules: create only src/config.ts; do not change any other file; do not commit; do not ask questions.
