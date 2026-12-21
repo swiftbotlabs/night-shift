@@ -2,9 +2,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "./config.ts";
 import type { LogRecord } from "./log.ts";
-import { collectNeedsYou, renderNeedsYou, type NeedsYouDetail } from "./needs-you.ts";
 import type { ShiftState } from "./shift.ts";
+import { collectNeedsYou, renderNeedsYou, type NeedsYouDetail } from "./needs-you.ts";
 
+/** The one-paragraph summary of a shift, as it goes at the top of the morning report. */
 export interface Headline {
   readonly line: string;
   readonly minutes: number;
@@ -14,19 +15,20 @@ export interface Headline {
   readonly stepsSkippedOnResume: number;
   readonly stepsRedone: number;
   readonly fixed: number;
-  /** How many fixes the gate rolled back during the shift. */
   readonly rollbacks: number;
   readonly gateFirst: string;
   readonly gateLast: string;
   readonly gateGreenAt?: string;
 }
 
+/** Where the morning report landed on disk. */
 export interface ReportResult {
   readonly markdownPath: string;
   readonly jsonPath: string;
   readonly headline: Headline;
 }
 
+/** Read the run log: [] when missing, one record per non-blank line, torn lines skipped. */
 export function readLog(jsonlPath: string): LogRecord[] {
   if (!existsSync(jsonlPath)) return [];
   const records: LogRecord[] = [];
@@ -35,37 +37,49 @@ export function readLog(jsonlPath: string): LogRecord[] {
     try {
       records.push(JSON.parse(line) as LogRecord);
     } catch {
-      // A line torn by a kill mid-write is skipped; every other line still counts.
+      // Torn by a kill mid-write: skip it, the rest still count.
     }
   }
   return records;
 }
 
-const hm = (minutes: number): string => `${Math.floor(minutes / 60)} h ${String(Math.round(minutes % 60)).padStart(2, "0")} m`;
-const time = (iso: string): string => `${iso.slice(11, 16)}Z`;
+/** Minutes as "N h MM m". */
+function hm(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const mins = String(Math.round(minutes % 60)).padStart(2, "0");
+  return `${hours} h ${mins} m`;
+}
 
+/** An ISO timestamp as its clock time, e.g. "03:14Z". */
+function time(iso: string): string {
+  return `${iso.slice(11, 16)}Z`;
+}
+
+/** The headline of the morning report: what the crew did while nobody watched. */
 export function headline(state: ShiftState, records: readonly LogRecord[], now: Date): Headline {
   const end = state.finishedAt ?? now.toISOString();
-  const minutes = (new Date(end).getTime() - new Date(state.startedAt).getTime()) / 60_000;
-  const count = (kind: LogRecord["kind"]) => records.filter((record) => record.kind === kind).length;
+  const minutes = (Date.parse(end) - Date.parse(state.startedAt)) / 60000;
   const fixed = Object.values(state.items).filter((item) => item.status === "fixed").length;
   const gateFirst = state.gate[0]?.status ?? "NONE";
-  const gateLast = state.gate.at(-1)?.status ?? "NONE";
-  const green = state.gate.find((entry, index) => entry.status === "OK" && index > 0);
-  const gateText = gateFirst === gateLast ? `gate ${gateLast}` : `gate ${gateFirst} -> ${gateLast}${green ? ` at ${time(green.at)}` : ""}`;
-  const crashes = state.crashes;
-  const resumes = state.resumes;
+  const gateLast = state.gate[state.gate.length - 1]?.status ?? "NONE";
+  const green = state.gate.find((entry, index) => index > 0 && entry.status === "OK");
+  const gateText =
+    gateFirst === gateLast
+      ? `gate ${gateLast}`
+      : `gate ${gateFirst} -> ${gateLast}${green ? ` at ${time(green.at)}` : ""}`;
   const rollbacks = state.rollbacks ?? 0;
   const rollbackText = rollbacks > 0 ? `, ${rollbacks} fix(es) rolled back by the gate` : "";
-  const line = `Worked ${hm(minutes)} unattended, ${state.cyclesDone} cycles, crashed ${crashes}x, resumed ${resumes}x from the saved step, ${fixed} item(s) fixed${rollbackText}, ${gateText}`;
+  const line =
+    `Worked ${hm(minutes)} unattended, ${state.cyclesDone} cycles, crashed ${state.crashes}x, ` +
+    `resumed ${state.resumes}x from the saved step, ${fixed} item(s) fixed${rollbackText}, ${gateText}`;
   return {
     line,
     minutes: Math.round(minutes),
     cycles: state.cyclesDone,
-    crashes,
-    resumes,
-    stepsSkippedOnResume: records.filter((record) => record.kind === "SKIP" && record.msg.includes("checkpoint")).length,
-    stepsRedone: count("REDO"),
+    crashes: state.crashes,
+    resumes: state.resumes,
+    stepsSkippedOnResume: records.filter((r) => r.kind === "SKIP" && r.msg.includes("checkpoint")).length,
+    stepsRedone: records.filter((r) => r.kind === "REDO").length,
     fixed,
     rollbacks,
     gateFirst,
@@ -74,39 +88,70 @@ export function headline(state: ShiftState, records: readonly LogRecord[], now: 
   };
 }
 
-/** The lines worth a morning read: crashes and resumes, real fixes, and gate changes (not the quiet cycles). */
-function isNotable(record: LogRecord, index: number, all: readonly LogRecord[]): boolean {
-  if (["CRASH", "RESUME", "ROLLBACK", "CHAOS", "PROCESS_EXIT"].includes(record.kind)) return true;
-  if (record.kind === "STEP_DONE") return record.step === "fix" && record.msg.includes("commit");
-  if (record.kind !== "GATE") return false;
-  return record.msg.includes("->") || all.findIndex((other) => other.kind === "GATE") === index;
+/** Is this record worth a line in "What happened overnight"? firstGate is the first GATE record of the log, if any. */
+function isNotable(record: LogRecord, firstGate: LogRecord | undefined): boolean {
+  switch (record.kind) {
+    case "CRASH":
+    case "RESUME":
+    case "ROLLBACK":
+    case "CHAOS":
+    case "PROCESS_EXIT":
+      return true;
+    case "STEP_DONE":
+      return record.step === "fix" && record.msg.includes("commit");
+    case "GATE":
+      return record.msg.includes("->") || record === firstGate;
+    default:
+      return false;
+  }
 }
 
-export function renderReport(state: ShiftState, records: readonly LogRecord[], now: Date, projectUrl: string, details?: readonly NeedsYouDetail[]): string {
+/** The "Code health" table rows, or [] when there is nothing to show. */
+function healthRows(state: ShiftState): Array<[string, string, string]> {
+  const health = state.health;
+  if (!health) return [];
+  const start = health.start ?? {};
+  const end = health.end ?? {};
+  if (Object.keys(start).length === 0 && Object.keys(end).length === 0) return [];
+  const rating = (value: string | undefined): string => {
+    if (value === undefined) return "-";
+    const letter = "ABCDE"[Number(value.split(".")[0]) - 1];
+    return letter ?? value;
+  };
+  const rows: Array<[string, string, string]> = [];
+  const add = (label: string, metric: string, format: (v: string) => string = (v) => v): void => {
+    const from = start[metric];
+    const to = end[metric];
+    const startText = from === undefined ? "-" : format(from);
+    const endText = to === undefined ? "-" : format(to);
+    if (startText === "-" && endText === "-") return;
+    rows.push([label, startText, endText]);
+  };
+  add("Bugs", "bugs");
+  add("Vulnerabilities", "vulnerabilities");
+  add("Code smells", "code_smells");
+  add("Security hotspots", "security_hotspots");
+  add("Coverage", "coverage", (v) => `${v}%`);
+  add("Reliability", "reliability_rating", rating);
+  add("Security", "security_rating", rating);
+  add("Maintainability", "sqale_rating", rating);
+  add("Lines of code", "ncloc");
+  return rows;
+}
+
+/** Render the morning report as markdown. */
+export function renderReport(
+  state: ShiftState,
+  records: readonly LogRecord[],
+  now: Date,
+  projectUrl: string,
+  details?: readonly NeedsYouDetail[]
+): string {
   const head = headline(state, records, now);
-  const timeline = records.filter((record, index, all) => isNotable(record, index, all));
-  const items = Object.values(state.items);
-  const needsYou = items.filter((item) => item.status === "gave-up" || item.status === "open" || item.status === "needs-review");
-  const gateLast = state.gate.at(-1)?.status;
-  const gateLine = gateLast !== undefined && gateLast !== "OK" ? `- Quality gate is ${gateLast}: look at ${projectUrl}` : undefined;
-  const needsYouLines = details !== undefined
-    ? [
-        ...renderNeedsYou(details),
-        ...(gateLine ? [gateLine] : []),
-        ...(details.length === 0 && gateLine === undefined ? ["- Nothing. Every item the crew picked up is fixed and the gate is green."] : [])
-      ]
-    : needsYou.length === 0 && gateLine === undefined
-    ? ["- Nothing. Every item the crew picked up is fixed and the gate is green."]
-    : [
-        ...needsYou.map((item) =>
-          item.status === "needs-review"
-            ? `- \`${item.key}\`: Tirion says this is a false positive, needs a person to confirm: ${item.reason ?? "no reason given"}`
-            : `- \`${item.key}\`: ${item.status} after ${item.attempts} attempt(s)`
-        ),
-        ...(gateLine ? [gateLine] : [])
-      ];
-  const healthSection = renderHealth(state.health);
-  const lines = [
+  const lines: string[] = [];
+
+  // 1. Header and "Needs you".
+  lines.push(
     `# Morning report - ${state.shiftId}`,
     "",
     `**${head.line}.**`,
@@ -116,75 +161,100 @@ export function renderReport(state: ShiftState, records: readonly LogRecord[], n
     `- SonarQube Cloud: ${projectUrl}`,
     "",
     "## Needs you",
-    "",
-    ...needsYouLines,
-    "",
-    ...(healthSection.length > 0 ? [...healthSection, ""] : []),
-    "## What happened overnight",
-    "",
-    ...timeline.map((record) => `- \`${record.at.slice(11, 19)}Z\` **${record.kind}**${record.cycle === undefined ? "" : ` (cycle ${record.cycle})`} ${record.kind === "CHAOS" && record.msg.startsWith("kill not fired: ") ? `not fired: ${record.msg.slice("kill not fired: ".length)}` : record.msg}`),
-    "",
-    "## Work items",
-    "",
-    "| Item | Status | Attempts | Commit | Cycle |",
-    "|---|---|---|---|---|",
-    ...items.map((item) => `| \`${item.key}\` | ${item.status} | ${item.attempts} | ${item.sha ? `\`${item.sha.slice(0, 7)}\`` : "-"} | ${item.cycle ?? "-"} |`),
-    "",
-    "## Gate history",
-    "",
-    ...state.gate.map((entry) => `- \`${entry.at.slice(11, 19)}Z\` cycle ${entry.cycle}: **${entry.status}**`),
-    "",
-    "_Generated by the crew from its own run log (`logs/run-" + state.shiftId + ".jsonl`); nothing in this report was written by hand._",
     ""
-  ];
+  );
+  const gateLine =
+    head.gateLast !== "NONE" && head.gateLast !== "OK" ? `- Quality gate is ${head.gateLast}: look at ${projectUrl}` : undefined;
+  const nothing = "- Nothing. Every item the crew picked up is fixed and the gate is green.";
+  if (details) {
+    const detailLines = renderNeedsYou(details);
+    lines.push(...detailLines);
+    if (gateLine) lines.push(gateLine);
+    if (detailLines.length === 0 && !gateLine) lines.push(nothing);
+  } else {
+    const open = Object.values(state.items).filter(
+      (item) => item.status === "gave-up" || item.status === "open" || item.status === "needs-review"
+    );
+    if (open.length === 0 && !gateLine) {
+      lines.push(nothing);
+    } else {
+      for (const item of open) {
+        if (item.status === "needs-review") {
+          lines.push(`- \`${item.key}\`: Tirion says this is a false positive, needs a person to confirm: ${item.reason ?? "no reason given"}`);
+        } else {
+          lines.push(`- \`${item.key}\`: ${item.status} after ${item.attempts} attempt(s)`);
+        }
+      }
+      if (gateLine) lines.push(gateLine);
+    }
+  }
+  lines.push("");
+
+  // 2. Code health, only when it has rows.
+  const rows = healthRows(state);
+  if (rows.length > 0) {
+    lines.push(
+      "## Code health (SonarQube Cloud, whole repository)",
+      "",
+      "| Measure | Start | End |",
+      "|---|---|---|"
+    );
+    for (const [label, startText, endText] of rows) lines.push(`| ${label} | ${startText} | ${endText} |`);
+    lines.push("");
+  }
+
+  // 3. What happened overnight.
+  lines.push("## What happened overnight", "");
+  const firstGate = records.find((r) => r.kind === "GATE");
+  for (const record of records.filter((r) => isNotable(r, firstGate))) {
+    const cycle = record.cycle !== undefined ? ` (cycle ${record.cycle})` : "";
+    let msg = record.msg;
+    if (record.kind === "CHAOS" && msg.startsWith("kill not fired: ")) msg = `not fired: ${msg.slice("kill not fired: ".length)}`;
+    lines.push(`- \`${record.at.slice(11, 19)}Z\` **${record.kind}**${cycle} ${msg}`);
+  }
+  lines.push("");
+
+  // 4. Work items.
+  lines.push("## Work items", "", "| Item | Status | Attempts | Commit | Cycle |", "|---|---|---|---|---|");
+  for (const item of Object.values(state.items)) {
+    const sha = item.sha ? `\`${item.sha.slice(0, 7)}\`` : "-";
+    lines.push(`| \`${item.key}\` | ${item.status} | ${item.attempts} | ${sha} | ${item.cycle ?? "-"} |`);
+  }
+  lines.push("");
+
+  // 5. Gate history.
+  lines.push("## Gate history", "");
+  for (const entry of state.gate) lines.push(`- \`${entry.at.slice(11, 19)}Z\` cycle ${entry.cycle}: **${entry.status}**`);
+  lines.push("");
+
+  // 6. Footer.
+  lines.push(
+    "_Generated by the crew from its own run log (`logs/run-<shiftId>.jsonl`); nothing in this report was written by hand._",
+    ""
+  );
+
   return lines.join("\n");
 }
 
-/** Ratings come from the API as "1.0".."5.0"; the report shows them as letters A..E. */
-const RATING_LETTERS: Record<string, string> = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
-const rating = (value: string | undefined): string => (value === undefined ? "-" : RATING_LETTERS[value.split(".")[0]] ?? value);
-
-/**
- * The "Code health" section: what SonarQube Cloud says about the whole repository when the shift started and
- * when it ended. Rows where both sides are missing are left out; when nothing is known at all the section is
- * left out entirely.
- */
-function renderHealth(health: ShiftState["health"] | undefined): string[] {
-  if (health === undefined) return [];
-  const start = health.start ?? {};
-  const end = health.end ?? {};
-  if (Object.keys(start).length === 0 && Object.keys(end).length === 0) return [];
-  const cell = (value: string | undefined, format: (raw: string) => string = (raw) => raw): string => (value === undefined ? "-" : format(value));
-  const rows: Array<[string, string, string]> = [
-    ["Bugs", cell(start["bugs"]), cell(end["bugs"])],
-    ["Vulnerabilities", cell(start["vulnerabilities"]), cell(end["vulnerabilities"])],
-    ["Code smells", cell(start["code_smells"]), cell(end["code_smells"])],
-    ["Security hotspots", cell(start["security_hotspots"]), cell(end["security_hotspots"])],
-    ["Coverage", cell(start["coverage"], (raw) => `${raw}%`), cell(end["coverage"], (raw) => `${raw}%`)],
-    ["Reliability", cell(start["reliability_rating"], rating), cell(end["reliability_rating"], rating)],
-    ["Security", cell(start["security_rating"], rating), cell(end["security_rating"], rating)],
-    ["Maintainability", cell(start["sqale_rating"], rating), cell(end["sqale_rating"], rating)],
-    ["Lines of code", cell(start["ncloc"]), cell(end["ncloc"])]
-  ];
-  const shown = rows.filter(([, from, to]) => from !== "-" || to !== "-");
-  if (shown.length === 0) return [];
-  return [
-    "## Code health (SonarQube Cloud, whole repository)",
-    "",
-    "| Measure | Start | End |",
-    "|---|---|---|",
-    ...shown.map(([label, from, to]) => `| ${label} | ${from} | ${to} |`)
-  ];
-}
-
-export async function writeMorningReport(config: Config, state: ShiftState, jsonlPath: string, now: Date, projectUrl = ""): Promise<ReportResult> {
+/** Write the morning report (markdown + json) into the reports directory. */
+export async function writeMorningReport(
+  config: Config,
+  state: ShiftState,
+  jsonlPath: string,
+  now: Date,
+  projectUrl = ""
+): Promise<ReportResult> {
   const records = readLog(jsonlPath);
-  mkdirSync(config.reportsDir, { recursive: true });
-  const markdownPath = join(config.reportsDir, `morning-${state.shiftId}.md`);
-  const jsonPath = join(config.reportsDir, `morning-${state.shiftId}.json`);
-  const head = headline(state, records, now);
+  const reportsDir = config.reportsDir;
+  mkdirSync(reportsDir, { recursive: true });
+  const markdownPath = join(reportsDir, `morning-${state.shiftId}.md`);
+  const jsonPath = join(reportsDir, `morning-${state.shiftId}.json`);
   const details = await collectNeedsYou(config, state);
   writeFileSync(markdownPath, renderReport(state, records, now, projectUrl, details));
-  writeFileSync(jsonPath, `${JSON.stringify({ shiftId: state.shiftId, headline: head, items: state.items, gate: state.gate }, null, 2)}\n`);
+  const head = headline(state, records, now);
+  writeFileSync(
+    jsonPath,
+    JSON.stringify({ shiftId: state.shiftId, headline: head, items: state.items, gate: state.gate }, null, 2) + "\n"
+  );
   return { markdownPath, jsonPath, headline: head };
 }
