@@ -1,0 +1,5 @@
+Couldn't get any nameserver address
+warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_c131369d7442760c
+error: provider request failed: 429 Too Many Requests: {"status":429,"title":"Too Many Requests"}; gave up after 12 reconnect attempts over 252s; try again
+  next: retry it in the session with `tirion --resume sess_c131369d7442760c`
