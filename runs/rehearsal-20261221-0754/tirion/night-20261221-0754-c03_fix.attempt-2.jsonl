@@ -1,0 +1,1212 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_1c43304046688990","provider":"openai_compatible","model":"glm-4.5-flash","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_chat_completions","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"context_limit_unavailable_reason":"no_trusted_route_context_limit","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797841860954}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797841860954}
+{"type":"accepted","ts_unix_ms":1797841860956}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841861383}
+{"type":"started","ts_unix_ms":1797841866927}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841867178}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841867179}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841867202}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841867299}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841867326}
+{"type":"reasoning_delta","data":"task:\n\n","ts_unix_ms":1797841867354}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797841867465}
+{"type":"reasoning_delta","data":"Fix ","ts_unix_ms":1797841867549}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841867813}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797841867867}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797841868137}
+{"type":"reasoning_delta","data":"javascript:S2699 ","ts_unix_ms":1797841868218}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841868245}
+{"type":"reasoning_delta","data":"tests/unit/adapters/http.test.js:1434\n","ts_unix_ms":1797841868271}
+{"type":"reasoning_delta","data":"2. ","ts_unix_ms":1797841868298}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841868325}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797841868378}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841868406}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841868433}
+{"type":"reasoning_delta","data":"there's ","ts_unix_ms":1797841868460}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797841868487}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841868518}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797841868541}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841868623}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841868649}
+{"type":"reasoning_delta","data":"case\n","ts_unix_ms":1797841868676}
+{"type":"reasoning_delta","data":"3. ","ts_unix_ms":1797841868703}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841868730}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797841868757}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841868784}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841868811}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841868837}
+{"type":"reasoning_delta","data":"least ","ts_unix_ms":1797841868864}
+{"type":"reasoning_delta","data":"one ","ts_unix_ms":1797841868891}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841868917}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841868944}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797841869025}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841869052}
+{"type":"reasoning_delta","data":"case\n","ts_unix_ms":1797841869079}
+{"type":"reasoning_delta","data":"4. ","ts_unix_ms":1797841869106}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841869134}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841869161}
+{"type":"reasoning_delta","data":"keep ","ts_unix_ms":1797841869188}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797841869215}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841869242}
+{"type":"reasoning_delta","data":"same ","ts_unix_ms":1797841869269}
+{"type":"reasoning_delta","data":"unless ","ts_unix_ms":1797841869296}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841869322}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797841869349}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841869429}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841869456}
+{"type":"reasoning_delta","data":"bug\n","ts_unix_ms":1797841869483}
+{"type":"reasoning_delta","data":"5. ","ts_unix_ms":1797841869510}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841869537}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841869564}
+{"type":"reasoning_delta","data":"only ","ts_unix_ms":1797841869591}
+{"type":"reasoning_delta","data":"change ","ts_unix_ms":1797841869618}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797841869645}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841869728}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797841869753}
+{"type":"reasoning_delta","data":"needs\n","ts_unix_ms":1797841869827}
+{"type":"reasoning_delta","data":"6. ","ts_unix_ms":1797841869879}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841869904}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841869931}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841869958}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841869985}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797841870068}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797841870094}
+{"type":"reasoning_delta","data":"tests\n","ts_unix_ms":1797841870163}
+{"type":"reasoning_delta","data":"7. ","ts_unix_ms":1797841870220}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841870246}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841870273}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841870382}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841870409}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797841870491}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797841870518}
+{"type":"reasoning_delta","data":"issues\n","ts_unix_ms":1797841870547}
+{"type":"reasoning_delta","data":"8. ","ts_unix_ms":1797841870573}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841870646}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797841870861}
+{"type":"reasoning_delta","data":"belongs ","ts_unix_ms":1797841870888}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797841870971}
+{"type":"reasoning_delta","data":"tests/unit/adapters/http.test.js ","ts_unix_ms":1797841870998}
+{"type":"reasoning_delta","data":"itself\n","ts_unix_ms":1797841871063}
+{"type":"reasoning_delta","data":"9. ","ts_unix_ms":1797841871064}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841871081}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841871110}
+{"type":"reasoning_delta","data":"keep ","ts_unix_ms":1797841871136}
+{"type":"reasoning_delta","data":"every ","ts_unix_ms":1797841871164}
+{"type":"reasoning_delta","data":"existing ","ts_unix_ms":1797841871193}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841871219}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841871247}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841871331}
+{"type":"reasoning_delta","data":"its ","ts_unix_ms":1797841871695}
+{"type":"reasoning_delta","data":"assertions\n","ts_unix_ms":1797841871747}
+{"type":"reasoning_delta","data":"10. ","ts_unix_ms":1797841871774}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841871799}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841871826}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841871908}
+{"type":"reasoning_delta","data":"ask ","ts_unix_ms":1797841871936}
+{"type":"reasoning_delta","data":"questions\n","ts_unix_ms":1797841871991}
+{"type":"reasoning_delta","data":"11. ","ts_unix_ms":1797841872018}
+{"type":"reasoning_delta","data":"If ","ts_unix_ms":1797841872045}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797841872100}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841872127}
+{"type":"reasoning_delta","data":"false ","ts_unix_ms":1797841872155}
+{"type":"reasoning_delta","data":"positive, ","ts_unix_ms":1797841872182}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841872210}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841872237}
+{"type":"reasoning_delta","data":"say ","ts_unix_ms":1797841872265}
+{"type":"reasoning_delta","data":"so ","ts_unix_ms":1797841872299}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841873049}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841873074}
+{"type":"reasoning_delta","data":"reason\n\n","ts_unix_ms":1797841873100}
+{"type":"reasoning_delta","data":"First, ","ts_unix_ms":1797841873125}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841873151}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797841873178}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841873205}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797841873254}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841873258}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841873287}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797841873340}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841873367}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841873394}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797841873420}
+{"type":"reasoning_delta","data":"happening at line 1434.","ts_unix_ms":1797841873553}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841873685}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797841873713}
+{"type":"text_delta","data":"help ","ts_unix_ms":1797841873739}
+{"type":"text_delta","data":"you ","ts_unix_ms":1797841873845}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797841873927}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841873953}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797841874246}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797841874273}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797841874300}
+{"type":"text_delta","data":"tests/unit/adapters/http.test.js:1434. ","ts_unix_ms":1797841874327}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841874354}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841874381}
+{"type":"text_delta","data":"first ","ts_unix_ms":1797841874408}
+{"type":"text_delta","data":"read ","ts_unix_ms":1797841874435}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841874461}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841874488}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797841874515}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797841874542}
+{"type":"text_delta","data":"understand the issue.\n","ts_unix_ms":1797841874943}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841875846}
+{"type":"tool_call_started","data":{"call_id":"call_f1f8d241726b499b8f565b30","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line":1440,"limit":20}},"ts_unix_ms":1797841875862}
+{"type":"tool_call_completed","data":{"call_id":"call_f1f8d241726b499b8f565b30","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":41869,"end_byte":42464,"limit_unit":"lines","requested_line_bounds":{"start_line":1430,"end_line":1440},"served_line_bounds":{"start_line":1427,"end_line":1443},"auto_padded":true,"padding_policy":{"kind":"range_margin","margin_lines":3},"start_line":1427,"line_numbered":true,"bytes_returned":595,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n"},"cost_hint":{"files_scanned":0,"bytes_read":595,"matches_returned":0,"output_bytes":1194,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"dc0254a7fed6d230d11ce98c4b746bf0a1ea6d1f3abf32fd15b1faf12fc84bb0","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797841875867}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841875892}
+{"type":"started","ts_unix_ms":1797841880282}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841880416}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841880443}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797841880470}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841880497}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841880524}
+{"type":"reasoning_delta","data":"more ","ts_unix_ms":1797841880551}
+{"type":"reasoning_delta","data":"context ","ts_unix_ms":1797841880632}
+{"type":"reasoning_delta","data":"around ","ts_unix_ms":1797841880659}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797841880686}
+{"type":"reasoning_delta","data":"1434 ","ts_unix_ms":1797841880713}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841880740}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841880767}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841880822}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841880896}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841880951}
+{"type":"reasoning_delta","data":"that's ","ts_unix_ms":1797841881020}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797841881045}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841881082}
+{"type":"reasoning_delta","data":"assertion. ","ts_unix_ms":1797841881116}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841881142}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841881175}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797841881215}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841881241}
+{"type":"reasoning_delta","data":"larger ","ts_unix_ms":1797841881275}
+{"type":"reasoning_delta","data":"section around that line.","ts_unix_ms":1797841881438}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841881546}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841881546}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841881574}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841881602}
+{"type":"text_delta","data":"read ","ts_unix_ms":1797841881629}
+{"type":"text_delta","data":"more ","ts_unix_ms":1797841881656}
+{"type":"text_delta","data":"context ","ts_unix_ms":1797841881742}
+{"type":"text_delta","data":"around ","ts_unix_ms":1797841881799}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841881827}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841881853}
+{"type":"text_delta","data":"case ","ts_unix_ms":1797841881881}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797841881908}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797841881935}
+{"type":"text_delta","data":"what ","ts_unix_ms":1797841881962}
+{"type":"text_delta","data":"needs an assertion:\n","ts_unix_ms":1797841882363}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841883365}
+{"type":"tool_call_started","data":{"call_id":"call_7f378e21045d4a04845cb975","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line\n<arg_value>1450</arg_value>\n<arg_key>limit":"30"}},"ts_unix_ms":1797841883371}
+{"type":"tool_call_completed","data":{"call_id":"call_7f378e21045d4a04845cb975","tool_name":"read_slice","status":"Error","content":{"error":"invalid tool arguments: unknown field `end_line\n<arg_value>1450</arg_value>\n<arg_key>limit`, expected one of `path`, `pages`, `reveal_redacted`, `expected_sha256`, `symbol_id`, `span_kind`, `read_mode`, `diff_baseline`, `max_ranges`, `range_offset`, `start_byte`, `end_byte`, `start_line`, `end_line`, `context_lines`, `offset`, `limit`, `diff_only`, `include_leading_whitespace`, `requests`","retry":"correct the arguments to match the tool schema, then retry","retry_kind":"invalid_arguments"},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":507,"redactions":0,"truncated":false,"tool_execution_attempts":1,"graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"43a6bb17a8969f77097bdf0da9b51e78c564c43635c656701c22453a9feab338"}},"ts_unix_ms":1797841883375}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841883396}
+{"type":"started","ts_unix_ms":1797841887479}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841887710}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841887736}
+{"type":"reasoning_delta","data":"made ","ts_unix_ms":1797841887763}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841887790}
+{"type":"reasoning_delta","data":"error ","ts_unix_ms":1797841887844}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841887950}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841887951}
+{"type":"reasoning_delta","data":"read_slice ","ts_unix_ms":1797841887952}
+{"type":"reasoning_delta","data":"arguments. ","ts_unix_ms":1797841887984}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841888011}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841888039}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797841888066}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841888093}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841888120}
+{"type":"reasoning_delta","data":"read the correct range.","ts_unix_ms":1797841888202}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841889787}
+{"type":"tool_call_started","data":{"call_id":"call_ffe1db045eef443db3e0fe35","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line":1450,"limit":25}},"ts_unix_ms":1797841889793}
+{"type":"tool_call_completed","data":{"call_id":"call_ffe1db045eef443db3e0fe35","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":41869,"end_byte":42880,"limit_unit":"lines","requested_line_bounds":{"start_line":1430,"end_line":1450},"served_line_bounds":{"start_line":1427,"end_line":1453},"auto_padded":true,"padding_policy":{"kind":"range_margin","margin_lines":3},"start_line":1427,"line_numbered":true,"bytes_returned":1011,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n1444\t              await axios.get(`http://localhost:${server.address().port}`);\n1445\t            } finally {\n1446\t              await stopHTTPServer(server);\n1447\t            }\n1448\t          });\n1449\t\n1450\t          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {\n1451\t            const server = await startHTTPServer(\n1452\t              async (req, res) => {\n1453\t                res.setHeader('Content-Encoding', type);\n"},"cost_hint":{"files_scanned":0,"bytes_read":1011,"matches_returned":0,"output_bytes":1681,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"4a1f127610aad4d0963890e9a7310e2d7261786b21a89752f69a8c9e20dfa026","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797841889796}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841889820}
+{"type":"started","ts_unix_ms":1797841890478}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841890613}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797841890641}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841890669}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797841890724}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841890751}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841890779}
+{"type":"reasoning_delta","data":"issue! ","ts_unix_ms":1797841890888}
+{"type":"reasoning_delta","data":"At ","ts_unix_ms":1797841890943}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797841890971}
+{"type":"reasoning_delta","data":"1434, ","ts_unix_ms":1797841890998}
+{"type":"reasoning_delta","data":"there's ","ts_unix_ms":1797841891033}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841891114}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841891222}
+{"type":"reasoning_delta","data":"case:\n\n","ts_unix_ms":1797841891249}
+{"type":"reasoning_delta","data":"```javascript\n","ts_unix_ms":1797841891275}
+{"type":"reasoning_delta","data":"it('should ","ts_unix_ms":1797841891302}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841891330}
+{"type":"reasoning_delta","data":"fail ","ts_unix_ms":1797841891357}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841891449}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841891482}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841891536}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797841891563}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841891834}
+{"type":"reasoning_delta","data":"content-length ","ts_unix_ms":1797841891848}
+{"type":"reasoning_delta","data":"header ","ts_unix_ms":1797841892436}
+{"type":"reasoning_delta","data":"(Z_BUF_ERROR)', async ","ts_unix_ms":1797841893936}
+{"type":"reasoning_delta","data":"() ","ts_unix_ms":1797841894016}
+{"type":"reasoning_delta","data":"=> ","ts_unix_ms":1797841894044}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797841894072}
+{"type":"reasoning_delta","data":"const ","ts_unix_ms":1797841894100}
+{"type":"reasoning_delta","data":"server ","ts_unix_ms":1797841894184}
+{"type":"reasoning_delta","data":"= ","ts_unix_ms":1797841894324}
+{"type":"reasoning_delta","data":"await ","ts_unix_ms":1797841894380}
+{"type":"reasoning_delta","data":"startHTTPServer(\n    (req, ","ts_unix_ms":1797841894409}
+{"type":"reasoning_delta","data":"res) ","ts_unix_ms":1797841894632}
+{"type":"reasoning_delta","data":"=> ","ts_unix_ms":1797841894662}
+{"type":"reasoning_delta","data":"{\n      ","ts_unix_ms":1797841894771}
+{"type":"reasoning_delta","data":"res.setHeader('Content-Encoding', ","ts_unix_ms":1797841894828}
+{"type":"reasoning_delta","data":"type);\n      ","ts_unix_ms":1797841894985}
+{"type":"reasoning_delta","data":"res.end();\n    ","ts_unix_ms":1797841895065}
+{"type":"reasoning_delta","data":"},\n    { ","ts_unix_ms":1797841895132}
+{"type":"reasoning_delta","data":"port: ","ts_unix_ms":1797841895235}
+{"type":"reasoning_delta","data":"SERVER_PORT }\n  ","ts_unix_ms":1797841895401}
+{"type":"reasoning_delta","data":");\n\n  ","ts_unix_ms":1797841895482}
+{"type":"reasoning_delta","data":"try ","ts_unix_ms":1797841896007}
+{"type":"reasoning_delta","data":"{\n    ","ts_unix_ms":1797841896420}
+{"type":"reasoning_delta","data":"await axios.get(`http://localhost:${server.address().port}`);\n  ","ts_unix_ms":1797841897849}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797841897928}
+{"type":"reasoning_delta","data":"finally ","ts_unix_ms":1797841898040}
+{"type":"reasoning_delta","data":"{\n    ","ts_unix_ms":1797841898095}
+{"type":"reasoning_delta","data":"await ","ts_unix_ms":1797841898123}
+{"type":"reasoning_delta","data":"stopHTTPServer(server);\n  ","ts_unix_ms":1797841898180}
+{"type":"reasoning_delta","data":"}\n","ts_unix_ms":1797841898236}
+{"type":"reasoning_delta","data":"});\n","ts_unix_ms":1797841898266}
+{"type":"reasoning_delta","data":"```\n\n","ts_unix_ms":1797841898291}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797841898318}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841898375}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841898459}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797841898487}
+{"type":"reasoning_delta","data":"`await ","ts_unix_ms":1797841898515}
+{"type":"reasoning_delta","data":"axios.get()` ","ts_unix_ms":1797841898543}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797841898571}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841898599}
+{"type":"reasoning_delta","data":"making ","ts_unix_ms":1797841898628}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797841898655}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841898719}
+{"type":"reasoning_delta","data":"about ","ts_unix_ms":1797841898780}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841898808}
+{"type":"reasoning_delta","data":"result. ","ts_unix_ms":1797841898835}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797841898864}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797841898891}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797841898920}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841898947}
+{"type":"reasoning_delta","data":"method ","ts_unix_ms":1797841898981}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841899035}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841899063}
+{"type":"reasoning_delta","data":"checking ","ts_unix_ms":1797841899090}
+{"type":"reasoning_delta","data":"anything. ","ts_unix_ms":1797841899117}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797841899226}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841899254}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797841899309}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797841899337}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841899364}
+{"type":"reasoning_delta","data":"flagging ","ts_unix_ms":1797841899391}
+{"type":"reasoning_delta","data":"as ","ts_unix_ms":1797841899419}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841899445}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841899500}
+{"type":"reasoning_delta","data":"without ","ts_unix_ms":1797841899528}
+{"type":"reasoning_delta","data":"assertions.\n\n","ts_unix_ms":1797841899555}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841899582}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797841899609}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841899636}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841899664}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841899691}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841899719}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841899747}
+{"type":"reasoning_delta","data":"verify ","ts_unix_ms":1797841899775}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841899802}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841899829}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797841899856}
+{"type":"reasoning_delta","data":"succeeds ","ts_unix_ms":1797841899883}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841899911}
+{"type":"reasoning_delta","data":"perhaps ","ts_unix_ms":1797841899958}
+{"type":"reasoning_delta","data":"returns ","ts_unix_ms":1797841899994}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841900020}
+{"type":"reasoning_delta","data":"expected ","ts_unix_ms":1797841900048}
+{"type":"reasoning_delta","data":"data. ","ts_unix_ms":1797841900075}
+{"type":"reasoning_delta","data":"Since ","ts_unix_ms":1797841900102}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841900129}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841900183}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841900210}
+{"type":"reasoning_delta","data":"named ","ts_unix_ms":1797841900264}
+{"type":"reasoning_delta","data":"\"should ","ts_unix_ms":1797841900291}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841900318}
+{"type":"reasoning_delta","data":"fail\", ","ts_unix_ms":1797841900346}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841900373}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841900400}
+{"type":"reasoning_delta","data":"assert ","ts_unix_ms":1797841900429}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841900482}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841900510}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797841900536}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797841900564}
+{"type":"reasoning_delta","data":"throw ","ts_unix_ms":1797841900591}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841900618}
+{"type":"reasoning_delta","data":"error ","ts_unix_ms":1797841900645}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841900672}
+{"type":"reasoning_delta","data":"maybe ","ts_unix_ms":1797841900700}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797841900726}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841900782}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797841900811}
+{"type":"reasoning_delta","data":"data.\n\n","ts_unix_ms":1797841900838}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841900866}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841900894}
+{"type":"reasoning_delta","data":"look ","ts_unix_ms":1797841900922}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841900951}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841900979}
+{"type":"reasoning_delta","data":"surrounding ","ts_unix_ms":1797841901007}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797841901035}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841901063}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841901091}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841901119}
+{"type":"reasoning_delta","data":"pattern ","ts_unix_ms":1797841901147}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841901175}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797841901203}
+{"type":"reasoning_delta","data":"type ","ts_unix_ms":1797841901232}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797841901258}
+{"type":"reasoning_delta","data":"assertion would be appropriate.","ts_unix_ms":1797841901343}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841902233}
+{"type":"text_delta","data":"\nI","ts_unix_ms":1797841902233}
+{"type":"text_delta","data":" ","ts_unix_ms":1797841919096}
+{"type":"text_delta","data":"can ","ts_unix_ms":1797841919125}
+{"type":"text_delta","data":"see ","ts_unix_ms":1797841919184}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841919214}
+{"type":"text_delta","data":"issue ","ts_unix_ms":1797841919244}
+{"type":"text_delta","data":"now. ","ts_unix_ms":1797841919272}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797841919301}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841919330}
+{"type":"text_delta","data":"case ","ts_unix_ms":1797841919418}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797841919446}
+{"type":"text_delta","data":"line ","ts_unix_ms":1797841919475}
+{"type":"text_delta","data":"1434 ","ts_unix_ms":1797841919505}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797841919567}
+{"type":"text_delta","data":"missing ","ts_unix_ms":1797841919592}
+{"type":"text_delta","data":"an ","ts_unix_ms":1797841919622}
+{"type":"text_delta","data":"assertion. ","ts_unix_ms":1797841919651}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841919680}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841919709}
+{"type":"text_delta","data":"read ","ts_unix_ms":1797841919738}
+{"type":"text_delta","data":"more ","ts_unix_ms":1797841919768}
+{"type":"text_delta","data":"context ","ts_unix_ms":1797841919797}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797841919826}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797841919855}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841919884}
+{"type":"text_delta","data":"pattern ","ts_unix_ms":1797841919913}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797841919942}
+{"type":"text_delta","data":"what ","ts_unix_ms":1797841919971}
+{"type":"text_delta","data":"should be asserted:\n","ts_unix_ms":1797841920373}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841921448}
+{"type":"tool_call_started","data":{"call_id":"call_30412e03bf8b482fa35e5908","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1420,"end_line":1460,"limit":45}},"ts_unix_ms":1797841921456}
+{"type":"tool_call_completed","data":{"call_id":"call_30412e03bf8b482fa35e5908","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":41703,"end_byte":43164,"limit_unit":"lines","requested_line_bounds":{"start_line":1420,"end_line":1460},"served_line_bounds":{"start_line":1420,"end_line":1460},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1420,"line_numbered":true,"bytes_returned":1461,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1420\t                res.removeHeader('Content-Length');\n1421\t                res.end();\n1422\t              },\n1423\t              { port: SERVER_PORT }\n1424\t            );\n1425\t\n1426\t            try {\n1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n1444\t              await axios.get(`http://localhost:${server.address().port}`);\n1445\t            } finally {\n1446\t              await stopHTTPServer(server);\n1447\t            }\n1448\t          });\n1449\t\n1450\t          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {\n1451\t            const server = await startHTTPServer(\n1452\t              async (req, res) => {\n1453\t                res.setHeader('Content-Encoding', type);\n1454\t                res.setHeader('Transfer-Encoding', 'chunked');\n1455\t                res.removeHeader('Content-Length');\n1456\t                res.write(await zipped);\n1457\t                setTimeout(() => res.socket.destroy(), 10);\n1458\t              },\n1459\t              { port: SERVER_PORT }\n1460\t            );\n"},"cost_hint":{"files_scanned":0,"bytes_read":1461,"matches_returned":0,"output_bytes":2205,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"d351be9ea20ccc2d2db6684b79b6d904191a8582e4c179fb05e51416e98ff58a","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797841921459}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841921484}
+{"type":"started","ts_unix_ms":1797841955414}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841955553}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797841955582}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841955611}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797841955670}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841955699}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841955727}
+{"type":"reasoning_delta","data":"pattern. ","ts_unix_ms":1797841955758}
+{"type":"reasoning_delta","data":"Looking ","ts_unix_ms":1797841955788}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841955818}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841955876}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841956078}
+{"type":"reasoning_delta","data":"before ","ts_unix_ms":1797841956108}
+{"type":"reasoning_delta","data":"(lines ","ts_unix_ms":1797841956138}
+{"type":"reasoning_delta","data":"1420-1430), ","ts_unix_ms":1797841956226}
+{"type":"reasoning_delta","data":"it does:\n\n","ts_unix_ms":1797841956283}
+{"type":"reasoning_delta","data":"```javascript\n","ts_unix_ms":1797841956369}
+{"type":"reasoning_delta","data":"try ","ts_unix_ms":1797841956397}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797841956426}
+{"type":"reasoning_delta","data":"const ","ts_unix_ms":1797841956455}
+{"type":"reasoning_delta","data":"{ ","ts_unix_ms":1797841956483}
+{"type":"reasoning_delta","data":"data ","ts_unix_ms":1797841956512}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797841956827}
+{"type":"reasoning_delta","data":"= await ","ts_unix_ms":1797841957003}
+{"type":"reasoning_delta","data":"axios.get(`http://localhost:${server.address().port}`);\n  ","ts_unix_ms":1797841957060}
+{"type":"reasoning_delta","data":"assert.strictEqual(data, '');\n","ts_unix_ms":1797841957089}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797841957176}
+{"type":"reasoning_delta","data":"finally ","ts_unix_ms":1797841957292}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797841957804}
+{"type":"reasoning_delta","data":"await ","ts_unix_ms":1797841957887}
+{"type":"reasoning_delta","data":"stopHTTPServer(server);\n","ts_unix_ms":1797841957944}
+{"type":"reasoning_delta","data":"}\n","ts_unix_ms":1797841957976}
+{"type":"reasoning_delta","data":"```\n\n","ts_unix_ms":1797841958001}
+{"type":"reasoning_delta","data":"And ","ts_unix_ms":1797841958058}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841958086}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841958114}
+{"type":"reasoning_delta","data":"that's ","ts_unix_ms":1797841958142}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797841958199}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841958402}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841958431}
+{"type":"reasoning_delta","data":"(lines ","ts_unix_ms":1797841958520}
+{"type":"reasoning_delta","data":"1434-1444) does:\n\n","ts_unix_ms":1797841958577}
+{"type":"reasoning_delta","data":"```javascript\n","ts_unix_ms":1797841958664}
+{"type":"reasoning_delta","data":"try ","ts_unix_ms":1797841958980}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797841959038}
+{"type":"reasoning_delta","data":"await axios.get(`http://localhost:${server.address().port}`);\n","ts_unix_ms":1797841959067}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797841959154}
+{"type":"reasoning_delta","data":"finally ","ts_unix_ms":1797841959269}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797841959298}
+{"type":"reasoning_delta","data":"await ","ts_unix_ms":1797841959356}
+{"type":"reasoning_delta","data":"stopHTTPServer(server);\n","ts_unix_ms":1797841959413}
+{"type":"reasoning_delta","data":"}\n","ts_unix_ms":1797841959441}
+{"type":"reasoning_delta","data":"```\n\n","ts_unix_ms":1797841959469}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841959498}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841959556}
+{"type":"reasoning_delta","data":"name ","ts_unix_ms":1797841959585}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841959614}
+{"type":"reasoning_delta","data":"\"should ","ts_unix_ms":1797841959645}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841959674}
+{"type":"reasoning_delta","data":"fail ","ts_unix_ms":1797841959702}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841959731}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841959759}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841959817}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797841959846}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841959989}
+{"type":"reasoning_delta","data":"content-length ","ts_unix_ms":1797841960018}
+{"type":"reasoning_delta","data":"header ","ts_unix_ms":1797841960048}
+{"type":"reasoning_delta","data":"(Z_BUF_ERROR)\", ","ts_unix_ms":1797841960077}
+{"type":"reasoning_delta","data":"so ","ts_unix_ms":1797841960107}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841960136}
+{"type":"reasoning_delta","data":"intent ","ts_unix_ms":1797841960165}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841960194}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841960223}
+{"type":"reasoning_delta","data":"verify ","ts_unix_ms":1797841960251}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841960308}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841960366}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797841960394}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797841960452}
+{"type":"reasoning_delta","data":"fail. ","ts_unix_ms":1797841960481}
+{"type":"reasoning_delta","data":"Since ","ts_unix_ms":1797841960510}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797841960538}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797841960597}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841960627}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797841960686}
+{"type":"reasoning_delta","data":"\"should ","ts_unix_ms":1797841960714}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841960743}
+{"type":"reasoning_delta","data":"fail\", ","ts_unix_ms":1797841960772}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841960800}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841960829}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841960857}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841960886}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841960915}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841960944}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841960972}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797841961001}
+{"type":"reasoning_delta","data":"succeeds ","ts_unix_ms":1797841961030}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841961058}
+{"type":"reasoning_delta","data":"returns ","ts_unix_ms":1797841961087}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841961147}
+{"type":"reasoning_delta","data":"expected ","ts_unix_ms":1797841961171}
+{"type":"reasoning_delta","data":"data.\n\n","ts_unix_ms":1797841961201}
+{"type":"reasoning_delta","data":"Looking ","ts_unix_ms":1797841961230}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841961287}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841961344}
+{"type":"reasoning_delta","data":"server ","ts_unix_ms":1797841961373}
+{"type":"reasoning_delta","data":"setup, ","ts_unix_ms":1797841961458}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797841961661}
+{"type":"reasoning_delta","data":"setting:\n","ts_unix_ms":1797841961690}
+{"type":"reasoning_delta","data":"```javascript\n","ts_unix_ms":1797841961775}
+{"type":"reasoning_delta","data":"res.setHeader('Content-Encoding', ","ts_unix_ms":1797841961833}
+{"type":"reasoning_delta","data":"type);\n","ts_unix_ms":1797841961890}
+{"type":"reasoning_delta","data":"res.end();\n","ts_unix_ms":1797841961948}
+{"type":"reasoning_delta","data":"```\n\n","ts_unix_ms":1797841961976}
+{"type":"reasoning_delta","data":"So ","ts_unix_ms":1797841962005}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797841962033}
+{"type":"reasoning_delta","data":"sending ","ts_unix_ms":1797841962061}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841962090}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841962119}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797841962204}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841962262}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841962291}
+{"type":"reasoning_delta","data":"content-encoding ","ts_unix_ms":1797841962320}
+{"type":"reasoning_delta","data":"header. ","ts_unix_ms":1797841962351}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841962378}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841962408}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841962436}
+{"type":"reasoning_delta","data":"assert ","ts_unix_ms":1797841962465}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841962493}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841962522}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797841962551}
+{"type":"reasoning_delta","data":"succeeds ","ts_unix_ms":1797841962578}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841962606}
+{"type":"reasoning_delta","data":"perhaps ","ts_unix_ms":1797841962635}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841962664}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841962692}
+{"type":"reasoning_delta","data":"data ","ts_unix_ms":1797841962749}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841962778}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841962806}
+{"type":"reasoning_delta","data":"(like ","ts_unix_ms":1797841962835}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841962891}
+{"type":"reasoning_delta","data":"previous ","ts_unix_ms":1797841962919}
+{"type":"reasoning_delta","data":"test).\n\n","ts_unix_ms":1797841962948}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841963033}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797841963090}
+{"type":"reasoning_delta","data":"add:\n","ts_unix_ms":1797841963118}
+{"type":"reasoning_delta","data":"```javascript\n","ts_unix_ms":1797841963146}
+{"type":"reasoning_delta","data":"const ","ts_unix_ms":1797841963175}
+{"type":"reasoning_delta","data":"{ ","ts_unix_ms":1797841963203}
+{"type":"reasoning_delta","data":"data ","ts_unix_ms":1797841963231}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797841963546}
+{"type":"reasoning_delta","data":"= await ","ts_unix_ms":1797841963688}
+{"type":"reasoning_delta","data":"axios.get(`http://localhost:${server.address().port}`);\n","ts_unix_ms":1797841963745}
+{"type":"reasoning_delta","data":"assert.strictEqual(data, ","ts_unix_ms":1797841963802}
+{"type":"reasoning_delta","data":"'');\n","ts_unix_ms":1797841963830}
+{"type":"reasoning_delta","data":"```\n\n","ts_unix_ms":1797841963859}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797841963888}
+{"type":"reasoning_delta","data":"follows ","ts_unix_ms":1797841963917}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841963945}
+{"type":"reasoning_delta","data":"same ","ts_unix_ms":1797841963974}
+{"type":"reasoning_delta","data":"pattern ","ts_unix_ms":1797841964002}
+{"type":"reasoning_delta","data":"as ","ts_unix_ms":1797841964030}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841964058}
+{"type":"reasoning_delta","data":"previous ","ts_unix_ms":1797841964086}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841964115}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841964143}
+{"type":"reasoning_delta","data":"verifies ","ts_unix_ms":1797841964171}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841964200}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841964227}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797841964256}
+{"type":"reasoning_delta","data":"succeeds ","ts_unix_ms":1797841964284}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841964341}
+{"type":"reasoning_delta","data":"returns ","ts_unix_ms":1797841964370}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841964403}
+{"type":"reasoning_delta","data":"data, ","ts_unix_ms":1797841964431}
+{"type":"reasoning_delta","data":"which ","ts_unix_ms":1797841964459}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841964487}
+{"type":"reasoning_delta","data":"appropriate ","ts_unix_ms":1797841964515}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797841964544}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841964602}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841964629}
+{"type":"reasoning_delta","data":"named \"should not fail\".","ts_unix_ms":1797841964714}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841964827}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841964827}
+{"type":"text_delta","data":"Now ","ts_unix_ms":1797841964856}
+{"type":"text_delta","data":"I ","ts_unix_ms":1797841964884}
+{"type":"text_delta","data":"can ","ts_unix_ms":1797841964941}
+{"type":"text_delta","data":"see ","ts_unix_ms":1797841964971}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841964999}
+{"type":"text_delta","data":"issue. ","ts_unix_ms":1797841965028}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797841965056}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841965085}
+{"type":"text_delta","data":"case ","ts_unix_ms":1797841965170}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797841965198}
+{"type":"text_delta","data":"line ","ts_unix_ms":1797841965226}
+{"type":"text_delta","data":"1434 ","ts_unix_ms":1797841965256}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797841965312}
+{"type":"text_delta","data":"missing ","ts_unix_ms":1797841965340}
+{"type":"text_delta","data":"an ","ts_unix_ms":1797841965369}
+{"type":"text_delta","data":"assertion. ","ts_unix_ms":1797841965397}
+{"type":"text_delta","data":"Looking ","ts_unix_ms":1797841965425}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797841965454}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841965482}
+{"type":"text_delta","data":"pattern ","ts_unix_ms":1797841965511}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797841965540}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841965596}
+{"type":"text_delta","data":"previous ","ts_unix_ms":1797841965795}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841965823}
+{"type":"text_delta","data":"(lines ","ts_unix_ms":1797841965853}
+{"type":"text_delta","data":"1420-1430), ","ts_unix_ms":1797841965881}
+{"type":"text_delta","data":"it ","ts_unix_ms":1797841965910}
+{"type":"text_delta","data":"properly ","ts_unix_ms":1797841965938}
+{"type":"text_delta","data":"asserts ","ts_unix_ms":1797841965970}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797841965995}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841966052}
+{"type":"text_delta","data":"data ","ts_unix_ms":1797841966080}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797841966108}
+{"type":"text_delta","data":"empty. ","ts_unix_ms":1797841966136}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797841966166}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841966250}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797841966277}
+{"type":"text_delta","data":"line ","ts_unix_ms":1797841966305}
+{"type":"text_delta","data":"1434 ","ts_unix_ms":1797841966364}
+{"type":"text_delta","data":"just ","ts_unix_ms":1797841966451}
+{"type":"text_delta","data":"calls ","ts_unix_ms":1797841966479}
+{"type":"text_delta","data":"`await ","ts_unix_ms":1797841966508}
+{"type":"text_delta","data":"axios.get()` ","ts_unix_ms":1797841966537}
+{"type":"text_delta","data":"without ","ts_unix_ms":1797841966564}
+{"type":"text_delta","data":"checking ","ts_unix_ms":1797841966622}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841966650}
+{"type":"text_delta","data":"result.\n\n","ts_unix_ms":1797841966678}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841966706}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841966738}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797841966763}
+{"type":"text_delta","data":"this ","ts_unix_ms":1797841966791}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797841966822}
+{"type":"text_delta","data":"adding ","ts_unix_ms":1797841966849}
+{"type":"text_delta","data":"an ","ts_unix_ms":1797841966878}
+{"type":"text_delta","data":"assertion ","ts_unix_ms":1797841966907}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797841966934}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841966962}
+{"type":"text_delta","data":"call ","ts_unix_ms":1797841966990}
+{"type":"text_delta","data":"succeeds ","ts_unix_ms":1797841967018}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797841967047}
+{"type":"text_delta","data":"returns empty data:\n","ts_unix_ms":1797841967448}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841972141}
+{"type":"tool_call_started","data":{"call_id":"call_5cb9be44ab3c4b68be332341","name":"apply_patch","arguments":{"operations":[{"kind":"search_replace","path":"tests/unit/adapters/http.test.js","search":"try {\n              await axios.get(`http://localhost:${server.address().port}`);\n            } finally {","replace":"try {\n              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n              assert.strictEqual(data, '');\n            } finally {","allow_multiple":false,"start_line":1434}],"then_run":"npx vitest run --project unit"}},"ts_unix_ms":1797841972166}
+{"type":"tool_call_started","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","name":"shell","arguments":{"command":"npx vitest run --project unit","description":"Check the edit before it"}},"ts_unix_ms":1797841972231}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":1000},"ts_unix_ms":1797841973250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":2002},"ts_unix_ms":1797841974252}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":3000},"ts_unix_ms":1797841975250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":4000},"ts_unix_ms":1797841976250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":5001},"ts_unix_ms":1797841977251}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":6000},"ts_unix_ms":1797841978249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":7001},"ts_unix_ms":1797841979251}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":8000},"ts_unix_ms":1797841980250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":9000},"ts_unix_ms":1797841981249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":10001},"ts_unix_ms":1797841982250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":11000},"ts_unix_ms":1797841983250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":12000},"ts_unix_ms":1797841984250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":13000},"ts_unix_ms":1797841985250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":14001},"ts_unix_ms":1797841986250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":15000},"ts_unix_ms":1797841987250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":16000},"ts_unix_ms":1797841988250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":17000},"ts_unix_ms":1797841989250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":18000},"ts_unix_ms":1797841990249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":19000},"ts_unix_ms":1797841991250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":20000},"ts_unix_ms":1797841992250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":21000},"ts_unix_ms":1797841993250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":22000},"ts_unix_ms":1797841994249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":23000},"ts_unix_ms":1797841995250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":24000},"ts_unix_ms":1797841996250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":25000},"ts_unix_ms":1797841997250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":26000},"ts_unix_ms":1797841998250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":27001},"ts_unix_ms":1797841999250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":28000},"ts_unix_ms":1797842000250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":29000},"ts_unix_ms":1797842001250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":30000},"ts_unix_ms":1797842002250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":31000},"ts_unix_ms":1797842003250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":32000},"ts_unix_ms":1797842004250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":33000},"ts_unix_ms":1797842005250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":34000},"ts_unix_ms":1797842006250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":35000},"ts_unix_ms":1797842007250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":36000},"ts_unix_ms":1797842008250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":37000},"ts_unix_ms":1797842009250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":38000},"ts_unix_ms":1797842010249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":39000},"ts_unix_ms":1797842011249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":40000},"ts_unix_ms":1797842012250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":41001},"ts_unix_ms":1797842013250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":42000},"ts_unix_ms":1797842014249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":43001},"ts_unix_ms":1797842015250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":44000},"ts_unix_ms":1797842016250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":45000},"ts_unix_ms":1797842017250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":46000},"ts_unix_ms":1797842018249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":47000},"ts_unix_ms":1797842019250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":48000},"ts_unix_ms":1797842020249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":49000},"ts_unix_ms":1797842021250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":50000},"ts_unix_ms":1797842022249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":51000},"ts_unix_ms":1797842023250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":52000},"ts_unix_ms":1797842024249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":53000},"ts_unix_ms":1797842025250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":54001},"ts_unix_ms":1797842026250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":55000},"ts_unix_ms":1797842027250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":56000},"ts_unix_ms":1797842028250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":57001},"ts_unix_ms":1797842029250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":58001},"ts_unix_ms":1797842030250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":59000},"ts_unix_ms":1797842031250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":60000},"ts_unix_ms":1797842032249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":61000},"ts_unix_ms":1797842033250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":62000},"ts_unix_ms":1797842034249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":63000},"ts_unix_ms":1797842035250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":64000},"ts_unix_ms":1797842036250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":65001},"ts_unix_ms":1797842037250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":66000},"ts_unix_ms":1797842038249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":67000},"ts_unix_ms":1797842039250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":68000},"ts_unix_ms":1797842040249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":69000},"ts_unix_ms":1797842041250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":70000},"ts_unix_ms":1797842042249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":71000},"ts_unix_ms":1797842043250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":72000},"ts_unix_ms":1797842044250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":73000},"ts_unix_ms":1797842045249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":74000},"ts_unix_ms":1797842046250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":75000},"ts_unix_ms":1797842047250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":76000},"ts_unix_ms":1797842048249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":77000},"ts_unix_ms":1797842049250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":78000},"ts_unix_ms":1797842050250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":79001},"ts_unix_ms":1797842051250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":80000},"ts_unix_ms":1797842052249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":81000},"ts_unix_ms":1797842053250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":82000},"ts_unix_ms":1797842054249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":83000},"ts_unix_ms":1797842055250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":84000},"ts_unix_ms":1797842056250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":85000},"ts_unix_ms":1797842057249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":86000},"ts_unix_ms":1797842058249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":87000},"ts_unix_ms":1797842059250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":88000},"ts_unix_ms":1797842060250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":89001},"ts_unix_ms":1797842061250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":90000},"ts_unix_ms":1797842062249}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":91000},"ts_unix_ms":1797842063250}
+{"type":"tool_progress","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","elapsed_ms":92000},"ts_unix_ms":1797842064250}
+{"type":"tool_call_completed","data":{"call_id":"call_5cb9be44ab3c4b68be332341_then_run","tool_name":"shell","status":"Error","content":{"command":"npx vitest run --project unit","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"family=vitest total=1874 passed=1873 failed=0 skipped=1 Test Files  1 failed | 77 passed (78) Duration  90.56s (tests 86%, import 11%, transform 2%, worker 1%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 4 from 40 bytes (10.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 8 from 40 bytes (20.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 12 from 40 bytes (30.0%)\nstdout | tests/unit/adapters/http.test.js > supports http with nodejs > should support buffers\nServer warning: aborted\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 16 from 40 bytes (40.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 20 from 40 bytes (50.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 24 from 40 bytes (60.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 28 from 40 bytes (70.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 32 from 40 bytes (80.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 36 from 40 bytes (90.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 40 from 40 bytes (100.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 4 from 40 bytes (10.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 8 from 40 bytes (20.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 12 from 40 bytes (30.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 16 from 40 bytes (40.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 20 from 40 bytes (50.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 24 from 40 bytes (60.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 28 from 40 bytes (70.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 32 from 40 bytes (80.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 36 from 40 bytes (90.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 40 from 40 bytes (100.0%)\nstdout | tests/unit/adapters/http.test.js > supports http with nodejs > should support function as paramsSerializer value\nServer warning: Premature close","stderr":"(node:449) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:257) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nstderr | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > request aborting > should be able to abort the response stream\nHTTP server error: Error: aborted\n    at abortIncoming (node:_http_server:838:17)\n    at socketOnClose (node:_http_server:832:3)\n    at Socket.emit (node:events:531:35)\n    at TCP.<anonymous> (node:net:347:12) {\n  code: 'ECONNRESET',\n  bufferedData: 'chunkchunkchunkchunk'\n}\n\n\n⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL   unit  tests/unit/adapters/formBodyLength.test.js [ tests/unit/adapters/formBodyLength.test.js ]\nError: Cannot find module '../../lib/platform/index.js' imported from /data/nightshift/run-axios-rh5/patient/tests/unit/adapters/formBodyLength.test.js\n ❯ tests/unit/adapters/formBodyLength.test.js:2:1\n      1| import { describe, expect, it, vi } from 'vitest';\n      2| import platform from '../../lib/platform/index.js';\n       | ^\n      3| import axios from '../../index.js';\n      4| import createMultipartBody from '../../lib/core/createMultipartBody.js…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n","truncated":false,"validation_verdict":"code_failure","validation_reason":"validation_exit_failure","validation_note":"the recognized validation command completed with a failing status","exit_code":1,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"memory":{"pressure_at_end":"memory stalls at 0.0% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"output_shape":{"mode":"shaped","family":"vitest","kind":"structured","captured_stdout_bytes":23528,"captured_stderr_bytes":2104,"shaped_stdout_bytes":4010,"shaped_stderr_bytes":1622,"raw_output_sha256":"2157c4fe2120fa4fb6aebe81dea04225757e84de15d140a3a923bf1a420641f1","savings_mechanism":"shell_shaper","command_family":"vitest","command_intent":"test","shaping_support":"exact","permission_target":"npx"}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":25632,"process_output_bytes":25632,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":25819,"emitted_output_bytes":5848,"saved_output_bytes":19971,"preview_bytes":5632},"receipt":{"output_sha256":"2157c4fe2120fa4fb6aebe81dea04225757e84de15d140a3a923bf1a420641f1"}},"ts_unix_ms":1797842064863}
+{"type":"tool_call_completed","data":{"call_id":"call_5cb9be44ab3c4b68be332341","tool_name":"apply_patch","status":"Success","content":{"dry_run":false,"plan_id":null,"patch_format":"search_replace","operations":[{"patch_index":0,"kind":"search_replace","path":"tests/unit/adapters/http.test.js","matches":1,"allow_multiple":false,"bytes_delta":61}],"files":[{"path":"tests/unit/adapters/http.test.js","before_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","after_sha256":"3994af36ac36bcefbddd0e2e7e101798679ea24de0faea6b957c682588b821ca","bytes_before":258832,"bytes_after":258893,"changed":true,"line_changes":[[1444,1,1444,2]]}],"locality":{"checked":false,"status":"unchecked","source":"impact_paths","reason":"no impact paths were supplied and no plan neighborhood was in force; pass impact_paths, or apply with the plan_id plan_patch issued","inside_paths":[],"outside_paths":[],"patch_paths":["tests/unit/adapters/http.test.js"]},"warnings":[],"applied_delta":{"exact":true,"operations":[{"kind":"search_replace","status":"applied","path":"tests/unit/adapters/http.test.js","exact":true,"patch_index":0}]},"delta":[{"path":"tests/unit/adapters/http.test.js","status":"applied","exact":true}],"unified_diff":"--- a/tests/unit/adapters/http.test.js\n+++ b/tests/unit/adapters/http.test.js\n@@ -1441,7 +1441,8 @@\n             );\n \n             try {\n-              await axios.get(`http://localhost:${server.address().port}`);\n+              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n+              assert.strictEqual(data, '');\n             } finally {\n               await stopHTTPServer(server);\n             }\n","post_edit_context":{"files":[{"path":"tests/unit/adapters/http.test.js","start_line":1442,"content":"\n            try {\n              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n              assert.strictEqual(data, '');\n            } finally {\n              await stopHTTPServer(server);\n","partial":true}],"omitted_files":0},"model_receipt_version":1,"then_run":{"command":"npx vitest run --project unit","covers":["call_5cb9be44ab3c4b68be332341"],"status":"Error","output":"Exit code: 1\nvalidation: code_failure - the recognized validation command completed with a failing status\nmemory: {\"pressure_at_end\":\"memory stalls at 0.0% (full avg10)\"}\noutput shaped as structured\nOutput:\nfamily=vitest total=1874 passed=1873 failed=0 skipped=1 Test Files  1 failed | 77 passed (78) Duration  90.56s (tests 86%, import 11%, transform 2%, worker 1%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 4 from 40 bytes (10.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 8 from 40 bytes (20.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 12 from 40 bytes (30.0%)\nstdout | tests/unit/adapters/http.test.js > supports http with nodejs > should support buffers\nServer warning: aborted\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 16 from 40 bytes (40.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 20 from 40 bytes (50.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 24 from 40 bytes (60.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 28 from 40 bytes (70.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 32 from 40 bytes (80.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 36 from 40 bytes (90.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > upload > should support upload progress capturing\nUpload Progress 40 from 40 bytes (100.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 4 from 40 bytes (10.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 8 from 40 bytes (20.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 12 from 40 bytes (30.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 16 from 40 bytes (40.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 20 from 40 bytes (50.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 24 from 40 bytes (60.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 28 from 40 bytes (70.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 32 from 40 bytes (80.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 36 from 40 bytes (90.0%)\nstdout | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > progress > download > should support download progress capturing\nDownload Progress 40 from 40 bytes (100.0%)\nstdout | tests/unit/adapters/http.test.js > supports http with nodejs > should support function as paramsSerializer value\nServer warning: Premature close\nStderr:\n(node:449) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:257) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\nstderr | tests/unit/adapters/fetch.test.js > supports fetch with nodejs > request aborting > should be able to abort the response stream\nHTTP server error: Error: aborted\n    at abortIncoming (node:_http_server:838:17)\n    at socketOnClose (node:_http_server:832:3)\n    at Socket.emit (node:events:531:35)\n    at TCP.<anonymous> (node:net:347:12) {\n  code: 'ECONNRESET',\n  bufferedData: 'chunkchunkchunkchunk'\n}\n\n\n⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL   unit  tests/unit/adapters/formBodyLength.test.js [ tests/unit/adapters/formBodyLength.test.js ]\nError: Cannot find module '../../lib/platform/index.js' imported from /data/nightshift/run-axios-rh5/patient/tests/unit/adapters/formBodyLength.test.js\n ❯ tests/unit/adapters/formBodyLength.test.js:2:1\n      1| import { describe, expect, it, vi } from 'vitest';\n      2| import platform from '../../lib/platform/index.js';\n       | ^\n      3| import axios from '../../index.js';\n      4| import createMultipartBody from '../../lib/core/createMultipartBody.js…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n","exit_code":1},"edit_reminder":"This edit changed lines of tests/unit/adapters/http.test.js that the repository already had (should not fail with an empty response with content-length header (Z_BUF_ERROR)). Existing tests encode current behaviour: change one only where the request changes that behaviour; if your change broke it, fix the code instead."},"cost_hint":{"files_scanned":0,"bytes_read":258832,"matches_returned":0,"output_bytes":8366,"redactions":0,"truncated":false,"tool_execution_attempts":1},"receipt":{"output_sha256":"f26ef73fbf9816686c3ab23ba0b6c97e3066827d443991ebd423fcc8fe3544e7"}},"ts_unix_ms":1797842064875}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797842064914}
+{"type":"started","ts_unix_ms":1797842070271}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797842070401}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842070458}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842070487}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797842070516}
+{"type":"reasoning_delta","data":"failed, ","ts_unix_ms":1797842070543}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797842070572}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797842070600}
+{"type":"reasoning_delta","data":"because ","ts_unix_ms":1797842070658}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797842070687}
+{"type":"reasoning_delta","data":"my ","ts_unix_ms":1797842070715}
+{"type":"reasoning_delta","data":"change. ","ts_unix_ms":1797842070744}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842070777}
+{"type":"reasoning_delta","data":"failure ","ts_unix_ms":1797842070801}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842070829}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797842070857}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797842070886}
+{"type":"reasoning_delta","data":"different ","ts_unix_ms":1797842071087}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842071115}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797842071172}
+{"type":"reasoning_delta","data":"(formBodyLength.test.js) ","ts_unix_ms":1797842071201}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842071229}
+{"type":"reasoning_delta","data":"can't ","ts_unix_ms":1797842071286}
+{"type":"reasoning_delta","data":"find ","ts_unix_ms":1797842071315}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797842071344}
+{"type":"reasoning_delta","data":"module. ","ts_unix_ms":1797842071372}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797842071400}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842071429}
+{"type":"reasoning_delta","data":"unrelated ","ts_unix_ms":1797842071458}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797842071516}
+{"type":"reasoning_delta","data":"my ","ts_unix_ms":1797842071545}
+{"type":"reasoning_delta","data":"fix.\n\n","ts_unix_ms":1797842071572}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797842071601}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797842071630}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797842071658}
+{"type":"reasoning_delta","data":"if ","ts_unix_ms":1797842071687}
+{"type":"reasoning_delta","data":"my ","ts_unix_ms":1797842071715}
+{"type":"reasoning_delta","data":"specific ","ts_unix_ms":1797842071743}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842071773}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842071801}
+{"type":"reasoning_delta","data":"now ","ts_unix_ms":1797842071829}
+{"type":"reasoning_delta","data":"passing ","ts_unix_ms":1797842071865}
+{"type":"reasoning_delta","data":"by ","ts_unix_ms":1797842071886}
+{"type":"reasoning_delta","data":"running ","ts_unix_ms":1797842071972}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797842072001}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842072029}
+{"type":"reasoning_delta","data":"http.test.js ","ts_unix_ms":1797842072058}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797842072086}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797842072115}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797842072144}
+{"type":"reasoning_delta","data":"if ","ts_unix_ms":1797842072174}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842072203}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797842072231}
+{"type":"reasoning_delta","data":"I added works correctly.","ts_unix_ms":1797842072317}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797842072430}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797842072430}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842072459}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797842072488}
+{"type":"text_delta","data":"failure ","ts_unix_ms":1797842072516}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797842072544}
+{"type":"text_delta","data":"in ","ts_unix_ms":1797842072573}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797842072772}
+{"type":"text_delta","data":"different ","ts_unix_ms":1797842072829}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797842072858}
+{"type":"text_delta","data":"(formBodyLength.test.js) ","ts_unix_ms":1797842072885}
+{"type":"text_delta","data":"that's ","ts_unix_ms":1797842072914}
+{"type":"text_delta","data":"unrelated ","ts_unix_ms":1797842072971}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797842072999}
+{"type":"text_delta","data":"my ","ts_unix_ms":1797842073028}
+{"type":"text_delta","data":"change. ","ts_unix_ms":1797842073056}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797842073085}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797842073114}
+{"type":"text_delta","data":"run ","ts_unix_ms":1797842073199}
+{"type":"text_delta","data":"just ","ts_unix_ms":1797842073228}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842073257}
+{"type":"text_delta","data":"http.test.js ","ts_unix_ms":1797842073285}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797842073314}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797842073343}
+{"type":"text_delta","data":"verify ","ts_unix_ms":1797842073371}
+{"type":"text_delta","data":"my fix works:\n","ts_unix_ms":1797842073773}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797842074666}
+{"type":"tool_call_started","data":{"call_id":"call_e5eaf92cd67d49ea90519611","name":"shell","arguments":{"command":"npx vitest run tests/unit/adapters/http.test.js","description":"Run only the http.test.js file to verify the fix"}},"ts_unix_ms":1797842074685}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":1000},"ts_unix_ms":1797842075699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":2000},"ts_unix_ms":1797842076700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":3000},"ts_unix_ms":1797842077699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":4000},"ts_unix_ms":1797842078700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":5000},"ts_unix_ms":1797842079699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":6000},"ts_unix_ms":1797842080700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":7000},"ts_unix_ms":1797842081700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":8000},"ts_unix_ms":1797842082699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":9000},"ts_unix_ms":1797842083700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":10000},"ts_unix_ms":1797842084700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":11001},"ts_unix_ms":1797842085700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":12000},"ts_unix_ms":1797842086699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":13000},"ts_unix_ms":1797842087699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":14000},"ts_unix_ms":1797842088700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":15000},"ts_unix_ms":1797842089700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":16001},"ts_unix_ms":1797842090700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":17000},"ts_unix_ms":1797842091700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":18000},"ts_unix_ms":1797842092700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":19000},"ts_unix_ms":1797842093700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":20001},"ts_unix_ms":1797842094700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":21000},"ts_unix_ms":1797842095699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":22000},"ts_unix_ms":1797842096699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":23000},"ts_unix_ms":1797842097700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":24000},"ts_unix_ms":1797842098699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":25000},"ts_unix_ms":1797842099699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":26000},"ts_unix_ms":1797842100699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":27000},"ts_unix_ms":1797842101699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":28000},"ts_unix_ms":1797842102700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":29000},"ts_unix_ms":1797842103699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":30000},"ts_unix_ms":1797842104699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":31000},"ts_unix_ms":1797842105699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":32000},"ts_unix_ms":1797842106699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":33000},"ts_unix_ms":1797842107699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":34000},"ts_unix_ms":1797842108699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":35000},"ts_unix_ms":1797842109699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":36000},"ts_unix_ms":1797842110699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":37000},"ts_unix_ms":1797842111699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":38000},"ts_unix_ms":1797842112700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":39000},"ts_unix_ms":1797842113700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":40000},"ts_unix_ms":1797842114699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":41000},"ts_unix_ms":1797842115699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":42000},"ts_unix_ms":1797842116699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":43000},"ts_unix_ms":1797842117699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":44000},"ts_unix_ms":1797842118699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":45000},"ts_unix_ms":1797842119699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":46000},"ts_unix_ms":1797842120699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":47000},"ts_unix_ms":1797842121699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":48000},"ts_unix_ms":1797842122699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":49000},"ts_unix_ms":1797842123699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":50000},"ts_unix_ms":1797842124699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":51000},"ts_unix_ms":1797842125699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":52000},"ts_unix_ms":1797842126700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":53000},"ts_unix_ms":1797842127699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":54000},"ts_unix_ms":1797842128699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":55000},"ts_unix_ms":1797842129700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":56000},"ts_unix_ms":1797842130699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":57000},"ts_unix_ms":1797842131699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":58000},"ts_unix_ms":1797842132700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":59000},"ts_unix_ms":1797842133699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":60000},"ts_unix_ms":1797842134699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":61000},"ts_unix_ms":1797842135699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":62000},"ts_unix_ms":1797842136699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":63000},"ts_unix_ms":1797842137700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":64000},"ts_unix_ms":1797842138700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":65001},"ts_unix_ms":1797842139700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":66000},"ts_unix_ms":1797842140699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":67001},"ts_unix_ms":1797842141701}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":68001},"ts_unix_ms":1797842142700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":69001},"ts_unix_ms":1797842143700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":70000},"ts_unix_ms":1797842144699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":71000},"ts_unix_ms":1797842145699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":72000},"ts_unix_ms":1797842146700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":73000},"ts_unix_ms":1797842147700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":74000},"ts_unix_ms":1797842148700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":75001},"ts_unix_ms":1797842149700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":76000},"ts_unix_ms":1797842150699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":77000},"ts_unix_ms":1797842151700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":78001},"ts_unix_ms":1797842152700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":79000},"ts_unix_ms":1797842153700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":80000},"ts_unix_ms":1797842154699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":81000},"ts_unix_ms":1797842155700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":82000},"ts_unix_ms":1797842156699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":83000},"ts_unix_ms":1797842157700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":84000},"ts_unix_ms":1797842158699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":85000},"ts_unix_ms":1797842159700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":86000},"ts_unix_ms":1797842160700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":87001},"ts_unix_ms":1797842161700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":88000},"ts_unix_ms":1797842162699}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":89000},"ts_unix_ms":1797842163700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":90000},"ts_unix_ms":1797842164700}
+{"type":"tool_progress","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","elapsed_ms":91001},"ts_unix_ms":1797842165700}
+{"type":"tool_call_completed","data":{"call_id":"call_e5eaf92cd67d49ea90519611","tool_name":"shell","status":"Success","content":{"command":"npx vitest run tests/unit/adapters/http.test.js","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"family=vitest total=284 passed=284 failed=0 skipped=0 Test Files  1 passed (1) Duration  89.28s (tests 99%, import 1%)\nstdout | tests/unit/adapters/http.test.js > supports http with nodejs > should support buffers\nServer warning: aborted\nstdout | tests/unit/adapters/http.test.js > supports http with nodejs > should support function as paramsSerializer value\nServer warning: Premature close","stderr":"(node:1124) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\n(Use `node --trace-warnings ...` to show where the warning was created)\n","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"validation_exit_success","validation_note":"the recognized validation command completed successfully","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"memory":{"pressure_at_start":"memory stalls at 0.0% (full avg10)","pressure_at_end":"memory stalls at 0.0% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"output_shape":{"mode":"shaped","family":"vitest","kind":"structured","captured_stdout_bytes":4860,"captured_stderr_bytes":251,"shaped_stdout_bytes":391,"shaped_stderr_bytes":251,"raw_output_sha256":"e65607cce21e23a00e065572fb8deedb4c28482ccb73e0343bc78e69a167ff16","savings_mechanism":"shell_shaper","command_family":"vitest","command_intent":"test","shaping_support":"exact","permission_target":"npx"}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":5111,"process_output_bytes":5111,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":5262,"emitted_output_bytes":822,"saved_output_bytes":4440,"preview_bytes":642},"receipt":{"output_sha256":"e65607cce21e23a00e065572fb8deedb4c28482ccb73e0343bc78e69a167ff16"}},"ts_unix_ms":1797842166051}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797842166080}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f337a5c613e069-32-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"transport","phase":"response","execution":"outcome_unknown","committed_output":false},"last_failure":{"category":"transport","phase":"response","execution":"outcome_unknown","committed_output":false},"last_action":"retry_stream","attempts":1,"delay_ms":227,"next_action":"none"}},"ts_unix_ms":1797842256089}
+{"type":"provider_retry","data":{"reason":"stream_reconnect","attempt":1,"retrying":true,"delay_ms":227,"historical":false},"ts_unix_ms":1797842256089}
+{"type":"started","ts_unix_ms":1797842290676}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797842292030}
+{"type":"reasoning_delta","data":"Great! ","ts_unix_ms":1797842292056}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842292085}
+{"type":"reasoning_delta","data":"http.test.js ","ts_unix_ms":1797842292113}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797842292141}
+{"type":"reasoning_delta","data":"now ","ts_unix_ms":1797842292200}
+{"type":"reasoning_delta","data":"passes ","ts_unix_ms":1797842292513}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797842293194}
+{"type":"reasoning_delta","data":"tests, ","ts_unix_ms":1797842293251}
+{"type":"reasoning_delta","data":"including ","ts_unix_ms":1797842293278}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842293334}
+{"type":"reasoning_delta","data":"one ","ts_unix_ms":1797842293363}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797842293391}
+{"type":"reasoning_delta","data":"fixed. ","ts_unix_ms":1797842293420}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842293448}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842293479}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842293506}
+{"type":"reasoning_delta","data":"was ","ts_unix_ms":1797842293537}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797842293565}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797842293595}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797842293623}
+{"type":"reasoning_delta","data":"now ","ts_unix_ms":1797842293652}
+{"type":"reasoning_delta","data":"has ","ts_unix_ms":1797842293680}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842293710}
+{"type":"reasoning_delta","data":"proper ","ts_unix_ms":1797842293738}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797842293767}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797842293795}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842293852}
+{"type":"reasoning_delta","data":"working ","ts_unix_ms":1797842293882}
+{"type":"reasoning_delta","data":"correctly.\n\n","ts_unix_ms":1797842293910}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797842293939}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797842293979}
+{"type":"reasoning_delta","data":"verify ","ts_unix_ms":1797842294007}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842294036}
+{"type":"reasoning_delta","data":"my ","ts_unix_ms":1797842294068}
+{"type":"reasoning_delta","data":"change ","ts_unix_ms":1797842294094}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842294124}
+{"type":"reasoning_delta","data":"correct ","ts_unix_ms":1797842294152}
+{"type":"reasoning_delta","data":"by ","ts_unix_ms":1797842294182}
+{"type":"reasoning_delta","data":"looking ","ts_unix_ms":1797842294210}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797842294239}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842294268}
+{"type":"reasoning_delta","data":"specific test I modified:","ts_unix_ms":1797842294356}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797842294557}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797842294557}
+{"type":"text_delta","data":"Perfect! ","ts_unix_ms":1797842294591}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842294618}
+{"type":"text_delta","data":"http.test.js ","ts_unix_ms":1797842294690}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797842294746}
+{"type":"text_delta","data":"now ","ts_unix_ms":1797842294803}
+{"type":"text_delta","data":"passes ","ts_unix_ms":1797842294836}
+{"type":"text_delta","data":"all ","ts_unix_ms":1797842294859}
+{"type":"text_delta","data":"tests. ","ts_unix_ms":1797842294888}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797842294916}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797842294944}
+{"type":"text_delta","data":"verify ","ts_unix_ms":1797842294972}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842295001}
+{"type":"text_delta","data":"specific ","ts_unix_ms":1797842295029}
+{"type":"text_delta","data":"change I made:\n","ts_unix_ms":1797842295429}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f337a5c613e069-32-7","service":"provider","operation":"completion","state":"recovered","cause":{"category":"transport","phase":"response","execution":"outcome_unknown","committed_output":false},"last_failure":{"category":"transport","phase":"response","execution":"outcome_unknown","committed_output":false},"last_action":"retry_stream","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797842296566}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797842296566}
+{"type":"tool_call_started","data":{"call_id":"call_0ece3a2cfb1340edb913051a","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line":1450,"limit":25}},"ts_unix_ms":1797842296573}
+{"type":"tool_call_completed","data":{"call_id":"call_0ece3a2cfb1340edb913051a","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":41869,"end_byte":42884,"limit_unit":"lines","requested_line_bounds":{"start_line":1430,"end_line":1450},"served_line_bounds":{"start_line":1427,"end_line":1453},"auto_padded":true,"padding_policy":{"kind":"range_margin","margin_lines":3},"start_line":1427,"line_numbered":true,"bytes_returned":1015,"total_bytes":258893,"sha256":"3994af36ac36bcefbddd0e2e7e101798679ea24de0faea6b957c682588b821ca","content":"1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n1444\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1445\t              assert.strictEqual(data, '');\n1446\t            } finally {\n1447\t              await stopHTTPServer(server);\n1448\t            }\n1449\t          });\n1450\t\n1451\t          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {\n1452\t            const server = await startHTTPServer(\n1453\t              async (req, res) => {\n"},"cost_hint":{"files_scanned":0,"bytes_read":1015,"matches_returned":0,"output_bytes":1685,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"a77584e14072074a2512ec8d001cc6f94f5f758be16d268f99774151a1898119","content_sha256":"3994af36ac36bcefbddd0e2e7e101798679ea24de0faea6b957c682588b821ca"}},"ts_unix_ms":1797842296577}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797842296606}
+{"type":"started","ts_unix_ms":1797842300566}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797842300735}
+{"type":"reasoning_delta","data":"Perfect! ","ts_unix_ms":1797842300763}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797842300791}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797842300821}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797842300849}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842300877}
+{"type":"reasoning_delta","data":"my ","ts_unix_ms":1797842300934}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797842300962}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842300990}
+{"type":"reasoning_delta","data":"correct. ","ts_unix_ms":1797842301019}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842301047}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842301076}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797842301161}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797842301190}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797842301218}
+{"type":"reasoning_delta","data":"1434 ","ts_unix_ms":1797842301257}
+{"type":"reasoning_delta","data":"now ","ts_unix_ms":1797842301275}
+{"type":"reasoning_delta","data":"has ","ts_unix_ms":1797842301304}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842301401}
+{"type":"reasoning_delta","data":"proper assertion:\n\n","ts_unix_ms":1797842301458}
+{"type":"reasoning_delta","data":"```javascript\n","ts_unix_ms":1797842301544}
+{"type":"reasoning_delta","data":"try ","ts_unix_ms":1797842301572}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797842301602}
+{"type":"reasoning_delta","data":"const ","ts_unix_ms":1797842301629}
+{"type":"reasoning_delta","data":"{ ","ts_unix_ms":1797842301658}
+{"type":"reasoning_delta","data":"data ","ts_unix_ms":1797842301687}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797842302000}
+{"type":"reasoning_delta","data":"= await ","ts_unix_ms":1797842302172}
+{"type":"reasoning_delta","data":"axios.get(`http://localhost:${server.address().port}`);\n  ","ts_unix_ms":1797842302230}
+{"type":"reasoning_delta","data":"assert.strictEqual(data, '');\n","ts_unix_ms":1797842302259}
+{"type":"reasoning_delta","data":"} ","ts_unix_ms":1797842302344}
+{"type":"reasoning_delta","data":"finally ","ts_unix_ms":1797842302459}
+{"type":"reasoning_delta","data":"{\n  ","ts_unix_ms":1797842302487}
+{"type":"reasoning_delta","data":"await ","ts_unix_ms":1797842302544}
+{"type":"reasoning_delta","data":"stopHTTPServer(server);\n","ts_unix_ms":1797842302601}
+{"type":"reasoning_delta","data":"}\n","ts_unix_ms":1797842302630}
+{"type":"reasoning_delta","data":"```\n\n","ts_unix_ms":1797842302658}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797842302687}
+{"type":"reasoning_delta","data":"follows ","ts_unix_ms":1797842302716}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842302750}
+{"type":"reasoning_delta","data":"same ","ts_unix_ms":1797842302776}
+{"type":"reasoning_delta","data":"pattern ","ts_unix_ms":1797842302843}
+{"type":"reasoning_delta","data":"as ","ts_unix_ms":1797842302898}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842302926}
+{"type":"reasoning_delta","data":"previous ","ts_unix_ms":1797842302953}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842302982}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797842303010}
+{"type":"reasoning_delta","data":"adds ","ts_unix_ms":1797842303038}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842303066}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797842303179}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797842303237}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842303265}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797842303334}
+{"type":"reasoning_delta","data":"flagged. ","ts_unix_ms":1797842303393}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842303420}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842303510}
+{"type":"reasoning_delta","data":"verifies ","ts_unix_ms":1797842303535}
+{"type":"reasoning_delta","data":"that:\n","ts_unix_ms":1797842303621}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797842303649}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842303678}
+{"type":"reasoning_delta","data":"axios.get() ","ts_unix_ms":1797842303763}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797842303793}
+{"type":"reasoning_delta","data":"succeeds ","ts_unix_ms":1797842303820}
+{"type":"reasoning_delta","data":"(doesn't ","ts_unix_ms":1797842303848}
+{"type":"reasoning_delta","data":"throw ","ts_unix_ms":1797842303933}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797842303963}
+{"type":"reasoning_delta","data":"error)\n","ts_unix_ms":1797842303990}
+{"type":"reasoning_delta","data":"2. ","ts_unix_ms":1797842304019}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842304048}
+{"type":"reasoning_delta","data":"returned ","ts_unix_ms":1797842304076}
+{"type":"reasoning_delta","data":"data ","ts_unix_ms":1797842304134}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842304162}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797842304196}
+{"type":"reasoning_delta","data":"(which ","ts_unix_ms":1797842304222}
+{"type":"reasoning_delta","data":"matches ","ts_unix_ms":1797842304250}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842304279}
+{"type":"reasoning_delta","data":"server ","ts_unix_ms":1797842304307}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797842304335}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842304448}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797842304504}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797842304532}
+{"type":"reasoning_delta","data":"`res.end()`)\n\n","ts_unix_ms":1797842304561}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842304589}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797842304617}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797842304646}
+{"type":"reasoning_delta","data":"minimal ","ts_unix_ms":1797842304675}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797842304703}
+{"type":"reasoning_delta","data":"follows ","ts_unix_ms":1797842304731}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842304760}
+{"type":"reasoning_delta","data":"existing ","ts_unix_ms":1797842304788}
+{"type":"reasoning_delta","data":"pattern ","ts_unix_ms":1797842304878}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797842304904}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842304933}
+{"type":"reasoning_delta","data":"codebase. ","ts_unix_ms":1797842304961}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842304989}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842305016}
+{"type":"reasoning_delta","data":"now ","ts_unix_ms":1797842305044}
+{"type":"reasoning_delta","data":"properly ","ts_unix_ms":1797842305071}
+{"type":"reasoning_delta","data":"validates ","ts_unix_ms":1797842305128}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797842305155}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797842305183}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797842305210}
+{"type":"reasoning_delta","data":"supposed ","ts_unix_ms":1797842305238}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797842305266}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842305295}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797842305350}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842305423}
+{"type":"reasoning_delta","data":"axios ","ts_unix_ms":1797842305477}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797842305505}
+{"type":"reasoning_delta","data":"fail ","ts_unix_ms":1797842305533}
+{"type":"reasoning_delta","data":"when ","ts_unix_ms":1797842305561}
+{"type":"reasoning_delta","data":"receiving ","ts_unix_ms":1797842305589}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797842305618}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797842305646}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797842305732}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797842305760}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797842305815}
+{"type":"reasoning_delta","data":"content-encoding ","ts_unix_ms":1797842305843}
+{"type":"reasoning_delta","data":"header.\n\n","ts_unix_ms":1797842305871}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797842305899}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797842305927}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797842305955}
+{"type":"reasoning_delta","data":"confirms ","ts_unix_ms":1797842305983}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797842306011}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797842306038}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797842306066}
+{"type":"reasoning_delta","data":"works ","ts_unix_ms":1797842306121}
+{"type":"reasoning_delta","data":"correctly ","ts_unix_ms":1797842306149}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797842306177}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797842306216}
+{"type":"reasoning_delta","data":"break any existing functionality.","ts_unix_ms":1797842306300}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797842306410}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797842306410}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842306438}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797842306468}
+{"type":"text_delta","data":"has ","ts_unix_ms":1797842306522}
+{"type":"text_delta","data":"been ","ts_unix_ms":1797842306549}
+{"type":"text_delta","data":"successfully ","ts_unix_ms":1797842306576}
+{"type":"text_delta","data":"applied. ","ts_unix_ms":1797842306604}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842306631}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797842306659}
+{"type":"text_delta","data":"case ","ts_unix_ms":1797842306741}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797842306768}
+{"type":"text_delta","data":"line ","ts_unix_ms":1797842306796}
+{"type":"text_delta","data":"1434 ","ts_unix_ms":1797842306825}
+{"type":"text_delta","data":"now ","ts_unix_ms":1797842306851}
+{"type":"text_delta","data":"includes ","ts_unix_ms":1797842306878}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842306961}
+{"type":"text_delta","data":"proper ","ts_unix_ms":1797842307018}
+{"type":"text_delta","data":"assertion:\n\n","ts_unix_ms":1797842307044}
+{"type":"text_delta","data":"```javascript\n","ts_unix_ms":1797842307071}
+{"type":"text_delta","data":"const ","ts_unix_ms":1797842307099}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1797842307127}
+{"type":"text_delta","data":"data ","ts_unix_ms":1797842307155}
+{"type":"text_delta","data":"} ","ts_unix_ms":1797842307460}
+{"type":"text_delta","data":"= await ","ts_unix_ms":1797842307791}
+{"type":"text_delta","data":"axios.get(`http://localhost:${server.address().port}`);\n","ts_unix_ms":1797842307875}
+{"type":"text_delta","data":"assert.strictEqual(data, ","ts_unix_ms":1797842307931}
+{"type":"text_delta","data":"'');\n","ts_unix_ms":1797842307960}
+{"type":"text_delta","data":"```\n\n","ts_unix_ms":1797842307988}
+{"type":"text_delta","data":"This ","ts_unix_ms":1797842308017}
+{"type":"text_delta","data":"follows ","ts_unix_ms":1797842308046}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842308074}
+{"type":"text_delta","data":"same ","ts_unix_ms":1797842308106}
+{"type":"text_delta","data":"pattern ","ts_unix_ms":1797842308131}
+{"type":"text_delta","data":"as ","ts_unix_ms":1797842308160}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842308188}
+{"type":"text_delta","data":"previous ","ts_unix_ms":1797842308217}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797842308246}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797842308274}
+{"type":"text_delta","data":"adds ","ts_unix_ms":1797842308303}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842308331}
+{"type":"text_delta","data":"missing ","ts_unix_ms":1797842308447}
+{"type":"text_delta","data":"assertion ","ts_unix_ms":1797842308503}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797842308531}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797842308559}
+{"type":"text_delta","data":"flagged. ","ts_unix_ms":1797842308587}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842308615}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797842308643}
+{"type":"text_delta","data":"now ","ts_unix_ms":1797842308671}
+{"type":"text_delta","data":"properly ","ts_unix_ms":1797842308756}
+{"type":"text_delta","data":"validates ","ts_unix_ms":1797842308784}
+{"type":"text_delta","data":"that:\n","ts_unix_ms":1797842308912}
+{"type":"text_delta","data":"1. ","ts_unix_ms":1797842308969}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842308996}
+{"type":"text_delta","data":"axios.get() ","ts_unix_ms":1797842309081}
+{"type":"text_delta","data":"call ","ts_unix_ms":1797842309125}
+{"type":"text_delta","data":"succeeds ","ts_unix_ms":1797842309143}
+{"type":"text_delta","data":"(doesn't ","ts_unix_ms":1797842309169}
+{"type":"text_delta","data":"throw ","ts_unix_ms":1797842309255}
+{"type":"text_delta","data":"an ","ts_unix_ms":1797842309282}
+{"type":"text_delta","data":"error)\n","ts_unix_ms":1797842309310}
+{"type":"text_delta","data":"2. ","ts_unix_ms":1797842309337}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842309366}
+{"type":"text_delta","data":"returned ","ts_unix_ms":1797842309393}
+{"type":"text_delta","data":"data ","ts_unix_ms":1797842309448}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797842309477}
+{"type":"text_delta","data":"empty ","ts_unix_ms":1797842309505}
+{"type":"text_delta","data":"(matching ","ts_unix_ms":1797842309532}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842309560}
+{"type":"text_delta","data":"server ","ts_unix_ms":1797842309589}
+{"type":"text_delta","data":"response ","ts_unix_ms":1797842309616}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797842309728}
+{"type":"text_delta","data":"just ","ts_unix_ms":1797842309783}
+{"type":"text_delta","data":"calls ","ts_unix_ms":1797842309810}
+{"type":"text_delta","data":"`res.end()`)\n\n","ts_unix_ms":1797842309838}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797842309892}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797842309965}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797842310022}
+{"type":"text_delta","data":"minimal, ","ts_unix_ms":1797842310048}
+{"type":"text_delta","data":"maintains ","ts_unix_ms":1797842310160}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842310228}
+{"type":"text_delta","data":"existing ","ts_unix_ms":1797842310323}
+{"type":"text_delta","data":"behavior, ","ts_unix_ms":1797842310348}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797842310460}
+{"type":"text_delta","data":"resolves ","ts_unix_ms":1797842310543}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797842310683}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797842310713}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797842310740}
+{"type":"text_delta","data":"javascript:S2699 ","ts_unix_ms":1797842310769}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797842310799}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797842310873}
+{"type":"text_delta","data":"adding the required assertion.","ts_unix_ms":1797842310879}
+{"type":"completed","data":{"response_id":"20261221163816fb6ac5591ea74710","cost":{"input_tokens":111874,"output_tokens":1912,"reasoning_output_tokens":null,"cached_input_tokens":93188,"cache_write_input_tokens":null,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"openai_compatible","model":"glm-4.5-flash","metadata":{"reference_source":{"store":"disk_cache","url":"https://models.dev/api.json","captured_at":1797808074},"provider_fetched_at":1797838644,"rates":{"input":0,"output":0,"cache_read":0,"cache_write":0,"cache_write_1h":0,"context_overflow":[]},"field_sources":{"cache_read":"user_override","cache_write":"user_override","cache_write_1h":"user_override","context_overflow":"user_override","input":"user_override","output":"user_override"},"source_models":{"user_override":{"provider":"openai_compatible","model":"glm-4.5-flash"}},"user_patches":[{"source":{"provider":"openai_compatible","model":"glm-4.5-flash"},"patch":{"config_path":["model_profiles","zai"],"mode":"replace","rates":{"input":0,"output":0,"cache_read":null,"cache_write":null,"cache_write_1h":null,"context_overflow":[]}}}],"legacy_replacement":true,"adjustments":["Replacement cache rates completed from the declared input schedule"],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":8,"pricing_coverage_unknown":true,"provider_request_attempts":9,"failed_provider_requests":1,"provider_tool_items_raw":7,"provider_tool_calls_effective":7,"provider_requests":[{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12010,"cached_input_tokens":12009,"output_tokens":275,"estimated_input_tokens":11006,"gate_input_tokens":10005,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12441,"cached_input_tokens":12284,"output_tokens":99,"estimated_input_tokens":12495,"gate_input_tokens":12463,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12663,"cached_input_tokens":12539,"output_tokens":72,"estimated_input_tokens":12735,"gate_input_tokens":12680,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12974,"cached_input_tokens":12734,"output_tokens":317,"estimated_input_tokens":13030,"gate_input_tokens":13028,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13607,"cached_input_tokens":13290,"output_tokens":533,"estimated_input_tokens":13691,"gate_input_tokens":13737,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":15697,"cached_input_tokens":14107,"output_tokens":152,"estimated_input_tokens":15787,"gate_input_tokens":15760,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":7,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"transport","failure_retryability":"terminal","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":16129,"gate_input_tokens":16083,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":8,"logical_request_sequence":7,"attempt":2,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","retry_of_sequence":7,"retry_reason":"stream_reconnect","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16058,"cached_input_tokens":43,"output_tokens":125,"estimated_input_tokens":16129,"gate_input_tokens":16083,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":9,"logical_request_sequence":8,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16424,"cached_input_tokens":16182,"output_tokens":339,"estimated_input_tokens":16496,"gate_input_tokens":16491,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"}]},"cost_scope":"turn","text":"\nThe fix has been successfully applied. The test case at line 1434 now includes the proper assertion:\n\n```javascript\nconst { data } = await axios.get(`http://localhost:${server.address().port}`);\nassert.strictEqual(data, '');\n```\n\nThis follows the same pattern as the previous test and adds the missing assertion that SonarQube flagged. The test now properly validates that:\n1. The axios.get() call succeeds (doesn't throw an error)\n2. The returned data is empty (matching the server response that just calls `res.end()`)\n\nThe fix is minimal, maintains the existing behavior, and resolves the SonarQube CODE_SMELL javascript:S2699 by adding the required assertion.","effective_model":"glm-4.5-flash","outcome":{"status":"completed"}},"ts_unix_ms":1797842310929}
+{"type":"session_usage","data":{"cost":{"input_tokens":111874,"output_tokens":1912,"reasoning_output_tokens":null,"cached_input_tokens":93188,"cache_write_input_tokens":null,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"openai_compatible","model":"glm-4.5-flash","metadata":{"reference_source":{"store":"disk_cache","url":"https://models.dev/api.json","captured_at":1797808074},"provider_fetched_at":1797838644,"rates":{"input":0,"output":0,"cache_read":0,"cache_write":0,"cache_write_1h":0,"context_overflow":[]},"field_sources":{"cache_read":"user_override","cache_write":"user_override","cache_write_1h":"user_override","context_overflow":"user_override","input":"user_override","output":"user_override"},"source_models":{"user_override":{"provider":"openai_compatible","model":"glm-4.5-flash"}},"user_patches":[{"source":{"provider":"openai_compatible","model":"glm-4.5-flash"},"patch":{"config_path":["model_profiles","zai"],"mode":"replace","rates":{"input":0,"output":0,"cache_read":null,"cache_write":null,"cache_write_1h":null,"context_overflow":[]}}}],"legacy_replacement":true,"adjustments":["Replacement cache rates completed from the declared input schedule"],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":8,"pricing_coverage_unknown":true,"provider_request_attempts":9,"failed_provider_requests":1,"provider_tool_items_raw":7,"provider_tool_calls_effective":7,"provider_requests":[{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12010,"cached_input_tokens":12009,"output_tokens":275,"estimated_input_tokens":11006,"gate_input_tokens":10005,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12441,"cached_input_tokens":12284,"output_tokens":99,"estimated_input_tokens":12495,"gate_input_tokens":12463,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12663,"cached_input_tokens":12539,"output_tokens":72,"estimated_input_tokens":12735,"gate_input_tokens":12680,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12974,"cached_input_tokens":12734,"output_tokens":317,"estimated_input_tokens":13030,"gate_input_tokens":13028,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":13607,"cached_input_tokens":13290,"output_tokens":533,"estimated_input_tokens":13691,"gate_input_tokens":13737,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":15697,"cached_input_tokens":14107,"output_tokens":152,"estimated_input_tokens":15787,"gate_input_tokens":15760,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":7,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"transport","failure_retryability":"terminal","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":16129,"gate_input_tokens":16083,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":8,"logical_request_sequence":7,"attempt":2,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","retry_of_sequence":7,"retry_reason":"stream_reconnect","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16058,"cached_input_tokens":43,"output_tokens":125,"estimated_input_tokens":16129,"gate_input_tokens":16083,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"cd7a271c176ae746cf33939c1c24a89e","sequence":9,"logical_request_sequence":8,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16424,"cached_input_tokens":16182,"output_tokens":339,"estimated_input_tokens":16496,"gate_input_tokens":16491,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"}]},"cost_scope":"session"},"ts_unix_ms":1797842310945}
+{"type":"run_outcome","data":{"outcome":{"status":"completed"}},"ts_unix_ms":1797842310945}

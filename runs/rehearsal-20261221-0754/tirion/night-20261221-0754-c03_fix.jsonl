@@ -1,0 +1,332 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_80d9ce4497da2007","provider":"openai_compatible","model":"glm-4.5-flash","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_chat_completions","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"context_limit_unavailable_reason":"no_trusted_route_context_limit","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797841777489}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797841777489}
+{"type":"accepted","ts_unix_ms":1797841777491}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841777855}
+{"type":"started","ts_unix_ms":1797841787061}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841787166}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841787193}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797841787222}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841787330}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797841787415}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841787552}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797841787580}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797841787883}
+{"type":"reasoning_delta","data":"javascript:S2699 ","ts_unix_ms":1797841787910}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841787939}
+{"type":"reasoning_delta","data":"tests/unit/adapters/http.test.js:1434. ","ts_unix_ms":1797841787967}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797841788277}
+{"type":"reasoning_delta","data":"rule ","ts_unix_ms":1797841788330}
+{"type":"reasoning_delta","data":"indicates ","ts_unix_ms":1797841788356}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841788380}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841788410}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841788465}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841788492}
+{"type":"reasoning_delta","data":"lacks ","ts_unix_ms":1797841788520}
+{"type":"reasoning_delta","data":"assertions. ","ts_unix_ms":1797841788547}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841788575}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841788602}
+{"type":"reasoning_delta","data":"first ","ts_unix_ms":1797841788629}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797841788657}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841788684}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797841788712}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841788740}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841788767}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841788794}
+{"type":"reasoning_delta","data":"current ","ts_unix_ms":1797841788822}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841788850}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841788877}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841788905}
+{"type":"reasoning_delta","data":"then ","ts_unix_ms":1797841788932}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841788960}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841789015}
+{"type":"reasoning_delta","data":"necessary ","ts_unix_ms":1797841789043}
+{"type":"reasoning_delta","data":"assertion.\n\n","ts_unix_ms":1797841789070}
+{"type":"reasoning_delta","data":"According ","ts_unix_ms":1797841789153}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841789207}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841789235}
+{"type":"reasoning_delta","data":"AGENTS.md ","ts_unix_ms":1797841789262}
+{"type":"reasoning_delta","data":"file, ","ts_unix_ms":1797841789345}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841789372}
+{"type":"reasoning_delta","data":"should:\n","ts_unix_ms":1797841789428}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797841789455}
+{"type":"reasoning_delta","data":"Use ","ts_unix_ms":1797841789570}
+{"type":"reasoning_delta","data":"`npm ","ts_unix_ms":1797841789600}
+{"type":"reasoning_delta","data":"ci ","ts_unix_ms":1797841789627}
+{"type":"reasoning_delta","data":"--ignore-scripts` ","ts_unix_ms":1797841789710}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797841789738}
+{"type":"reasoning_delta","data":"installation\n","ts_unix_ms":1797841789794}
+{"type":"reasoning_delta","data":"2. ","ts_unix_ms":1797841789821}
+{"type":"reasoning_delta","data":"Run ","ts_unix_ms":1797841789876}
+{"type":"reasoning_delta","data":"`npm ","ts_unix_ms":1797841789932}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797841789959}
+{"type":"reasoning_delta","data":"lint`, ","ts_unix_ms":1797841790015}
+{"type":"reasoning_delta","data":"`npm ","ts_unix_ms":1797841790042}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797841790099}
+{"type":"reasoning_delta","data":"build`, ","ts_unix_ms":1797841790126}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841790292}
+{"type":"reasoning_delta","data":"`npm ","ts_unix_ms":1797841790320}
+{"type":"reasoning_delta","data":"run ","ts_unix_ms":1797841790350}
+{"type":"reasoning_delta","data":"test:vitest:unit` ","ts_unix_ms":1797841790376}
+{"type":"reasoning_delta","data":"for ","ts_unix_ms":1797841790459}
+{"type":"reasoning_delta","data":"runtime ","ts_unix_ms":1797841790487}
+{"type":"reasoning_delta","data":"changes\n","ts_unix_ms":1797841790515}
+{"type":"reasoning_delta","data":"3. ","ts_unix_ms":1797841790542}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841790570}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841790599}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797841790628}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841790821}
+{"type":"reasoning_delta","data":"located ","ts_unix_ms":1797841790905}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841790932}
+{"type":"reasoning_delta","data":"tests/unit/adapters/http.test.js\n","ts_unix_ms":1797841790959}
+{"type":"reasoning_delta","data":"4. ","ts_unix_ms":1797841790987}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841791015}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797841791042}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841791070}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797841791097}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841791125}
+{"type":"reasoning_delta","data":"least ","ts_unix_ms":1797841791154}
+{"type":"reasoning_delta","data":"one ","ts_unix_ms":1797841791181}
+{"type":"reasoning_delta","data":"assertion ","ts_unix_ms":1797841791208}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841791236}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841791263}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841791290}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841791374}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841791429}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797841791456}
+{"type":"reasoning_delta","data":"1434\n\n","ts_unix_ms":1797841791484}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841791512}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841791539}
+{"type":"reasoning_delta","data":"start ","ts_unix_ms":1797841791568}
+{"type":"reasoning_delta","data":"by ","ts_unix_ms":1797841791597}
+{"type":"reasoning_delta","data":"reading ","ts_unix_ms":1797841791624}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841791703}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841791757}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797841791783}
+{"type":"reasoning_delta","data":"to understand the issue.","ts_unix_ms":1797841791865}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841792086}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797841792115}
+{"type":"text_delta","data":"help ","ts_unix_ms":1797841792142}
+{"type":"text_delta","data":"you ","ts_unix_ms":1797841792336}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797841792419}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841792446}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797841792753}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797841792783}
+{"type":"text_delta","data":"at ","ts_unix_ms":1797841792811}
+{"type":"text_delta","data":"tests/unit/adapters/http.test.js:1434. ","ts_unix_ms":1797841792838}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841792866}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841792894}
+{"type":"text_delta","data":"first ","ts_unix_ms":1797841792922}
+{"type":"text_delta","data":"read ","ts_unix_ms":1797841792949}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841792982}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841793005}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797841793032}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797841793059}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797841793087}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841793115}
+{"type":"text_delta","data":"current test case.\n","ts_unix_ms":1797841793516}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841794637}
+{"type":"tool_call_started","data":{"call_id":"call_6b7c3aeed25349c4ba4a0580","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line":1440,"limit":20}},"ts_unix_ms":1797841794648}
+{"type":"tool_call_completed","data":{"call_id":"call_6b7c3aeed25349c4ba4a0580","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":41869,"end_byte":42464,"limit_unit":"lines","requested_line_bounds":{"start_line":1430,"end_line":1440},"served_line_bounds":{"start_line":1427,"end_line":1443},"auto_padded":true,"padding_policy":{"kind":"range_margin","margin_lines":3},"start_line":1427,"line_numbered":true,"bytes_returned":595,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n"},"cost_hint":{"files_scanned":0,"bytes_read":595,"matches_returned":0,"output_bytes":1194,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"dc0254a7fed6d230d11ce98c4b746bf0a1ea6d1f3abf32fd15b1faf12fc84bb0","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797841794652}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841794681}
+{"type":"started","ts_unix_ms":1797841799656}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841799792}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841799819}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797841799891}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841799898}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841799931}
+{"type":"reasoning_delta","data":"there's ","ts_unix_ms":1797841799958}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841799985}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841800013}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841800040}
+{"type":"reasoning_delta","data":"starting ","ts_unix_ms":1797841800121}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841800150}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797841800175}
+{"type":"reasoning_delta","data":"1430 ","ts_unix_ms":1797841800202}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841800229}
+{"type":"reasoning_delta","data":"seems ","ts_unix_ms":1797841800256}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841800282}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797841800337}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797841800364}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841800393}
+{"type":"reasoning_delta","data":"assertion. ","ts_unix_ms":1797841800419}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841800511}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841800563}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797841800589}
+{"type":"reasoning_delta","data":"more ","ts_unix_ms":1797841800616}
+{"type":"reasoning_delta","data":"of ","ts_unix_ms":1797841800643}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797841800684}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841800696}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841800751}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841800786}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797841800804}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797841800831}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797841800859}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841800886}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797841800914}
+{"type":"reasoning_delta","data":"assertion should be added.","ts_unix_ms":1797841800995}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841801103}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841801103}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841801130}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841801157}
+{"type":"text_delta","data":"read ","ts_unix_ms":1797841801185}
+{"type":"text_delta","data":"more ","ts_unix_ms":1797841801212}
+{"type":"text_delta","data":"of ","ts_unix_ms":1797841801239}
+{"type":"text_delta","data":"this ","ts_unix_ms":1797841801266}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797841801293}
+{"type":"text_delta","data":"case ","ts_unix_ms":1797841801320}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797841801375}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797841801402}
+{"type":"text_delta","data":"what it's testing:\n","ts_unix_ms":1797841801803}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841802846}
+{"type":"tool_call_started","data":{"call_id":"call_e73fe5b0dec0450aad74a132","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line\n<arg_value>1450</arg_value>\n<arg_key>limit":"30"}},"ts_unix_ms":1797841802854}
+{"type":"tool_call_completed","data":{"call_id":"call_e73fe5b0dec0450aad74a132","tool_name":"read_slice","status":"Error","content":{"error":"invalid tool arguments: unknown field `end_line\n<arg_value>1450</arg_value>\n<arg_key>limit`, expected one of `path`, `pages`, `reveal_redacted`, `expected_sha256`, `symbol_id`, `span_kind`, `read_mode`, `diff_baseline`, `max_ranges`, `range_offset`, `start_byte`, `end_byte`, `start_line`, `end_line`, `context_lines`, `offset`, `limit`, `diff_only`, `include_leading_whitespace`, `requests`","retry":"correct the arguments to match the tool schema, then retry","retry_kind":"invalid_arguments"},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":507,"redactions":0,"truncated":false,"tool_execution_attempts":1,"graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"43a6bb17a8969f77097bdf0da9b51e78c564c43635c656701c22453a9feab338"}},"ts_unix_ms":1797841802858}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841802878}
+{"type":"started","ts_unix_ms":1797841810123}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841810258}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841810286}
+{"type":"reasoning_delta","data":"made ","ts_unix_ms":1797841810313}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841810341}
+{"type":"reasoning_delta","data":"error ","ts_unix_ms":1797841810395}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797841810423}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841810450}
+{"type":"reasoning_delta","data":"parameters. ","ts_unix_ms":1797841810477}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841810504}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841810532}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797841810559}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841810586}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841810613}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797841810641}
+{"type":"reasoning_delta","data":"the test case properly.","ts_unix_ms":1797841810723}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841812141}
+{"type":"tool_call_started","data":{"call_id":"call_a958d4894c17418787af19b8","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1430,"end_line":1450,"limit":30}},"ts_unix_ms":1797841812149}
+{"type":"tool_call_completed","data":{"call_id":"call_a958d4894c17418787af19b8","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":41869,"end_byte":42880,"limit_unit":"lines","requested_line_bounds":{"start_line":1430,"end_line":1450},"served_line_bounds":{"start_line":1427,"end_line":1453},"auto_padded":true,"padding_policy":{"kind":"range_margin","margin_lines":3},"start_line":1427,"line_numbered":true,"bytes_returned":1011,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n1444\t              await axios.get(`http://localhost:${server.address().port}`);\n1445\t            } finally {\n1446\t              await stopHTTPServer(server);\n1447\t            }\n1448\t          });\n1449\t\n1450\t          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {\n1451\t            const server = await startHTTPServer(\n1452\t              async (req, res) => {\n1453\t                res.setHeader('Content-Encoding', type);\n"},"cost_hint":{"files_scanned":0,"bytes_read":1011,"matches_returned":0,"output_bytes":1681,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"4a1f127610aad4d0963890e9a7310e2d7261786b21a89752f69a8c9e20dfa026","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797841812153}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841812178}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f33792536bbb60-6542-4","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":1,"delay_ms":199,"next_action":"none"}},"ts_unix_ms":1797841812552}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":1,"retrying":true,"delay_ms":199,"historical":false,"refusal":"The service may be temporarily overloaded, please try again later"},"ts_unix_ms":1797841812552}
+{"type":"started","ts_unix_ms":1797841814724}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841814860}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797841814888}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841814914}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797841814967}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841814995}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841815032}
+{"type":"reasoning_delta","data":"issue. ","ts_unix_ms":1797841815049}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841815078}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841815105}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841815132}
+{"type":"reasoning_delta","data":"starting ","ts_unix_ms":1797841815213}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841815267}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797841815294}
+{"type":"reasoning_delta","data":"1430 ","ts_unix_ms":1797841815321}
+{"type":"reasoning_delta","data":"'should ","ts_unix_ms":1797841815347}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841815374}
+{"type":"reasoning_delta","data":"fail ","ts_unix_ms":1797841815402}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841815428}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841815456}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841815511}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797841815538}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841815674}
+{"type":"reasoning_delta","data":"content-length ","ts_unix_ms":1797841815702}
+{"type":"reasoning_delta","data":"header ","ts_unix_ms":1797841815729}
+{"type":"reasoning_delta","data":"(Z_BUF_ERROR)' ","ts_unix_ms":1797841815757}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841815812}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797841815867}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841815895}
+{"type":"reasoning_delta","data":"assertion. ","ts_unix_ms":1797841815922}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797841815948}
+{"type":"reasoning_delta","data":"making ","ts_unix_ms":1797841815975}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841816002}
+{"type":"reasoning_delta","data":"HTTP ","ts_unix_ms":1797841816030}
+{"type":"reasoning_delta","data":"request ","ts_unix_ms":1797841816057}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797841816084}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841816111}
+{"type":"reasoning_delta","data":"checking ","ts_unix_ms":1797841816166}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841816193}
+{"type":"reasoning_delta","data":"result.\n\n","ts_unix_ms":1797841816220}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797841816247}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797841816274}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797841816302}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797841816330}
+{"type":"reasoning_delta","data":"bit ","ts_unix_ms":1797841816357}
+{"type":"reasoning_delta","data":"more ","ts_unix_ms":1797841816385}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797841816412}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797841816439}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841816466}
+{"type":"reasoning_delta","data":"context ","ts_unix_ms":1797841816493}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797841816522}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841816550}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797841816577}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797841816605}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841816632}
+{"type":"reasoning_delta","data":"is supposed to verify.","ts_unix_ms":1797841816714}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841816823}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797841816823}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797841816857}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797841816922}
+{"type":"text_delta","data":"read ","ts_unix_ms":1797841816923}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797841816931}
+{"type":"text_delta","data":"bit ","ts_unix_ms":1797841816963}
+{"type":"text_delta","data":"more ","ts_unix_ms":1797841816991}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797841817019}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797841817047}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797841817074}
+{"type":"text_delta","data":"context ","ts_unix_ms":1797841817101}
+{"type":"text_delta","data":"of this test:\n","ts_unix_ms":1797841817503}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f33792536bbb60-6542-4","service":"provider","operation":"completion","state":"recovered","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797841818776}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841818776}
+{"type":"tool_call_started","data":{"call_id":"call_e559ef96ff4c4a988a555962","name":"read_slice","arguments":{"path":"tests/unit/adapters/http.test.js","start_line":1400,"end_line":1470,"limit":80}},"ts_unix_ms":1797841818784}
+{"type":"tool_call_completed","data":{"call_id":"call_e559ef96ff4c4a988a555962","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/http.test.js","offset":40939,"end_byte":43483,"limit_unit":"lines","requested_line_bounds":{"start_line":1400,"end_line":1470},"served_line_bounds":{"start_line":1400,"end_line":1470},"auto_padded":false,"padding_policy":{"kind":"none"},"start_line":1400,"line_numbered":true,"bytes_returned":2544,"total_bytes":258832,"sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3","content":"1400\t                res.setHeader('Transfer-Encoding', 'chunked');\n1401\t                res.removeHeader('Content-Length');\n1402\t                res.write(await zipped);\n1403\t                res.end();\n1404\t              },\n1405\t              { port: SERVER_PORT }\n1406\t            );\n1407\t\n1408\t            try {\n1409\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1410\t              assert.strictEqual(data, responseBody);\n1411\t            } finally {\n1412\t              await stopHTTPServer(server);\n1413\t            }\n1414\t          });\n1415\t\n1416\t          it('should not fail with an empty response without content-length header (Z_BUF_ERROR)', async () => {\n1417\t            const server = await startHTTPServer(\n1418\t              (req, res) => {\n1419\t                res.setHeader('Content-Encoding', type);\n1420\t                res.removeHeader('Content-Length');\n1421\t                res.end();\n1422\t              },\n1423\t              { port: SERVER_PORT }\n1424\t            );\n1425\t\n1426\t            try {\n1427\t              const { data } = await axios.get(`http://localhost:${server.address().port}`);\n1428\t              assert.strictEqual(data, '');\n1429\t            } finally {\n1430\t              await stopHTTPServer(server);\n1431\t            }\n1432\t          });\n1433\t\n1434\t          it('should not fail with an empty response with content-length header (Z_BUF_ERROR)', async () => {\n1435\t            const server = await startHTTPServer(\n1436\t              (req, res) => {\n1437\t                res.setHeader('Content-Encoding', type);\n1438\t                res.end();\n1439\t              },\n1440\t              { port: SERVER_PORT }\n1441\t            );\n1442\t\n1443\t            try {\n1444\t              await axios.get(`http://localhost:${server.address().port}`);\n1445\t            } finally {\n1446\t              await stopHTTPServer(server);\n1447\t            }\n1448\t          });\n1449\t\n1450\t          it('should reject when the server aborts mid-stream and maxRedirects is 0', async () => {\n1451\t            const server = await startHTTPServer(\n1452\t              async (req, res) => {\n1453\t                res.setHeader('Content-Encoding', type);\n1454\t                res.setHeader('Transfer-Encoding', 'chunked');\n1455\t                res.removeHeader('Content-Length');\n1456\t                res.write(await zipped);\n1457\t                setTimeout(() => res.socket.destroy(), 10);\n1458\t              },\n1459\t              { port: SERVER_PORT }\n1460\t            );\n1461\t\n1462\t            try {\n1463\t              await assert.rejects(\n1464\t                axios.get(`http://localhost:${server.address().port}`, { maxRedirects: 0 }),\n1465\t                (err) => err && err.code === 'ECONNRESET'\n1466\t              );\n1467\t            } finally {\n1468\t              await stopHTTPServer(server);\n1469\t            }\n1470\t          });\n"},"cost_hint":{"files_scanned":0,"bytes_read":2544,"matches_returned":0,"output_bytes":3498,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"3d7f564fbc1315fcaa38035d2f2e45b38b2e06633f22dcac83b3b33bd17dcd08","content_sha256":"e27c29a98d3e3c41fd62ff50c2c9d72d9c6906b58c307a06559f4979884301c3"}},"ts_unix_ms":1797841818788}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797841818814}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f33792536bbb60-6542-5","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":1,"delay_ms":157,"next_action":"none"}},"ts_unix_ms":1797841819182}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":1,"retrying":true,"delay_ms":157,"historical":false,"refusal":"The service may be temporarily overloaded, please try again later"},"ts_unix_ms":1797841819182}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f33792536bbb60-6542-5","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":2,"delay_ms":407,"next_action":"none"}},"ts_unix_ms":1797841819627}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":2,"retrying":true,"delay_ms":407,"historical":false},"ts_unix_ms":1797841819627}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f33792536bbb60-6542-5","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":3,"delay_ms":786,"next_action":"none"}},"ts_unix_ms":1797841820328}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":3,"retrying":true,"delay_ms":786,"historical":false},"ts_unix_ms":1797841820328}
+{"type":"started","ts_unix_ms":1797841842688}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797841842829}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797841842858}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797841842887}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797841842915}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797841842972}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841843001}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797841843030}
+{"type":"reasoning_delta","data":"clearly. ","ts_unix_ms":1797841843058}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797841843086}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797841843114}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797841843209}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841843329}
+{"type":"reasoning_delta","data":"line ","ts_unix_ms":1797841843356}
+{"type":"reasoning_delta","data":"1430 ","ts_unix_ms":1797841843384}
+{"type":"reasoning_delta","data":"'should ","ts_unix_ms":1797841843411}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797841843439}
+{"type":"reasoning_delta","data":"fail ","ts_unix_ms":1797841843466}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841843494}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841843523}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841843577}
+{"type":"reasoning_delta","data":"response ","ts_unix_ms":1797841843605}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797841843811}
+{"type":"reasoning_delta","data":"content-length ","ts_unix_ms":1797841843839}
+{"type":"reasoning_delta","data":"header ","ts_unix_ms":1797841843866}
+{"type":"reasoning_delta","data":"(Z_BUF_ERROR)' ","ts_unix_ms":1797841843893}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841843948}
+{"type":"reasoning_delta","data":"missing ","ts_unix_ms":1797841844003}
+{"type":"reasoning_delta","data":"an ","ts_unix_ms":1797841844031}
+{"type":"reasoning_delta","data":"assertion. \n\n","ts_unix_ms":1797841844058}
+{"type":"reasoning_delta","data":"Looking ","ts_unix_ms":1797841844086}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797841844113}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797841844198}
+{"type":"reasoning_delta","data":"surrounding ","ts_unix_ms":1797841844225}
+{"type":"reasoning_delta","data":"tests:\n","ts_unix_ms":1797841844399}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797841844536}
+{"type":"reasoning_delta","data":"Line ","ts_unix_ms":1797841844591}
+{"type":"reasoning_delta","data":"1410: ","ts_unix_ms":1797841844619}
+{"type":"reasoning_delta","data":"`assert.strictEqual(data, ","ts_unix_ms":1797841844646}
+{"type":"reasoning_delta","data":"'');` ","ts_unix_ms":1797841844676}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797841844703}
+{"type":"reasoning_delta","data":"checks ","ts_unix_ms":1797841844833}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797841844890}
+{"type":"reasoning_delta","data":"data ","ts_unix_ms":1797841844917}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797841844999}
+{"type":"reasoning_delta","data":"empty ","ts_unix_ms":1797841845027}
+{"type":"reasoning_delta","data":"string\n","ts_unix_ms":1797841845206}

@@ -1,0 +1,63 @@
+2026-12-21 07:54:52Z  SHIFT_START  shift night-20261221-0754 until 2026-12-21T08:39:52.990Z (45 min, a cycle every 15 min, mode live, engine omega)
+2026-12-21 07:54:53Z  CYCLE_START  c1 cycle 1 (night-20261221-0754-c01)
+2026-12-21 07:54:53Z  STEP_START   c1 [1/6 Dispatcher] reads SonarQube Cloud issues, hotspots and the gate, and runs the tests
+2026-12-21 07:57:12Z  ANALYSE      c1 uploaded SonarQube analysis of d0b4227 (46 s)
+2026-12-21 07:58:45Z  STEP_DONE    c1 [1/6 Dispatcher] main d0b4227: 19 SonarQube item(s), 0 failing test(s), gate OK (232.2 s)
+2026-12-21 07:58:45Z  STEP_START   c1 [2/6 Planner] picks the most severe open item that has attempts left
+2026-12-21 07:58:45Z  STEP_DONE    c1 [2/6 Planner] next: javascript:S2189 in lib/utils.js (BLOCKER); 19 open (0.0 s)
+2026-12-21 07:58:45Z  STEP_START   c1 [3/6 Fixer] has Tirion fix the item on a branch and commits it with the step id
+2026-12-21 08:00:40Z  STEP_DONE    c1 [3/6 Fixer] Tirion says false positive: The 'filter' parameter is intentionally not modified as it's a configuration parameter controlling prototype chain traversal. (115.4 s)
+2026-12-21 08:00:40Z  STEP_START   c1 [4/6 Verifier] runs the tests on the fix branch; no new failures allowed
+2026-12-21 08:00:40Z  STEP_DONE    c1 [4/6 Verifier] nothing to verify (0.0 s)
+2026-12-21 08:00:40Z  STEP_START   c1 [5/6 Shipper] fast-forwards main and pushes, only if the Verifier passed
+2026-12-21 08:00:40Z  STEP_DONE    c1 [5/6 Shipper] not shipped (skipped) (0.0 s)
+2026-12-21 08:00:40Z  STEP_START   c1 [6/6 Gatekeeper] waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression
+2026-12-21 08:00:41Z  GATE         c1 gate OK
+2026-12-21 08:00:41Z  STEP_DONE    c1 [6/6 Gatekeeper] gate OK (0.6 s)
+2026-12-21 08:00:41Z  CYCLE_DONE   c1 cycle 1 done: javascript:S2189:lib/utils.js -> needs-review
+2026-12-21 08:00:41Z  WAIT         idle until 08:09:53Z (1 cycle(s) done)
+2026-12-21 08:03:53Z  HEARTBEAT    alive, 1 cycle(s) done
+2026-12-21 08:09:53Z  CYCLE_START  c2 cycle 2 (night-20261221-0754-c02)
+2026-12-21 08:09:53Z  STEP_START   c2 [1/6 Dispatcher] reads SonarQube Cloud issues, hotspots and the gate, and runs the tests
+2026-12-21 08:11:27Z  STEP_DONE    c2 [1/6 Dispatcher] main d0b4227: 19 SonarQube item(s), 0 failing test(s), gate OK (94.4 s)
+2026-12-21 08:11:27Z  STEP_START   c2 [2/6 Planner] picks the most severe open item that has attempts left
+2026-12-21 08:11:27Z  STEP_DONE    c2 [2/6 Planner] next: javascript:S2187 in tests/unit/adapters/formBodyLength.test.js (BLOCKER); 18 open (0.0 s)
+2026-12-21 08:11:27Z  STEP_START   c2 [3/6 Fixer] has Tirion fix the item on a branch and commits it with the step id
+2026-12-21 08:13:53Z  HEARTBEAT    alive, 1 cycle(s) done
+2026-12-21 08:23:54Z  HEARTBEAT    alive, 1 cycle(s) done
+2026-12-21 08:24:12Z  STEP_DONE    c2 [3/6 Fixer] Tirion ended incomplete but left a change; the Verifier decides: commit 5237b38 (765.3 s)
+2026-12-21 08:24:12Z  STEP_START   c2 [4/6 Verifier] runs the tests on the fix branch; no new failures allowed
+2026-12-21 08:25:44Z  STEP_DONE    c2 [4/6 Verifier] tests ok on 5237b38 (0 known failure(s) left) (91.4 s)
+2026-12-21 08:25:44Z  STEP_START   c2 [5/6 Shipper] fast-forwards main and pushes, only if the Verifier passed
+2026-12-21 08:25:44Z  STEP_DONE    c2 [5/6 Shipper] main -> 5237b38 pushed (0.2 s)
+2026-12-21 08:25:44Z  STEP_START   c2 [6/6 Gatekeeper] waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression
+2026-12-21 08:28:03Z  ANALYSE      c2 uploaded SonarQube analysis of 5237b38 (44.9 s)
+2026-12-21 08:28:04Z  GATE         c2 gate OK (analysis of 5237b38)
+2026-12-21 08:28:04Z  STEP_DONE    c2 [6/6 Gatekeeper] gate OK (139.8 s)
+2026-12-21 08:28:04Z  CYCLE_DONE   c2 cycle 2 done: javascript:S2187:tests/unit/adapters/formBodyLength.test.js -> fixed
+2026-12-21 08:28:04Z  CYCLE_START  c3 cycle 3 (night-20261221-0754-c03)
+2026-12-21 08:28:04Z  STEP_START   c3 [1/6 Dispatcher] reads SonarQube Cloud issues, hotspots and the gate, and runs the tests
+2026-12-21 08:29:36Z  STEP_DONE    c3 [1/6 Dispatcher] main 5237b38: 18 SonarQube item(s), 0 failing test(s), gate OK (92.6 s)
+2026-12-21 08:29:36Z  STEP_START   c3 [2/6 Planner] picks the most severe open item that has attempts left
+2026-12-21 08:29:36Z  STEP_DONE    c3 [2/6 Planner] next: javascript:S2699 in tests/unit/adapters/http.test.js (BLOCKER); 17 open (0.0 s)
+2026-12-21 08:29:36Z  STEP_START   c3 [3/6 Fixer] has Tirion fix the item on a branch and commits it with the step id
+2026-12-21 08:30:45Z  CHAOS        pulled the plug: kill -9 pid 2 during cycle 3 step fix on javascript:S2699:tests/unit/adapters/http.test.js (pre-armed at 2026-12-21T07:54:48.631Z)
+2026-12-21 08:30:46Z  PROCESS_EXIT crew process ended: exited/137 (exit-code); systemd restarts it
+2026-12-21 08:31:00Z  CRASH        previous supervisor pid 2 stopped without finishing during step 3/6 fix of cycle 3: exit exited/137 (exit-code); last heartbeat 08:29:54
+2026-12-21 08:31:00Z  RESUME       c3 RESUMED cycle 3 from step 3/6 (fix) - steps 1-2 skipped, already done: scan, plan
+2026-12-21 08:31:00Z  SKIP         c3 [1/6 Dispatcher] scan not run again (saved in checkpoint)
+2026-12-21 08:31:00Z  SKIP         c3 [2/6 Planner] plan not run again (saved in checkpoint)
+2026-12-21 08:31:00Z  STEP_START   c3 [3/6 Fixer] has Tirion fix the item on a branch and commits it with the step id
+2026-12-21 08:38:31Z  STEP_DONE    c3 [3/6 Fixer] Tirion fixed it in 1 attempt(s): commit e4082e8 (450.7 s)
+2026-12-21 08:38:31Z  STEP_START   c3 [4/6 Verifier] runs the tests on the fix branch; no new failures allowed
+2026-12-21 08:40:00Z  HEARTBEAT    alive, 2 cycle(s) done
+2026-12-21 08:40:02Z  STEP_DONE    c3 [4/6 Verifier] tests ok on e4082e8 (0 known failure(s) left) (91.6 s)
+2026-12-21 08:40:02Z  STEP_START   c3 [5/6 Shipper] fast-forwards main and pushes, only if the Verifier passed
+2026-12-21 08:40:02Z  STEP_DONE    c3 [5/6 Shipper] main -> e4082e8 pushed (0.2 s)
+2026-12-21 08:40:02Z  STEP_START   c3 [6/6 Gatekeeper] waits for SonarQube Cloud to analyse the push, reads the gate, rolls back a regression
+2026-12-21 08:42:19Z  ANALYSE      c3 uploaded SonarQube analysis of e4082e8 (43.5 s)
+2026-12-21 08:42:19Z  GATE         c3 gate OK (analysis of e4082e8)
+2026-12-21 08:42:19Z  STEP_DONE    c3 [6/6 Gatekeeper] gate OK (136.9 s)
+2026-12-21 08:42:19Z  CYCLE_DONE   c3 cycle 3 done: javascript:S2699:tests/unit/adapters/http.test.js -> fixed
+2026-12-21 08:42:20Z  REPORT       morning report written: /data/nightshift/run-axios-rh5/reports/morning-night-20261221-0754.md
+2026-12-21 08:42:20Z  SHIFT_END    Worked 0 h 47 m unattended, 3 cycles, crashed 1x, resumed 1x from the saved step, 2 item(s) fixed, gate OK

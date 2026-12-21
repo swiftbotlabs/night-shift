@@ -1,0 +1,12 @@
+{
+  "armedAt": "2026-12-21T07:54:48.631Z",
+  "kills": [
+    {
+      "at": "2026-12-21T08:30:45.227Z",
+      "done": true,
+      "firedAt": "2026-12-21T08:30:45.282Z",
+      "pid": 2,
+      "step": "cycle 3 step fix on javascript:S2699:tests/unit/adapters/http.test.js"
+    }
+  ]
+}

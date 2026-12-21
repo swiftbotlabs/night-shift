@@ -1,0 +1,52 @@
+{
+  "shiftId": "night-20261221-0754",
+  "headline": {
+    "line": "Worked 0 h 47 m unattended, 3 cycles, crashed 1x, resumed 1x from the saved step, 2 item(s) fixed, gate OK",
+    "minutes": 47,
+    "cycles": 3,
+    "crashes": 1,
+    "resumes": 1,
+    "stepsSkippedOnResume": 2,
+    "stepsRedone": 0,
+    "fixed": 2,
+    "rollbacks": 0,
+    "gateFirst": "OK",
+    "gateLast": "OK"
+  },
+  "items": {
+    "javascript:S2189:lib/utils.js": {
+      "key": "javascript:S2189:lib/utils.js",
+      "rule": "javascript:S2189",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The 'filter' parameter is intentionally not modified as it's a configuration parameter controlling prototype chain traversal.",
+      "cycle": 1
+    },
+    "javascript:S2187:tests/unit/adapters/formBodyLength.test.js": {
+      "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+      "rule": "javascript:S2187",
+      "file": "tests/unit/adapters/formBodyLength.test.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "5237b38121b81b49772060642100853d3a273af3",
+      "cycle": 2
+    },
+    "javascript:S2699:tests/unit/adapters/http.test.js": {
+      "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+      "rule": "javascript:S2699",
+      "file": "tests/unit/adapters/http.test.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "e4082e8d5c2d7c56eb6b540ec85fbb8023520922",
+      "cycle": 3
+    }
+  },
+  "gate": [
+    {
+      "at": "2026-12-21T08:00:41.579Z",
+      "status": "OK",
+      "cycle": 1
+    }
+  ]
+}
