@@ -78,6 +78,13 @@ export interface Config {
 
 type Env = Readonly<Record<string, string | undefined>>;
 
+/** Drops trailing slashes from a URL without a regex, so long runs of slashes cannot backtrack. */
+export function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end -= 1;
+  return value.slice(0, end);
+}
+
 export function loadConfig(env: Env = process.env, cwd: string = process.cwd()): Config {
   const home = absolute(env["NIGHTSHIFT_HOME"] ?? cwd, cwd);
   const mode: Mode = env["NIGHTSHIFT_MODE"] === "keyless" ? "keyless" : "live";
@@ -100,7 +107,7 @@ export function loadConfig(env: Env = process.env, cwd: string = process.cwd()):
     heartbeatSeconds: positive(env["NIGHTSHIFT_HEARTBEAT_SECONDS"], 60),
     engine: env["NIGHTSHIFT_ENGINE"] ?? "omega",
     sonar: {
-      baseUrl: (env["SONAR_HOST_URL"] ?? "https://sonarcloud.io").replace(/\/+$/, ""),
+      baseUrl: trimTrailingSlashes(env["SONAR_HOST_URL"] ?? "https://sonarcloud.io"),
       projectKey: env["SONAR_PROJECT_KEY"] ?? "",
       token: env["SONAR_TOKEN"] || undefined,
       analysisWaitSeconds: positive(env["NIGHTSHIFT_ANALYSIS_WAIT_SECONDS"], 900),

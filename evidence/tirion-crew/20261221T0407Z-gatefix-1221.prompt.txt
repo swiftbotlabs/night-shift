@@ -1,0 +1,14 @@
+Keep your private reasoning short at every step: decide, then act; make one edit at a time.
+
+SonarQube Cloud reports three open issues in the crew's new code. Fix all three without changing behaviour. Read AGENTS.md first and follow it. Your context is small: read only the lines named here, src/config.ts around line 103, src/tools/git.ts around line 128, src/steps.ts lines 299-308, and test/units.test.ts.
+
+1. typescript:S2871 (BUG) src/tools/git.ts line 128: `return removed.sort();` sorts strings without a compare function. Give it an explicit compare function that keeps the exact current order (plain UTF-16 code unit order, the same order the default sort uses), for example `removed.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))`. Do not use localeCompare here: it would change the order of mixed-case names.
+
+2. typescript:S8786 src/config.ts line 103: `.replace(/\/+$/, "")` has super-linear backtracking on long runs of slashes that are not at the end. Replace that regex with a small exported helper `trimTrailingSlashes(value: string): string` in src/config.ts that walks back from the end of the string while the last character is "/" and returns the slice (a plain loop, no regular expression). Use it for baseUrl. Same results as before: "https://sonarcloud.io/" -> "https://sonarcloud.io", "https://x//" -> "https://x", "https://x" unchanged, "" -> "", "///" -> "".
+
+3. typescript:S3516 src/steps.ts line 299: `waitForAnalysis` has two `return seen;` statements, so SonarQube says it always returns the same value. Keep the behaviour: in the loop, when `seen === sha`, return `sha` instead of `seen`; after the loop keep `return seen;`. The callers keep working unchanged.
+
+Test: in test/units.test.ts add one test for trimTrailingSlashes with the five cases above, plus an adversarial input `"/".repeat(200000) + "x"` that must return unchanged and finish in under 100 ms (measure with performance.now()), and `"https://x" + "/".repeat(200000)` that must return "https://x". Keep every existing test passing.
+
+Rules: change only src/tools/git.ts, src/config.ts, src/steps.ts and test/units.test.ts; do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

@@ -301,7 +301,7 @@ async function waitForAnalysis(ctx: CrewContext, sha: string): Promise<string | 
   let seen: string | undefined;
   while (ctx.now().getTime() < deadline) {
     seen = await ctx.sonar.latestAnalysedRevision().catch(() => undefined);
-    if (seen === sha) return seen;
+    if (seen === sha) return sha;
     await ctx.sleep(ctx.config.sonar.pollSeconds * 1000);
   }
   return seen;

@@ -125,6 +125,6 @@ export class Git {
       };
       walk(refsDir);
     }
-    return removed.sort();
+    return removed.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   }
 }

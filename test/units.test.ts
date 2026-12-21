@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { armChaos, isWorkingMoment } from "../src/chaos.ts";
-import { configProblems, loadConfig } from "../src/config.ts";
+import { configProblems, loadConfig, trimTrailingSlashes } from "../src/config.ts";
 import { packEvidence } from "../src/evidence.ts";
 import type { CycleEngine, CycleInput, EngineHooks, SavedCheckpoint, StepId } from "../src/engine/types.ts";
 import { detect } from "../src/keyless/fake-sonar.ts";
@@ -30,6 +30,19 @@ test("config defaults are safe for a live shift and flag what is missing", () =>
   const keyless = loadConfig({ NIGHTSHIFT_MODE: "keyless" }, "/srv/ns");
   assert.match(keyless.bins.tirion.join(" "), /fake-tirion\.ts$/);
   assert.deepEqual(configProblems(keyless), []);
+});
+
+test("trimTrailingSlashes drops trailing slashes without backtracking", () => {
+  assert.equal(trimTrailingSlashes("https://sonarcloud.io/"), "https://sonarcloud.io");
+  assert.equal(trimTrailingSlashes("https://x//"), "https://x");
+  assert.equal(trimTrailingSlashes("https://x"), "https://x");
+  assert.equal(trimTrailingSlashes(""), "");
+  assert.equal(trimTrailingSlashes("///"), "");
+  const longRun = "/".repeat(200000) + "x";
+  const startedAt = performance.now();
+  assert.equal(trimTrailingSlashes(longRun), longRun);
+  assert.ok(performance.now() - startedAt < 100);
+  assert.equal(trimTrailingSlashes("https://x" + "/".repeat(200000)), "https://x");
 });
 
 test("test and coverage commands default to node's test runner and can be overridden", () => {
