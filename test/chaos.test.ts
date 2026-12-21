@@ -21,11 +21,12 @@ function scratchHome(): string {
 }
 
 function shiftState(overrides: Partial<ShiftState> = {}): ShiftState {
+  const now = Date.now();
   return {
     shiftId: "night-chaos-1",
     status: "running",
-    startedAt: "2026-12-19T22:00:00.000Z",
-    deadline: "2026-12-20T04:00:00.000Z",
+    startedAt: new Date(now - 60 * 60_000).toISOString(),
+    deadline: new Date(now + 5 * 60 * 60_000).toISOString(),
     cyclesDone: 0,
     items: {},
     gate: [],

@@ -1,0 +1,8 @@
+Keep your private reasoning short at every step: decide, then act; make one edit at a time.
+
+Two tests in test/chaos.test.ts fail since 2026-12-20 with "the shift is too short to arm chaos kills": the helper shiftState() at the top of the file has a fixed startedAt "2026-12-19T22:00:00.000Z" and deadline "2026-12-20T04:00:00.000Z", while the tests call armChaos(config, 1, new Date()), so once the real clock passed that deadline the shift is in the past. Read AGENTS.md first and follow it. Your context is small: read only test/chaos.test.ts and src/chaos.ts lines 1-30.
+
+Fix the test file only: make shiftState() build its default startedAt and deadline from the current time (startedAt one hour before Date.now(), deadline five hours after it, as ISO strings), keeping the `...overrides` so any test that passes its own dates still gets them. Do not change src/chaos.ts or any other file, and do not change what the tests assert.
+
+Rules: change only test/chaos.test.ts; do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass with 0 failures; npm test takes about 90 seconds because it includes the plug test).
