@@ -1,0 +1,14 @@
+Keep your private reasoning short at every step: decide, then act.
+
+You are rewriting one module of this repository from its specification. Read AGENTS.md first and follow it.
+
+The file src/engine/omega.ts has been removed from the working tree. Write it again from scratch, from the
+specification in docs/specs/engine-omega.md. Do NOT look at the old version in any way (no git show, git log -p,
+git diff, git stash or reading any copy of it); the spec and the files it names are your only sources. Read:
+docs/specs/engine-omega.md, src/engine/types.ts, src/roles.ts, and the type definitions of @future-agi/omega-core under
+node_modules/@future-agi/omega-core (find the .d.ts with: ls node_modules/@future-agi/omega-core/dist). Write the new
+file with write_file in your own code style: clear names, a short doc comment on the exported function.
+
+Rules: create only src/engine/omega.ts; do not change any other file; do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass with 0 failures; npm test takes about 90 seconds
+because it includes the plug test). Then run: npm run plug-test   (it must print PLUG TEST PASSED).
