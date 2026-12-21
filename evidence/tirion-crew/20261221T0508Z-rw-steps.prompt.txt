@@ -1,0 +1,12 @@
+Keep your private reasoning short at every step: decide, then act. Do not explore beyond the files named below.
+
+You are rewriting one module of this repository from its specification. Read AGENTS.md first and follow it.
+
+The file src/steps.ts has been removed from the working tree. Write it again from scratch from the specification in
+docs/specs/steps.md, in your own code style. Do NOT look at the old version in any way (no git show, git log -p, git diff,
+git stash, git blame or any copy of it). Read docs/specs/steps.md first; it lists the only other files (and line ranges)
+you need. Write the whole file with write_file in one go, then fix what typecheck reports.
+
+Rules: create only src/steps.ts; do not change any other file; do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass with 0 failures; npm test takes about 90 seconds
+because it includes the plug test). Then run: npm run plug-test   (it must print PLUG TEST PASSED).

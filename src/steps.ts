@@ -1,14 +1,21 @@
+/**
+ * The six crew roles: one function per cycle step (scan, plan, fix, verify, ship, gate).
+ *
+ * Every step can be killed at any moment and run again. Each side effect checks first whether it already
+ * happened (git trailers, ancestry, SonarQube's latest analysis), so a re-run never does it twice.
+ */
 import type { Config } from "./config.ts";
 import type { CycleInput, JsonObject, StepId } from "./engine/types.ts";
 import type { RunLog } from "./log.ts";
-import type { Git } from "./tools/git.ts";
-import { ITEM_TRAILER, STEP_TRAILER } from "./tools/git.ts";
-import type { GateStatus, SonarClient, WorkItem } from "./tools/sonar.ts";
-import { bySeverity, dedupe } from "./tools/sonar.ts";
-import { runTests, testItems } from "./tools/tests.ts";
-import { runTirion } from "./tools/tirion.ts";
 import { uploadAnalysis } from "./tools/scanner.ts";
+import { ITEM_TRAILER, STEP_TRAILER } from "./tools/git.ts";
+import type { Git } from "./tools/git.ts";
+import { runTirion } from "./tools/tirion.ts";
+import { runTests, testItems } from "./tools/tests.ts";
+import { bySeverity, dedupe } from "./tools/sonar.ts";
+import type { GateStatus, SonarClient, WorkItem } from "./tools/sonar.ts";
 
+/** What the crew remembers about one work item across cycles; saved to disk, so the fields are frozen. */
 export interface ItemRecord {
   readonly key: string;
   readonly rule: string;
@@ -17,12 +24,11 @@ export interface ItemRecord {
   readonly status: "open" | "fixed" | "gave-up" | "needs-review";
   readonly sha?: string;
   readonly cycle?: number;
-  /** Why the item needs a person: Tirion's reason when it called a finding a false positive. */
   readonly reason?: string;
-  /** Set when this item's fix was rolled back by the gate; the next attempt's prompt tells Tirion about it. */
   readonly lastRollback?: string;
 }
 
+/** Everything a step may touch: the config, the log, the tools, and the saved outputs of earlier steps. */
 export interface CrewContext {
   readonly config: Config;
   readonly log: RunLog;
@@ -42,282 +48,328 @@ export interface ScanOutput extends JsonObject {
   readonly failingTests: string[];
   readonly summary: string;
 }
+
 export interface PlanOutput extends JsonObject {
   readonly item: WorkItem | null;
   readonly open: number;
   readonly summary: string;
 }
+
 export interface FixOutput extends JsonObject {
   readonly status: "committed" | "skipped" | "failed" | "false-positive";
   readonly commit?: string;
   readonly branch?: string;
   readonly reused?: boolean;
-  /** Tirion's reason when it called the finding a false positive. */
   readonly reason?: string;
   readonly summary: string;
 }
+
 export interface VerifyOutput extends JsonObject {
   readonly status: "passed" | "failed" | "skipped";
   readonly newFailures: string[];
   readonly summary: string;
 }
+
 export interface ShipOutput extends JsonObject {
   readonly shipped: boolean;
   readonly sha?: string;
   readonly summary: string;
 }
+
 export interface GateOutput extends JsonObject {
   readonly before: GateStatus;
-  /** The status after the revert was analysed; when nothing was rolled back, the status of the shipped fix. */
   readonly after: GateStatus;
   readonly analysedSha?: string;
   readonly rolledBack: boolean;
-  /** The status the shipped fix produced (for example "ERROR"); only set when it was rolled back. */
   readonly redAfter?: GateStatus;
-  /** The metric keys of the gate conditions that were ERROR when the fix turned the gate red; only set when it was rolled back. */
   readonly failed?: string[];
-  /** The revert commit; only set when it was rolled back. */
   readonly revertSha?: string;
   readonly summary: string;
 }
 
 export type StepFn = (ctx: CrewContext, input: CycleInput) => Promise<JsonObject>;
 
-/** A readable commit subject: the failing test's name for test items, the rule and file otherwise; cut at 72 characters. */
-export function commitSubject(item: WorkItem): string {
-  const subject = item.source === "test" ? `fix(test): ${item.key.slice("test:".length)}` : `fix(${item.rule}): ${item.file}`;
-  return subject.length <= 72 ? subject : `${subject.slice(0, 69)}...`;
+/** First 7 characters of a sha; "" for undefined. */
+export function short(sha: string | undefined): string {
+  return sha === undefined ? "" : sha.slice(0, 7);
 }
 
-const short = (sha: string | undefined): string => (sha ?? "").slice(0, 7);
-const need = <T extends JsonObject>(ctx: CrewContext, input: CycleInput, stepId: StepId): T => {
-  const value = ctx.output<T>(input, stepId);
-  if (value === undefined) throw new Error(`step ${stepId} has no saved output for ${input.cycleId}`);
-  return value;
-};
+/** The saved output of an earlier step of the same cycle, or throw: a step never runs without its inputs. */
+export function need<T extends JsonObject>(ctx: CrewContext, input: CycleInput, stepId: StepId): T {
+  const saved = ctx.output<T>(input, stepId);
+  if (saved === undefined) throw new Error(`step ${stepId} has no saved output for ${input.cycleId}`);
+  return saved;
+}
 
-/** Dispatcher: start every cycle from a clean checkout of the remote main, then collect the work. */
-export const scan: StepFn = async (ctx, input) => {
+/** The commit subject for one item: names the test or the rule and the file, and stays under 72 characters. */
+export function commitSubject(item: WorkItem): string {
+  const subject = item.source === "test" ? `fix(test): ${item.key.slice("test:".length)}` : `fix(${item.rule}): ${item.file}`;
+  return subject.length > 72 ? `${subject.slice(0, 69)}...` : subject;
+}
+
+/**
+ * Make sure SonarQube Cloud has an analysis of `sha`: upload one with the scanner when the crew runs the
+ * analysis itself, and (unless `wait` is false) wait until the latest analysis is of `sha`.
+ */
+async function ensureAnalysed(ctx: CrewContext, input: CycleInput, sha: string, wait = true): Promise<void> {
+  const scanner = ctx.config.sonar.scanner;
+  if (scanner === undefined) return;
+  let latest: string | undefined;
+  try {
+    latest = await ctx.sonar.latestAnalysedRevision();
+  } catch {
+    latest = undefined;
+  }
+  if (latest === sha) return;
+  const head = await ctx.git.head();
+  const moved = head !== sha;
+  if (moved) await ctx.git.exec(["checkout", "--quiet", "--detach", sha]);
+  const upload = await uploadAnalysis(ctx.config.patientDir, {
+    command: scanner,
+    projectKey: ctx.config.sonar.projectKey,
+    organization: ctx.config.sonar.organization,
+    baseUrl: ctx.config.sonar.baseUrl,
+    coverageArgs: ctx.config.coverageArgs
+  });
+  if (moved) await ctx.git.checkout(ctx.config.patientBranch);
+  if (upload.ok) {
+    ctx.log.write("ANALYSE", `uploaded SonarQube analysis of ${short(sha)} (${upload.seconds} s)`, { cycle: input.cycle });
+  } else {
+    ctx.log.write("ANALYSE", `upload FAILED for SonarQube analysis of ${short(sha)} (${upload.seconds} s): ${upload.summary}`, { cycle: input.cycle });
+    throw new Error(`SonarQube scanner failed: ${upload.summary}`);
+  }
+  if (wait) await waitForAnalysis(ctx, sha);
+}
+
+/** Poll SonarQube until its latest analysis is of `sha` or the wait budget runs out; return the last revision seen. */
+async function waitForAnalysis(ctx: CrewContext, sha: string): Promise<string | undefined> {
+  const deadline = ctx.now().getTime() + ctx.config.sonar.analysisWaitSeconds * 1000;
+  let last: string | undefined;
+  for (;;) {
+    try {
+      last = await ctx.sonar.latestAnalysedRevision();
+    } catch {
+      last = undefined;
+    }
+    if (last === sha) return sha;
+    if (ctx.now().getTime() >= deadline) return last;
+    await ctx.sleep(ctx.config.sonar.pollSeconds * 1000);
+  }
+}
+
+/** Revert a fix that turned the gate red, push it, and report whether the revert is now on the branch. */
+async function rollback(ctx: CrewContext, input: CycleInput, commit: string): Promise<boolean> {
   const { git, config } = ctx;
+  const stepKey = `${input.cycleId}/revert`;
+  let revertSha = await git.findStepCommit(config.patientBranch, stepKey);
+  if (revertSha === undefined) {
+    await git.exec(["revert", "--no-edit", "--no-commit", commit]);
+    revertSha = await git.commitAll(`revert: fix from ${input.cycleId} turned the quality gate red`, { [STEP_TRAILER]: stepKey });
+  }
+  // Push on a re-run too: pushing an already pushed branch is harmless.
+  await git.push(config.remote, config.patientBranch);
+  ctx.log.write("ROLLBACK", `reverted ${short(commit)}: it turned the SonarQube gate red`, { cycle: input.cycle });
+  return (await git.head(config.patientBranch)) === revertSha;
+}
+
+/** Dispatcher: bring the patient up to date, make sure it is analysed, run its tests, read SonarQube. */
+export async function scan(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
+  const { config, git, sonar } = ctx;
   await git.cleanWorkTree();
   await git.fetch(config.remote);
   await git.exec(["checkout", "--quiet", "-B", config.patientBranch, `${config.remote}/${config.patientBranch}`]);
   const headSha = await git.head();
   await ensureAnalysed(ctx, input, headSha);
   const tests = await runTests(config.testArgs, config.patientDir);
-  const sonarItems = await ctx.sonar.openItems();
-  const gate = await ctx.sonar.gate();
+  const sonarItems = await sonar.openItems();
+  const gate = await sonar.gate();
   const items = dedupe([...testItems(tests), ...sonarItems]);
-  const output: ScanOutput = {
+  return {
     headSha,
     items,
     gate: gate.status,
     testsPassed: tests.passed,
     failingTests: tests.failures,
-    summary: `main ${short(headSha)}: ${sonarItems.length} SonarQube item(s), ${tests.failures.length} failing test(s), gate ${gate.status}`
+    summary: `main ${short(headSha)}: ${items.length} SonarQube item(s), ${tests.failures.length} failing test(s), gate ${gate.status}`
   };
-  return output;
-};
+}
 
-/** Planner: most severe open item that has attempts left. */
-export const plan: StepFn = async (ctx, input) => {
-  const found = need<ScanOutput>(ctx, input, "scan");
+/** Planner: the most severe item that is still worth another attempt, or nothing. */
+export async function plan(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
+  const scanOut = need<ScanOutput>(ctx, input, "scan");
   const records = ctx.items();
-  const eligible = found.items
+  const eligible = scanOut.items
     .filter((item) => {
       const record = records[item.key];
       return record === undefined || (record.status === "open" && record.attempts < ctx.config.maxAttemptsPerItem);
     })
     .sort(bySeverity);
   const item = eligible[0] ?? null;
-  const output: PlanOutput = {
+  return {
     item,
     open: eligible.length,
-    summary: item ? `next: ${item.rule} in ${item.file} (${item.severity}); ${eligible.length} open` : "nothing left to fix; watching main"
+    summary: item === null ? "nothing left to fix; watching main" : `next: ${item.rule} in ${item.file} (${item.severity}); ${eligible.length} open`
   };
-  return output;
-};
+}
 
-/** Fixer: Tirion fixes the item on a branch; the commit carries the step id, so a re-run finds it instead of redoing it. */
-export const fix: StepFn = async (ctx, input) => {
-  const { git, config } = ctx;
-  const planned = need<PlanOutput>(ctx, input, "plan");
-  const found = need<ScanOutput>(ctx, input, "scan");
-  if (!planned.item) return { status: "skipped", summary: "no item planned" } satisfies FixOutput;
+/** Fixer: ask Tirion to fix the planned item on a branch of its own, and commit what it leaves behind. */
+export async function fix(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
+  const { config, git } = ctx;
+  const scanOut = need<ScanOutput>(ctx, input, "scan");
+  const planOut = need<PlanOutput>(ctx, input, "plan");
+  const item = planOut.item;
+  if (item === null) return { status: "skipped", summary: "no item planned" };
   const stepKey = `${input.cycleId}/fix`;
   const branch = `nightshift/${input.cycleId}`;
+  // A killed run may already have committed: reuse that commit instead of asking Tirion again.
   if (await git.branchExists(branch)) {
     const existing = await git.findStepCommit(branch, stepKey);
-    if (existing) {
-      return { status: "committed", commit: existing, branch, reused: true, summary: `already committed ${short(existing)} before the restart; not asking Tirion again` } satisfies FixOutput;
+    if (existing !== undefined) {
+      return { status: "committed", commit: existing, branch, reused: true, summary: `already committed ${short(existing)} before the restart; not asking Tirion again` };
     }
   }
   await git.cleanWorkTree();
-  await git.createBranch(branch, found.headSha);
-  const outcome = await runTirion(planned.item, config.patientDir, stepKey, {
-    command: config.bins.tirion,
-    timeoutSeconds: config.tirion.timeoutSeconds,
-    retries: config.tirion.retries,
-    retryBaseSeconds: config.tirion.retryBaseSeconds,
-    evidenceDir: config.evidenceDir,
-    permissionMode: config.tirion.permissionMode,
-    sleep: ctx.sleep
-  }, { knownFailures: found.failingTests, testCommand: config.testCommand, testDir: config.testDir, testStyle: config.testStyle, previousAttempt: ctx.items()[planned.item.key]?.lastRollback });
+  await git.createBranch(branch, scanOut.headSha);
+  const outcome = await runTirion(
+    item,
+    config.patientDir,
+    stepKey,
+    {
+      command: config.bins.tirion,
+      timeoutSeconds: config.tirion.timeoutSeconds,
+      retries: config.tirion.retries,
+      retryBaseSeconds: config.tirion.retryBaseSeconds,
+      evidenceDir: config.evidenceDir,
+      permissionMode: config.tirion.permissionMode,
+      sleep: ctx.sleep
+    },
+    {
+      knownFailures: scanOut.failingTests,
+      testCommand: config.testCommand,
+      testDir: config.testDir,
+      testStyle: config.testStyle,
+      previousAttempt: ctx.items()[item.key]?.lastRollback
+    }
+  );
   const dirty = await git.isDirty();
-  if (!outcome.ok && !(outcome.incomplete && dirty)) return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` } satisfies FixOutput;
+  if (!outcome.ok && !(outcome.incomplete && dirty)) {
+    return { status: "failed", branch, summary: `Tirion did not finish: ${outcome.summary}` };
+  }
   if (!dirty) {
     if (outcome.falsePositive !== undefined) {
-      return { status: "false-positive", branch, reason: outcome.falsePositive, summary: `Tirion says false positive: ${outcome.falsePositive}` } satisfies FixOutput;
+      return { status: "false-positive", branch, reason: outcome.falsePositive, summary: `Tirion says false positive: ${outcome.falsePositive}` };
     }
-    return { status: "failed", branch, summary: "Tirion changed nothing" } satisfies FixOutput;
+    return { status: "failed", branch, summary: "Tirion changed nothing" };
   }
-  const commit = await git.commitAll(commitSubject(planned.item), {
-    [STEP_TRAILER]: stepKey,
-    [ITEM_TRAILER]: planned.item.key
-  });
+  const commit = await git.commitAll(commitSubject(item), { [STEP_TRAILER]: stepKey, [ITEM_TRAILER]: item.key });
   const how = outcome.ok ? `Tirion fixed it in ${outcome.attempts} attempt(s)` : "Tirion ended incomplete but left a change; the Verifier decides";
-  return { status: "committed", commit, branch, summary: `${how}: commit ${short(commit)}` } satisfies FixOutput;
-};
+  return { status: "committed", commit, branch, summary: `${how}: commit ${short(commit)}` };
+}
 
-/** Verifier: tests on the fix branch; a test that passed on main must still pass, and a targeted test must now pass. */
-export const verify: StepFn = async (ctx, input) => {
-  const fixed = need<FixOutput>(ctx, input, "fix");
-  const found = need<ScanOutput>(ctx, input, "scan");
-  const planned = need<PlanOutput>(ctx, input, "plan");
-  if (fixed.status !== "committed" || !fixed.commit) return { status: "skipped", newFailures: [], summary: "nothing to verify" } satisfies VerifyOutput;
-  await ctx.git.cleanWorkTree();
-  await ctx.git.exec(["checkout", "--quiet", "--detach", fixed.commit]);
-  const tests = await runTests(ctx.config.testArgs, ctx.config.patientDir);
-  const before = new Set(found.failingTests);
-  const newFailures = tests.failures.filter((name) => !before.has(name));
-  const target = planned.item?.source === "test" ? planned.item.key.slice("test:".length) : undefined;
-  const targetStillFails = target !== undefined && tests.failures.includes(target);
-  const passed = newFailures.length === 0 && !targetStillFails;
-  const summary = passed
-    ? `tests ok on ${short(fixed.commit)} (${tests.failures.length} known failure(s) left)`
-    : `blocked: ${targetStillFails ? `"${target}" still fails` : `new failures: ${newFailures.join(", ")}`}`;
-  return { status: passed ? "passed" : "failed", newFailures, summary } satisfies VerifyOutput;
-};
-
-/** Shipper: fast-forward main to the verified commit and push. Both halves check first, so a re-run is a no-op. */
-export const ship: StepFn = async (ctx, input) => {
-  const { git, config } = ctx;
-  const verified = need<VerifyOutput>(ctx, input, "verify");
-  const fixed = need<FixOutput>(ctx, input, "fix");
-  if (verified.status !== "passed" || !fixed.commit) return { shipped: false, summary: `not shipped (${verified.status})` } satisfies ShipOutput;
-  const main = config.patientBranch;
-  const remoteMain = `${config.remote}/${main}`;
+/** Verifier: run the patient's tests on the fix commit and compare with what already failed on main. */
+export async function verify(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
+  const { config, git } = ctx;
+  const scanOut = need<ScanOutput>(ctx, input, "scan");
+  const planOut = need<PlanOutput>(ctx, input, "plan");
+  const fixOut = need<FixOutput>(ctx, input, "fix");
+  const commit = fixOut.commit;
+  if (fixOut.status !== "committed" || commit === undefined) {
+    return { status: "skipped", newFailures: [], summary: "nothing to verify" };
+  }
   await git.cleanWorkTree();
-  await git.checkout(main);
-  if (await git.isAncestor(fixed.commit, main)) {
-    await ctx.log.write("SKIP", `main already contains ${short(fixed.commit)}; not merging again`, { cycle: input.cycle });
+  await git.exec(["checkout", "--quiet", "--detach", commit]);
+  const tests = await runTests(config.testArgs, config.patientDir);
+  const newFailures = tests.failures.filter((name) => !scanOut.failingTests.includes(name));
+  const item = planOut.item;
+  let targetFails = false;
+  if (item !== null && item.source === "test") {
+    const target = item.key.slice("test:".length);
+    targetFails = tests.failures.includes(target);
+  }
+  const passed = newFailures.length === 0 && !targetFails;
+  let summary: string;
+  if (passed) {
+    summary = `tests ok on ${short(commit)} (${tests.failures.length} known failure(s) left)`;
+  } else if (targetFails) {
+    const target = item !== null && item.source === "test" ? item.key.slice("test:".length) : "";
+    summary = `blocked: "${target}" still fails`;
   } else {
-    await git.exec(["merge", "--quiet", "--ff-only", fixed.commit]);
+    summary = `blocked: new failures: ${newFailures.join(", ")}`;
+  }
+  return { status: passed ? "passed" : "failed", newFailures, summary };
+}
+
+/** Shipper: fast-forward main to the verified fix and push it, skipping what is already there. */
+export async function ship(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
+  const { config, git } = ctx;
+  const verifyOut = need<VerifyOutput>(ctx, input, "verify");
+  const fixOut = need<FixOutput>(ctx, input, "fix");
+  const commit = fixOut.commit;
+  if (verifyOut.status !== "passed" || fixOut.status !== "committed" || commit === undefined) {
+    return { shipped: false, summary: `not shipped (${verifyOut.status})` };
+  }
+  await git.cleanWorkTree();
+  await git.checkout(config.patientBranch);
+  if (await git.isAncestor(commit, config.patientBranch)) {
+    ctx.log.write("SKIP", `main already contains ${short(commit)}; not merging again`, { cycle: input.cycle });
+  } else {
+    await git.exec(["merge", "--quiet", "--ff-only", commit]);
   }
   await git.fetch(config.remote);
-  if (await git.isAncestor(fixed.commit, remoteMain)) {
-    await ctx.log.write("SKIP", `${remoteMain} already has ${short(fixed.commit)}; not pushing again`, { cycle: input.cycle });
+  if (await git.isAncestor(commit, `${config.remote}/${config.patientBranch}`)) {
+    ctx.log.write("SKIP", `${config.remote}/${config.patientBranch} already has ${short(commit)}; not pushing again`, { cycle: input.cycle });
   } else {
-    await git.push(config.remote, main);
+    await git.push(config.remote, config.patientBranch);
   }
-  const sha = await git.head(main);
-  return { shipped: true, sha, summary: `main -> ${short(sha)} pushed` } satisfies ShipOutput;
-};
+  const sha = await git.head(config.patientBranch);
+  return { shipped: true, sha, summary: `main -> ${short(sha)} pushed` };
+}
 
-/** Gatekeeper: wait for SonarQube Cloud to analyse what we pushed, read the gate, and undo a push that turned it red. */
-export const gate: StepFn = async (ctx, input) => {
-  const { sonar, config, git } = ctx;
-  const found = need<ScanOutput>(ctx, input, "scan");
-  const shipped = need<ShipOutput>(ctx, input, "ship");
-  const fixed = need<FixOutput>(ctx, input, "fix");
+/** Gatekeeper: read the gate after the ship, and revert a fix that turned it red. */
+export async function gate(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
+  const { config, git, sonar } = ctx;
+  const scanOut = need<ScanOutput>(ctx, input, "scan");
+  const shipOut = need<ShipOutput>(ctx, input, "ship");
+  const fixOut = need<FixOutput>(ctx, input, "fix");
+  const shippedSha = shipOut.shipped ? shipOut.sha : undefined;
   let analysedSha: string | undefined;
-  if (shipped.shipped && shipped.sha) {
-    await ensureAnalysed(ctx, input, shipped.sha, false);
-    analysedSha = await waitForAnalysis(ctx, shipped.sha);
+  if (shippedSha !== undefined) {
+    await ensureAnalysed(ctx, input, shippedSha, false);
+    analysedSha = await waitForAnalysis(ctx, shippedSha);
   }
-  const redGate = await sonar.gate();
-  const before = found.gate;
+  const red = await sonar.gate();
+  const before = scanOut.gate;
   let rolledBack = false;
   let redAfter: GateStatus | undefined;
   let failed: string[] | undefined;
   let revertSha: string | undefined;
-  if (shipped.shipped && before === "OK" && redGate.status === "ERROR" && fixed.commit) {
-    rolledBack = await rollback(ctx, input, fixed.commit);
-    redAfter = redGate.status;
-    failed = redGate.conditions.filter((condition) => condition.status === "ERROR").map((condition) => condition.metric);
-    const revert = await git.head(config.patientBranch);
-    revertSha = revert;
-    // The revert is a new commit on main: make sure SonarQube Cloud has analysed it before reading the gate again,
-    // so the morning report never shows the failed gate of a fix that is already gone.
-    await ensureAnalysed(ctx, input, revert);
-    analysedSha = await waitForAnalysis(ctx, revert);
+  const fixCommit = fixOut.commit;
+  if (shippedSha !== undefined && before === "OK" && red.status === "ERROR" && fixCommit !== undefined) {
+    rolledBack = await rollback(ctx, input, fixCommit);
+    redAfter = red.status;
+    failed = red.conditions.filter((condition) => condition.status === "ERROR").map((condition) => condition.metric);
+    revertSha = await git.head(config.patientBranch);
+    // Analyse the revert too, so the report never shows the red gate of a fix that is already gone.
+    await ensureAnalysed(ctx, input, revertSha);
+    analysedSha = await waitForAnalysis(ctx, revertSha);
   }
   const after = (await sonar.gate()).status;
   const transition = before === after ? `gate ${after}` : `gate ${before} -> ${after}`;
   const failedNote = failed !== undefined && failed.length > 0 ? ` (failed: ${failed.join(", ")})` : "";
   let msg: string;
   if (rolledBack) {
-    // "gate OK -> ERROR on <fix sha> (failed: ...); rolled back; gate OK again on <revert sha>"
-    const revertNote = analysedSha === revertSha ? `gate ${after} again on ${short(revertSha)}` : "gate after rollback not seen in time";
-    msg = `gate ${before} -> ${redAfter} on ${short(fixed.commit)}${failedNote}; rolled back; ${revertNote}`;
+    const note = analysedSha !== undefined && analysedSha === revertSha ? `gate ${after} again on ${short(revertSha)}` : "gate after rollback not seen in time";
+    msg = `gate ${before} -> ${redAfter} on ${short(fixCommit)}${failedNote}; rolled back; ${note}`;
+  } else if (shippedSha !== undefined) {
+    msg = transition + (analysedSha === shippedSha ? ` (analysis of ${short(shippedSha)})` : " (analysis not seen in time; read latest)");
   } else {
-    const waited = shipped.shipped ? (analysedSha === shipped.sha ? ` (analysis of ${short(analysedSha)})` : " (analysis not seen in time; read latest)") : "";
-    msg = `${transition}${waited}`;
+    msg = transition;
   }
-  await ctx.log.write("GATE", msg, {
+  ctx.log.write("GATE", msg, {
     cycle: input.cycle,
-    data: { before, after, sha: shipped.sha ?? found.headSha, revertSha, failed, project: sonar.projectUrl() }
+    data: { before, after, sha: shippedSha ?? scanOut.headSha, revertSha, failed, project: sonar.projectUrl() }
   });
-  return { before, after, analysedSha, rolledBack, redAfter, failed, revertSha, summary: transition } satisfies GateOutput;
-};
-
-/**
- * When the crew analyses the patient itself (NIGHTSHIFT_SCANNER), make sure SonarQube Cloud has an analysis of `sha`:
- * ask first, upload only if it is missing, so a re-run after a crash does not upload again. Without a scanner this
- * is a no-op and SonarQube Cloud's automatic analysis of the pushed commit is awaited instead.
- */
-async function ensureAnalysed(ctx: CrewContext, input: CycleInput, sha: string, wait = true): Promise<void> {
-  const { config, git, sonar } = ctx;
-  const scanner = config.sonar.scanner;
-  if (!scanner) return;
-  if ((await sonar.latestAnalysedRevision().catch(() => undefined)) === sha) return;
-  const back = await git.head();
-  if (back !== sha) await git.exec(["checkout", "--quiet", "--detach", sha]);
-  const upload = await uploadAnalysis(config.patientDir, {
-    command: scanner,
-    projectKey: config.sonar.projectKey,
-    organization: config.sonar.organization,
-    baseUrl: config.sonar.baseUrl,
-    coverageArgs: config.coverageArgs
-  });
-  if (back !== sha) await git.exec(["checkout", "--quiet", config.patientBranch]);
-  await ctx.log.write("ANALYSE", `${upload.ok ? "uploaded" : "upload FAILED for"} SonarQube analysis of ${short(sha)} (${upload.seconds} s)${upload.ok ? "" : `: ${upload.summary}`}`, { cycle: input.cycle });
-  if (!upload.ok) throw new Error(`SonarQube scanner failed: ${upload.summary}`);
-  if (wait) await waitForAnalysis(ctx, sha);
-}
-
-async function waitForAnalysis(ctx: CrewContext, sha: string): Promise<string | undefined> {
-  const deadline = ctx.now().getTime() + ctx.config.sonar.analysisWaitSeconds * 1000;
-  let seen: string | undefined;
-  while (ctx.now().getTime() < deadline) {
-    seen = await ctx.sonar.latestAnalysedRevision().catch(() => undefined);
-    if (seen === sha) return sha;
-    await ctx.sleep(ctx.config.sonar.pollSeconds * 1000);
-  }
-  return seen;
-}
-
-async function rollback(ctx: CrewContext, input: CycleInput, commit: string): Promise<boolean> {
-  const { git, config } = ctx;
-  const stepKey = `${input.cycleId}/revert`;
-  const main = config.patientBranch;
-  if (!(await git.findStepCommit(main, stepKey))) {
-    await git.exec(["revert", "--no-edit", "--no-commit", commit]);
-    await git.commitAll(`revert: fix from ${input.cycleId} turned the quality gate red`, { [STEP_TRAILER]: stepKey });
-  }
-  await git.push(config.remote, main);
-  await ctx.log.write("ROLLBACK", `reverted ${short(commit)}: it turned the SonarQube gate red`, { cycle: input.cycle });
-  return true;
+  return { before, after, analysedSha, rolledBack, redAfter, failed, revertSha, summary: transition };
 }
 
 export const STEPS: Record<StepId, StepFn> = { scan, plan, fix, verify, ship, gate };
