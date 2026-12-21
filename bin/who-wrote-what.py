@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Who wrote the crew's code: Tirion or Claude Code (the first harness). Read-only; prints Markdown.
 
-  python3 -u bin/who-wrote-what.py [<rev>] [--repo <path>] > docs/WHO-WROTE-WHAT.md   (rev defaults to HEAD)
+  python3 -u bin/who-wrote-what.py [<rev>] [--repo <path>] > docs/WHO-WROTE-WHAT-full.md   (rev defaults to HEAD)
+  python3 -u bin/who-wrote-what.py [<rev>] --short > docs/WHO-WROTE-WHAT.md   (summary + src/ table + a blame check)
 
 From git history:
   - a Tirion commit is one whose subject says "made by Tirion"; every other commit is Claude Code's (the first
@@ -26,6 +27,9 @@ if "--repo" in sys.argv:  # tests point it at a planted clone
     i = sys.argv.index("--repo")
     REPO = Path(sys.argv[i + 1]).resolve()
     del sys.argv[i:i + 2]
+SHORT = "--short" in sys.argv
+if SHORT:
+    sys.argv.remove("--short")
 CODE_DIRS = ("src/", "test/", "scripts/")
 EDIT_TOOLS = ("apply_patch", "write_file")
 MAX_STREAM_BYTES = 20 * 1024 * 1024
@@ -127,7 +131,8 @@ def main():
       "nothing here is typed by hand. Re-run it with:")
     w("")
     w("```text")
-    w(f"python3 -u bin/who-wrote-what.py {short} > docs/WHO-WROTE-WHAT.md")
+    w(f"python3 -u bin/who-wrote-what.py {short} --short > docs/WHO-WROTE-WHAT.md" if SHORT else
+      f"python3 -u bin/who-wrote-what.py {short} > docs/WHO-WROTE-WHAT-full.md")
     w("```")
     w("")
     w("- **Tirion commit**: the subject says \"made by Tirion\", and the commit adds the session stream (and from `193aa05` on the "
@@ -161,15 +166,36 @@ def main():
 
     w("## Each crew module (`src/`)")
     w("")
-    w("| Module | Lines | Tirion | Claude Code | Tirion commits (lines) | Claude Code commits (lines) |")
-    w("|---|---|---|---|---|---|")
+    w("| Module | Lines | Tirion | Claude Code |" if SHORT else
+      "| Module | Lines | Tirion | Claude Code | Tirion commits (lines) | Claude Code commits (lines) |")
+    w("|---|---|---|---|" if SHORT else "|---|---|---|---|---|---|")
     for f in files:
         if not f.startswith("src/"):
             continue
         c = per_file[f]
         t, o = split(c)
-        w(f"| `{f}` | {t + o} | {t} ({pct(t, t + o)}) | {o} ({pct(o, t + o)}) | {ids(c, True)} | {ids(c, False)} |")
+        if SHORT:
+            w(f"| `{f}` | {t + o} | {t} ({pct(t, t + o)}) | {o} ({pct(o, t + o)}) |")
+        else:
+            w(f"| `{f}` | {t + o} | {t} ({pct(t, t + o)}) | {o} ({pct(o, t + o)}) | {ids(c, True)} | {ids(c, False)} |")
     w("")
+    if SHORT:
+        w("## Check it yourself")
+        w("")
+        w(f"The `src/` count above, with plain git at `{short}`:")
+        w("")
+        w("```sh")
+        w(f"for f in $(git ls-tree -r --name-only {short} src | grep '\\.ts$'); do git blame --line-porcelain {short} -- \"$f\"; done \\")
+        w("  | grep '^summary ' > blame.txt")
+        w(f"wc -l < blame.txt                     # {t_src + o_src}: all lines of src/")
+        w(f"grep -c 'made by Tirion' blame.txt    # {t_src}: last written by a Tirion commit")
+        w("```")
+        w("")
+        w("Every Tirion commit with the sessions behind it (and the check that each code file it changes was edited by Tirion's own "
+          "tools in that session), every Claude Code commit, and the tests and scripts: "
+          "[WHO-WROTE-WHAT-full.md](WHO-WROTE-WHAT-full.md).")
+        sys.stdout.write("\n".join(out) + "\n")
+        return
     w("## Tests and scripts (`test/`, `scripts/`)")
     w("")
     w("| File | Lines | Tirion | Claude Code | Tirion commits (lines) | Claude Code commits (lines) |")

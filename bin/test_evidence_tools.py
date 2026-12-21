@@ -115,10 +115,10 @@ class WhoWroteWhatTest(unittest.TestCase):
             self.assertIn("| Commits that change code | 15 |", run.stdout)
 
     def test_committed_doc_matches_a_rerun(self):
-        doc = REPO / "docs" / "WHO-WROTE-WHAT.md"
-        text = doc.read_text(encoding="utf-8")
-        rev = text.split("python3 -u bin/who-wrote-what.py ", 1)[1].split(" ", 1)[0]
-        self.assertEqual(who(rev).stdout, text)
+        for name, flags in (("WHO-WROTE-WHAT.md", ["--short"]), ("WHO-WROTE-WHAT-full.md", [])):
+            text = (REPO / "docs" / name).read_text(encoding="utf-8")
+            rev = text.split("python3 -u bin/who-wrote-what.py ", 1)[1].split(" ", 1)[0]
+            self.assertEqual(who(rev, *flags).stdout, text, name)
 
 
 # The regenerated morning report (bin/regenerate-morning-report.sh). REGEN_FILE points the checks at another output,
