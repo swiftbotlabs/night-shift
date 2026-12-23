@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S9383:lib/cancel/CancelToken.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S9383",
+    "file": "lib/cancel/CancelToken.js",
+    "line": 27,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+    "severity": "MAJOR",
+    "type": "BUG"
+  },
+  "open": 80,
+  "summary": "next: javascript:S9383 in lib/cancel/CancelToken.js (MAJOR); 80 open"
+}

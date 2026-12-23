@@ -11,6 +11,42 @@ tirion --prompt "<the item, the rule, the location, how to run the tests>" --cd 
 Tirion never waits for a person. Every session's jsonl stream and stderr are kept, and packed with the run
 (`runs/<shift>/tirion/`).
 
+## The core rewrite (21 Dec 2026), the third night (22 Dec 2026, crew code `e04a700`) and the Verifier fix (23 Dec 2026)
+
+- **Core rewrite**: one session per module through `bin/crew-tirion.sh`, inside the same sandbox as the crew, with
+  `--prompt-permission-mode auto-approve-ask --reasoning-effort low --timeout 2400`, on the same Qwen model and
+  endpoint as night 2, with `max_output_tokens = 32768` (16,384 ran out while a long module was being written).
+  The prompts, streams and stderr of all 16 sessions are in `evidence/tirion-crew/` (`*-rw-*`).
+- **Model change**: from 21 Dec about 07:10Z the NVIDIA endpoint answered every request with "429 rate limited"
+  for hours. The rehearsal and the third night therefore ran Tirion on **Z.ai's free `glm-4.5-flash`** (OpenAI-compatible,
+  tool calls work), chosen per run with `--config-set zai` in `TIRION_BIN`. Each session stream names its model.
+  The third night ended red
+  ([why](../runs/night-20261222-0000/)). On 23 Dec the NVIDIA endpoint answered again, and the sessions that closed the
+  hole in the Verifier (`cb06143`, `e0a5b8b`) ran on Qwen, set up like the core rewrite. The settings added for Z.ai:
+
+```toml
+[model_profiles.zai]
+provider_profile = "openai_compatible"
+base_model = "glm-4.5-flash"
+max_output_tokens = 16384
+stream_idle_timeout_ms = 90000
+temperature = 0.2
+input_usd_per_mtok = 0.0
+output_usd_per_mtok = 0.0
+
+[config_sets.zai.provider_profiles.openai_compatible]
+base_url = "https://api.z.ai/api/paas/v4"
+authentication.primary = { source = "environment", name = "ZAI_API_KEY" }
+
+[config_sets.zai.roles]
+build = "zai"
+plan = "zai"
+ask = "zai"
+utility = "zai"
+freehand = "zai"
+orchestrate = "zai"
+```
+
 ## Night 2 (axios, 19 Dec 2026, crew code `c412417`)
 
 - `--prompt-permission-mode auto-approve-ask`, `--reasoning-effort low`, timeout 2700 s (45 minutes) per session.
@@ -42,7 +78,7 @@ Same model, with 8,192 output tokens.
 
 ## Model: free, no card
 
-Both nights used **Qwen `qwen/qwen4-35b-a3b` on NVIDIA's free hosted NIM endpoint** (OpenAI-compatible), so they cost
+The first two nights used **Qwen `qwen/qwen4-35b-a3b` on NVIDIA's free hosted NIM endpoint** (OpenAI-compatible), so they cost
 nothing. The relevant parts of `$TIRION_HOME/config/user-settings.toml` on night 2:
 
 ```toml

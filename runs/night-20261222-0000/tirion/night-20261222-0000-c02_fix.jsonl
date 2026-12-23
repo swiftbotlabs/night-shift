@@ -1,0 +1,673 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_681f43b2d61a9d69","provider":"openai_compatible","model":"glm-4.5-flash","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_chat_completions","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"context_limit_unavailable_reason":"no_trusted_route_context_limit","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797898616967}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797898616967}
+{"type":"accepted","ts_unix_ms":1797898616969}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898617320}
+{"type":"started","ts_unix_ms":1797898632943}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797898633069}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797898633097}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797898633127}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797898633667}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898633694}
+{"type":"reasoning_delta","data":"task:\n\n","ts_unix_ms":1797898633803}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797898633884}
+{"type":"reasoning_delta","data":"Fix ","ts_unix_ms":1797898633993}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898634021}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797898634265}
+{"type":"reasoning_delta","data":"javascript:S2187 ","ts_unix_ms":1797898634363}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797898634390}
+{"type":"reasoning_delta","data":"tests/unit/adapters/formBodyLength.test.js\n","ts_unix_ms":1797898634454}
+{"type":"reasoning_delta","data":"2. ","ts_unix_ms":1797898634506}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898634529}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797898634556}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898634582}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898634609}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898634635}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898634662}
+{"type":"reasoning_delta","data":"needs ","ts_unix_ms":1797898634792}
+{"type":"reasoning_delta","data":"more ","ts_unix_ms":1797898634793}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797898634794}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797898634795}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797898634861}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797898634888}
+{"type":"reasoning_delta","data":"deleted\n","ts_unix_ms":1797898634915}
+{"type":"reasoning_delta","data":"3. ","ts_unix_ms":1797898634945}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797898634967}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797898634996}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898635020}
+{"type":"reasoning_delta","data":"keep ","ts_unix_ms":1797898635047}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797898635073}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898635126}
+{"type":"reasoning_delta","data":"same ","ts_unix_ms":1797898635152}
+{"type":"reasoning_delta","data":"unless ","ts_unix_ms":1797898635180}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797898635353}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898635379}
+{"type":"reasoning_delta","data":"bug\n","ts_unix_ms":1797898635405}
+{"type":"reasoning_delta","data":"4. ","ts_unix_ms":1797898635431}
+{"type":"reasoning_delta","data":"Change ","ts_unix_ms":1797898635457}
+{"type":"reasoning_delta","data":"only ","ts_unix_ms":1797898635483}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797898635511}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898635589}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797898635615}
+{"type":"reasoning_delta","data":"needs\n","ts_unix_ms":1797898635642}
+{"type":"reasoning_delta","data":"5. ","ts_unix_ms":1797898635668}
+{"type":"reasoning_delta","data":"Add ","ts_unix_ms":1797898635696}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797898635721}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797898635800}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797898635853}
+{"type":"reasoning_delta","data":"tests\n","ts_unix_ms":1797898635880}
+{"type":"reasoning_delta","data":"6. ","ts_unix_ms":1797898635906}
+{"type":"reasoning_delta","data":"Don't ","ts_unix_ms":1797898636013}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797898636039}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797898636118}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898636144}
+{"type":"reasoning_delta","data":"issues\n","ts_unix_ms":1797898636170}
+{"type":"reasoning_delta","data":"7. ","ts_unix_ms":1797898636196}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898636222}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797898636460}
+{"type":"reasoning_delta","data":"belongs ","ts_unix_ms":1797898636489}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797898636566}
+{"type":"reasoning_delta","data":"tests/unit/adapters/formBodyLength.test.js ","ts_unix_ms":1797898636592}
+{"type":"reasoning_delta","data":"itself\n","ts_unix_ms":1797898636619}
+{"type":"reasoning_delta","data":"8. ","ts_unix_ms":1797898636644}
+{"type":"reasoning_delta","data":"Keep ","ts_unix_ms":1797898636671}
+{"type":"reasoning_delta","data":"every ","ts_unix_ms":1797898636697}
+{"type":"reasoning_delta","data":"existing ","ts_unix_ms":1797898636723}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898636750}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797898636776}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898636854}
+{"type":"reasoning_delta","data":"its ","ts_unix_ms":1797898636909}
+{"type":"reasoning_delta","data":"assertions\n","ts_unix_ms":1797898636934}
+{"type":"reasoning_delta","data":"9. ","ts_unix_ms":1797898637013}
+{"type":"reasoning_delta","data":"Don't ","ts_unix_ms":1797898637117}
+{"type":"reasoning_delta","data":"ask ","ts_unix_ms":1797898637187}
+{"type":"reasoning_delta","data":"questions\n","ts_unix_ms":1797898637262}
+{"type":"reasoning_delta","data":"10. ","ts_unix_ms":1797898637288}
+{"type":"reasoning_delta","data":"If ","ts_unix_ms":1797898637315}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797898637366}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898637392}
+{"type":"reasoning_delta","data":"false ","ts_unix_ms":1797898637421}
+{"type":"reasoning_delta","data":"positive, ","ts_unix_ms":1797898637445}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797898637471}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797898637550}
+{"type":"reasoning_delta","data":"say ","ts_unix_ms":1797898637576}
+{"type":"reasoning_delta","data":"so\n\n","ts_unix_ms":1797898637602}
+{"type":"reasoning_delta","data":"First, ","ts_unix_ms":1797898637629}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797898637656}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797898637682}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898637709}
+{"type":"reasoning_delta","data":"examine ","ts_unix_ms":1797898637735}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898637763}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898637788}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898637814}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797898637841}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797898637868}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797898637894}
+{"type":"reasoning_delta","data":"does ","ts_unix_ms":1797898637920}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898638026}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797898638053}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898638080}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898638106}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797898638160}
+{"type":"reasoning_delta","data":"might ","ts_unix_ms":1797898638186}
+{"type":"reasoning_delta","data":"be ","ts_unix_ms":1797898638212}
+{"type":"reasoning_delta","data":"about. ","ts_unix_ms":1797898638240}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797898638265}
+{"type":"reasoning_delta","data":"me read the file.","ts_unix_ms":1797898638345}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898638477}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797898638503}
+{"type":"text_delta","data":"start ","ts_unix_ms":1797898638529}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797898638555}
+{"type":"text_delta","data":"examining ","ts_unix_ms":1797898638582}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898638609}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797898638635}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797898638661}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797898638688}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898638714}
+{"type":"text_delta","data":"current ","ts_unix_ms":1797898638740}
+{"type":"text_delta","data":"tests ","ts_unix_ms":1797898638848}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797898638874}
+{"type":"text_delta","data":"the SonarQube issue.\n","ts_unix_ms":1797898639275}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898639466}
+{"type":"tool_call_started","data":{"call_id":"call_32ed981e18ae428c924f5f01","name":"read_slice","arguments":{"path":"tests/unit/adapters/formBodyLength.test.js"}},"ts_unix_ms":1797898639478}
+{"type":"tool_call_completed","data":{"call_id":"call_32ed981e18ae428c924f5f01","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/formBodyLength.test.js","offset":0,"end_byte":94,"start_line":1,"line_numbered":true,"bytes_returned":94,"total_bytes":94,"sha256":"723d990e60e954e6670a2a90c737128b40830d13a417cd1664b5b647198ce816","content":"1\timport formBodyLengthCases from '../../setup/formBodyLengthCases.js';\n2\t\n3\tformBodyLengthCases();\n"},"cost_hint":{"files_scanned":0,"bytes_read":94,"matches_returned":0,"output_bytes":366,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"d7a994a3821b96491291bd4c847bf348052f3b967662513fd4e1ccb04395c99c","content_sha256":"723d990e60e954e6670a2a90c737128b40830d13a417cd1664b5b647198ce816"}},"ts_unix_ms":1797898639483}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898639512}
+{"type":"started","ts_unix_ms":1797898662014}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797898662165}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797898662193}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797898662221}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797898662279}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797898662340}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898662369}
+{"type":"reasoning_delta","data":"file. ","ts_unix_ms":1797898662398}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797898662427}
+{"type":"reasoning_delta","data":"very ","ts_unix_ms":1797898662456}
+{"type":"reasoning_delta","data":"short ","ts_unix_ms":1797898662486}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797898662516}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797898662690}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898662720}
+{"type":"reasoning_delta","data":"imports ","ts_unix_ms":1797898663312}
+{"type":"reasoning_delta","data":"`formBodyLengthCases` ","ts_unix_ms":1797898663314}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898663315}
+{"type":"reasoning_delta","data":"`../../setup/formBodyLengthCases.js` ","ts_unix_ms":1797898663316}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898663376}
+{"type":"reasoning_delta","data":"then ","ts_unix_ms":1797898663427}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797898663536}
+{"type":"reasoning_delta","data":"it. \n\n","ts_unix_ms":1797898663615}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898663721}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898663747}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797898663773}
+{"type":"reasoning_delta","data":"javascript:S2187 ","ts_unix_ms":1797898663800}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898663826}
+{"type":"reasoning_delta","data":"likely ","ts_unix_ms":1797898663853}
+{"type":"reasoning_delta","data":"about ","ts_unix_ms":1797898663879}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898663905}
+{"type":"reasoning_delta","data":"fact ","ts_unix_ms":1797898663932}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898663985}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797898664013}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898664038}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797898664064}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797898664091}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797898664118}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797898664144}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898664171}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898664198}
+{"type":"reasoning_delta","data":"written ","ts_unix_ms":1797898664224}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797898664251}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898664277}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898664304}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797898664330}
+{"type":"reasoning_delta","data":"like ","ts_unix_ms":1797898664384}
+{"type":"reasoning_delta","data":"Jest ","ts_unix_ms":1797898664410}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797898664464}
+{"type":"reasoning_delta","data":"Vitest ","ts_unix_ms":1797898664491}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797898664518}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797898664546}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898664573}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797898664600}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898664627}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1797898664653}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898664705}
+{"type":"reasoning_delta","data":"another ","ts_unix_ms":1797898664732}
+{"type":"reasoning_delta","data":"file.\n\n","ts_unix_ms":1797898664760}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797898664814}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797898664841}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797898664867}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797898665054}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797898665081}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898665108}
+{"type":"reasoning_delta","data":"`formBodyLengthCases.js` ","ts_unix_ms":1797898665135}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898665161}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898665188}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797898665215}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797898665242}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797898665386}
+{"type":"reasoning_delta","data":"are actually being run.","ts_unix_ms":1797898665386}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898665465}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898665465}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797898665482}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797898665615}
+{"type":"text_delta","data":"check ","ts_unix_ms":1797898665642}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898665669}
+{"type":"text_delta","data":"formBodyLengthCases.js ","ts_unix_ms":1797898665696}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797898665722}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797898665749}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797898665776}
+{"type":"text_delta","data":"what ","ts_unix_ms":1797898665802}
+{"type":"text_delta","data":"tests ","ts_unix_ms":1797898665829}
+{"type":"text_delta","data":"are ","ts_unix_ms":1797898665856}
+{"type":"text_delta","data":"actually being run:\n","ts_unix_ms":1797898666257}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898666483}
+{"type":"tool_call_started","data":{"call_id":"call_fc8132445bba4d8b98ef214f","name":"read_slice","arguments":{"path":"tests/setup/formBodyLengthCases.js"}},"ts_unix_ms":1797898666490}
+{"type":"tool_call_completed","data":{"call_id":"call_fc8132445bba4d8b98ef214f","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/setup/formBodyLengthCases.js","offset":0,"end_byte":20524,"start_line":1,"line_numbered":true,"bytes_returned":20524,"total_bytes":20524,"sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc","content":"1\timport { describe, expect, it, vi } from 'vitest';\n2\timport platform from '../../lib/platform/index.js';\n3\timport axios from '../../index.js';\n4\timport createMultipartBody from '../../lib/core/createMultipartBody.js';\n5\timport formDataToBlob from '../../lib/helpers/formDataToBlob.js';\n6\timport estimateDataURLDecodedBytes from '../../lib/helpers/estimateDataURLDecodedBytes.js';\n7\t\n8\texport default function formBodyLengthCases() {\n9\t  describe('fetch multipart body length', () => {\n10\t    class StreamingRequest extends Request {\n11\t      arrayBuffer() {\n12\t        throw new Error('Multipart measurement must not buffer the complete body');\n13\t      }\n14\t    }\n15\t\n16\t    const makeForm = () => {\n17\t      const form = new FormData();\n18\t      form.append('message', 'café\\nsecond line');\n19\t      form.append('file', new Blob(['contents'], { type: 'text/plain' }), 'note.txt');\n20\t      return form;\n21\t    };\n22\t\n23\t    it('uses each configured Blob constructor when reusing a fetch implementation', async () => {\n24\t      const created = [];\n25\t      class FirstBlob extends Blob {\n26\t        constructor(parts, options) {\n27\t          super(parts, options);\n28\t          created.push(this);\n29\t        }\n30\t      }\n31\t      class SecondBlob extends FirstBlob {}\n32\t      const envFetch = async (request) => {\n33\t        const form = await request.formData();\n34\t        expect(form.get('message')).toBe('café\\r\\nsecond line');\n35\t        expect(await form.get('file').text()).toBe('contents');\n36\t        return new Response('ok');\n37\t      };\n38\t      for (const BlobConstructor of [FirstBlob, SecondBlob, FirstBlob]) {\n39\t        const before = created.length;\n40\t        const response = await axios.post('http://localhost/form', makeForm(), {\n41\t          adapter: 'fetch',\n42\t          maxBodyLength: 4096,\n43\t          env: { fetch: envFetch, Blob: BlobConstructor },\n44\t        });\n45\t        expect(response.data).toBe('ok');\n46\t        expect(created.length).toBeGreaterThan(before);\n47\t        expect(created[created.length - 1].constructor).toBe(BlobConstructor);\n48\t      }\n49\t    });\n50\t\n51\t    [false, true].forEach((progress) => {\n52\t      it(\n53\t        'uses a configured Blob without the global constructor with progress=' + progress,\n54\t        async () => {\n55\t          const NativeBlob = Blob;\n56\t          const form = makeForm();\n57\t          let constructed = false;\n58\t          class CustomBlob extends NativeBlob {\n59\t            constructor(parts, options) {\n60\t              super(parts, options);\n61\t              constructed = true;\n62\t            }\n63\t          }\n64\t          vi.stubGlobal('Blob', undefined);\n65\t          try {\n66\t            const response = await axios.post('http://localhost/form', form, {\n67\t              adapter: 'fetch',\n68\t              maxBodyLength: 4096,\n69\t              onUploadProgress: progress ? () => {} : undefined,\n70\t              env: {\n71\t                Blob: CustomBlob,\n72\t                async fetch(request) {\n73\t                  const decoded = await request.formData();\n74\t                  expect(decoded.get('message')).toBe('café\\r\\nsecond line');\n75\t                  expect(await decoded.get('file').text()).toBe('contents');\n76\t                  return new Response('ok');\n77\t                },\n78\t              },\n79\t            });\n80\t            expect(response.data).toBe('ok');\n81\t            expect(constructed).toBe(true);\n82\t          } finally {\n83\t            vi.unstubAllGlobals();\n84\t          }\n85\t        }\n86\t      );\n87\t    });\n88\t\n89\t    it('falls back to the global Blob only when the configured value is undefined', async () => {\n90\t      const env = {\n91\t        Blob: undefined,\n92\t        async fetch(request) {\n93\t          expect((await request.formData()).get('message')).toBe('café\\r\\nsecond line');\n94\t          return new Response('ok');\n95\t        },\n96\t      };\n97\t      const config = { adapter: 'fetch', maxBodyLength: 4096, env };\n98\t      expect((await axios.post('http://localhost/form', makeForm(), config)).data).toBe('ok');\n99\t      env.Blob = null;\n100\t      await expect(axios.post('http://localhost/form', makeForm(), config)).rejects.toMatchObject({\n101\t        code: 'ERR_NOT_SUPPORT',\n102\t      });\n103\t    });\n104\t\n105\t    [false, true].forEach((progress) => {\n106\t      [undefined, 4096].forEach((limit) => {\n107\t        it(`preserves multipart content with progress=${progress} and limit=${limit}`, async () => {\n108\t          const events = [];\n109\t          const response = await axios.post('http://localhost/form', makeForm(), {\n110\t            adapter: 'fetch',\n111\t            headers: { 'Content-Type': 'multipart/form-data' },\n112\t            maxBodyLength: limit,\n113\t            onUploadProgress: progress ? (event) => events.push(event) : undefined,\n114\t            env: {\n115\t              Request: StreamingRequest,\n116\t              async fetch(request) {\n117\t                const form = await request.formData();\n118\t                expect(form.get('message')).toBe('café\\r\\nsecond line');\n119\t                expect(form.get('file').name).toBe('note.txt');\n120\t                expect(await form.get('file').text()).toBe('contents');\n121\t                return new Response('ok');\n122\t              },\n123\t            },\n124\t          });\n125\t          expect(response.data).toBe('ok');\n126\t          // Browsers without request streaming do not emit upload progress.\n127\t          if (events.length) {\n128\t            const last = events[events.length - 1];\n129\t            expect(last.loaded).toBe(last.total);\n130\t            expect(last.total).toBeGreaterThan(20);\n131\t          }\n132\t        });\n133\t      });\n134\t    });\n135\t\n136\t    [false, true].forEach((progress) => {\n137\t      [undefined, 4096].forEach((limit) => {\n138\t        ['BoundaryMiXeD42', 'MiXeD boundary,+42'].forEach((boundary) => {\n139\t          it(`retains the explicit ${boundary} boundary with progress=${progress} and limit=${limit}`, async () => {\n140\t            const contentType = `multipart/form-data; boundary=\"${boundary}\"`;\n141\t            const response = await axios.post('http://localhost/form', makeForm(), {\n142\t              adapter: 'fetch',\n143\t              headers: { 'Content-Type': contentType },\n144\t              maxBodyLength: limit,\n145\t              onUploadProgress: progress ? () => {} : undefined,\n146\t              env: {\n147\t                async fetch(request) {\n148\t                  expect(request.headers.get('content-type')).toBe(contentType);\n149\t                  const body = await request.text();\n150\t                  expect(body).toBe(\n151\t                    [\n152\t                      '--' + boundary,\n153\t                      'Content-Disposition: form-data; name=\"message\"',\n154\t                      '',\n155\t                      'café',\n156\t                      'second line',\n157\t                      '--' + boundary,\n158\t                      'Content-Disposition: form-data; name=\"file\"; filename=\"note.txt\"',\n159\t                      'Content-Type: text/plain',\n160\t                      '',\n161\t                      'contents',\n162\t                      '--' + boundary + '--',\n163\t                      '',\n164\t                    ].join('\\r\\n')\n165\t                  );\n166\t                  return new Response('ok');\n167\t                },\n168\t              },\n169\t            });\n170\t            expect(response.data).toBe('ok');\n171\t          });\n172\t        });\n173\t      });\n174\t    });\n175\t\n176\t    it('checks explicit boundary length as part of the exact body limit', async () => {\n177\t      const form = makeForm();\n178\t      const boundary = 'MiXeD-12345';\n179\t      const size = createMultipartBody(\n180\t        form,\n181\t        Blob,\n182\t        Infinity,\n183\t        () => new Error('Too long'),\n184\t        boundary\n185\t      ).size;\n186\t      let calls = 0;\n187\t      const options = {\n188\t        adapter: 'fetch',\n189\t        headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}` },\n190\t        env: {\n191\t          async fetch(request) {\n192\t            calls++;\n193\t            const decoded = await request.formData();\n194\t            expect(await decoded.get('file').text()).toBe('contents');\n195\t            return new Response('ok');\n196\t          },\n197\t        },\n198\t      };\n199\t      await expect(\n200\t        axios.post(\n201\t          'http://localhost/form',\n202\t          form,\n203\t          Object.assign({}, options, { maxBodyLength: size - 1 })\n204\t        )\n205\t      ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n206\t      expect(calls).toBe(0);\n207\t      expect(\n208\t        (\n209\t          await axios.post(\n210\t            'http://localhost/form',\n211\t            form,\n212\t            Object.assign({}, options, { maxBodyLength: size })\n213\t          )\n214\t        ).data\n215\t      ).toBe('ok');\n216\t      expect(calls).toBe(1);\n217\t    });\n218\t\n219\t    ['', 'a'.repeat(71), 'trailing ', 'line\\nbreak'].forEach((boundary) => {\n220\t      it('rejects invalid boundary ' + JSON.stringify(boundary), () => {\n221\t        expect(() =>\n222\t          createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'), boundary)\n223\t        ).toThrowError(expect.objectContaining({ code: 'ERR_BAD_OPTION_VALUE' }));\n224\t      });\n225\t    });\n226\t\n227\t    const withoutPlatformRandom = (run) => {\n228\t      const descriptor = Object.getOwnPropertyDescriptor(platform, 'generateString');\n229\t      Object.defineProperty(platform, 'generateString', { value: undefined, configurable: true });\n230\t      try {\n231\t        run();\n232\t      } finally {\n233\t        if (descriptor) Object.defineProperty(platform, 'generateString', descriptor);\n234\t        else delete platform.generateString;\n235\t        vi.unstubAllGlobals();\n236\t      }\n237\t    };\n238\t\n239\t    it('serializes with supplied dependencies without selecting a random source', async () => {\n240\t      let body;\n241\t      withoutPlatformRandom(() => {\n242\t        vi.stubGlobal('crypto', undefined);\n243\t        const form = makeForm();\n244\t        const limitError = new Error('Caller size limit');\n245\t        body = formDataToBlob(form, Blob, Infinity, () => limitError, 'caller-boundary');\n246\t        expect(() =>\n247\t          formDataToBlob(form, Blob, body.size - 1, () => limitError, 'caller-boundary')\n248\t        ).toThrow(limitError);\n249\t      });\n250\t      const decoded = await new Response(body).formData();\n251\t      expect(decoded.get('message')).toBe('café\\r\\nsecond line');\n252\t      expect(await decoded.get('file').text()).toBe('contents');\n253\t    });\n254\t\n255\t    [\n256\t      { input: 'Blob', code: 'ERR_NOT_SUPPORT' },\n257\t      { input: 'boundary', code: 'ERR_BAD_OPTION_VALUE' },\n258\t      { input: 'part size', code: 'ERR_BAD_REQUEST' },\n259\t    ].forEach(({ input, code }) => {\n260\t      it('maps generic ' + input + ' failures to request errors in core', () => {\n261\t        const args = [makeForm(), Blob, Infinity, () => new Error('Too long'), 'caller-boundary'];\n262\t        if (input === 'Blob') args[1] = null;\n263\t        if (input === 'boundary') args[4] = '';\n264\t        if (input === 'part size') args[0] = [['file', { size: NaN }]];\n265\t        let error;\n266\t        try {\n267\t          formDataToBlob(...args);\n268\t        } catch (caught) {\n269\t          error = caught;\n270\t        }\n271\t        expect(error).toBeInstanceOf(TypeError);\n272\t        expect(error.code).toBeUndefined();\n273\t        expect(error.isAxiosError).toBeUndefined();\n274\t        expect(() => createMultipartBody(...args)).toThrowError(\n275\t          expect.objectContaining({ name: 'AxiosError', code, isAxiosError: true })\n276\t        );\n277\t      });\n278\t    });\n279\t\n280\t    it('uses Web Crypto for generated boundaries when no platform generator is present', () => {\n281\t      withoutPlatformRandom(() => {\n282\t        let entropy = 17;\n283\t        const getRandomValues = vi.fn((bytes) => {\n284\t          bytes.fill(entropy);\n285\t          return bytes;\n286\t        });\n287\t        vi.stubGlobal('crypto', { getRandomValues });\n288\t        const generateType = () => {\n289\t          const body = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n290\t          const match = /^multipart\\/form-data; boundary=(axios-[a-z0-9'()+_,./:=?-]+)$/.exec(\n291\t            body.type\n292\t          );\n293\t          expect(match).not.toBeNull();\n294\t          expect(match[1].length).toBeLessThanOrEqual(70);\n295\t          return body.type;\n296\t        };\n297\t        const first = generateType();\n298\t        expect(generateType()).toBe(first);\n299\t        entropy = 34;\n300\t        expect(generateType()).not.toBe(first);\n301\t        expect(getRandomValues).toHaveBeenCalled();\n302\t      });\n303\t    });\n304\t\n305\t    it('reports unavailable random generation instead of choosing a fallback boundary', () => {\n306\t      withoutPlatformRandom(() => {\n307\t        vi.stubGlobal('crypto', undefined);\n308\t        expect(() =>\n309\t          createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'))\n310\t        ).toThrowError(expect.objectContaining({ code: 'ERR_NOT_SUPPORT' }));\n311\t        const explicit = createMultipartBody(\n312\t          makeForm(),\n313\t          Blob,\n314\t          4096,\n315\t          () => new Error('Too long'),\n316\t          'caller-boundary'\n317\t        );\n318\t        expect(explicit.size).toBeGreaterThan(0);\n319\t      });\n320\t    });\n321\t\n322\t    it.skipIf(typeof platform.generateString !== 'function')(\n323\t      'retains the Node random source without global Web Crypto',\n324\t      () => {\n325\t        vi.stubGlobal('crypto', undefined);\n326\t        try {\n327\t          const first = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n328\t          const second = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n329\t          expect(first.type).toMatch(/^multipart\\/form-data; boundary=axios-[a-f0-9]{36}$/);\n330\t          expect(second.type).not.toBe(first.type);\n331\t        } finally {\n332\t          vi.unstubAllGlobals();\n333\t        }\n334\t      }\n335\t    );\n336\t\n337\t    [0, 16, 256].forEach((limit) => {\n338\t      it(`rejects multipart data above a ${limit} byte limit before dispatch`, async () => {\n339\t        let calls = 0;\n340\t        await expect(\n341\t          axios.post('http://localhost/form', makeForm(), {\n342\t            adapter: 'fetch',\n343\t            headers: { 'Content-Type': 'multipart/form-data' },\n344\t            maxBodyLength: limit,\n345\t            env: {\n346\t              Request: StreamingRequest,\n347\t              fetch() {\n348\t                calls++;\n349\t                return Promise.resolve(new Response('unexpected'));\n350\t              },\n351\t            },\n352\t          })\n353\t        ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n354\t        expect(calls).toBe(0);\n355\t      });\n356\t    });\n357\t\n358\t    [false, true].forEach((empty) => {\n359\t      it(\n360\t        'uses an exact multipart limit for ' + (empty ? 'empty' : 'encoded') + ' fields',\n361\t        async () => {\n362\t          const form = new FormData();\n363\t          if (!empty) {\n364\t            form.append('line\\nname', 'café\\n\\r\\r\\n😀');\n365\t            form.append('upload', new Blob(['bytes']), '');\n366\t          }\n367\t          const blob = createMultipartBody(form, Blob, Infinity, () => new Error('Too long'));\n368\t          let constructions = 0;\n369\t          class CountedBlob extends Blob {\n370\t            constructor(parts, options) {\n371\t              constructions++;\n372\t              super(parts, options);\n373\t            }\n374\t          }\n375\t          expect(() =>\n376\t            createMultipartBody(form, CountedBlob, blob.size - 1, () => new Error('Too long'))\n377\t          ).toThrow('Too long');\n378\t          expect(constructions).toBe(0);\n379\t          const exact = createMultipartBody(\n380\t            form,\n381\t            CountedBlob,\n382\t            blob.size,\n383\t            () => new Error('Too long')\n384\t          );\n385\t          expect(exact.size).toBe(blob.size);\n386\t          expect(constructions).toBe(1);\n387\t          const decoded = await new Response(exact).formData();\n388\t          expect(Array.from(decoded.keys()).length).toBe(empty ? 0 : 2);\n389\t          if (!empty) expect(decoded.get('upload').name).toBe('');\n390\t        }\n391\t      );\n392\t    });\n393\t\n394\t    it('checks multipart size before native serialization or file reads', async () => {\n395\t      class SizedRequest extends StreamingRequest {\n396\t        constructor(url, init) {\n397\t          if (init && init.body instanceof FormData) {\n398\t            throw new Error('Unexpected native multipart serialization');\n399\t          }\n400\t          super(url, init);\n401\t        }\n402\t      }\n403\t      const form = makeForm();\n404\t      const file = form.get('file');\n405\t      file.arrayBuffer = file.stream = () => {\n406\t        throw new Error('Unexpected file read');\n407\t      };\n408\t      await expect(\n409\t        axios.post('http://localhost/form', form, {\n410\t          adapter: 'fetch',\n411\t          headers: { 'Content-Type': 'multipart/form-data' },\n412\t          maxBodyLength: 16,\n413\t          env: {\n414\t            Request: SizedRequest,\n415\t            fetch() {\n416\t              throw new Error('Unexpected dispatch');\n417\t            },\n418\t          },\n419\t        })\n420\t      ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n421\t      const response = await axios.post('http://localhost/form', form, {\n422\t        adapter: 'fetch',\n423\t        maxBodyLength: 4096,\n424\t        env: {\n425\t          Request: SizedRequest,\n426\t          async fetch(request) {\n427\t            const decoded = await request.formData();\n428\t            expect(await decoded.get('file').text()).toBe('contents');\n429\t            return new Response('ok');\n430\t          },\n431\t        },\n432\t      });\n433\t      expect(response.data).toBe('ok');\n434\t    });\n435\t\n436\t    it('passes a sized multipart Blob when Request is unavailable', async () => {\n437\t      class StreamingResponse extends Response {\n438\t        arrayBuffer() {\n439\t          throw new Error('Unexpected body buffering');\n440\t        }\n441\t      }\n442\t      const response = await axios.post('http://localhost/form', makeForm(), {\n443\t        adapter: 'fetch',\n444\t        headers: { 'Content-Type': 'multipart/form-data' },\n445\t        maxBodyLength: 4096,\n446\t        env: {\n447\t          Request: null,\n448\t          Response: StreamingResponse,\n449\t          fetch(_url, options) {\n450\t            expect(options.body instanceof Blob).toBe(true);\n451\t            expect(options.body.size).toBeLessThan(4096);\n452\t            return Promise.resolve(new Response('ok'));\n453\t          },\n454\t        },\n455\t      });\n456\t      expect(response.data).toBe('ok');\n457\t    });\n458\t\n459\t    it('keeps multipart data measurable without Request or Response constructors', async () => {\n460\t      const response = await axios.post('http://localhost/form', makeForm(), {\n461\t        adapter: 'fetch',\n462\t        maxBodyLength: 4096,\n463\t        env: {\n464\t          Request: null,\n465\t          Response: null,\n466\t          async fetch(_url, options) {\n467\t            const decoded = await new Response(options.body).formData();\n468\t            expect(await decoded.get('file').text()).toBe('contents');\n469\t            return new Response('ok');\n470\t          },\n471\t        },\n472\t      });\n473\t      expect(response.data).toBe('ok');\n474\t    });\n475\t  });\n476\t\n477\t  describe('fetch data URL byte estimates', () => {\n478\t    ['base64=x', 'BASE64=x', 'base64note=x', 'base64;note=x'].forEach((metadata) => {\n479\t      it('counts ' + metadata + ' as an ordinary text parameter', async () => {\n480\t        const url = 'data:text/plain;' + metadata + ',abcd';\n481\t        expect(estimateDataURLDecodedBytes(url)).toBe(4);\n482\t        let calls = 0;\n483\t        await expect(\n484\t          axios.get(url, {\n485\t            adapter: 'fetch',\n486\t            maxContentLength: 3,\n487\t            env: {\n488\t              fetch() {\n489\t                calls++;\n490\t                return Promise.resolve(new Response('unexpected'));\n491\t              },\n492\t            },\n493\t          })\n494\t        ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n495\t        expect(calls).toBe(0);\n496\t        expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 4 })).data).toBe('abcd');\n497\t      });\n498\t    });\n499\t    ['\\t', '\\n', '\\r', ' \\t\\r\\n '].forEach((whitespace) => {\n500\t      it('handles URL preprocessing before base64 for ' + JSON.stringify(whitespace), async () => {\n501\t        const url = 'data:text/plain;' + whitespace + 'base64,TQ==';\n502\t        // URL runtimes either remove these characters or percent-encode them.\n503\t        // Match the resulting native Fetch body in either case.\n504\t        const nativeBody = await (await fetch(url)).text();\n505\t        expect(['M', 'TQ==']).toContain(nativeBody);\n506\t        expect(estimateDataURLDecodedBytes(new URL(url).href)).toBe(nativeBody.length);\n507\t        expect(\n508\t          (await axios.get(url, { adapter: 'fetch', maxContentLength: nativeBody.length })).data\n509\t        ).toBe(nativeBody);\n510\t        await expect(\n511\t          axios.get(url, { adapter: 'fetch', maxContentLength: nativeBody.length - 1 })\n512\t        ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n513\t      });\n514\t    });\n515\t\n516\t    ['\\f', '\\v', '\\u00a0'].forEach((whitespace) => {\n517\t      it(\n518\t        'keeps non-marker whitespace as MIME metadata for ' + JSON.stringify(whitespace),\n519\t        async () => {\n520\t          const url = 'data:text/plain;' + whitespace + 'base64,TQ==';\n521\t          expect(estimateDataURLDecodedBytes(new URL(url).href)).toBe(4);\n522\t          expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 4 })).data).toBe(\n523\t            'TQ=='\n524\t          );\n525\t          await expect(\n526\t            axios.get(url, { adapter: 'fetch', maxContentLength: 1 })\n527\t          ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n528\t        }\n529\t      );\n530\t    });\n531\t\n532\t    ['base64', 'BASE64', ' BaSe64 '].forEach((encoding) => {\n533\t      it('preserves the native ' + encoding + ' encoding suffix', async () => {\n534\t        const url = 'data:text/plain;' + encoding + ',TQ==';\n535\t        expect(estimateDataURLDecodedBytes(url)).toBe(1);\n536\t        expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 1 })).data).toBe('M');\n537\t      });\n538\t    });\n539\t  });\n540\t}\n"},"cost_hint":{"files_scanned":0,"bytes_read":20524,"matches_returned":0,"output_bytes":23955,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"3bfa231dfd360116cb771d8d93d87d10e2cab95e3733ad29cee733b1c0e7b2ee","content_sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc"}},"ts_unix_ms":1797898666494}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898666554}
+{"type":"started","ts_unix_ms":1797898682838}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797898682969}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797898682996}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797898683054}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797898683077}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898683104}
+{"type":"reasoning_delta","data":"issue. ","ts_unix_ms":1797898683402}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898683429}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898683456}
+{"type":"reasoning_delta","data":"`tests/unit/adapters/formBodyLength.test.js` ","ts_unix_ms":1797898683483}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898683509}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898683537}
+{"type":"reasoning_delta","data":"importing ","ts_unix_ms":1797898683564}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898683591}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797898683619}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898683865}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1797898683892}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898684000}
+{"type":"reasoning_delta","data":"`tests/setup/formBodyLengthCases.js`. ","ts_unix_ms":1797898684081}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898684190}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898684217}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797898684244}
+{"type":"reasoning_delta","data":"javascript:S2187 ","ts_unix_ms":1797898684271}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898684299}
+{"type":"reasoning_delta","data":"likely ","ts_unix_ms":1797898684325}
+{"type":"reasoning_delta","data":"complaining ","ts_unix_ms":1797898684353}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898684407}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797898684433}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898684460}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797898684487}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797898684514}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797898684541}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797898684568}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898684596}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898684623}
+{"type":"reasoning_delta","data":"written ","ts_unix_ms":1797898684650}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797898684677}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898684704}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898684759}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797898684787}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797898684841}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797898684869}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898684896}
+{"type":"reasoning_delta","data":"delegating ","ts_unix_ms":1797898684934}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898685025}
+{"type":"reasoning_delta","data":"another ","ts_unix_ms":1797898685077}
+{"type":"reasoning_delta","data":"file.\n\n","ts_unix_ms":1797898685104}
+{"type":"reasoning_delta","data":"Looking ","ts_unix_ms":1797898685296}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797898685351}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898685835}
+{"type":"reasoning_delta","data":"`formBodyLengthCases.js` ","ts_unix_ms":1797898686100}
+{"type":"reasoning_delta","data":"file, ","ts_unix_ms":1797898686125}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797898686152}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797898686179}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797898686206}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797898686234}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797898686262}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898686289}
+{"type":"reasoning_delta","data":"comprehensive ","ts_unix_ms":1797898686317}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898686343}
+{"type":"reasoning_delta","data":"suite ","ts_unix_ms":1797898686370}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797898686397}
+{"type":"reasoning_delta","data":"many ","ts_unix_ms":1797898686424}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898686506}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898686587}
+{"type":"reasoning_delta","data":"using ","ts_unix_ms":1797898686669}
+{"type":"reasoning_delta","data":"Vitest's ","ts_unix_ms":1797898686805}
+{"type":"reasoning_delta","data":"`describe`, ","ts_unix_ms":1797898686873}
+{"type":"reasoning_delta","data":"`it`, ","ts_unix_ms":1797898686901}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898686956}
+{"type":"reasoning_delta","data":"other ","ts_unix_ms":1797898686986}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898687015}
+{"type":"reasoning_delta","data":"functions. ","ts_unix_ms":1797898687043}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898687072}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797898687275}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898687332}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898687361}
+{"type":"reasoning_delta","data":"`formBodyLength.test.js` ","ts_unix_ms":1797898687391}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797898687419}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797898687448}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797898687477}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898687507}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898687535}
+{"type":"reasoning_delta","data":"itself ","ts_unix_ms":1797898687564}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797898687593}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797898687622}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898687651}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797898687678}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898687709}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1797898687738}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898687767}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797898687796}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797898687854}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898688161}
+{"type":"reasoning_delta","data":"tests.\n\n","ts_unix_ms":1797898688189}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898688293}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898688319}
+{"type":"reasoning_delta","data":"rule ","ts_unix_ms":1797898688507}
+{"type":"reasoning_delta","data":"S2187 ","ts_unix_ms":1797898688576}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898688631}
+{"type":"reasoning_delta","data":"likely ","ts_unix_ms":1797898688660}
+{"type":"reasoning_delta","data":"about ","ts_unix_ms":1797898688688}
+{"type":"reasoning_delta","data":"\"Test ","ts_unix_ms":1797898688717}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797898688744}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797898688773}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797898689865}
+{"type":"reasoning_delta","data":"least ","ts_unix_ms":1797898689866}
+{"type":"reasoning_delta","data":"one ","ts_unix_ms":1797898689867}
+{"type":"reasoning_delta","data":"assertion\" ","ts_unix_ms":1797898689869}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797898689870}
+{"type":"reasoning_delta","data":"similar ","ts_unix_ms":1797898689871}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797898689872}
+{"type":"reasoning_delta","data":"meaning ","ts_unix_ms":1797898689873}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898689874}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898689875}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898689877}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898689877}
+{"type":"reasoning_delta","data":"should ","ts_unix_ms":1797898689881}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797898689881}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797898689882}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898689883}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898689884}
+{"type":"reasoning_delta","data":"written ","ts_unix_ms":1797898689885}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797898689888}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898689890}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898689891}
+{"type":"reasoning_delta","data":"framework, ","ts_unix_ms":1797898689892}
+{"type":"reasoning_delta","data":"not ","ts_unix_ms":1797898689893}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898689894}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797898689895}
+{"type":"reasoning_delta","data":"functions ","ts_unix_ms":1797898689896}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898689898}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797898689900}
+{"type":"reasoning_delta","data":"tests.\n\n","ts_unix_ms":1797898689924}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898689953}
+{"type":"reasoning_delta","data":"solution ","ts_unix_ms":1797898689984}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898690010}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898690038}
+{"type":"reasoning_delta","data":"move ","ts_unix_ms":1797898690066}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898690095}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898690293}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898690322}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898690522}
+{"type":"reasoning_delta","data":"`formBodyLengthCases.js` ","ts_unix_ms":1797898690550}
+{"type":"reasoning_delta","data":"into ","ts_unix_ms":1797898690579}
+{"type":"reasoning_delta","data":"`formBodyLength.test.js` ","ts_unix_ms":1797898690607}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898690635}
+{"type":"reasoning_delta","data":"then ","ts_unix_ms":1797898690664}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797898690692}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898690721}
+{"type":"reasoning_delta","data":"helper ","ts_unix_ms":1797898690780}
+{"type":"reasoning_delta","data":"functions ","ts_unix_ms":1797898690807}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898690952}
+{"type":"reasoning_delta","data":"there. ","ts_unix_ms":1797898690975}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797898691346}
+{"type":"reasoning_delta","data":"way, ","ts_unix_ms":1797898691348}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898691381}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898691406}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898691433}
+{"type":"reasoning_delta","data":"will ","ts_unix_ms":1797898691460}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797898691487}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797898691515}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898691541}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898691569}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898691595}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898691622}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898691649}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797898691676}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797898691703}
+{"type":"reasoning_delta","data":"recognize ","ts_unix_ms":1797898691757}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898691784}
+{"type":"reasoning_delta","data":"run.\n\n","ts_unix_ms":1797898691811}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797898691838}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797898691865}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797898691892}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797898691919}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898691946}
+{"type":"reasoning_delta","data":"current ","ts_unix_ms":1797898691975}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898692001}
+{"type":"reasoning_delta","data":"structure ","ts_unix_ms":1797898692236}
+{"type":"reasoning_delta","data":"looks ","ts_unix_ms":1797898692288}
+{"type":"reasoning_delta","data":"like ","ts_unix_ms":1797898692314}
+{"type":"reasoning_delta","data":"by ","ts_unix_ms":1797898692340}
+{"type":"reasoning_delta","data":"running ","ts_unix_ms":1797898692367}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898692402}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797898692421}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898692476}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797898692503}
+{"type":"reasoning_delta","data":"how they're currently organized.","ts_unix_ms":1797898692585}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898692694}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898692694}
+{"type":"text_delta","data":"Now ","ts_unix_ms":1797898692718}
+{"type":"text_delta","data":"let ","ts_unix_ms":1797898692745}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797898692772}
+{"type":"text_delta","data":"run ","ts_unix_ms":1797898692799}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898692827}
+{"type":"text_delta","data":"tests ","ts_unix_ms":1797898692853}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797898692880}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797898692907}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898692934}
+{"type":"text_delta","data":"current ","ts_unix_ms":1797898692960}
+{"type":"text_delta","data":"structure ","ts_unix_ms":1797898692987}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797898693042}
+{"type":"text_delta","data":"see ","ts_unix_ms":1797898693069}
+{"type":"text_delta","data":"how they're organized:\n","ts_unix_ms":1797898693471}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898694325}
+{"type":"tool_call_started","data":{"call_id":"call_d8d30904005243ff950c39d5","name":"shell","arguments":{"command":"npx vitest run --project unit tests/unit/adapters/formBodyLength.test.js","description":"Run the formBodyLength tests to see current structure"}},"ts_unix_ms":1797898694373}
+{"type":"tool_progress","data":{"call_id":"call_d8d30904005243ff950c39d5","tool_name":"shell","elapsed_ms":1001},"ts_unix_ms":1797898695387}
+{"type":"tool_progress","data":{"call_id":"call_d8d30904005243ff950c39d5","tool_name":"shell","elapsed_ms":2000},"ts_unix_ms":1797898696386}
+{"type":"tool_progress","data":{"call_id":"call_d8d30904005243ff950c39d5","tool_name":"shell","elapsed_ms":3001},"ts_unix_ms":1797898697387}
+{"type":"tool_call_completed","data":{"call_id":"call_d8d30904005243ff950c39d5","tool_name":"shell","status":"Success","content":{"command":"npx vitest run --project unit tests/unit/adapters/formBodyLength.test.js","workdir":"","timed_out":false,"exit_confirmed":true,"stdout":"family=vitest total=50 passed=50 failed=0 skipped=0 Test Files  1 passed (1) Duration  1.21s (import 46%, tests 33%, transform 20%, worker 1%)","stderr":"","truncated":false,"validation_verdict":"confirmed_pass","validation_reason":"validation_exit_success","validation_note":"the recognized validation command completed successfully","exit_code":0,"sandbox":{"backend":"external","mode":"external","network":"external","filesystem":"external","selected_shell":"bash","wrapper_argv_bytes":16},"memory":{"pressure_at_end":"memory stalls at 0.0% (full avg10)"},"command_credential_posture":{"status":"shared_without_isolation","hidden":false,"reason":null},"output_shape":{"mode":"shaped","family":"vitest","kind":"structured","captured_stdout_bytes":500,"captured_stderr_bytes":0,"shaped_stdout_bytes":142,"shaped_stderr_bytes":0,"raw_output_sha256":"92e6e28de1d373e258346fe2b71e9927d9369407a9afc79084c0ffdcb8f92acb","savings_mechanism":"shell_shaper","command_family":"vitest","command_intent":"test","shaping_support":"exact","permission_target":"npx"}},"cost_hint":{"files_scanned":0,"bytes_read":0,"matches_returned":0,"output_bytes":1203,"process_output_bytes":500,"redactions":0,"truncated":false,"tool_execution_attempts":1,"raw_output_bytes":586,"emitted_output_bytes":256,"saved_output_bytes":330,"preview_bytes":142},"receipt":{"output_sha256":"92e6e28de1d373e258346fe2b71e9927d9369407a9afc79084c0ffdcb8f92acb"}},"ts_unix_ms":1797898698167}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898698193}
+{"type":"started","ts_unix_ms":1797898706465}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797898706602}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898706630}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797898706657}
+{"type":"reasoning_delta","data":"are ","ts_unix_ms":1797898706684}
+{"type":"reasoning_delta","data":"running ","ts_unix_ms":1797898706715}
+{"type":"reasoning_delta","data":"successfully ","ts_unix_ms":1797898706739}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898706794}
+{"type":"reasoning_delta","data":"passing ","ts_unix_ms":1797898706949}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797898706950}
+{"type":"reasoning_delta","data":"50 ","ts_unix_ms":1797898706953}
+{"type":"reasoning_delta","data":"tests. ","ts_unix_ms":1797898706953}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797898706959}
+{"type":"reasoning_delta","data":"confirms ","ts_unix_ms":1797898707008}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898707029}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898707084}
+{"type":"reasoning_delta","data":"current ","ts_unix_ms":1797898707112}
+{"type":"reasoning_delta","data":"structure ","ts_unix_ms":1797898707141}
+{"type":"reasoning_delta","data":"works, ","ts_unix_ms":1797898707252}
+{"type":"reasoning_delta","data":"but ","ts_unix_ms":1797898707280}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898707308}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797898707335}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797898707365}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898707392}
+{"type":"reasoning_delta","data":"likely ","ts_unix_ms":1797898707419}
+{"type":"reasoning_delta","data":"about ","ts_unix_ms":1797898707447}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898707681}
+{"type":"reasoning_delta","data":"fact ","ts_unix_ms":1797898707737}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898707765}
+{"type":"reasoning_delta","data":"`formBodyLength.test.js` ","ts_unix_ms":1797898707793}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797898707821}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797898707849}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797898707877}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797898707904}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898707932}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898707960}
+{"type":"reasoning_delta","data":"written ","ts_unix_ms":1797898707989}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797898708017}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898708046}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898708073}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797898708102}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797898708130}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797898708167}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797898708186}
+{"type":"reasoning_delta","data":"imports ","ts_unix_ms":1797898708216}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898708243}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797898708300}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797898708329}
+{"type":"reasoning_delta","data":"function.\n\n","ts_unix_ms":1797898708356}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797898708384}
+{"type":"reasoning_delta","data":"solution ","ts_unix_ms":1797898708412}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797898708440}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898708468}
+{"type":"reasoning_delta","data":"move ","ts_unix_ms":1797898708496}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898708523}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898708723}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898708749}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898708946}
+{"type":"reasoning_delta","data":"`formBodyLengthCases.js` ","ts_unix_ms":1797898708975}
+{"type":"reasoning_delta","data":"into ","ts_unix_ms":1797898709005}
+{"type":"reasoning_delta","data":"`formBodyLength.test.js` ","ts_unix_ms":1797898709032}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797898709058}
+{"type":"reasoning_delta","data":"then ","ts_unix_ms":1797898709086}
+{"type":"reasoning_delta","data":"call ","ts_unix_ms":1797898709114}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898709142}
+{"type":"reasoning_delta","data":"helper ","ts_unix_ms":1797898709197}
+{"type":"reasoning_delta","data":"functions ","ts_unix_ms":1797898709225}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797898709281}
+{"type":"reasoning_delta","data":"there. ","ts_unix_ms":1797898709310}
+{"type":"reasoning_delta","data":"This ","ts_unix_ms":1797898709337}
+{"type":"reasoning_delta","data":"way, ","ts_unix_ms":1797898709365}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898709393}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898709420}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898709450}
+{"type":"reasoning_delta","data":"will ","ts_unix_ms":1797898709478}
+{"type":"reasoning_delta","data":"contain ","ts_unix_ms":1797898709506}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797898709534}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898709562}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898709591}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797898709619}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898709648}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797898709675}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797898709733}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797898709760}
+{"type":"reasoning_delta","data":"recognize.\n\n","ts_unix_ms":1797898709815}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797898709844}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797898709871}
+{"type":"reasoning_delta","data":"restructure ","ts_unix_ms":1797898709900}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898709928}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797898709956}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797898709984}
+{"type":"reasoning_delta","data":"move ","ts_unix_ms":1797898710012}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797898710039}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797898710067}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797898710095}
+{"type":"reasoning_delta","data":"into ","ts_unix_ms":1797898710123}
+{"type":"reasoning_delta","data":"the actual test file.","ts_unix_ms":1797898710208}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898710318}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797898710318}
+{"type":"text_delta","data":"I ","ts_unix_ms":1797898710346}
+{"type":"text_delta","data":"can ","ts_unix_ms":1797898710373}
+{"type":"text_delta","data":"see ","ts_unix_ms":1797898710401}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898710456}
+{"type":"text_delta","data":"tests ","ts_unix_ms":1797898710484}
+{"type":"text_delta","data":"are ","ts_unix_ms":1797898710511}
+{"type":"text_delta","data":"passing, ","ts_unix_ms":1797898710625}
+{"type":"text_delta","data":"but ","ts_unix_ms":1797898710652}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898710680}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797898710708}
+{"type":"text_delta","data":"issue ","ts_unix_ms":1797898710736}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797898710763}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797898710792}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898710848}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797898710875}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797898710903}
+{"type":"text_delta","data":"doesn't ","ts_unix_ms":1797898710931}
+{"type":"text_delta","data":"contain ","ts_unix_ms":1797898710959}
+{"type":"text_delta","data":"actual ","ts_unix_ms":1797898710986}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797898711013}
+{"type":"text_delta","data":"cases ","ts_unix_ms":1797898711041}
+{"type":"text_delta","data":"written ","ts_unix_ms":1797898711068}
+{"type":"text_delta","data":"in ","ts_unix_ms":1797898711124}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898711151}
+{"type":"text_delta","data":"testing ","ts_unix_ms":1797898711179}
+{"type":"text_delta","data":"framework. ","ts_unix_ms":1797898711207}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797898711235}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797898711263}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797898711290}
+{"type":"text_delta","data":"this ","ts_unix_ms":1797898711318}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797898711346}
+{"type":"text_delta","data":"moving ","ts_unix_ms":1797898711375}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898711402}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797898711430}
+{"type":"text_delta","data":"cases ","ts_unix_ms":1797898711459}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797898711487}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898711515}
+{"type":"text_delta","data":"setup ","ts_unix_ms":1797898711543}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797898711570}
+{"type":"text_delta","data":"into ","ts_unix_ms":1797898711598}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797898711626}
+{"type":"text_delta","data":"actual test file:\n","ts_unix_ms":1797898712027}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-4","service":"provider","operation":"completion","state":"recovering","cause":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"continue_partial_response","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797898801633}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898801636}
+{"type":"recovery","data":{"kind":"unattended_connection_recovery","step":3,"attempt":1},"ts_unix_ms":1797898801636}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898801651}
+{"type":"started","ts_unix_ms":1797898803512}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-5","service":"provider","operation":"completion","state":"recovering","cause":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"continue_partial_response","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797898895126}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898895129}
+{"type":"recovery","data":{"kind":"unattended_connection_recovery","step":4,"attempt":2},"ts_unix_ms":1797898895129}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898895145}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-6","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":1,"delay_ms":213,"next_action":"none"}},"ts_unix_ms":1797898896033}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":1,"retrying":true,"delay_ms":213,"historical":false,"refusal":"Rate limit reached for requests"},"ts_unix_ms":1797898896033}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-6","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":2,"delay_ms":441,"next_action":"none"}},"ts_unix_ms":1797898896566}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":2,"retrying":true,"delay_ms":441,"historical":false},"ts_unix_ms":1797898896566}
+{"type":"started","ts_unix_ms":1797898900146}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-6","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"continue_partial_response","attempts":3,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797898991873}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898991876}
+{"type":"recovery","data":{"kind":"unattended_connection_recovery","step":5,"attempt":3},"ts_unix_ms":1797898991876}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797898991890}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":1,"delay_ms":182,"next_action":"none"}},"ts_unix_ms":1797898992513}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":1,"retrying":true,"delay_ms":182,"historical":false,"refusal":"Rate limit reached for requests"},"ts_unix_ms":1797898992513}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":2,"delay_ms":401,"next_action":"none"}},"ts_unix_ms":1797898993018}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":2,"retrying":true,"delay_ms":401,"historical":false},"ts_unix_ms":1797898993018}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":3,"delay_ms":866,"next_action":"none"}},"ts_unix_ms":1797898993721}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":3,"retrying":true,"delay_ms":866,"historical":false},"ts_unix_ms":1797898993721}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":4,"delay_ms":1317,"next_action":"none"}},"ts_unix_ms":1797898995008}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":4,"retrying":true,"delay_ms":1317,"historical":false},"ts_unix_ms":1797898995008}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":5,"delay_ms":3331,"next_action":"none"}},"ts_unix_ms":1797898996704}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":5,"retrying":true,"delay_ms":3331,"historical":false},"ts_unix_ms":1797898996704}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"wait_for_capacity","attempts":6,"delay_ms":3188,"next_action":"none"}},"ts_unix_ms":1797899000436}
+{"type":"provider_retry","data":{"reason":"capacity","attempt":6,"retrying":true,"delay_ms":3188,"historical":false},"ts_unix_ms":1797899000436}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":7,"delay_ms":185,"next_action":"none"}},"ts_unix_ms":1797899003988}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":7,"retrying":true,"delay_ms":185,"historical":false},"ts_unix_ms":1797899003988}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":8,"delay_ms":474,"next_action":"none"}},"ts_unix_ms":1797899004471}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":8,"retrying":true,"delay_ms":474,"historical":false},"ts_unix_ms":1797899004471}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":9,"delay_ms":747,"next_action":"none"}},"ts_unix_ms":1797899005251}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":9,"retrying":true,"delay_ms":747,"historical":false},"ts_unix_ms":1797899005251}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":10,"delay_ms":1909,"next_action":"none"}},"ts_unix_ms":1797899006383}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":10,"retrying":true,"delay_ms":1909,"historical":false},"ts_unix_ms":1797899006383}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"retry_request","attempts":11,"delay_ms":3023,"next_action":"none"}},"ts_unix_ms":1797899008659}
+{"type":"provider_retry","data":{"reason":"rate_limit","attempt":11,"retrying":true,"delay_ms":3023,"historical":false},"ts_unix_ms":1797899008659}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"recovering","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_action":"wait_for_capacity","attempts":12,"delay_ms":3729,"next_action":"none"}},"ts_unix_ms":1797899012070}
+{"type":"provider_retry","data":{"reason":"capacity","attempt":12,"retrying":true,"delay_ms":3729,"historical":false},"ts_unix_ms":1797899012070}
+{"type":"started","ts_unix_ms":1797899027880}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797899028095}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797899028095}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797899028122}
+{"type":"text_delta","data":"continue ","ts_unix_ms":1797899028155}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797899028175}
+{"type":"text_delta","data":"where ","ts_unix_ms":1797899028228}
+{"type":"text_delta","data":"I ","ts_unix_ms":1797899028255}
+{"type":"text_delta","data":"left ","ts_unix_ms":1797899028282}
+{"type":"text_delta","data":"off. ","ts_unix_ms":1797899028308}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797899028335}
+{"type":"text_delta","data":"issue ","ts_unix_ms":1797899028362}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797899028389}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797899028416}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797899028711}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797899028738}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797899028765}
+{"type":"text_delta","data":"`tests/unit/adapters/formBodyLength.test.js` ","ts_unix_ms":1797899028792}
+{"type":"text_delta","data":"only ","ts_unix_ms":1797899028819}
+{"type":"text_delta","data":"imports ","ts_unix_ms":1797899028846}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797899028873}
+{"type":"text_delta","data":"calls ","ts_unix_ms":1797899028901}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797899028927}
+{"type":"text_delta","data":"function ","ts_unix_ms":1797899028955}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797899029008}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797899029035}
+{"type":"text_delta","data":"setup ","ts_unix_ms":1797899029089}
+{"type":"text_delta","data":"file, ","ts_unix_ms":1797899029117}
+{"type":"text_delta","data":"but ","ts_unix_ms":1797899029152}
+{"type":"text_delta","data":"doesn't ","ts_unix_ms":1797899029179}
+{"type":"text_delta","data":"contain ","ts_unix_ms":1797899029302}
+{"type":"text_delta","data":"actual ","ts_unix_ms":1797899029351}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797899029524}
+{"type":"text_delta","data":"cases ","ts_unix_ms":1797899029525}
+{"type":"text_delta","data":"written ","ts_unix_ms":1797899029526}
+{"type":"text_delta","data":"in ","ts_unix_ms":1797899029528}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797899029529}
+{"type":"text_delta","data":"testing ","ts_unix_ms":1797899029530}
+{"type":"text_delta","data":"framework. ","ts_unix_ms":1797899029573}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797899029599}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797899029626}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797899029653}
+{"type":"text_delta","data":"this ","ts_unix_ms":1797899029679}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797899029705}
+{"type":"text_delta","data":"moving ","ts_unix_ms":1797899029732}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797899029759}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797899029784}
+{"type":"text_delta","data":"cases ","ts_unix_ms":1797899029810}
+{"type":"text_delta","data":"into ","ts_unix_ms":1797899029837}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797899029863}
+{"type":"text_delta","data":"actual test file:\n","ts_unix_ms":1797899030264}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36b444b8e8446-4105-7","service":"provider","operation":"completion","state":"failed","cause":{"category":"throttled","phase":"response","execution":"rejected_before_execution","committed_output":false,"http_status":429},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"wait_for_capacity","attempts":12,"delay_ms":3729,"next_action":"inspect_error"}},"ts_unix_ms":1797899119871}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797899119873}
+{"type":"failed","data":{"message":"provider stream failed: OpenAI-compatible (custom) stream idle timeout; try again","session_cost":{"input_tokens":114813,"output_tokens":1118,"reasoning_output_tokens":null,"cached_input_tokens":24707,"cache_write_input_tokens":null,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"openai_compatible","model":"glm-4.5-flash","metadata":{"reference_source":{"store":"disk_cache","url":"https://models.dev/api.json","captured_at":1797897855},"provider_fetched_at":1797838644,"rates":{"input":0,"output":0,"cache_read":0,"cache_write":0,"cache_write_1h":0,"context_overflow":[]},"field_sources":{"cache_read":"user_override","cache_write":"user_override","cache_write_1h":"user_override","context_overflow":"user_override","input":"user_override","output":"user_override"},"source_models":{"user_override":{"provider":"openai_compatible","model":"glm-4.5-flash"}},"user_patches":[{"source":{"provider":"openai_compatible","model":"glm-4.5-flash"},"patch":{"config_path":["model_profiles","zai"],"mode":"replace","rates":{"input":0,"output":0,"cache_read":null,"cache_write":null,"cache_write_1h":null,"context_overflow":[]}}}],"legacy_replacement":true,"adjustments":["Replacement cache rates completed from the declared input schedule"],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":7,"pricing_coverage_unknown":true,"provider_request_attempts":21,"failed_provider_requests":4,"provider_tool_items_raw":3,"provider_tool_calls_effective":3,"provider_requests":[{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12015,"cached_input_tokens":43,"output_tokens":217,"estimated_input_tokens":11011,"gate_input_tokens":10274,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12282,"cached_input_tokens":12231,"output_tokens":152,"estimated_input_tokens":12351,"gate_input_tokens":12294,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16996,"cached_input_tokens":12433,"output_tokens":337,"estimated_input_tokens":17075,"gate_input_tokens":17790,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":17974,"output_tokens":223,"estimated_input_tokens":17529,"gate_input_tokens":17475,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18356,"output_tokens":57,"estimated_input_tokens":17896,"gate_input_tokens":17926,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18029,"gate_input_tokens":18062,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":7,"logical_request_sequence":6,"attempt":2,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":6,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18029,"gate_input_tokens":18062,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":8,"logical_request_sequence":6,"attempt":3,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","retry_of_sequence":7,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18515,"output_tokens":57,"estimated_input_tokens":18029,"gate_input_tokens":18062,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":9,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":10,"logical_request_sequence":7,"attempt":2,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":9,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":11,"logical_request_sequence":7,"attempt":3,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":10,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":12,"logical_request_sequence":7,"attempt":4,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":11,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":13,"logical_request_sequence":7,"attempt":5,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":12,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":14,"logical_request_sequence":7,"attempt":6,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":13,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"body","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"exhausted","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":15,"logical_request_sequence":7,"attempt":7,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":14,"retry_reason":"capacity","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":16,"logical_request_sequence":7,"attempt":8,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":15,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":17,"logical_request_sequence":7,"attempt":9,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":16,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":18,"logical_request_sequence":7,"attempt":10,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":17,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":19,"logical_request_sequence":7,"attempt":11,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":18,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":20,"logical_request_sequence":7,"attempt":12,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":19,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"body","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"exhausted","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":21,"logical_request_sequence":7,"attempt":13,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","retry_of_sequence":20,"retry_reason":"capacity","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18675,"output_tokens":75,"estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"}]},"outcome":{"status":"failed"}},"ts_unix_ms":1797899119940}
+{"type":"session_usage","data":{"cost":{"input_tokens":114813,"output_tokens":1118,"reasoning_output_tokens":null,"cached_input_tokens":24707,"cache_write_input_tokens":null,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"openai_compatible","model":"glm-4.5-flash","metadata":{"reference_source":{"store":"disk_cache","url":"https://models.dev/api.json","captured_at":1797897855},"provider_fetched_at":1797838644,"rates":{"input":0,"output":0,"cache_read":0,"cache_write":0,"cache_write_1h":0,"context_overflow":[]},"field_sources":{"cache_read":"user_override","cache_write":"user_override","cache_write_1h":"user_override","context_overflow":"user_override","input":"user_override","output":"user_override"},"source_models":{"user_override":{"provider":"openai_compatible","model":"glm-4.5-flash"}},"user_patches":[{"source":{"provider":"openai_compatible","model":"glm-4.5-flash"},"patch":{"config_path":["model_profiles","zai"],"mode":"replace","rates":{"input":0,"output":0,"cache_read":null,"cache_write":null,"cache_write_1h":null,"context_overflow":[]}}}],"legacy_replacement":true,"adjustments":["Replacement cache rates completed from the declared input schedule"],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":7,"pricing_coverage_unknown":true,"provider_request_attempts":21,"failed_provider_requests":4,"provider_tool_items_raw":3,"provider_tool_calls_effective":3,"provider_requests":[{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12015,"cached_input_tokens":43,"output_tokens":217,"estimated_input_tokens":11011,"gate_input_tokens":10274,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12282,"cached_input_tokens":12231,"output_tokens":152,"estimated_input_tokens":12351,"gate_input_tokens":12294,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":16996,"cached_input_tokens":12433,"output_tokens":337,"estimated_input_tokens":17075,"gate_input_tokens":17790,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":17974,"output_tokens":223,"estimated_input_tokens":17529,"gate_input_tokens":17475,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18356,"output_tokens":57,"estimated_input_tokens":17896,"gate_input_tokens":17926,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18029,"gate_input_tokens":18062,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":7,"logical_request_sequence":6,"attempt":2,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":6,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18029,"gate_input_tokens":18062,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":8,"logical_request_sequence":6,"attempt":3,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","retry_of_sequence":7,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18515,"output_tokens":57,"estimated_input_tokens":18029,"gate_input_tokens":18062,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":9,"logical_request_sequence":7,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":10,"logical_request_sequence":7,"attempt":2,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":9,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":11,"logical_request_sequence":7,"attempt":3,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":10,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":12,"logical_request_sequence":7,"attempt":4,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":11,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":13,"logical_request_sequence":7,"attempt":5,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":12,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":14,"logical_request_sequence":7,"attempt":6,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":13,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"body","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"exhausted","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":15,"logical_request_sequence":7,"attempt":7,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":14,"retry_reason":"capacity","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":16,"logical_request_sequence":7,"attempt":8,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":15,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":17,"logical_request_sequence":7,"attempt":9,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":16,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":18,"logical_request_sequence":7,"attempt":10,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":17,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":19,"logical_request_sequence":7,"attempt":11,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":18,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"headers","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"retryable","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":20,"logical_request_sequence":7,"attempt":12,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","retry_of_sequence":19,"retry_reason":"rate_limit","dispatch_evidence":"transport_dispatch","failure_phase":"body","failure_kind":"rate_limit","failure_http_status":429,"failure_retryability":"exhausted","settlement":"retried","usage_authority":"unavailable","usage_unavailable_reason":"attempt_not_accepted","estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"cost_unavailable_reason":"pricing_unavailable","service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"e1ba1b2b8e30dcd430e354e5ff5e678e","sequence":21,"logical_request_sequence":7,"attempt":13,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","retry_of_sequence":20,"retry_reason":"capacity","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18675,"output_tokens":75,"estimated_input_tokens":18162,"gate_input_tokens":18195,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"}]},"cost_scope":"session"},"ts_unix_ms":1797899119954}
+{"type":"run_outcome","data":{"outcome":{"status":"failed"}},"ts_unix_ms":1797899119954}

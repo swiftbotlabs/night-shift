@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S8786:lib/utils.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S8786",
+    "file": "lib/utils.js",
+    "line": 479,
+    "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL"
+  },
+  "open": 78,
+  "summary": "next: javascript:S8786 in lib/utils.js (MAJOR); 78 open"
+}

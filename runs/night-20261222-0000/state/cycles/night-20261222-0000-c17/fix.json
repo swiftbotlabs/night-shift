@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "branch": "nightshift/night-20261222-0000-c17",
+  "summary": "Tirion did not finish: exit 1 (incomplete): warning: Custom provider profile \"openai_compatible\" bypasses the URL allow-list; verify base_url=https://api.z.ai is trusted before credentials are sent to it. (provider_profiles.openai_compatible)\ntirion: session sess_dfb71acc9faf5bc6\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `npx vitest run --project unit --coverage --reporter=verbose` still fails, continue it in the session with `tirion --resume sess_dfb71acc9faf5bc6`"
+}

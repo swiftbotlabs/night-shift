@@ -8,7 +8,7 @@ python3 -u bin/who-wrote-what.py e04a700 --short > docs/WHO-WROTE-WHAT.md
 
 - **Tirion commit**: the subject says "made by Tirion", and the commit adds the session stream (and from `193aa05` on the prompt) under [`evidence/tirion-crew/`](../evidence/tirion-crew/). Tirion ran headless on this repository, inside a sandbox, with the prompt in that folder; the commit holds its change and its session files.
 - **Claude Code commit**: every other commit. Claude Code (Anthropic) wrote the first version of the harness. Git cannot tell tools apart; the commit subjects and the session streams can.
-- **Code**: the TypeScript the crew runs and tests, `*.ts` under `src/`, `test/` and `scripts/`. Docs, run evidence and the evidence tools in `bin/` (Python, written with Claude Code) are not counted.
+- **Code**: the TypeScript the crew runs and tests, `*.ts` under `src/`, `test/` and `scripts/`. Docs, run evidence and the evidence tools in `bin/` (written with Claude Code) are not counted.
 - **Share of lines**: `git blame` at the commit above; each line counts for the commit that last wrote it.
 
 ## Summary

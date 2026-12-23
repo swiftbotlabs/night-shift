@@ -1,6 +1,6 @@
-# Demo run: night-20261220-2303 (the live kill in the demo video, 20 Dec 2026)
+# Demo run: night-20261220-2303 (a live kill, filmed for an older cut of the video, 20 Dec 2026)
 
-**This is a demo run, not an official night.** It was filmed for the demo video (https://youtu.be/fvSTd7sCbnM, 0:44-1:16), which
+**This is a demo run, not an official night.** It was filmed for an older cut of the demo video (https://youtu.be/fvSTd7sCbnM, 0:44-1:16), which
 labels it "DEMO RUN" on screen the whole time. The official nights are `runs/night-20261219-0400/` (axios) and
 `runs/night-20261218-0405/` (the seeded app).
 

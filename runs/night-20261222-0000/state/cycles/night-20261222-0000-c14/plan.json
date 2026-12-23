@@ -1,0 +1,13 @@
+{
+  "item": {
+    "key": "coverage:index.js",
+    "source": "coverage",
+    "rule": "coverage",
+    "file": "index.js",
+    "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+    "severity": "MAJOR",
+    "type": "COVERAGE"
+  },
+  "open": 77,
+  "summary": "next: coverage in index.js (MAJOR); 77 open"
+}

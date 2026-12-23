@@ -1,0 +1,26 @@
+{
+  "armedAt": "2026-12-22T00:00:16.683Z",
+  "kills": [
+    {
+      "at": "2026-12-22T00:38:29.312Z",
+      "done": true,
+      "firedAt": "2026-12-22T00:38:29.323Z",
+      "pid": 2,
+      "step": "cycle 2 step fix on javascript:S2187:tests/unit/adapters/formBodyLength.test.js"
+    },
+    {
+      "at": "2026-12-22T03:12:17.020Z",
+      "done": true,
+      "firedAt": "2026-12-22T03:12:50.111Z",
+      "pid": 2,
+      "step": "cycle 7 step fix on javascript:S3403:lib/helpers/fromDataURI.js"
+    },
+    {
+      "at": "2026-12-22T04:59:42.102Z",
+      "done": true,
+      "firedAt": "2026-12-22T04:59:42.126Z",
+      "pid": 2,
+      "step": "cycle 13 step gate on javascript:S8786:lib/utils.js"
+    }
+  ]
+}

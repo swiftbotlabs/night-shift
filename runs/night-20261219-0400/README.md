@@ -127,7 +127,7 @@ were added afterwards, copied unedited from the same run directory:
 | `state/` | the crew's saved state: one folder per cycle with `<step>.started.json` and `<step>.json` for each of the six steps and Omega's workflow checkpoint (`checkpoint.json`); `shift.json` (gate history, start and end SonarQube measures, crash, resume and rollback counts), `chaos.json`, `last-exit.json` |
 | `chaos-runner.log` | output of the chaos runner, which restarts with the crew |
 | `start.log` | the one-shot start script: doctor, `chaos-arm 3`, `systemctl --user start` |
-| `tmux-captures.jsonl` | the screen recording of the night: `tmux capture-pane` snapshots (ANSI kept) of the run log (left) and the fork's `v1.x` history (right), one line per change, 03:59:50Z to 10:20:22Z. The demo video (https://youtu.be/_vCLJ14il-s) replays it |
+| `tmux-captures.jsonl` | the screen recording of the night: `tmux capture-pane` snapshots (ANSI kept) of the run log (left) and the fork's `v1.x` history (right), one line per change, 03:59:50Z to 10:20:22Z. The demo video (VIDEO_URL_PENDING) replays it |
 
 `sha256sum -c SHA256SUMS.txt` checks every raw file in this folder: everything except `README.md`, `SHA256SUMS.txt`
 and the generated files below.

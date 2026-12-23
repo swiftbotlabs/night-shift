@@ -141,7 +141,7 @@ def main():
     w("- **Claude Code commit**: every other commit. Claude Code (Anthropic) wrote the first version of the harness. Git cannot tell "
       "tools apart; the commit subjects and the session streams can.")
     w("- **Code**: the TypeScript the crew runs and tests, `*.ts` under `src/`, `test/` and `scripts/`. Docs, run evidence and the "
-      "evidence tools in `bin/` (Python, written with Claude Code) are not counted.")
+      "evidence tools in `bin/` (written with Claude Code) are not counted.")
     w("- **Share of lines**: `git blame` at the commit above; each line counts for the commit that last wrote it.")
     w("")
 

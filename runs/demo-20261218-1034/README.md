@@ -1,7 +1,7 @@
 # Daytime demo run: night-20261218-1034 (the live kill in the first night's older video, 18 Dec)
 
-This run was filmed for the first night's video (18 Dec), an older video. The current demo video, https://youtu.be/fvSTd7sCbnM, does not use
-this run: its demo run is `runs/demo-20261220-2303/`, and it replays the axios night, `runs/night-20261219-0400/`.
+This run was filmed for the first night's video (18 Dec), an older video. The current demo video, VIDEO_URL_PENDING, does not use
+this run: it replays the axios night, `runs/night-20261219-0400/`.
 
 A separate 40-minute shift, run on 18 Dec 2026 from 10:34:30Z to 11:14:30Z on a rehearsal SonarQube Cloud project
 (`swiftbotlabs_night-shift-rehearsal`, recreated just before so its gate started red). It is NOT the official night

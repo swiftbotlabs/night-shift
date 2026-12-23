@@ -1,0 +1,40 @@
+# The old and the new Verifier rule on the crew's real commits, 23 Dec 2026, crew code e0a5b8b
+# old rule = the one all nights ran: block only on a new failing test name. new rule = blockReason in src/steps.ts.
+# Run inside the crew's sandbox, on a clone of the axios fork with axios's own dependencies installed:
+#   node bin/verifier-recheck.ts <clone> '/usr/bin/node node_modules/vitest/vitest.mjs run --project unit --reporter=tap-flat' \
+#     d0b4227:9316cfd:'night 2, cycle 2' d0b4227:7e5c837:'night 3, cycle 2' 7321ed1:287ba5e:'night 3, cycle 5' \
+#     d0b4227:5237b38:'rehearsal, cycle 2' d0b4227:6458fef:'demo run, cycle 2'
+# All but night 3's cycle 5 are fixes of the same finding (javascript:S2187 in formBodyLength.test.js).
+# Pass counts leave out skipped tests. Both runs are complete and unedited. In run 1 the rehearsal's commit also met a
+# flaky axios test (the one the second night met in cycle 13), so the old rule blocked it by luck; run 2 repeats that pair.
+
+## Run 1
+night 2, cycle 2 (d0b4227 -> 9316cfd)
+  ran d0b4227: 1923 pass, 0 named failure(s), whole files failing: none, exit ok: true, timed out: false (92.4 s)
+  ran 9316cfd: 1926 pass, 0 named failure(s), whole files failing: none, exit ok: true, timed out: false (94.7 s)
+  old rule: tests ok
+  new rule: tests ok
+night 3, cycle 2 (d0b4227 -> 7e5c837)
+  ran 7e5c837: 1873 pass, 0 named failure(s), whole files failing: tests/unit/adapters/formBodyLength.test.js, exit ok: false, timed out: false (92.9 s)
+  old rule: tests ok
+  new rule: blocked: test file(s) that fail as a whole: tests/unit/adapters/formBodyLength.test.js
+night 3, cycle 5 (7321ed1 -> 287ba5e)
+  ran 7321ed1: 1873 pass, 0 named failure(s), whole files failing: tests/unit/adapters/formBodyLength.test.js, exit ok: false, timed out: false (96.6 s)
+  ran 287ba5e: 0 pass, 0 named failure(s), whole files failing: none, exit ok: false, timed out: true (300.1 s)
+  old rule: tests ok
+  new rule: blocked: the test run did not finish in time
+rehearsal, cycle 2 (d0b4227 -> 5237b38)
+  ran 5237b38: 1872 pass, 1 named failure(s), whole files failing: tests/unit/adapters/formBodyLength.test.js, exit ok: false, timed out: false (92.8 s)
+  old rule: blocked
+  new rule: blocked: new failures: tests/unit/core/Axios.test.js > core::Axios > request error stack decoration > preserves the caller when the reconstructed stack has two frames
+demo run, cycle 2 (d0b4227 -> 6458fef)
+  ran 6458fef: 1924 pass, 0 named failure(s), whole files failing: none, exit ok: true, timed out: false (91.4 s)
+  old rule: tests ok
+  new rule: tests ok
+
+## Run 2
+rehearsal, cycle 2, again (d0b4227 -> 5237b38)
+  ran d0b4227: 1923 pass, 0 named failure(s), whole files failing: none, exit ok: true, timed out: false (95.3 s)
+  ran 5237b38: 1873 pass, 0 named failure(s), whole files failing: tests/unit/adapters/formBodyLength.test.js, exit ok: false, timed out: false (93.9 s)
+  old rule: tests ok
+  new rule: blocked: test file(s) that fail as a whole: tests/unit/adapters/formBodyLength.test.js

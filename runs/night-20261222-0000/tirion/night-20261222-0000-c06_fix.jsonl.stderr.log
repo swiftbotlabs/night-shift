@@ -1,0 +1,2 @@
+warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.z.ai is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_693268797bde0b8f

@@ -1,0 +1,542 @@
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_d707e37113de58d2","provider":"openai_compatible","model":"glm-4.5-flash","permission_mode":"auto-approve-ask","session_mode":"build","effective_configuration":{"requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_chat_completions","sampling":{"requested":{"temperature":0.2},"effective":{"temperature":0.2}},"reasoning":{"requested_effort":"low","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"context_limit_unavailable_reason":"no_trusted_route_context_limit","requested_output_tokens":16384,"effective_output_tokens":16384,"output_limit_unavailable_reason":"no_authoritative_model_output_limit"},"restrictions":{"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1797900431752}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":[],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":16384,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1797900431752}
+{"type":"accepted","ts_unix_ms":1797900431755}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900432147}
+{"type":"started","ts_unix_ms":1797900474245}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797900474377}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797900474404}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797900474431}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797900474514}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900474568}
+{"type":"reasoning_delta","data":"task:\n\n","ts_unix_ms":1797900474595}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797900474704}
+{"type":"reasoning_delta","data":"There's ","ts_unix_ms":1797900474786}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900474896}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797900474923}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797900475170}
+{"type":"reasoning_delta","data":"javascript:S2187 ","ts_unix_ms":1797900475484}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797900475485}
+{"type":"reasoning_delta","data":"tests/unit/adapters/formBodyLength.test.js\n","ts_unix_ms":1797900475486}
+{"type":"reasoning_delta","data":"2. ","ts_unix_ms":1797900475487}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900475488}
+{"type":"reasoning_delta","data":"rule ","ts_unix_ms":1797900475490}
+{"type":"reasoning_delta","data":"says ","ts_unix_ms":1797900475491}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900475528}
+{"type":"reasoning_delta","data":"either ","ts_unix_ms":1797900475593}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797900475619}
+{"type":"reasoning_delta","data":"tests ","ts_unix_ms":1797900475646}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900475673}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797900475699}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900475725}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797900475805}
+{"type":"reasoning_delta","data":"delete ","ts_unix_ms":1797900475831}
+{"type":"reasoning_delta","data":"it\n","ts_unix_ms":1797900475859}
+{"type":"reasoning_delta","data":"3. ","ts_unix_ms":1797900475884}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797900475911}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797900475938}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900475964}
+{"type":"reasoning_delta","data":"keep ","ts_unix_ms":1797900475991}
+{"type":"reasoning_delta","data":"behavior ","ts_unix_ms":1797900476019}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900476074}
+{"type":"reasoning_delta","data":"same ","ts_unix_ms":1797900476099}
+{"type":"reasoning_delta","data":"unless ","ts_unix_ms":1797900476204}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797900476306}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900476332}
+{"type":"reasoning_delta","data":"bug\n","ts_unix_ms":1797900476359}
+{"type":"reasoning_delta","data":"4. ","ts_unix_ms":1797900476385}
+{"type":"reasoning_delta","data":"Change ","ts_unix_ms":1797900476412}
+{"type":"reasoning_delta","data":"only ","ts_unix_ms":1797900476439}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797900476466}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900476546}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797900476572}
+{"type":"reasoning_delta","data":"needs\n","ts_unix_ms":1797900476599}
+{"type":"reasoning_delta","data":"5. ","ts_unix_ms":1797900476626}
+{"type":"reasoning_delta","data":"Add ","ts_unix_ms":1797900476652}
+{"type":"reasoning_delta","data":"no ","ts_unix_ms":1797900476679}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797900476827}
+{"type":"reasoning_delta","data":"failing ","ts_unix_ms":1797900476903}
+{"type":"reasoning_delta","data":"tests\n","ts_unix_ms":1797900476928}
+{"type":"reasoning_delta","data":"6. ","ts_unix_ms":1797900476955}
+{"type":"reasoning_delta","data":"Don't ","ts_unix_ms":1797900477061}
+{"type":"reasoning_delta","data":"add ","ts_unix_ms":1797900477088}
+{"type":"reasoning_delta","data":"new ","ts_unix_ms":1797900477177}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797900477203}
+{"type":"reasoning_delta","data":"issues\n","ts_unix_ms":1797900477229}
+{"type":"reasoning_delta","data":"7. ","ts_unix_ms":1797900477255}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900477284}
+{"type":"reasoning_delta","data":"fix ","ts_unix_ms":1797900478858}
+{"type":"reasoning_delta","data":"belongs ","ts_unix_ms":1797900478886}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797900478970}
+{"type":"reasoning_delta","data":"tests/unit/adapters/formBodyLength.test.js ","ts_unix_ms":1797900478998}
+{"type":"reasoning_delta","data":"itself\n","ts_unix_ms":1797900479027}
+{"type":"reasoning_delta","data":"8. ","ts_unix_ms":1797900479055}
+{"type":"reasoning_delta","data":"Keep ","ts_unix_ms":1797900479083}
+{"type":"reasoning_delta","data":"every ","ts_unix_ms":1797900479112}
+{"type":"reasoning_delta","data":"existing ","ts_unix_ms":1797900479140}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900479169}
+{"type":"reasoning_delta","data":"case ","ts_unix_ms":1797900479197}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797900479283}
+{"type":"reasoning_delta","data":"its ","ts_unix_ms":1797900479341}
+{"type":"reasoning_delta","data":"assertions\n","ts_unix_ms":1797900479369}
+{"type":"reasoning_delta","data":"9. ","ts_unix_ms":1797900479397}
+{"type":"reasoning_delta","data":"Don't ","ts_unix_ms":1797900479487}
+{"type":"reasoning_delta","data":"ask ","ts_unix_ms":1797900479558}
+{"type":"reasoning_delta","data":"questions\n\n","ts_unix_ms":1797900479684}
+{"type":"reasoning_delta","data":"First, ","ts_unix_ms":1797900479739}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797900479765}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797900479793}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900479822}
+{"type":"reasoning_delta","data":"read ","ts_unix_ms":1797900479855}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900479879}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900479936}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900479964}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797900479993}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797900480021}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797900480050}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797900480079}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797900480191}
+{"type":"reasoning_delta","data":"what ","ts_unix_ms":1797900480220}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900480249}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797900480277}
+{"type":"reasoning_delta","data":"issue might be about.","ts_unix_ms":1797900480364}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900480507}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797900480537}
+{"type":"text_delta","data":"help ","ts_unix_ms":1797900480564}
+{"type":"text_delta","data":"you ","ts_unix_ms":1797900480679}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797900480766}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900480880}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797900480909}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797900480938}
+{"type":"text_delta","data":"javascript:S2187 ","ts_unix_ms":1797900480966}
+{"type":"text_delta","data":"in ","ts_unix_ms":1797900481023}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900481051}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900481080}
+{"type":"text_delta","data":"file. ","ts_unix_ms":1797900481108}
+{"type":"text_delta","data":"Let ","ts_unix_ms":1797900481136}
+{"type":"text_delta","data":"me ","ts_unix_ms":1797900481165}
+{"type":"text_delta","data":"first ","ts_unix_ms":1797900481193}
+{"type":"text_delta","data":"examine ","ts_unix_ms":1797900481222}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900481250}
+{"type":"text_delta","data":"current ","ts_unix_ms":1797900481281}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900481308}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797900481379}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797900481434}
+{"type":"text_delta","data":"what ","ts_unix_ms":1797900481461}
+{"type":"text_delta","data":"needs ","ts_unix_ms":1797900481489}
+{"type":"text_delta","data":"to be addressed.\n","ts_unix_ms":1797900481890}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900482117}
+{"type":"tool_call_started","data":{"call_id":"call_ee9f3c396eb842dcbbfb768d","name":"read_slice","arguments":{"path":"tests/unit/adapters/formBodyLength.test.js"}},"ts_unix_ms":1797900482128}
+{"type":"tool_call_completed","data":{"call_id":"call_ee9f3c396eb842dcbbfb768d","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/unit/adapters/formBodyLength.test.js","offset":0,"end_byte":94,"start_line":1,"line_numbered":true,"bytes_returned":94,"total_bytes":94,"sha256":"723d990e60e954e6670a2a90c737128b40830d13a417cd1664b5b647198ce816","content":"1\timport formBodyLengthCases from '../../setup/formBodyLengthCases.js';\n2\t\n3\tformBodyLengthCases();\n"},"cost_hint":{"files_scanned":0,"bytes_read":94,"matches_returned":0,"output_bytes":366,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"d7a994a3821b96491291bd4c847bf348052f3b967662513fd4e1ccb04395c99c","content_sha256":"723d990e60e954e6670a2a90c737128b40830d13a417cd1664b5b647198ce816"}},"ts_unix_ms":1797900482132}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900482159}
+{"type":"started","ts_unix_ms":1797900500493}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797900500638}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797900500667}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797900500738}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797900500755}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797900500841}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900500843}
+{"type":"reasoning_delta","data":"file. ","ts_unix_ms":1797900500870}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797900500899}
+{"type":"reasoning_delta","data":"very ","ts_unix_ms":1797900500928}
+{"type":"reasoning_delta","data":"short ","ts_unix_ms":1797900500962}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797900500991}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797900501192}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797900501220}
+{"type":"reasoning_delta","data":"imports ","ts_unix_ms":1797900501291}
+{"type":"reasoning_delta","data":"`formBodyLengthCases` ","ts_unix_ms":1797900501303}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797900501334}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900501362}
+{"type":"reasoning_delta","data":"setup ","ts_unix_ms":1797900501392}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900501421}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797900501478}
+{"type":"reasoning_delta","data":"then ","ts_unix_ms":1797900501535}
+{"type":"reasoning_delta","data":"calls ","ts_unix_ms":1797900501653}
+{"type":"reasoning_delta","data":"it. \n\n","ts_unix_ms":1797900501738}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900501853}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797900501881}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797900501910}
+{"type":"reasoning_delta","data":"javascript:S2187 ","ts_unix_ms":1797900501938}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797900501967}
+{"type":"reasoning_delta","data":"likely ","ts_unix_ms":1797900501995}
+{"type":"reasoning_delta","data":"about ","ts_unix_ms":1797900502024}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900502053}
+{"type":"reasoning_delta","data":"fact ","ts_unix_ms":1797900502093}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797900502140}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797900502168}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900502196}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797900502225}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797900502254}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797900502283}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797900502311}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900502341}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797900502369}
+{"type":"reasoning_delta","data":"written ","ts_unix_ms":1797900502398}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797900502426}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900502455}
+{"type":"reasoning_delta","data":"testing ","ts_unix_ms":1797900502514}
+{"type":"reasoning_delta","data":"framework ","ts_unix_ms":1797900502599}
+{"type":"reasoning_delta","data":"format ","ts_unix_ms":1797900502640}
+{"type":"reasoning_delta","data":"(like ","ts_unix_ms":1797900502668}
+{"type":"reasoning_delta","data":"describe/it ","ts_unix_ms":1797900502698}
+{"type":"reasoning_delta","data":"blocks ","ts_unix_ms":1797900502775}
+{"type":"reasoning_delta","data":"or ","ts_unix_ms":1797900502817}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900502846}
+{"type":"reasoning_delta","data":"cases). ","ts_unix_ms":1797900502876}
+{"type":"reasoning_delta","data":"It's ","ts_unix_ms":1797900502906}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797900502936}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797900502967}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900503000}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1797900503026}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797900503055}
+{"type":"reasoning_delta","data":"presumably ","ts_unix_ms":1797900503083}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797900503174}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900503176}
+{"type":"reasoning_delta","data":"tests.\n\n","ts_unix_ms":1797900503199}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797900503262}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797900503291}
+{"type":"reasoning_delta","data":"check ","ts_unix_ms":1797900503319}
+{"type":"reasoning_delta","data":"what's ","ts_unix_ms":1797900503348}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797900503376}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900503405}
+{"type":"reasoning_delta","data":"setup ","ts_unix_ms":1797900503433}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900503462}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900503490}
+{"type":"reasoning_delta","data":"understand the structure better.","ts_unix_ms":1797900503577}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900504161}
+{"type":"tool_call_started","data":{"call_id":"call_7bc87921fa114babbd8386f2","name":"read_slice","arguments":{"path":"tests/setup/formBodyLengthCases.js"}},"ts_unix_ms":1797900504167}
+{"type":"tool_call_completed","data":{"call_id":"call_7bc87921fa114babbd8386f2","tool_name":"read_slice","status":"Success","content":{"tool":"read_slice","path":"tests/setup/formBodyLengthCases.js","offset":0,"end_byte":20524,"start_line":1,"line_numbered":true,"bytes_returned":20524,"total_bytes":20524,"sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc","content":"1\timport { describe, expect, it, vi } from 'vitest';\n2\timport platform from '../../lib/platform/index.js';\n3\timport axios from '../../index.js';\n4\timport createMultipartBody from '../../lib/core/createMultipartBody.js';\n5\timport formDataToBlob from '../../lib/helpers/formDataToBlob.js';\n6\timport estimateDataURLDecodedBytes from '../../lib/helpers/estimateDataURLDecodedBytes.js';\n7\t\n8\texport default function formBodyLengthCases() {\n9\t  describe('fetch multipart body length', () => {\n10\t    class StreamingRequest extends Request {\n11\t      arrayBuffer() {\n12\t        throw new Error('Multipart measurement must not buffer the complete body');\n13\t      }\n14\t    }\n15\t\n16\t    const makeForm = () => {\n17\t      const form = new FormData();\n18\t      form.append('message', 'café\\nsecond line');\n19\t      form.append('file', new Blob(['contents'], { type: 'text/plain' }), 'note.txt');\n20\t      return form;\n21\t    };\n22\t\n23\t    it('uses each configured Blob constructor when reusing a fetch implementation', async () => {\n24\t      const created = [];\n25\t      class FirstBlob extends Blob {\n26\t        constructor(parts, options) {\n27\t          super(parts, options);\n28\t          created.push(this);\n29\t        }\n30\t      }\n31\t      class SecondBlob extends FirstBlob {}\n32\t      const envFetch = async (request) => {\n33\t        const form = await request.formData();\n34\t        expect(form.get('message')).toBe('café\\r\\nsecond line');\n35\t        expect(await form.get('file').text()).toBe('contents');\n36\t        return new Response('ok');\n37\t      };\n38\t      for (const BlobConstructor of [FirstBlob, SecondBlob, FirstBlob]) {\n39\t        const before = created.length;\n40\t        const response = await axios.post('http://localhost/form', makeForm(), {\n41\t          adapter: 'fetch',\n42\t          maxBodyLength: 4096,\n43\t          env: { fetch: envFetch, Blob: BlobConstructor },\n44\t        });\n45\t        expect(response.data).toBe('ok');\n46\t        expect(created.length).toBeGreaterThan(before);\n47\t        expect(created[created.length - 1].constructor).toBe(BlobConstructor);\n48\t      }\n49\t    });\n50\t\n51\t    [false, true].forEach((progress) => {\n52\t      it(\n53\t        'uses a configured Blob without the global constructor with progress=' + progress,\n54\t        async () => {\n55\t          const NativeBlob = Blob;\n56\t          const form = makeForm();\n57\t          let constructed = false;\n58\t          class CustomBlob extends NativeBlob {\n59\t            constructor(parts, options) {\n60\t              super(parts, options);\n61\t              constructed = true;\n62\t            }\n63\t          }\n64\t          vi.stubGlobal('Blob', undefined);\n65\t          try {\n66\t            const response = await axios.post('http://localhost/form', form, {\n67\t              adapter: 'fetch',\n68\t              maxBodyLength: 4096,\n69\t              onUploadProgress: progress ? () => {} : undefined,\n70\t              env: {\n71\t                Blob: CustomBlob,\n72\t                async fetch(request) {\n73\t                  const decoded = await request.formData();\n74\t                  expect(decoded.get('message')).toBe('café\\r\\nsecond line');\n75\t                  expect(await decoded.get('file').text()).toBe('contents');\n76\t                  return new Response('ok');\n77\t                },\n78\t              },\n79\t            });\n80\t            expect(response.data).toBe('ok');\n81\t            expect(constructed).toBe(true);\n82\t          } finally {\n83\t            vi.unstubAllGlobals();\n84\t          }\n85\t        }\n86\t      );\n87\t    });\n88\t\n89\t    it('falls back to the global Blob only when the configured value is undefined', async () => {\n90\t      const env = {\n91\t        Blob: undefined,\n92\t        async fetch(request) {\n93\t          expect((await request.formData()).get('message')).toBe('café\\r\\nsecond line');\n94\t          return new Response('ok');\n95\t        },\n96\t      };\n97\t      const config = { adapter: 'fetch', maxBodyLength: 4096, env };\n98\t      expect((await axios.post('http://localhost/form', makeForm(), config)).data).toBe('ok');\n99\t      env.Blob = null;\n100\t      await expect(axios.post('http://localhost/form', makeForm(), config)).rejects.toMatchObject({\n101\t        code: 'ERR_NOT_SUPPORT',\n102\t      });\n103\t    });\n104\t\n105\t    [false, true].forEach((progress) => {\n106\t      [undefined, 4096].forEach((limit) => {\n107\t        it(`preserves multipart content with progress=${progress} and limit=${limit}`, async () => {\n108\t          const events = [];\n109\t          const response = await axios.post('http://localhost/form', makeForm(), {\n110\t            adapter: 'fetch',\n111\t            headers: { 'Content-Type': 'multipart/form-data' },\n112\t            maxBodyLength: limit,\n113\t            onUploadProgress: progress ? (event) => events.push(event) : undefined,\n114\t            env: {\n115\t              Request: StreamingRequest,\n116\t              async fetch(request) {\n117\t                const form = await request.formData();\n118\t                expect(form.get('message')).toBe('café\\r\\nsecond line');\n119\t                expect(form.get('file').name).toBe('note.txt');\n120\t                expect(await form.get('file').text()).toBe('contents');\n121\t                return new Response('ok');\n122\t              },\n123\t            },\n124\t          });\n125\t          expect(response.data).toBe('ok');\n126\t          // Browsers without request streaming do not emit upload progress.\n127\t          if (events.length) {\n128\t            const last = events[events.length - 1];\n129\t            expect(last.loaded).toBe(last.total);\n130\t            expect(last.total).toBeGreaterThan(20);\n131\t          }\n132\t        });\n133\t      });\n134\t    });\n135\t\n136\t    [false, true].forEach((progress) => {\n137\t      [undefined, 4096].forEach((limit) => {\n138\t        ['BoundaryMiXeD42', 'MiXeD boundary,+42'].forEach((boundary) => {\n139\t          it(`retains the explicit ${boundary} boundary with progress=${progress} and limit=${limit}`, async () => {\n140\t            const contentType = `multipart/form-data; boundary=\"${boundary}\"`;\n141\t            const response = await axios.post('http://localhost/form', makeForm(), {\n142\t              adapter: 'fetch',\n143\t              headers: { 'Content-Type': contentType },\n144\t              maxBodyLength: limit,\n145\t              onUploadProgress: progress ? () => {} : undefined,\n146\t              env: {\n147\t                async fetch(request) {\n148\t                  expect(request.headers.get('content-type')).toBe(contentType);\n149\t                  const body = await request.text();\n150\t                  expect(body).toBe(\n151\t                    [\n152\t                      '--' + boundary,\n153\t                      'Content-Disposition: form-data; name=\"message\"',\n154\t                      '',\n155\t                      'café',\n156\t                      'second line',\n157\t                      '--' + boundary,\n158\t                      'Content-Disposition: form-data; name=\"file\"; filename=\"note.txt\"',\n159\t                      'Content-Type: text/plain',\n160\t                      '',\n161\t                      'contents',\n162\t                      '--' + boundary + '--',\n163\t                      '',\n164\t                    ].join('\\r\\n')\n165\t                  );\n166\t                  return new Response('ok');\n167\t                },\n168\t              },\n169\t            });\n170\t            expect(response.data).toBe('ok');\n171\t          });\n172\t        });\n173\t      });\n174\t    });\n175\t\n176\t    it('checks explicit boundary length as part of the exact body limit', async () => {\n177\t      const form = makeForm();\n178\t      const boundary = 'MiXeD-12345';\n179\t      const size = createMultipartBody(\n180\t        form,\n181\t        Blob,\n182\t        Infinity,\n183\t        () => new Error('Too long'),\n184\t        boundary\n185\t      ).size;\n186\t      let calls = 0;\n187\t      const options = {\n188\t        adapter: 'fetch',\n189\t        headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}` },\n190\t        env: {\n191\t          async fetch(request) {\n192\t            calls++;\n193\t            const decoded = await request.formData();\n194\t            expect(await decoded.get('file').text()).toBe('contents');\n195\t            return new Response('ok');\n196\t          },\n197\t        },\n198\t      };\n199\t      await expect(\n200\t        axios.post(\n201\t          'http://localhost/form',\n202\t          form,\n203\t          Object.assign({}, options, { maxBodyLength: size - 1 })\n204\t        )\n205\t      ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n206\t      expect(calls).toBe(0);\n207\t      expect(\n208\t        (\n209\t          await axios.post(\n210\t            'http://localhost/form',\n211\t            form,\n212\t            Object.assign({}, options, { maxBodyLength: size })\n213\t          )\n214\t        ).data\n215\t      ).toBe('ok');\n216\t      expect(calls).toBe(1);\n217\t    });\n218\t\n219\t    ['', 'a'.repeat(71), 'trailing ', 'line\\nbreak'].forEach((boundary) => {\n220\t      it('rejects invalid boundary ' + JSON.stringify(boundary), () => {\n221\t        expect(() =>\n222\t          createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'), boundary)\n223\t        ).toThrowError(expect.objectContaining({ code: 'ERR_BAD_OPTION_VALUE' }));\n224\t      });\n225\t    });\n226\t\n227\t    const withoutPlatformRandom = (run) => {\n228\t      const descriptor = Object.getOwnPropertyDescriptor(platform, 'generateString');\n229\t      Object.defineProperty(platform, 'generateString', { value: undefined, configurable: true });\n230\t      try {\n231\t        run();\n232\t      } finally {\n233\t        if (descriptor) Object.defineProperty(platform, 'generateString', descriptor);\n234\t        else delete platform.generateString;\n235\t        vi.unstubAllGlobals();\n236\t      }\n237\t    };\n238\t\n239\t    it('serializes with supplied dependencies without selecting a random source', async () => {\n240\t      let body;\n241\t      withoutPlatformRandom(() => {\n242\t        vi.stubGlobal('crypto', undefined);\n243\t        const form = makeForm();\n244\t        const limitError = new Error('Caller size limit');\n245\t        body = formDataToBlob(form, Blob, Infinity, () => limitError, 'caller-boundary');\n246\t        expect(() =>\n247\t          formDataToBlob(form, Blob, body.size - 1, () => limitError, 'caller-boundary')\n248\t        ).toThrow(limitError);\n249\t      });\n250\t      const decoded = await new Response(body).formData();\n251\t      expect(decoded.get('message')).toBe('café\\r\\nsecond line');\n252\t      expect(await decoded.get('file').text()).toBe('contents');\n253\t    });\n254\t\n255\t    [\n256\t      { input: 'Blob', code: 'ERR_NOT_SUPPORT' },\n257\t      { input: 'boundary', code: 'ERR_BAD_OPTION_VALUE' },\n258\t      { input: 'part size', code: 'ERR_BAD_REQUEST' },\n259\t    ].forEach(({ input, code }) => {\n260\t      it('maps generic ' + input + ' failures to request errors in core', () => {\n261\t        const args = [makeForm(), Blob, Infinity, () => new Error('Too long'), 'caller-boundary'];\n262\t        if (input === 'Blob') args[1] = null;\n263\t        if (input === 'boundary') args[4] = '';\n264\t        if (input === 'part size') args[0] = [['file', { size: NaN }]];\n265\t        let error;\n266\t        try {\n267\t          formDataToBlob(...args);\n268\t        } catch (caught) {\n269\t          error = caught;\n270\t        }\n271\t        expect(error).toBeInstanceOf(TypeError);\n272\t        expect(error.code).toBeUndefined();\n273\t        expect(error.isAxiosError).toBeUndefined();\n274\t        expect(() => createMultipartBody(...args)).toThrowError(\n275\t          expect.objectContaining({ name: 'AxiosError', code, isAxiosError: true })\n276\t        );\n277\t      });\n278\t    });\n279\t\n280\t    it('uses Web Crypto for generated boundaries when no platform generator is present', () => {\n281\t      withoutPlatformRandom(() => {\n282\t        let entropy = 17;\n283\t        const getRandomValues = vi.fn((bytes) => {\n284\t          bytes.fill(entropy);\n285\t          return bytes;\n286\t        });\n287\t        vi.stubGlobal('crypto', { getRandomValues });\n288\t        const generateType = () => {\n289\t          const body = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n290\t          const match = /^multipart\\/form-data; boundary=(axios-[a-z0-9'()+_,./:=?-]+)$/.exec(\n291\t            body.type\n292\t          );\n293\t          expect(match).not.toBeNull();\n294\t          expect(match[1].length).toBeLessThanOrEqual(70);\n295\t          return body.type;\n296\t        };\n297\t        const first = generateType();\n298\t        expect(generateType()).toBe(first);\n299\t        entropy = 34;\n300\t        expect(generateType()).not.toBe(first);\n301\t        expect(getRandomValues).toHaveBeenCalled();\n302\t      });\n303\t    });\n304\t\n305\t    it('reports unavailable random generation instead of choosing a fallback boundary', () => {\n306\t      withoutPlatformRandom(() => {\n307\t        vi.stubGlobal('crypto', undefined);\n308\t        expect(() =>\n309\t          createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'))\n310\t        ).toThrowError(expect.objectContaining({ code: 'ERR_NOT_SUPPORT' }));\n311\t        const explicit = createMultipartBody(\n312\t          makeForm(),\n313\t          Blob,\n314\t          4096,\n315\t          () => new Error('Too long'),\n316\t          'caller-boundary'\n317\t        );\n318\t        expect(explicit.size).toBeGreaterThan(0);\n319\t      });\n320\t    });\n321\t\n322\t    it.skipIf(typeof platform.generateString !== 'function')(\n323\t      'retains the Node random source without global Web Crypto',\n324\t      () => {\n325\t        vi.stubGlobal('crypto', undefined);\n326\t        try {\n327\t          const first = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n328\t          const second = createMultipartBody(makeForm(), Blob, 4096, () => new Error('Too long'));\n329\t          expect(first.type).toMatch(/^multipart\\/form-data; boundary=axios-[a-f0-9]{36}$/);\n330\t          expect(second.type).not.toBe(first.type);\n331\t        } finally {\n332\t          vi.unstubAllGlobals();\n333\t        }\n334\t      }\n335\t    );\n336\t\n337\t    [0, 16, 256].forEach((limit) => {\n338\t      it(`rejects multipart data above a ${limit} byte limit before dispatch`, async () => {\n339\t        let calls = 0;\n340\t        await expect(\n341\t          axios.post('http://localhost/form', makeForm(), {\n342\t            adapter: 'fetch',\n343\t            headers: { 'Content-Type': 'multipart/form-data' },\n344\t            maxBodyLength: limit,\n345\t            env: {\n346\t              Request: StreamingRequest,\n347\t              fetch() {\n348\t                calls++;\n349\t                return Promise.resolve(new Response('unexpected'));\n350\t              },\n351\t            },\n352\t          })\n353\t        ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n354\t        expect(calls).toBe(0);\n355\t      });\n356\t    });\n357\t\n358\t    [false, true].forEach((empty) => {\n359\t      it(\n360\t        'uses an exact multipart limit for ' + (empty ? 'empty' : 'encoded') + ' fields',\n361\t        async () => {\n362\t          const form = new FormData();\n363\t          if (!empty) {\n364\t            form.append('line\\nname', 'café\\n\\r\\r\\n😀');\n365\t            form.append('upload', new Blob(['bytes']), '');\n366\t          }\n367\t          const blob = createMultipartBody(form, Blob, Infinity, () => new Error('Too long'));\n368\t          let constructions = 0;\n369\t          class CountedBlob extends Blob {\n370\t            constructor(parts, options) {\n371\t              constructions++;\n372\t              super(parts, options);\n373\t            }\n374\t          }\n375\t          expect(() =>\n376\t            createMultipartBody(form, CountedBlob, blob.size - 1, () => new Error('Too long'))\n377\t          ).toThrow('Too long');\n378\t          expect(constructions).toBe(0);\n379\t          const exact = createMultipartBody(\n380\t            form,\n381\t            CountedBlob,\n382\t            blob.size,\n383\t            () => new Error('Too long')\n384\t          );\n385\t          expect(exact.size).toBe(blob.size);\n386\t          expect(constructions).toBe(1);\n387\t          const decoded = await new Response(exact).formData();\n388\t          expect(Array.from(decoded.keys()).length).toBe(empty ? 0 : 2);\n389\t          if (!empty) expect(decoded.get('upload').name).toBe('');\n390\t        }\n391\t      );\n392\t    });\n393\t\n394\t    it('checks multipart size before native serialization or file reads', async () => {\n395\t      class SizedRequest extends StreamingRequest {\n396\t        constructor(url, init) {\n397\t          if (init && init.body instanceof FormData) {\n398\t            throw new Error('Unexpected native multipart serialization');\n399\t          }\n400\t          super(url, init);\n401\t        }\n402\t      }\n403\t      const form = makeForm();\n404\t      const file = form.get('file');\n405\t      file.arrayBuffer = file.stream = () => {\n406\t        throw new Error('Unexpected file read');\n407\t      };\n408\t      await expect(\n409\t        axios.post('http://localhost/form', form, {\n410\t          adapter: 'fetch',\n411\t          headers: { 'Content-Type': 'multipart/form-data' },\n412\t          maxBodyLength: 16,\n413\t          env: {\n414\t            Request: SizedRequest,\n415\t            fetch() {\n416\t              throw new Error('Unexpected dispatch');\n417\t            },\n418\t          },\n419\t        })\n420\t      ).rejects.toMatchObject({ code: 'ERR_BAD_REQUEST' });\n421\t      const response = await axios.post('http://localhost/form', form, {\n422\t        adapter: 'fetch',\n423\t        maxBodyLength: 4096,\n424\t        env: {\n425\t          Request: SizedRequest,\n426\t          async fetch(request) {\n427\t            const decoded = await request.formData();\n428\t            expect(await decoded.get('file').text()).toBe('contents');\n429\t            return new Response('ok');\n430\t          },\n431\t        },\n432\t      });\n433\t      expect(response.data).toBe('ok');\n434\t    });\n435\t\n436\t    it('passes a sized multipart Blob when Request is unavailable', async () => {\n437\t      class StreamingResponse extends Response {\n438\t        arrayBuffer() {\n439\t          throw new Error('Unexpected body buffering');\n440\t        }\n441\t      }\n442\t      const response = await axios.post('http://localhost/form', makeForm(), {\n443\t        adapter: 'fetch',\n444\t        headers: { 'Content-Type': 'multipart/form-data' },\n445\t        maxBodyLength: 4096,\n446\t        env: {\n447\t          Request: null,\n448\t          Response: StreamingResponse,\n449\t          fetch(_url, options) {\n450\t            expect(options.body instanceof Blob).toBe(true);\n451\t            expect(options.body.size).toBeLessThan(4096);\n452\t            return Promise.resolve(new Response('ok'));\n453\t          },\n454\t        },\n455\t      });\n456\t      expect(response.data).toBe('ok');\n457\t    });\n458\t\n459\t    it('keeps multipart data measurable without Request or Response constructors', async () => {\n460\t      const response = await axios.post('http://localhost/form', makeForm(), {\n461\t        adapter: 'fetch',\n462\t        maxBodyLength: 4096,\n463\t        env: {\n464\t          Request: null,\n465\t          Response: null,\n466\t          async fetch(_url, options) {\n467\t            const decoded = await new Response(options.body).formData();\n468\t            expect(await decoded.get('file').text()).toBe('contents');\n469\t            return new Response('ok');\n470\t          },\n471\t        },\n472\t      });\n473\t      expect(response.data).toBe('ok');\n474\t    });\n475\t  });\n476\t\n477\t  describe('fetch data URL byte estimates', () => {\n478\t    ['base64=x', 'BASE64=x', 'base64note=x', 'base64;note=x'].forEach((metadata) => {\n479\t      it('counts ' + metadata + ' as an ordinary text parameter', async () => {\n480\t        const url = 'data:text/plain;' + metadata + ',abcd';\n481\t        expect(estimateDataURLDecodedBytes(url)).toBe(4);\n482\t        let calls = 0;\n483\t        await expect(\n484\t          axios.get(url, {\n485\t            adapter: 'fetch',\n486\t            maxContentLength: 3,\n487\t            env: {\n488\t              fetch() {\n489\t                calls++;\n490\t                return Promise.resolve(new Response('unexpected'));\n491\t              },\n492\t            },\n493\t          })\n494\t        ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n495\t        expect(calls).toBe(0);\n496\t        expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 4 })).data).toBe('abcd');\n497\t      });\n498\t    });\n499\t    ['\\t', '\\n', '\\r', ' \\t\\r\\n '].forEach((whitespace) => {\n500\t      it('handles URL preprocessing before base64 for ' + JSON.stringify(whitespace), async () => {\n501\t        const url = 'data:text/plain;' + whitespace + 'base64,TQ==';\n502\t        // URL runtimes either remove these characters or percent-encode them.\n503\t        // Match the resulting native Fetch body in either case.\n504\t        const nativeBody = await (await fetch(url)).text();\n505\t        expect(['M', 'TQ==']).toContain(nativeBody);\n506\t        expect(estimateDataURLDecodedBytes(new URL(url).href)).toBe(nativeBody.length);\n507\t        expect(\n508\t          (await axios.get(url, { adapter: 'fetch', maxContentLength: nativeBody.length })).data\n509\t        ).toBe(nativeBody);\n510\t        await expect(\n511\t          axios.get(url, { adapter: 'fetch', maxContentLength: nativeBody.length - 1 })\n512\t        ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n513\t      });\n514\t    });\n515\t\n516\t    ['\\f', '\\v', '\\u00a0'].forEach((whitespace) => {\n517\t      it(\n518\t        'keeps non-marker whitespace as MIME metadata for ' + JSON.stringify(whitespace),\n519\t        async () => {\n520\t          const url = 'data:text/plain;' + whitespace + 'base64,TQ==';\n521\t          expect(estimateDataURLDecodedBytes(new URL(url).href)).toBe(4);\n522\t          expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 4 })).data).toBe(\n523\t            'TQ=='\n524\t          );\n525\t          await expect(\n526\t            axios.get(url, { adapter: 'fetch', maxContentLength: 1 })\n527\t          ).rejects.toMatchObject({ code: 'ERR_BAD_RESPONSE' });\n528\t        }\n529\t      );\n530\t    });\n531\t\n532\t    ['base64', 'BASE64', ' BaSe64 '].forEach((encoding) => {\n533\t      it('preserves the native ' + encoding + ' encoding suffix', async () => {\n534\t        const url = 'data:text/plain;' + encoding + ',TQ==';\n535\t        expect(estimateDataURLDecodedBytes(url)).toBe(1);\n536\t        expect((await axios.get(url, { adapter: 'fetch', maxContentLength: 1 })).data).toBe('M');\n537\t      });\n538\t    });\n539\t  });\n540\t}\n"},"cost_hint":{"files_scanned":0,"bytes_read":20524,"matches_returned":0,"output_bytes":23955,"redactions":0,"truncated":false,"tool_execution_attempts":1,"native_progress":"no_narrowing","graph_refresh_breakdown":{"queue_and_coordination_ms":0,"build_refresh_ms":0,"discovery_ms":0,"validation_ms":0,"unattributed_ms":0}},"receipt":{"output_sha256":"3bfa231dfd360116cb771d8d93d87d10e2cab95e3733ad29cee733b1c0e7b2ee","content_sha256":"37cd10bf7a386d10786d03e22defe8eb941588f65cf30c990762e2c6aacd07bc"}},"ts_unix_ms":1797900504174}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900504226}
+{"type":"started","ts_unix_ms":1797900517592}
+{"type":"reasoning_delta","data":"\n","ts_unix_ms":1797900517729}
+{"type":"reasoning_delta","data":"Now ","ts_unix_ms":1797900517757}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797900517814}
+{"type":"reasoning_delta","data":"understand ","ts_unix_ms":1797900517841}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900518147}
+{"type":"reasoning_delta","data":"issue. ","ts_unix_ms":1797900518200}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900518227}
+{"type":"reasoning_delta","data":"`formBodyLength.test.js` ","ts_unix_ms":1797900518255}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900518283}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797900518310}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797900518339}
+{"type":"reasoning_delta","data":"importing ","ts_unix_ms":1797900518367}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797900518395}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797900518424}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900518451}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1797900518480}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797900518509}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797900518538}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797900518564}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900518592}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797900518620}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900518648}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797900518678}
+{"type":"reasoning_delta","data":"written ","ts_unix_ms":1797900518735}
+{"type":"reasoning_delta","data":"in ","ts_unix_ms":1797900518791}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900518818}
+{"type":"reasoning_delta","data":"Vitest ","ts_unix_ms":1797900519006}
+{"type":"reasoning_delta","data":"format. ","ts_unix_ms":1797900519090}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900519202}
+{"type":"reasoning_delta","data":"SonarQube ","ts_unix_ms":1797900519230}
+{"type":"reasoning_delta","data":"CODE_SMELL ","ts_unix_ms":1797900519258}
+{"type":"reasoning_delta","data":"javascript:S2187 ","ts_unix_ms":1797900519286}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797900519314}
+{"type":"reasoning_delta","data":"likely ","ts_unix_ms":1797900519343}
+{"type":"reasoning_delta","data":"complaining ","ts_unix_ms":1797900519372}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797900519400}
+{"type":"reasoning_delta","data":"this ","ts_unix_ms":1797900519456}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900519484}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900519512}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797900519544}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797900519570}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797900519648}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797900519896}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900519975}
+{"type":"reasoning_delta","data":"structure ","ts_unix_ms":1797900520002}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797900520030}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797900520057}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797900520086}
+{"type":"reasoning_delta","data":"calling ","ts_unix_ms":1797900520140}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900520169}
+{"type":"reasoning_delta","data":"function.\n\n","ts_unix_ms":1797900520196}
+{"type":"reasoning_delta","data":"Looking ","ts_unix_ms":1797900520224}
+{"type":"reasoning_delta","data":"at ","ts_unix_ms":1797900520280}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900520307}
+{"type":"reasoning_delta","data":"setup ","ts_unix_ms":1797900520335}
+{"type":"reasoning_delta","data":"file, ","ts_unix_ms":1797900520363}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797900520391}
+{"type":"reasoning_delta","data":"can ","ts_unix_ms":1797900520418}
+{"type":"reasoning_delta","data":"see ","ts_unix_ms":1797900520448}
+{"type":"reasoning_delta","data":"it ","ts_unix_ms":1797900520478}
+{"type":"reasoning_delta","data":"contains ","ts_unix_ms":1797900520505}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900520533}
+{"type":"reasoning_delta","data":"complete ","ts_unix_ms":1797900520561}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900520645}
+{"type":"reasoning_delta","data":"suite ","ts_unix_ms":1797900520672}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1797900520755}
+{"type":"reasoning_delta","data":"`describe` ","ts_unix_ms":1797900520810}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797900520838}
+{"type":"reasoning_delta","data":"`it` ","ts_unix_ms":1797900520866}
+{"type":"reasoning_delta","data":"blocks. ","ts_unix_ms":1797900520893}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900520921}
+{"type":"reasoning_delta","data":"issue ","ts_unix_ms":1797900520949}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797900520978}
+{"type":"reasoning_delta","data":"that ","ts_unix_ms":1797900521004}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900521032}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900521086}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900521115}
+{"type":"reasoning_delta","data":"itself ","ts_unix_ms":1797900521143}
+{"type":"reasoning_delta","data":"doesn't ","ts_unix_ms":1797900521183}
+{"type":"reasoning_delta","data":"have ","ts_unix_ms":1797900521198}
+{"type":"reasoning_delta","data":"any ","ts_unix_ms":1797900521228}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900521283}
+{"type":"reasoning_delta","data":"structure ","ts_unix_ms":1797900521312}
+{"type":"reasoning_delta","data":"- ","ts_unix_ms":1797900521339}
+{"type":"reasoning_delta","data":"it's ","ts_unix_ms":1797900521367}
+{"type":"reasoning_delta","data":"just ","ts_unix_ms":1797900521395}
+{"type":"reasoning_delta","data":"executing ","ts_unix_ms":1797900521451}
+{"type":"reasoning_delta","data":"a ","ts_unix_ms":1797900521479}
+{"type":"reasoning_delta","data":"function.\n\n","ts_unix_ms":1797900521508}
+{"type":"reasoning_delta","data":"The ","ts_unix_ms":1797900521534}
+{"type":"reasoning_delta","data":"solution ","ts_unix_ms":1797900521562}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1797900521591}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1797900521617}
+{"type":"reasoning_delta","data":"move ","ts_unix_ms":1797900521644}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900521671}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900521699}
+{"type":"reasoning_delta","data":"structure ","ts_unix_ms":1797900521728}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797900521756}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900521784}
+{"type":"reasoning_delta","data":"setup ","ts_unix_ms":1797900521812}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900521840}
+{"type":"reasoning_delta","data":"into ","ts_unix_ms":1797900521867}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900521923}
+{"type":"reasoning_delta","data":"actual ","ts_unix_ms":1797900521951}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900521979}
+{"type":"reasoning_delta","data":"file. ","ts_unix_ms":1797900522006}
+{"type":"reasoning_delta","data":"I ","ts_unix_ms":1797900522089}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1797900522117}
+{"type":"reasoning_delta","data":"to:\n\n","ts_unix_ms":1797900522145}
+{"type":"reasoning_delta","data":"1. ","ts_unix_ms":1797900522186}
+{"type":"reasoning_delta","data":"Copy ","ts_unix_ms":1797900522200}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900522402}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900522476}
+{"type":"reasoning_delta","data":"structure ","ts_unix_ms":1797900522502}
+{"type":"reasoning_delta","data":"(describe/it ","ts_unix_ms":1797900522527}
+{"type":"reasoning_delta","data":"blocks) ","ts_unix_ms":1797900522553}
+{"type":"reasoning_delta","data":"from ","ts_unix_ms":1797900522579}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900522604}
+{"type":"reasoning_delta","data":"setup ","ts_unix_ms":1797900522630}
+{"type":"reasoning_delta","data":"file ","ts_unix_ms":1797900522657}
+{"type":"reasoning_delta","data":"into ","ts_unix_ms":1797900522685}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900522761}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900522787}
+{"type":"reasoning_delta","data":"file\n","ts_unix_ms":1797900522969}
+{"type":"reasoning_delta","data":"2. ","ts_unix_ms":1797900522974}
+{"type":"reasoning_delta","data":"Keep ","ts_unix_ms":1797900522974}
+{"type":"reasoning_delta","data":"all ","ts_unix_ms":1797900522976}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900522976}
+{"type":"reasoning_delta","data":"existing ","ts_unix_ms":1797900522977}
+{"type":"reasoning_delta","data":"test ","ts_unix_ms":1797900522978}
+{"type":"reasoning_delta","data":"cases ","ts_unix_ms":1797900523064}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1797900523090}
+{"type":"reasoning_delta","data":"assertions\n","ts_unix_ms":1797900523119}
+{"type":"reasoning_delta","data":"3. ","ts_unix_ms":1797900523142}
+{"type":"reasoning_delta","data":"Make ","ts_unix_ms":1797900523169}
+{"type":"reasoning_delta","data":"sure ","ts_unix_ms":1797900523194}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900523220}
+{"type":"reasoning_delta","data":"imports ","ts_unix_ms":1797900523273}
+{"type":"reasoning_delta","data":"are ","ts_unix_ms":1797900523299}
+{"type":"reasoning_delta","data":"correct\n\n","ts_unix_ms":1797900523325}
+{"type":"reasoning_delta","data":"Let ","ts_unix_ms":1797900523351}
+{"type":"reasoning_delta","data":"me ","ts_unix_ms":1797900523377}
+{"type":"reasoning_delta","data":"create ","ts_unix_ms":1797900523402}
+{"type":"reasoning_delta","data":"the ","ts_unix_ms":1797900523428}
+{"type":"reasoning_delta","data":"proper test file structure.","ts_unix_ms":1797900523513}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900523613}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900523613}
+{"type":"text_delta","data":"Now ","ts_unix_ms":1797900523640}
+{"type":"text_delta","data":"I ","ts_unix_ms":1797900523691}
+{"type":"text_delta","data":"understand ","ts_unix_ms":1797900523717}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900523745}
+{"type":"text_delta","data":"issue. ","ts_unix_ms":1797900523770}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797900523794}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900523821}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900523846}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797900523873}
+{"type":"text_delta","data":"just ","ts_unix_ms":1797900523898}
+{"type":"text_delta","data":"importing ","ts_unix_ms":1797900523925}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797900523950}
+{"type":"text_delta","data":"calling ","ts_unix_ms":1797900523977}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797900524002}
+{"type":"text_delta","data":"function ","ts_unix_ms":1797900524028}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797900524054}
+{"type":"text_delta","data":"contains ","ts_unix_ms":1797900524080}
+{"type":"text_delta","data":"all ","ts_unix_ms":1797900524133}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900524158}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900524264}
+{"type":"text_delta","data":"cases, ","ts_unix_ms":1797900524290}
+{"type":"text_delta","data":"but ","ts_unix_ms":1797900524316}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797900524342}
+{"type":"text_delta","data":"expects ","ts_unix_ms":1797900524369}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900524394}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900524421}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900524446}
+{"type":"text_delta","data":"to ","ts_unix_ms":1797900524472}
+{"type":"text_delta","data":"have ","ts_unix_ms":1797900524498}
+{"type":"text_delta","data":"proper ","ts_unix_ms":1797900524525}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900524602}
+{"type":"text_delta","data":"structure ","ts_unix_ms":1797900524648}
+{"type":"text_delta","data":"with ","ts_unix_ms":1797900524727}
+{"type":"text_delta","data":"`describe` ","ts_unix_ms":1797900524778}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797900524830}
+{"type":"text_delta","data":"`it` ","ts_unix_ms":1797900524856}
+{"type":"text_delta","data":"blocks. ","ts_unix_ms":1797900524881}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797900524908}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797900524933}
+{"type":"text_delta","data":"this ","ts_unix_ms":1797900524959}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797900524985}
+{"type":"text_delta","data":"moving ","ts_unix_ms":1797900525011}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900525044}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900525062}
+{"type":"text_delta","data":"structure ","ts_unix_ms":1797900525088}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797900525114}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900525140}
+{"type":"text_delta","data":"setup ","ts_unix_ms":1797900525165}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900525192}
+{"type":"text_delta","data":"into ","ts_unix_ms":1797900525218}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900525244}
+{"type":"text_delta","data":"actual test file.\n","ts_unix_ms":1797900525645}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36cead7af93f7-281-3","service":"provider","operation":"completion","state":"recovering","cause":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"continue_partial_response","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797900615249}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900615251}
+{"type":"recovery","data":{"kind":"unattended_connection_recovery","step":2,"attempt":1},"ts_unix_ms":1797900615252}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900615266}
+{"type":"started","ts_unix_ms":1797900620428}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900620663}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900620663}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797900620782}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797900620867}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900620897}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797900620925}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797900620955}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797900620985}
+{"type":"text_delta","data":"moving ","ts_unix_ms":1797900621014}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900621042}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900621072}
+{"type":"text_delta","data":"structure ","ts_unix_ms":1797900621101}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797900621130}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900621159}
+{"type":"text_delta","data":"setup ","ts_unix_ms":1797900621188}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900621218}
+{"type":"text_delta","data":"into ","ts_unix_ms":1797900621247}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900621310}
+{"type":"text_delta","data":"actual ","ts_unix_ms":1797900621337}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900621547}
+{"type":"text_delta","data":"file. ","ts_unix_ms":1797900621603}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797900621631}
+{"type":"text_delta","data":"issue ","ts_unix_ms":1797900621659}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797900621688}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797900621716}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900621745}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900621774}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900621803}
+{"type":"text_delta","data":"only ","ts_unix_ms":1797900621833}
+{"type":"text_delta","data":"imports ","ts_unix_ms":1797900621861}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797900621891}
+{"type":"text_delta","data":"calls ","ts_unix_ms":1797900621919}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797900621977}
+{"type":"text_delta","data":"function ","ts_unix_ms":1797900622005}
+{"type":"text_delta","data":"but ","ts_unix_ms":1797900622035}
+{"type":"text_delta","data":"doesn't ","ts_unix_ms":1797900622064}
+{"type":"text_delta","data":"have ","ts_unix_ms":1797900622093}
+{"type":"text_delta","data":"proper test structure.\n","ts_unix_ms":1797900622494}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36cead7af93f7-281-4","service":"provider","operation":"completion","state":"recovering","cause":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"continue_partial_response","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797900712096}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900712098}
+{"type":"recovery","data":{"kind":"unattended_connection_recovery","step":3,"attempt":2},"ts_unix_ms":1797900712098}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900712114}
+{"type":"started","ts_unix_ms":1797900746063}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900746289}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900746289}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797900746401}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797900746484}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900746513}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797900746540}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797900746569}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797900746597}
+{"type":"text_delta","data":"moving ","ts_unix_ms":1797900746625}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900746653}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900746682}
+{"type":"text_delta","data":"structure ","ts_unix_ms":1797900746710}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797900746738}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900746766}
+{"type":"text_delta","data":"setup ","ts_unix_ms":1797900746795}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900746823}
+{"type":"text_delta","data":"into ","ts_unix_ms":1797900746852}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900746908}
+{"type":"text_delta","data":"actual ","ts_unix_ms":1797900746937}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900746964}
+{"type":"text_delta","data":"file. ","ts_unix_ms":1797900746993}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797900747021}
+{"type":"text_delta","data":"issue ","ts_unix_ms":1797900747049}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797900747077}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797900747106}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900747135}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900747163}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900747191}
+{"type":"text_delta","data":"only ","ts_unix_ms":1797900747219}
+{"type":"text_delta","data":"imports ","ts_unix_ms":1797900747248}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797900747277}
+{"type":"text_delta","data":"calls ","ts_unix_ms":1797900747305}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797900747362}
+{"type":"text_delta","data":"function ","ts_unix_ms":1797900747390}
+{"type":"text_delta","data":"but ","ts_unix_ms":1797900747418}
+{"type":"text_delta","data":"doesn't ","ts_unix_ms":1797900747447}
+{"type":"text_delta","data":"have ","ts_unix_ms":1797900747475}
+{"type":"text_delta","data":"proper test structure.\n","ts_unix_ms":1797900747877}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36cead7af93f7-281-5","service":"provider","operation":"completion","state":"recovering","cause":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"continue_partial_response","attempts":1,"delay_ms":0,"next_action":"none"}},"ts_unix_ms":1797900837478}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900837481}
+{"type":"recovery","data":{"kind":"unattended_connection_recovery","step":4,"attempt":3},"ts_unix_ms":1797900837481}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900837495}
+{"type":"started","ts_unix_ms":1797900845307}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900845564}
+{"type":"text_delta","data":"\n","ts_unix_ms":1797900845564}
+{"type":"text_delta","data":"I'll ","ts_unix_ms":1797900845677}
+{"type":"text_delta","data":"fix ","ts_unix_ms":1797900845761}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900845791}
+{"type":"text_delta","data":"SonarQube ","ts_unix_ms":1797900845819}
+{"type":"text_delta","data":"CODE_SMELL ","ts_unix_ms":1797900845847}
+{"type":"text_delta","data":"by ","ts_unix_ms":1797900845875}
+{"type":"text_delta","data":"moving ","ts_unix_ms":1797900845904}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900845932}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900845960}
+{"type":"text_delta","data":"structure ","ts_unix_ms":1797900845989}
+{"type":"text_delta","data":"from ","ts_unix_ms":1797900846017}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900846045}
+{"type":"text_delta","data":"setup ","ts_unix_ms":1797900846073}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900846101}
+{"type":"text_delta","data":"into ","ts_unix_ms":1797900846130}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900846280}
+{"type":"text_delta","data":"actual ","ts_unix_ms":1797900846338}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900846366}
+{"type":"text_delta","data":"file. ","ts_unix_ms":1797900846393}
+{"type":"text_delta","data":"The ","ts_unix_ms":1797900846583}
+{"type":"text_delta","data":"issue ","ts_unix_ms":1797900846639}
+{"type":"text_delta","data":"is ","ts_unix_ms":1797900846667}
+{"type":"text_delta","data":"that ","ts_unix_ms":1797900846696}
+{"type":"text_delta","data":"the ","ts_unix_ms":1797900846725}
+{"type":"text_delta","data":"test ","ts_unix_ms":1797900846753}
+{"type":"text_delta","data":"file ","ts_unix_ms":1797900846783}
+{"type":"text_delta","data":"only ","ts_unix_ms":1797900846881}
+{"type":"text_delta","data":"imports ","ts_unix_ms":1797900846936}
+{"type":"text_delta","data":"and ","ts_unix_ms":1797900846964}
+{"type":"text_delta","data":"calls ","ts_unix_ms":1797900846993}
+{"type":"text_delta","data":"a ","ts_unix_ms":1797900847051}
+{"type":"text_delta","data":"function ","ts_unix_ms":1797900847080}
+{"type":"text_delta","data":"but ","ts_unix_ms":1797900847109}
+{"type":"text_delta","data":"doesn't ","ts_unix_ms":1797900847138}
+{"type":"text_delta","data":"have ","ts_unix_ms":1797900847167}
+{"type":"text_delta","data":"proper test structure.\n","ts_unix_ms":1797900847569}
+{"type":"service_recovery","data":{"recovery":{"operation_id":"18f36cead7af93f7-281-6","service":"provider","operation":"completion","state":"failed","cause":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_failure":{"category":"unknown","phase":"stream","execution":"outcome_unknown","committed_output":true},"last_action":"stop","attempts":0,"delay_ms":0,"next_action":"inspect_error"}},"ts_unix_ms":1797900937171}
+{"type":"pricing_status","data":{"status":{"provider":"openai_compatible","providerProfile":"openai_compatible","model":"glm-4.5-flash","pricing":{"origin":"operator_pinned","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":0,"referenceOutputUsdMicrosPerMtok":0,"usdOrigin":"local_estimate","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","openai_compatible:glm-4.5-flash"]}},"ts_unix_ms":1797900937172}
+{"type":"failed","data":{"message":"provider stream failed: OpenAI-compatible (custom) stream idle timeout; try again","session_cost":{"input_tokens":95806,"output_tokens":798,"reasoning_output_tokens":null,"cached_input_tokens":24245,"cache_write_input_tokens":null,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"openai_compatible","model":"glm-4.5-flash","metadata":{"reference_source":{"store":"disk_cache","url":"https://models.dev/api.json","captured_at":1797897855},"provider_fetched_at":1797838644,"rates":{"input":0,"output":0,"cache_read":0,"cache_write":0,"cache_write_1h":0,"context_overflow":[]},"field_sources":{"cache_read":"user_override","cache_write":"user_override","cache_write_1h":"user_override","context_overflow":"user_override","input":"user_override","output":"user_override"},"source_models":{"user_override":{"provider":"openai_compatible","model":"glm-4.5-flash"}},"user_patches":[{"source":{"provider":"openai_compatible","model":"glm-4.5-flash"},"patch":{"config_path":["model_profiles","zai"],"mode":"replace","rates":{"input":0,"output":0,"cache_read":null,"cache_write":null,"cache_write_1h":null,"context_overflow":[]}}}],"legacy_replacement":true,"adjustments":["Replacement cache rates completed from the declared input schedule"],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":6,"pricing_coverage_unknown":true,"provider_request_attempts":6,"failed_provider_requests":4,"provider_tool_items_raw":2,"provider_tool_calls_effective":2,"provider_requests":[{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12015,"cached_input_tokens":12014,"output_tokens":217,"estimated_input_tokens":11011,"gate_input_tokens":10051,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12282,"cached_input_tokens":12231,"output_tokens":125,"estimated_input_tokens":12348,"gate_input_tokens":12294,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":17378,"output_tokens":297,"estimated_input_tokens":17040,"gate_input_tokens":17763,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":17833,"output_tokens":53,"estimated_input_tokens":17480,"gate_input_tokens":17516,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18044,"output_tokens":53,"estimated_input_tokens":17669,"gate_input_tokens":17701,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18254,"output_tokens":53,"estimated_input_tokens":17858,"gate_input_tokens":17889,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"}]},"outcome":{"status":"failed"}},"ts_unix_ms":1797900937225}
+{"type":"session_usage","data":{"cost":{"input_tokens":95806,"output_tokens":798,"reasoning_output_tokens":null,"cached_input_tokens":24245,"cache_write_input_tokens":null,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"openai_compatible","model":"glm-4.5-flash","metadata":{"reference_source":{"store":"disk_cache","url":"https://models.dev/api.json","captured_at":1797897855},"provider_fetched_at":1797838644,"rates":{"input":0,"output":0,"cache_read":0,"cache_write":0,"cache_write_1h":0,"context_overflow":[]},"field_sources":{"cache_read":"user_override","cache_write":"user_override","cache_write_1h":"user_override","context_overflow":"user_override","input":"user_override","output":"user_override"},"source_models":{"user_override":{"provider":"openai_compatible","model":"glm-4.5-flash"}},"user_patches":[{"source":{"provider":"openai_compatible","model":"glm-4.5-flash"},"patch":{"config_path":["model_profiles","zai"],"mode":"replace","rates":{"input":0,"output":0,"cache_read":null,"cache_write":null,"cache_write_1h":null,"context_overflow":[]}}}],"legacy_replacement":true,"adjustments":["Replacement cache rates completed from the declared input schedule"],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":6,"pricing_coverage_unknown":true,"provider_request_attempts":6,"failed_provider_requests":4,"provider_tool_items_raw":2,"provider_tool_calls_effective":2,"provider_requests":[{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12015,"cached_input_tokens":12014,"output_tokens":217,"estimated_input_tokens":11011,"gate_input_tokens":10051,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":2,"logical_request_sequence":2,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":12282,"cached_input_tokens":12231,"output_tokens":125,"estimated_input_tokens":12348,"gate_input_tokens":12294,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested","provider_tool_items_raw":1,"provider_tool_calls_effective":1},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":3,"logical_request_sequence":3,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":17378,"output_tokens":297,"estimated_input_tokens":17040,"gate_input_tokens":17763,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":4,"logical_request_sequence":4,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":17833,"output_tokens":53,"estimated_input_tokens":17480,"gate_input_tokens":17516,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":5,"logical_request_sequence":5,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18044,"output_tokens":53,"estimated_input_tokens":17669,"gate_input_tokens":17701,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"},{"process_scope_id":"8696d9e57b1d550ccfb2bc0f837785a7","sequence":6,"logical_request_sequence":6,"attempt":1,"lane":"task","requested_provider":"openai_compatible","provider_profile":"openai_compatible","requested_model":"glm-4.5-flash","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"glm-4.5-flash","dispatch_evidence":"transport_dispatch","response_accepted":true,"failure_phase":"stream","failure_kind":"unknown","failure_retryability":"terminal","settlement":"settled","usage_authority":"locally_estimated","input_tokens":18254,"output_tokens":53,"estimated_input_tokens":17858,"gate_input_tokens":17889,"context_limit_unavailable_reason":"raw_context_window_unknown","requested_output_tokens":16384,"estimated_usd_micros":0,"usd_origin":"local_estimate","pricing":[{"origin":"operator_pinned","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"requested"}]},"cost_scope":"session"},"ts_unix_ms":1797900937238}
+{"type":"run_outcome","data":{"outcome":{"status":"failed"}},"ts_unix_ms":1797900937238}

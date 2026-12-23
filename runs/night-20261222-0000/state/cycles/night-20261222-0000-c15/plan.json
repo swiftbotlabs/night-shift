@@ -1,0 +1,13 @@
+{
+  "item": {
+    "key": "coverage:lib/adapters/adapters.js",
+    "source": "coverage",
+    "rule": "coverage",
+    "file": "lib/adapters/adapters.js",
+    "message": "30 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+    "severity": "MAJOR",
+    "type": "COVERAGE"
+  },
+  "open": 76,
+  "summary": "next: coverage in lib/adapters/adapters.js (MAJOR); 76 open"
+}

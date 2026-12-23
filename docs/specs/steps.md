@@ -16,7 +16,7 @@ happened (git trailers, ancestry, SonarQube's latest analysis), so a re-run neve
 Interfaces, exactly these fields (they are saved to disk as step outputs; a resumed cycle reads them back):
 - `ItemRecord { key; rule; file; attempts: number; status: "open" | "fixed" | "gave-up" | "needs-review"; sha?; cycle?: number; reason?; lastRollback? }` (strings unless noted; all readonly)
 - `CrewContext { config: Config; log: RunLog; git: Git; sonar: SonarClient; items: () => Readonly<Record<string, ItemRecord>>; output: <T extends JsonObject>(input: CycleInput, stepId: StepId) => T | undefined; sleep: (ms: number) => Promise<void>; now: () => Date }`
-- `ScanOutput extends JsonObject { headSha: string; items: WorkItem[]; gate: GateStatus; testsPassed: boolean; failingTests: string[]; summary: string }`
+- `ScanOutput extends JsonObject { headSha: string; items: WorkItem[]; gate: GateStatus; testsPassed: boolean; failingTests: string[]; passingTests?: number; failingFiles?: string[]; summary: string }`
 - `PlanOutput extends JsonObject { item: WorkItem | null; open: number; summary: string }`
 - `FixOutput extends JsonObject { status: "committed" | "skipped" | "failed" | "false-positive"; commit?; branch?; reused?: boolean; reason?; summary }`
 - `VerifyOutput extends JsonObject { status: "passed" | "failed" | "skipped"; newFailures: string[]; summary }`
@@ -53,9 +53,11 @@ earlier step of the same cycle, or throw `step <stepId> has no saved output for 
      when ok, else "Tirion ended incomplete but left a change; the Verifier decides".
 4. verify (Verifier). Fix not "committed" or no commit -> `{ status: "skipped", newFailures: [], summary: "nothing to verify" }`.
    Else cleanWorkTree, `exec(["checkout","--quiet","--detach", commit])`, runTests. newFailures = failures not in scan.failingTests.
-   For a planned test item, target = its key without "test:"; it must not still fail. passed = no new failures and the target does not fail.
-   Summary passed: "tests ok on <short commit> (<k> known failure(s) left)" (k = all failures now);
-   failed: "blocked: \"<target>\" still fails" or "blocked: new failures: <a, b>".
+   Changed on 23 Dec (`cb06143`, `e0a5b8b`, after the third night; the 21 Dec rewrite worked from the version before):
+   `blockReason(tests, scanOut, item)` gives the reason not to ship, the first that applies: the run timed out; the planned
+   test (key without "test:") still fails; new failures; a test file that fails as a whole and did not on main; fewer
+   passing tests than on main (scan.passingTests); the command failed without naming a test. passed = no reason.
+   Summary passed: "tests ok on <short commit> (<k> known failure(s) left)" (k = all failures now); failed: "blocked: <reason>".
 5. ship (Shipper). Verify not "passed" or no fix commit -> `{ shipped: false, summary: "not shipped (<verify status>)" }`.
    Else cleanWorkTree, `checkout(patientBranch)`; if `isAncestor(commit, patientBranch)` log SKIP
    "main already contains <short>; not merging again", else `exec(["merge","--quiet","--ff-only", commit])`;

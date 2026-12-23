@@ -1,12 +1,14 @@
 # Night Shift
 
-**A crew of Omega agents that works a real repository's SonarQube backlog overnight with Tirion, keeps the branch green, survives being unplugged, and leaves a morning report.**
+**A crew of Omega agents that works a real repository's SonarQube backlog overnight with Tirion, reverts its own push when the gate turns red, survives being unplugged, and leaves a morning report.**
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=swiftbotlabs_night-shift&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_night-shift)
 
+Quality gate (Sonar way, unchanged) on `main` of this repository: [swiftbotlabs_night-shift](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_night-shift&branch=main). The axios fork's project is [swiftbotlabs_axios-night-shift](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_axios-night-shift): green at the end of the axios night of 19 Dec ([saved answers and screenshot](runs/sonarcloud-2026-12-19/)), and **red now**, since the third night of 22 Dec, which [ended red](#4-the-third-night-ended-red).
+
 Built for the WeMakeDevs **Night Shift** hackathon (Dec 2026, prizes from Sonar and Future AGI).
 
-**Demo video:** [https://youtu.be/fvSTd7sCbnM](https://youtu.be/fvSTd7sCbnM) (2:51). It opens with a demo run, labelled as one on screen (20 Dec, [`runs/demo-20261220-2303/`](runs/demo-20261220-2303/)): the whole service is killed with SIGKILL while Tirion is mid-fix, systemd restarts it, the crew resumes from step 3/6 11.2 s later and commits the fix once. Then it replays the screen recording of the axios night below (`runs/night-20261219-0400/`), where every kill is one of that night's three pre-armed kills. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+**Demo video:** VIDEO_URL_PENDING (2:40). It replays the screen recording of the axios night below (`runs/night-20261219-0400/`), where every kill is one of that night's three pre-armed kills; then one of Tirion's own sessions rewriting a module of this crew, replayed from its stream with the session id on screen, and `git blame` before and after; then the plug test. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
 
 ## 1. A night on a real repository: axios
 
@@ -52,7 +54,7 @@ gaps. [`TIMELINE.md`](runs/night-20261219-0400/TIMELINE.md), generated from the 
 every kill, resume, rollback and gate event with its line in both.
 
 SonarQube Cloud project of the night: [`swiftbotlabs_axios-night-shift`](https://sonarcloud.io/summary/new_code?id=swiftbotlabs_axios-night-shift).
-Its quality gate and measures as the public API gave them on 19 Dec (gate OK, the same end values as the morning
+The third night reported into the same project, so the live page shows that night's red gate today. The project's quality gate and measures as the public API gave them on 19 Dec (gate OK, the same end values as the morning
 report), with a screenshot of the summary page: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/).
 
 ## 2. Pull the plug yourself (about 2 minutes, no accounts, no keys)
@@ -78,10 +80,11 @@ PASS  a stale git lock left by the kill was cleared on resume
 PLUG TEST PASSED
 ```
 
-The full output of a run on 19 Dec 2026, on `c412417` (the crew code that ran the axios night), is in
-[`runs/plugtest-20261219-c412417.txt`](runs/plugtest-20261219-c412417.txt). The same day, after the post-night fixes (sections 4 and 5)
-(`npm ci && npm run plug-test` from a clean clone of `e3a2d0b`, all 8 checks passed):
-[`runs/plugtest-20261219-e3a2d0b.txt`](runs/plugtest-20261219-e3a2d0b.txt).
+The full output of a run from a clean clone of `e04a700`, the crew code after Tirion's rewrite of the core and the
+commit all counts in section 9 are taken at (`npm ci && npm run plug-test`, 21 Dec 2026, all 8 checks passed), is in
+[`runs/plugtest-20261221-e04a700.txt`](runs/plugtest-20261221-e04a700.txt). The same from a clean clone of `e0a5b8b`,
+the crew code of 23 Dec (8 of 8): [`runs/plugtest-20261223-e0a5b8b.txt`](runs/plugtest-20261223-e0a5b8b.txt). Older runs, on the crew code of the
+axios night (`c412417`) and after its fixes (`e3a2d0b`), are in `runs/` too.
 
 Keyless mode swaps Tirion and SonarQube Cloud for small scripted stand-ins (`src/keyless/`), so anyone can re-run it. Everything else (Omega workflow, checkpoints, supervisor, git effects, log) is the same code the overnight runs use.
 
@@ -100,7 +103,30 @@ That night also showed what to change. After the gate went green the crew had no
 hours, and two of the three kills landed in idle scan steps. So the chaos runner now waits until the crew is mid-work
 on a real item (`172751f`), and the second night ran on a real repository with a backlog nobody planted.
 
-## 4. How resume works
+## 4. The third night ended red
+
+> **Worked 6 h 15 m unattended, 17 cycles, crashed 3x, resumed 3x from the saved step, 9 item(s) fixed, 1 fix(es) rolled back by the gate, gate OK -> ERROR**
+> (morning report, 22 Dec 2026, crew code `e04a700`)
+
+After Tirion rewrote the crew's core we gave it a full night on a fresh axios fork, with Tirion on another free model.
+Resume held: three kills, back each time about 21 s later, nothing redone. The work did not hold, and we do not count
+this night's fixes:
+
+- In cycle 2 Tirion left a fragment in place of a real test file and reported that its check still failed. The file did
+  not load any more and 50 tests were gone.
+- Our **Verifier passed it**. It compared the names of failing tests and ignored a file that fails as a whole, the exit
+  code and the timeout.
+- With a broken test file the suite writes no coverage. The next change in `lib/` had 0% coverage and turned the gate red
+  at 02:53Z. The Gatekeeper reverted that change, but the broken file stayed, and so did the red gate.
+
+The morning report said it in its first line. Tirion closed the hole the next morning (`cb06143`, `e0a5b8b`): the Verifier
+now fails closed. We ran the old and the new rule on the real commits: the old one passes both bad commits of that night, the new
+one blocks both and still passes the axios night's fix of the same finding. The same hole had let one bad fix through in
+the [rehearsal of 21 Dec](runs/rehearsal-20261221-0754/). The axios night is not affected: its last commit, tested again
+on 23 Dec, passes all 1,926 tests with 1 skipped. Cause, numbers, raw logs and the re-check:
+[`runs/night-20261222-0000/`](runs/night-20261222-0000/).
+
+## 5. How resume works
 
 - **One Omega workflow per cycle, one step per crew role.** Omega takes a checkpoint after every superstep; the crew writes it to disk (temp file, fsync, rename, fsync dir) **before the next step starts** (`src/engine/omega.ts`).
 - **On restart** the supervisor reads the saved checkpoint and calls `AgentWorkflowRunner.resume`: finished steps are not run again, and the log says so in one line: `RESUMED cycle 14 from step 6/6 (gate) - steps 1-5 skipped`.
@@ -113,24 +139,26 @@ on a real item (`172751f`), and the second night ran on a real repository with a
   (`4a3ef7e`), when a plug test run hit it.
 - **A cycle that keeps failing** (SonarQube down, provider out of quota) is retried from its checkpoint 3 times, two minutes apart, then set aside; the shift goes on.
 
-## 5. Quality you can trust
+## 6. Quality you can trust
 
-- Tirion works on a branch; the **Verifier** runs the tests on it, and nothing ships with a new failing test.
-- The **Gatekeeper** waits for SonarQube Cloud to analyse the exact pushed commit and reads the quality gate. **If the push turned the gate red it reverts the push**, has the revert analysed, keeps the red moment in the gate history, and tells the next attempt why its fix was rolled back. The axios night shows all of it (cycles 14 and 15).
+- Tirion works on a branch; the **Verifier** runs the tests on it. Nothing ships with a new failing test, and since
+  `cb06143` nothing ships when the run times out, a test file does not load or fewer tests pass than on main (section 4
+  says why).
+- The **Gatekeeper** waits for SonarQube Cloud to analyse the exact pushed commit and reads the quality gate. **If the push turned a green gate red it reverts the push**, has the revert analysed, keeps the red moment in the gate history, and tells the next attempt why its fix was rolled back. The axios night shows all of it (cycles 14 and 15). It does not judge a push onto a gate that is already red; on the third night that let more changes through.
 - Tirion may answer that a finding is a **false positive**, with its reason. The crew then stops working that finding and lists it under "Needs you" for a person, instead of bending working code to please the analyser. Since `2cb78bb` each item there has the SonarQube finding, the flagged line, a link to it (`NIGHTSHIFT_CODE_URL`) and Tirion's whole reason; the axios night's report, regenerated that way from its saved state with the raw original unchanged: [`morning-report-regenerated.md`](runs/night-20261219-0400/morning-report-regenerated.md).
 - Tirion streams each session straight into its own file (`<cycle>_fix.jsonl`, then `.attempt-2.jsonl`, and so on;
   created exclusively, never overwritten), so a session cut by a kill or a stalled stream keeps what it wrote. This was
   added after the axios night, by Tirion (`4180955`); `test/tirion-stream.test.ts` and the plug test check it.
-- Both night projects and this repository use SonarQube Cloud's default **Sonar way** gate, unchanged. This repository passes it on `main` (badge above). The gate status and measures of all three projects, as the public API returned them on 19 Dec 2026, with SHA-256 sums: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/).
+- The night projects and this repository use SonarQube Cloud's default **Sonar way** gate, unchanged. This repository passes it on `main` (badge above). The gate status and measures of all three projects, as the public API returned them on 19 Dec 2026, with SHA-256 sums: [`runs/sonarcloud-2026-12-19/`](runs/sonarcloud-2026-12-19/).
 
-## 6. The crew
+## 7. The crew
 
 | Step | Role | Does |
 |---|---|---|
 | 1/6 | Dispatcher | reads SonarQube Cloud issues, hotspots and the gate, and runs the tests |
 | 2/6 | Planner | picks the most severe open item that has attempts left |
 | 3/6 | Fixer | has **Tirion** fix the item on a branch (headless, it never waits for a person) and commits it with the step id |
-| 4/6 | Verifier | runs the tests on the fix branch; no new failures allowed |
+| 4/6 | Verifier | runs the tests on the fix branch; blocks a new failure, a test file that does not load, a timeout or a drop in passing tests |
 | 5/6 | Shipper | fast-forwards the branch and pushes, only if the Verifier passed |
 | 6/6 | Gatekeeper | waits for the analysis of the push, reads the gate, rolls back a regression |
 
@@ -143,7 +171,7 @@ The Planner works the most severe item first: failing tests, then bugs, vulnerab
 then coverage gaps (for those Tirion writes tests; when a new test exposes a real bug, it keeps the test and fixes the
 bug).
 
-## 7. Run it live
+## 8. Run it live
 
 ```bash
 npm ci
@@ -159,37 +187,36 @@ real repository, set its test and coverage commands (`NIGHTSHIFT_TEST_ARGV`, `NI
 its source dirs (`NIGHTSHIFT_SOURCE_DIRS`) and the scanner arguments (`NIGHTSHIFT_SCANNER`); the axios night's values
 are in [docs/TIRION-SETUP.md](docs/TIRION-SETUP.md).
 
-## 8. Built with
+## 9. Built with
 
-- **Tirion** (Sonar) does the fixing. On the axios night it ran 19 times, headless, one session per cycle, and made
-  every change to the fork (session logs in `runs/night-20261219-0400/tirion/`).
-- **Tirion also builds this crew.** Every change to the crew's code from commit `10e5e55` (18 Dec) on was made by
-  Tirion: the last 19 commits that touch code, each marked "made by Tirion" in its subject. They include the rule that
-  kills only mid-work (`172751f`), the false-positive path (`9250a32`), the code health table (`ae15ce8`), the evidence
-  packer that packed the axios night (`d2428b8`), the re-analysis of a revert and the hand-over of its reason to
-  the next attempt, both seen in cycles 14 and 15 (`c412417`), and four of the seven test files, written whole. Tirion also fixed this repository's own SonarQube
-  findings (`10e5e55`). By `git blame` at `c412417`, the code that ran the axios night, 1,449 of the 3,801 lines of
-  TypeScript in `src/`, `test/` and `scripts/` (38.1%) were last written by a Tirion commit, and 14 of the 22 commits
-  that change code are Tirion's; in `src/` alone, 491 of 2,511 lines (19.6%). After the night Tirion made five more
-  crew changes (streamed session files `4180955`, stale git locks `4a3ef7e`, the "Needs you" details `5c3db88`,
-  `99befc0`, `2cb78bb`). At `2cb78bb`: 2,177 of 4,509 lines (48.3%), 19 of 27 code commits; in `src/` alone 839 of
-  2,845 lines (29.5%). Claude Code wrote most of the original modules, and much of Tirion's work is tests.
-  [docs/WHO-WROTE-WHAT.md](docs/WHO-WROTE-WHAT.md) (generated at `2cb78bb`) has the split for every module with
-  the commit ids, and checks each Tirion commit against its session stream (every code file it changes was edited by
-  Tirion's own tools in that session); `bin/who-wrote-what.py` generates it from git history and the streams.
-  Every Tirion session on the crew, including the ones that failed, is in [`evidence/tirion-crew/`](evidence/tirion-crew/):
-  its jsonl stream and stderr, and from `193aa05` on also the exact prompt.
+- **Tirion** (Sonar) is the main tool, on both sides of the crew.
+  - **It does the fixing.** On the axios night it ran 19 times, headless, one session per cycle, and made every change to
+    the fork (session logs in `runs/night-20261219-0400/tirion/`).
+  - **It built most of the crew.** By `git blame` at `e04a700` (the end of the core rewrite), Tirion's commits
+    last wrote **2,056 of the 3,366 lines in `src/` (61.1%)**, and 30 of the 38 commits that change code are Tirion's,
+    the last 30 in a row. The two code commits since, the Verifier fix `cb06143` and `e0a5b8b`, are Tirion's too. Claude Code wrote the first version; on 21 Dec Tirion rewrote the core headless from written
+    specs ([`docs/specs/`](docs/specs/)), one module per session, with the 60 tests it had then and the plug test as the bar
+    (before: 29.7% at `b26546c`). Every rewrite session, including the 7 of 16 that did not finish, is in
+    [`evidence/tirion-crew/`](evidence/tirion-crew/) with its prompt and stream. Split per module:
+    [docs/WHO-WROTE-WHAT.md](docs/WHO-WROTE-WHAT.md).
 - **Omega** (Future AGI), `@future-agi/omega-core` 1.4.2, runs the crew. Each cycle is one `AgentWorkflowRunner`
   workflow with six steps. Omega checkpoints after every step, and `AgentWorkflowRunner.resume` continues from the saved
   checkpoint after a kill. The checkpoints of the axios night are in `runs/night-20261219-0400/state/cycles/`.
 - **SonarQube Cloud** with the scanner CLI keeps score. The Dispatcher reads issues, hotspots and the gate through the
   Web API. The crew uploads an analysis of every commit it ships, with lcov coverage, and the Gatekeeper waits for the
-  analysis of that exact commit. The gate is the default Sonar way, unchanged, on both night projects and on this
+  analysis of that exact commit. The gate is the default Sonar way, unchanged, on the night projects and on this
   repository.
+- **Models** (all free tiers, no card): the first two nights and the core rewrite ran Tirion on Qwen
+  `qwen/qwen4-35b-a3b` on NVIDIA's hosted endpoint. From 21 Dec that endpoint answered only "rate limited", so the
+  rehearsal and the third night ran Tirion on Z.ai's free `glm-4.5-flash` ([docs/TIRION-SETUP.md](docs/TIRION-SETUP.md)).
+  Every session stream records the model it ran.
 - Node.js and systemd.
-- Other AI tools used (listed as the rules require): Claude Code (Anthropic) wrote the first version of this harness
-  (`cd51480` and the 7 code commits before `10e5e55`) and helps with the docs and the evidence write-ups. It took no
-  part in either night, where every code change was made by Tirion. The demo video's narration is a local
-  text-to-speech voice (Kokoro).
+- Other AI tools used (listed as the rules require):
+  - **Claude Code** (Anthropic) wrote the first version of this harness (`cd51480` and the 7 code commits before
+    `10e5e55`), the module specs in `docs/specs/`, the docs, the evidence tools in `bin/` and the demo video. It took
+    no part in the nights, where every code change was made by Tirion.
+  - The models Tirion ran on: **Qwen `qwen/qwen4-35b-a3b` on NVIDIA NIM** (NVIDIA's free hosted endpoint; nights 1
+    and 2 and the core rewrite) and **Z.ai GLM `glm-4.5-flash`** (free tier; the rehearsal and night 3).
+  - **Kokoro** (`af_heart`, Apache-2.0), a local text-to-speech voice, for the demo video's narration.
 
 MIT licence.

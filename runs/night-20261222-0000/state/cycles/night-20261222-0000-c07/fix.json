@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261222-0000-c07",
+  "reason": "The strict equality check `=== undefined` is correct for checking if a parameter was not provided, and changing it to `==` would alter the intended behavior by allowing type coercion.",
+  "summary": "Tirion says false positive: The strict equality check `=== undefined` is correct for checking if a parameter was not provided, and changing it to `==` would alter the intended behavior by allowing type coercion."
+}

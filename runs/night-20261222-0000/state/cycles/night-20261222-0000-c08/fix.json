@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261222-0000-c08",
+  "reason": "The `=== undefined` check is intentional behavior to skip validation when the value is exactly undefined, which is different from `== undefined` that would also match null.",
+  "summary": "Tirion says false positive: The `=== undefined` check is intentional behavior to skip validation when the value is exactly undefined, which is different from `== undefined` that would also match null."
+}

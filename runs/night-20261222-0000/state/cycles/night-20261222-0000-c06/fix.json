@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261222-0000-c06",
+  "reason": "The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value.",
+  "summary": "Tirion says false positive: The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value."
+}

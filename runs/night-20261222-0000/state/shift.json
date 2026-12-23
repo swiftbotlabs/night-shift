@@ -1,0 +1,190 @@
+{
+  "shiftId": "night-20261222-0000",
+  "status": "finished",
+  "startedAt": "2026-12-22T00:00:21.659Z",
+  "deadline": "2026-12-22T06:15:21.659Z",
+  "cyclesDone": 17,
+  "items": {
+    "javascript:S2189:lib/utils.js": {
+      "key": "javascript:S2189:lib/utils.js",
+      "rule": "javascript:S2189",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The filter parameter is intentionally not modified as it's a configuration function controlling prototype traversal behavior.",
+      "cycle": 1
+    },
+    "javascript:S2187:tests/unit/adapters/formBodyLength.test.js": {
+      "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+      "rule": "javascript:S2187",
+      "file": "tests/unit/adapters/formBodyLength.test.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "7e5c837a4b5b895547c2ecce057bd061326f87c7",
+      "cycle": 2
+    },
+    "javascript:S2699:tests/unit/adapters/http.test.js": {
+      "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+      "rule": "javascript:S2699",
+      "file": "tests/unit/adapters/http.test.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "7321ed1e64ba175720e47f8673ed6be05a7739c2",
+      "cycle": 3
+    },
+    "javascript:S7059:lib/cancel/CancelToken.js": {
+      "key": "javascript:S7059:lib/cancel/CancelToken.js",
+      "rule": "javascript:S7059",
+      "file": "lib/cancel/CancelToken.js",
+      "attempts": 2,
+      "status": "gave-up",
+      "cycle": 5,
+      "lastRollback": "your previous fix was rolled back because the quality gate failed on new_coverage"
+    },
+    "javascript:S3403:lib/adapters/adapters.js": {
+      "key": "javascript:S3403:lib/adapters/adapters.js",
+      "rule": "javascript:S3403",
+      "file": "lib/adapters/adapters.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value.",
+      "cycle": 6
+    },
+    "javascript:S3403:lib/helpers/fromDataURI.js": {
+      "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+      "rule": "javascript:S3403",
+      "file": "lib/helpers/fromDataURI.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The strict equality check `=== undefined` is correct for checking if a parameter was not provided, and changing it to `==` would alter the intended behavior by allowing type coercion.",
+      "cycle": 7
+    },
+    "javascript:S3403:lib/helpers/validator.js": {
+      "key": "javascript:S3403:lib/helpers/validator.js",
+      "rule": "javascript:S3403",
+      "file": "lib/helpers/validator.js",
+      "attempts": 1,
+      "status": "needs-review",
+      "reason": "The `=== undefined` check is intentional behavior to skip validation when the value is exactly undefined, which is different from `== undefined` that would also match null.",
+      "cycle": 8
+    },
+    "javascript:S3403:lib/utils.js": {
+      "key": "javascript:S3403:lib/utils.js",
+      "rule": "javascript:S3403",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "5ed5abc5b017678b06888fb11134407ac6cd8476",
+      "cycle": 9
+    },
+    "javascript:S7739:lib/cancel/CancelToken.js": {
+      "key": "javascript:S7739:lib/cancel/CancelToken.js",
+      "rule": "javascript:S7739",
+      "file": "lib/cancel/CancelToken.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "e22ceeaa02364e9b928f38470dc6d579efb69ca8",
+      "cycle": 10
+    },
+    "javascript:S9383:lib/cancel/CancelToken.js": {
+      "key": "javascript:S9383:lib/cancel/CancelToken.js",
+      "rule": "javascript:S9383",
+      "file": "lib/cancel/CancelToken.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "380e691e17be6a3c09546634cf5633a79e98012a",
+      "cycle": 11
+    },
+    "javascript:S8786:lib/core/buildFullPath.js": {
+      "key": "javascript:S8786:lib/core/buildFullPath.js",
+      "rule": "javascript:S8786",
+      "file": "lib/core/buildFullPath.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "bd7205c13c75178cbdd5613037629e67f7764cfc",
+      "cycle": 12
+    },
+    "javascript:S8786:lib/utils.js": {
+      "key": "javascript:S8786:lib/utils.js",
+      "rule": "javascript:S8786",
+      "file": "lib/utils.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "0637244bcc98abf14091ecbe5c441bdb6f4e661d",
+      "cycle": 13
+    },
+    "coverage:index.js": {
+      "key": "coverage:index.js",
+      "rule": "coverage",
+      "file": "index.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "ab8a3ecf2fb453449fbc70cdb17a77aebac7a1c1",
+      "cycle": 14
+    },
+    "coverage:lib/adapters/adapters.js": {
+      "key": "coverage:lib/adapters/adapters.js",
+      "rule": "coverage",
+      "file": "lib/adapters/adapters.js",
+      "attempts": 1,
+      "status": "fixed",
+      "sha": "1cd6a1bb4101210421dbb086d756450e55f14730",
+      "cycle": 15
+    },
+    "coverage:lib/adapters/fetch.js": {
+      "key": "coverage:lib/adapters/fetch.js",
+      "rule": "coverage",
+      "file": "lib/adapters/fetch.js",
+      "attempts": 2,
+      "status": "gave-up",
+      "cycle": 17
+    }
+  },
+  "gate": [
+    {
+      "at": "2026-12-22T00:07:24.035Z",
+      "status": "OK",
+      "cycle": 1
+    },
+    {
+      "at": "2026-12-22T02:56:16.319Z",
+      "status": "ERROR",
+      "cycle": 5
+    }
+  ],
+  "crashes": 3,
+  "resumes": 3,
+  "rollbacks": 1,
+  "current": {
+    "cycle": 17,
+    "cycleId": "night-20261222-0000-c17",
+    "startedAt": "2026-12-22T06:02:58.022Z",
+    "done": true
+  },
+  "nextCycleAt": "2026-12-22T06:17:58.022Z",
+  "health": {
+    "start": {
+      "coverage": "90.8",
+      "reliability_rating": "5.0",
+      "bugs": "7",
+      "code_smells": "20",
+      "security_rating": "2.0",
+      "ncloc": "6987",
+      "vulnerabilities": "1",
+      "security_hotspots": "0",
+      "sqale_rating": "1.0"
+    },
+    "end": {
+      "coverage": "0.0",
+      "reliability_rating": "5.0",
+      "bugs": "7",
+      "code_smells": "19",
+      "security_rating": "2.0",
+      "ncloc": "6994",
+      "vulnerabilities": "1",
+      "security_hotspots": "0",
+      "sqale_rating": "1.0"
+    }
+  },
+  "finishedAt": "2026-12-22T06:15:22.118Z"
+}

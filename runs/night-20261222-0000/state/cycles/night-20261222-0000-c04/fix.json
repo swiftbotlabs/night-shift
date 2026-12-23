@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "branch": "nightshift/night-20261222-0000-c04",
+  "summary": "Tirion did not finish: exit 143: warning: --timeout elapsed; cancelling the run and finalizing the session\nerror: interrupted by termination signal (SIGTERM)\n  next: continue it in the session with `tirion --resume sess_cad80dc24f32986d`"
+}

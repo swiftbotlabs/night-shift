@@ -1,4 +1,17 @@
-# Shift night-20261221-0754
+# Rehearsal of the rewritten crew: night-20261221-0754 (47 minutes, axios fork)
+
+A short shift on 21 Dec to try the crew after Tirion's rewrite of its core (crew commit `da7dcb2`, code identical to
+`e04a700`), in the rehearsal SonarQube Cloud project. It showed that resume still works: killed with `kill -9` at 08:30:45Z
+while Tirion was mid-fix in cycle 3, back 15 s later at step 3/6, no step id twice.
+
+**Correction, 23 Dec 2026: only one of its two "fixed" items is a fix.** The morning report says "2 item(s) fixed" and
+the gate stayed OK, but the change of cycle 2 (`5237b38`, `javascript:S2187` in
+`tests/unit/adapters/formBodyLength.test.js`) left a test file that does not load: the suite exits with 1 and 50 tests
+are gone. The Verifier passed it. We did not notice that day, and the third night failed on the same hole:
+[`runs/night-20261222-0000/`](../night-20261222-0000/) has the cause, the fix (`cb06143`, `e0a5b8b`) and the check on this commit too
+(`verifier-recheck.txt`). The files below are unchanged.
+
+## Packer output (`nightshift evidence`, unchanged)
 
 Copied unedited from the run directory after the shift ended by `nightshift evidence`. Crew code that ran: commit `da7dcb2`.
 

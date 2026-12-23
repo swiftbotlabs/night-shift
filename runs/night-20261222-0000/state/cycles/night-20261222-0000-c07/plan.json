@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S3403",
+    "file": "lib/helpers/fromDataURI.js",
+    "line": 28,
+    "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+    "severity": "MAJOR",
+    "type": "BUG"
+  },
+  "open": 84,
+  "summary": "next: javascript:S3403 in lib/helpers/fromDataURI.js (MAJOR); 84 open"
+}

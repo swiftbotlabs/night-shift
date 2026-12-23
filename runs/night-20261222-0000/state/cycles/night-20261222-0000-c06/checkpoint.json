@@ -1,0 +1,3785 @@
+{
+  "engine": "omega",
+  "workflowRunId": "workflow_run_62d2b254-676e-4899-b22a-f74eb53876fd",
+  "checkpoint": {
+    "id": "workflow_checkpoint_ca466ad8-600e-4f4d-8975-2daddc234ae9",
+    "phase": "finished",
+    "superstep": 7,
+    "createdAt": "2026-12-22T03:11:13.141Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "plan",
+      "fix",
+      "verify",
+      "ship",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "plan",
+      "fix",
+      "verify",
+      "ship",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-plan",
+      "plan-fix",
+      "fix-verify",
+      "verify-ship",
+      "ship-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycleId": "night-20261222-0000-c06",
+        "cycle": 6
+      },
+      "nodes": {
+        "input": {
+          "cycleId": "night-20261222-0000-c06",
+          "cycle": 6
+        },
+        "scan": {
+          "id": "tool_call_7d05490b-0d1c-466d-adbd-52290d56d668",
+          "name": "nightshift_scan",
+          "ok": true,
+          "content": {
+            "headSha": "40843e773677f13a731861c0b77f35d8a8489509",
+            "items": [
+              {
+                "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/proxyFromEnv.js",
+                "line": 105,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/adapters/http.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/adapters/http.js",
+                "line": 1360,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/fromDataURI.js",
+                "line": 58,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S5332",
+                "file": "lib/helpers/shouldBypassProxy.js",
+                "line": 328,
+                "message": "Using http protocol is insecure. Use https instead.",
+                "severity": "MINOR",
+                "type": "VULNERABILITY"
+              },
+              {
+                "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S2187",
+                "file": "tests/unit/adapters/formBodyLength.test.js",
+                "message": "Add some tests to this file or delete it.",
+                "severity": "BLOCKER",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/shouldBypassProxy.js",
+                "line": 47,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S8786:lib/core/buildFullPath.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S8786",
+                "file": "lib/core/buildFullPath.js",
+                "line": 34,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "severity": "MAJOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S3403:lib/helpers/validator.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/validator.js",
+                "line": 82,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S7773:lib/adapters/fetch.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/adapters/fetch.js",
+                "line": 432,
+                "message": "Prefer `Number.isFinite` over `isFinite`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7773",
+                "file": "lib/helpers/resolveConfig.js",
+                "line": 22,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "severity": "MINOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S2699",
+                "file": "tests/unit/adapters/http.test.js",
+                "line": 7161,
+                "message": "Add at least one assertion to this test case.",
+                "severity": "BLOCKER",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S9383:lib/cancel/CancelToken.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S9383",
+                "file": "lib/cancel/CancelToken.js",
+                "line": 27,
+                "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S7059:lib/cancel/CancelToken.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7059",
+                "file": "lib/cancel/CancelToken.js",
+                "line": 27,
+                "message": "Refactor this asynchronous operation outside of the constructor.",
+                "severity": "CRITICAL",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S7739",
+                "file": "lib/cancel/CancelToken.js",
+                "line": 39,
+                "message": "Do not add `then` to an object.",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S8786:lib/utils.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S8786",
+                "file": "lib/utils.js",
+                "line": 479,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "severity": "MAJOR",
+                "type": "CODE_SMELL"
+              },
+              {
+                "key": "javascript:S3403:lib/utils.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/utils.js",
+                "line": 499,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S2189:lib/utils.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S2189",
+                "file": "lib/utils.js",
+                "line": 773,
+                "message": "'filter' is not modified in this loop.",
+                "severity": "BLOCKER",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S3403:lib/adapters/adapters.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/adapters/adapters.js",
+                "line": 83,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/helpers/fromDataURI.js",
+                "line": 28,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              {
+                "key": "coverage:lib/adapters/adapters.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/adapters/adapters.js",
+                "message": "30 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/assertParamsAcyclic.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/assertParamsAcyclic.js",
+                "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/assertValidRequestUrl.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/assertValidRequestUrl.js",
+                "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/axios.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/axios.js",
+                "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/Axios.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/Axios.js",
+                "message": "123 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/AxiosError.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/AxiosError.js",
+                "message": "141 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/AxiosHeaders.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/AxiosHeaders.js",
+                "message": "201 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/AxiosTransformStream.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/AxiosTransformStream.js",
+                "message": "66 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/AxiosURLSearchParams.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/AxiosURLSearchParams.js",
+                "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/bind.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/bind.js",
+                "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/browser/classes/Blob.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/browser/classes/Blob.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/node/classes/Buffer.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/node/classes/Buffer.js",
+                "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/buildFullPath.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/buildFullPath.js",
+                "message": "23 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/buildURL.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/buildURL.js",
+                "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/callbackify.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/callbackify.js",
+                "message": "7 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/cancel/CanceledError.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/cancel/CanceledError.js",
+                "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/cancel/CancelToken.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/cancel/CancelToken.js",
+                "message": "49 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/combineURLs.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/combineURLs.js",
+                "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/composeSignals.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/composeSignals.js",
+                "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/cookies.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/cookies.js",
+                "message": "36 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/createMultipartBody.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/createMultipartBody.js",
+                "message": "17 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/env/data.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/env/data.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/deprecatedMethod.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/deprecatedMethod.js",
+                "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/dispatchRequest.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/dispatchRequest.js",
+                "message": "37 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/estimateDataURLDecodedBytes.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/estimateDataURLDecodedBytes.js",
+                "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/adapters/fetch.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/adapters/fetch.js",
+                "message": "274 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/browser/classes/FormData.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/browser/classes/FormData.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/formDataToBlob.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/formDataToBlob.js",
+                "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/formDataToJSON.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/formDataToJSON.js",
+                "message": "55 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/formDataToStream.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/formDataToStream.js",
+                "message": "48 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/fromDataURI.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/fromDataURI.js",
+                "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/adapters/http.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/adapters/http.js",
+                "message": "646 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/Http2Sessions.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/Http2Sessions.js",
+                "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/HttpStatusCode.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/HttpStatusCode.js",
+                "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:index.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "index.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/defaults/index.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/defaults/index.js",
+                "message": "57 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/node/index.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/node/index.js",
+                "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/InterceptorManager.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/InterceptorManager.js",
+                "message": "60 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/isAbsoluteURL.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/isAbsoluteURL.js",
+                "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/isAxiosError.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/isAxiosError.js",
+                "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/cancel/isCancel.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/cancel/isCancel.js",
+                "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/isURLSameOrigin.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/isURLSameOrigin.js",
+                "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/mergeConfig.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/mergeConfig.js",
+                "message": "97 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/methodList.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/methodList.js",
+                "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/normalizeURLForProtocolCheck.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/normalizeURLForProtocolCheck.js",
+                "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/parseHeaders.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/parseHeaders.js",
+                "message": "19 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/parseProtocol.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/parseProtocol.js",
+                "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/progressEventReducer.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/progressEventReducer.js",
+                "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/proxyFromEnv.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/proxyFromEnv.js",
+                "message": "44 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/readBlob.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/readBlob.js",
+                "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/resolveConfig.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/resolveConfig.js",
+                "message": "38 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/sanitizeHeaderValue.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/sanitizeHeaderValue.js",
+                "message": "25 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/setFormDataHeaders.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/setFormDataHeaders.js",
+                "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/settle.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/settle.js",
+                "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/shouldBypassProxy.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/shouldBypassProxy.js",
+                "message": "249 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/speedometer.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/speedometer.js",
+                "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/spread.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/spread.js",
+                "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/throttle.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/throttle.js",
+                "message": "24 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/toFormData.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/toFormData.js",
+                "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/toURLEncodedForm.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/toURLEncodedForm.js",
+                "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/trackStream.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/trackStream.js",
+                "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/core/transformData.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/core/transformData.js",
+                "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/defaults/transitional.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/defaults/transitional.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/node/classes/URLSearchParams.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/node/classes/URLSearchParams.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/browser/classes/URLSearchParams.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/browser/classes/URLSearchParams.js",
+                "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/utils.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/utils.js",
+                "message": "348 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/platform/common/utils.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/platform/common/utils.js",
+                "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/validator.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/validator.js",
+                "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/adapters/xhr.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/adapters/xhr.js",
+                "message": "156 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              },
+              {
+                "key": "coverage:lib/helpers/ZlibHeaderTransformStream.js",
+                "source": "coverage",
+                "rule": "coverage",
+                "file": "lib/helpers/ZlibHeaderTransformStream.js",
+                "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                "severity": "MAJOR",
+                "type": "COVERAGE"
+              }
+            ],
+            "gate": "ERROR",
+            "testsPassed": false,
+            "failingTests": [],
+            "summary": "main 40843e7: 89 SonarQube item(s), 0 failing test(s), gate ERROR"
+          },
+          "metadata": {
+            "durationMs": 93533
+          }
+        },
+        "plan": {
+          "id": "tool_call_29fcb721-81a8-4ffa-8494-7efd83deee05",
+          "name": "nightshift_plan",
+          "ok": true,
+          "content": {
+            "item": {
+              "key": "javascript:S3403:lib/adapters/adapters.js",
+              "source": "sonar-issue",
+              "rule": "javascript:S3403",
+              "file": "lib/adapters/adapters.js",
+              "line": 83,
+              "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+              "severity": "MAJOR",
+              "type": "BUG"
+            },
+            "open": 85,
+            "summary": "next: javascript:S3403 in lib/adapters/adapters.js (MAJOR); 85 open"
+          },
+          "metadata": {
+            "durationMs": 5
+          }
+        },
+        "fix": {
+          "id": "tool_call_7aac92d8-f041-4cb4-95a2-41444f9d6682",
+          "name": "nightshift_fix",
+          "ok": true,
+          "content": {
+            "status": "false-positive",
+            "branch": "nightshift/night-20261222-0000-c06",
+            "reason": "The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value.",
+            "summary": "Tirion says false positive: The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value."
+          },
+          "metadata": {
+            "durationMs": 802716
+          }
+        },
+        "verify": {
+          "id": "tool_call_ca36681c-f1cd-4d65-b93c-e5b8f4bf2b58",
+          "name": "nightshift_verify",
+          "ok": true,
+          "content": {
+            "status": "skipped",
+            "newFailures": [],
+            "summary": "nothing to verify"
+          },
+          "metadata": {
+            "durationMs": 4
+          }
+        },
+        "ship": {
+          "id": "tool_call_e973335e-4125-4c62-944f-5b28a431e71a",
+          "name": "nightshift_ship",
+          "ok": true,
+          "content": {
+            "shipped": false,
+            "summary": "not shipped (skipped)"
+          },
+          "metadata": {
+            "durationMs": 4
+          }
+        },
+        "gate": {
+          "id": "tool_call_ba267477-7b72-4531-be14-94fa3e9a4092",
+          "name": "nightshift_gate",
+          "ok": true,
+          "content": {
+            "before": "ERROR",
+            "after": "ERROR",
+            "rolledBack": false,
+            "summary": "gate ERROR"
+          },
+          "metadata": {
+            "durationMs": 523
+          }
+        },
+        "final": {
+          "before": "ERROR",
+          "after": "ERROR",
+          "rolledBack": false,
+          "summary": "gate ERROR"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T02:56:16.322Z",
+          "endedAt": "2026-12-22T02:56:16.323Z",
+          "input": {
+            "cycleId": "night-20261222-0000-c06",
+            "cycle": 6
+          },
+          "output": {
+            "cycleId": "night-20261222-0000-c06",
+            "cycle": 6
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T02:56:16.323Z",
+          "endedAt": "2026-12-22T02:57:49.857Z",
+          "input": {
+            "cycleId": "night-20261222-0000-c06",
+            "cycle": 6
+          },
+          "output": {
+            "id": "tool_call_7d05490b-0d1c-466d-adbd-52290d56d668",
+            "name": "nightshift_scan",
+            "ok": true,
+            "content": {
+              "headSha": "40843e773677f13a731861c0b77f35d8a8489509",
+              "items": [
+                {
+                  "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "line": 105,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/http.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/http.js",
+                  "line": 1360,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 58,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S5332",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 328,
+                  "message": "Using http protocol is insecure. Use https instead.",
+                  "severity": "MINOR",
+                  "type": "VULNERABILITY"
+                },
+                {
+                  "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2187",
+                  "file": "tests/unit/adapters/formBodyLength.test.js",
+                  "message": "Add some tests to this file or delete it.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 47,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S8786:lib/core/buildFullPath.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/core/buildFullPath.js",
+                  "line": 34,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/validator.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/validator.js",
+                  "line": 82,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/fetch.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/fetch.js",
+                  "line": 432,
+                  "message": "Prefer `Number.isFinite` over `isFinite`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "line": 22,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2699",
+                  "file": "tests/unit/adapters/http.test.js",
+                  "line": 7161,
+                  "message": "Add at least one assertion to this test case.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S9383:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S9383",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7059:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7059",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Refactor this asynchronous operation outside of the constructor.",
+                  "severity": "CRITICAL",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7739",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 39,
+                  "message": "Do not add `then` to an object.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S8786:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/utils.js",
+                  "line": 479,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/utils.js",
+                  "line": 499,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S2189:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2189",
+                  "file": "lib/utils.js",
+                  "line": 773,
+                  "message": "'filter' is not modified in this loop.",
+                  "severity": "BLOCKER",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/adapters/adapters.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/adapters/adapters.js",
+                  "line": 83,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 28,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "coverage:lib/adapters/adapters.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/adapters.js",
+                  "message": "30 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/assertParamsAcyclic.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/assertParamsAcyclic.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/assertValidRequestUrl.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/assertValidRequestUrl.js",
+                  "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/axios.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/axios.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/Axios.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/Axios.js",
+                  "message": "123 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/AxiosError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/AxiosError.js",
+                  "message": "141 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/AxiosHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/AxiosHeaders.js",
+                  "message": "201 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/AxiosTransformStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/AxiosTransformStream.js",
+                  "message": "66 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/AxiosURLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/AxiosURLSearchParams.js",
+                  "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/bind.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/bind.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/Blob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/Blob.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/classes/Buffer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/classes/Buffer.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/buildFullPath.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/buildFullPath.js",
+                  "message": "23 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/buildURL.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/buildURL.js",
+                  "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/callbackify.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/callbackify.js",
+                  "message": "7 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/CanceledError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/CanceledError.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/CancelToken.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/CancelToken.js",
+                  "message": "49 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/combineURLs.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/combineURLs.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/composeSignals.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/composeSignals.js",
+                  "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/cookies.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/cookies.js",
+                  "message": "36 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/createMultipartBody.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/createMultipartBody.js",
+                  "message": "17 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/env/data.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/env/data.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/deprecatedMethod.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/deprecatedMethod.js",
+                  "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/dispatchRequest.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/dispatchRequest.js",
+                  "message": "37 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/estimateDataURLDecodedBytes.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/estimateDataURLDecodedBytes.js",
+                  "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/fetch.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/fetch.js",
+                  "message": "274 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/FormData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/FormData.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToBlob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToBlob.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToJSON.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToJSON.js",
+                  "message": "55 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToStream.js",
+                  "message": "48 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/fromDataURI.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/http.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/http.js",
+                  "message": "646 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/Http2Sessions.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/Http2Sessions.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/HttpStatusCode.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/HttpStatusCode.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "index.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/defaults/index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/defaults/index.js",
+                  "message": "57 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/index.js",
+                  "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/InterceptorManager.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/InterceptorManager.js",
+                  "message": "60 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isAbsoluteURL.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isAbsoluteURL.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isAxiosError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isAxiosError.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/isCancel.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/isCancel.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isURLSameOrigin.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isURLSameOrigin.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/mergeConfig.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/mergeConfig.js",
+                  "message": "97 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/methodList.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/methodList.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/normalizeURLForProtocolCheck.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/normalizeURLForProtocolCheck.js",
+                  "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/parseHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/parseHeaders.js",
+                  "message": "19 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/parseProtocol.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/parseProtocol.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/progressEventReducer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/progressEventReducer.js",
+                  "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/proxyFromEnv.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "message": "44 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/readBlob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/readBlob.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/resolveConfig.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "message": "38 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/sanitizeHeaderValue.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/sanitizeHeaderValue.js",
+                  "message": "25 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/setFormDataHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/setFormDataHeaders.js",
+                  "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/settle.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/settle.js",
+                  "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/shouldBypassProxy.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "message": "249 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/speedometer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/speedometer.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/spread.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/spread.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/throttle.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/throttle.js",
+                  "message": "24 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/toFormData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/toFormData.js",
+                  "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/toURLEncodedForm.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/toURLEncodedForm.js",
+                  "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/trackStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/trackStream.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/transformData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/transformData.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/defaults/transitional.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/defaults/transitional.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/classes/URLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/classes/URLSearchParams.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/URLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/URLSearchParams.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/utils.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/utils.js",
+                  "message": "348 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/common/utils.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/common/utils.js",
+                  "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/validator.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/validator.js",
+                  "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/xhr.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/xhr.js",
+                  "message": "156 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/ZlibHeaderTransformStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/ZlibHeaderTransformStream.js",
+                  "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                }
+              ],
+              "gate": "ERROR",
+              "testsPassed": false,
+              "failingTests": [],
+              "summary": "main 40843e7: 89 SonarQube item(s), 0 failing test(s), gate ERROR"
+            },
+            "metadata": {
+              "durationMs": 93533
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7d05490b-0d1c-466d-adbd-52290d56d668",
+            "name": "nightshift_scan",
+            "ok": true,
+            "content": {
+              "headSha": "40843e773677f13a731861c0b77f35d8a8489509",
+              "items": [
+                {
+                  "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "line": 105,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/http.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/http.js",
+                  "line": 1360,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 58,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S5332",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 328,
+                  "message": "Using http protocol is insecure. Use https instead.",
+                  "severity": "MINOR",
+                  "type": "VULNERABILITY"
+                },
+                {
+                  "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2187",
+                  "file": "tests/unit/adapters/formBodyLength.test.js",
+                  "message": "Add some tests to this file or delete it.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 47,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S8786:lib/core/buildFullPath.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/core/buildFullPath.js",
+                  "line": 34,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/validator.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/validator.js",
+                  "line": 82,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/fetch.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/fetch.js",
+                  "line": 432,
+                  "message": "Prefer `Number.isFinite` over `isFinite`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "line": 22,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2699",
+                  "file": "tests/unit/adapters/http.test.js",
+                  "line": 7161,
+                  "message": "Add at least one assertion to this test case.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S9383:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S9383",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7059:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7059",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Refactor this asynchronous operation outside of the constructor.",
+                  "severity": "CRITICAL",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7739",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 39,
+                  "message": "Do not add `then` to an object.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S8786:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/utils.js",
+                  "line": 479,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/utils.js",
+                  "line": 499,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S2189:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2189",
+                  "file": "lib/utils.js",
+                  "line": 773,
+                  "message": "'filter' is not modified in this loop.",
+                  "severity": "BLOCKER",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/adapters/adapters.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/adapters/adapters.js",
+                  "line": 83,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 28,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "coverage:lib/adapters/adapters.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/adapters.js",
+                  "message": "30 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/assertParamsAcyclic.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/assertParamsAcyclic.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/assertValidRequestUrl.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/assertValidRequestUrl.js",
+                  "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/axios.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/axios.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/Axios.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/Axios.js",
+                  "message": "123 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/AxiosError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/AxiosError.js",
+                  "message": "141 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/AxiosHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/AxiosHeaders.js",
+                  "message": "201 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/AxiosTransformStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/AxiosTransformStream.js",
+                  "message": "66 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/AxiosURLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/AxiosURLSearchParams.js",
+                  "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/bind.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/bind.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/Blob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/Blob.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/classes/Buffer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/classes/Buffer.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/buildFullPath.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/buildFullPath.js",
+                  "message": "23 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/buildURL.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/buildURL.js",
+                  "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/callbackify.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/callbackify.js",
+                  "message": "7 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/CanceledError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/CanceledError.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/CancelToken.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/CancelToken.js",
+                  "message": "49 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/combineURLs.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/combineURLs.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/composeSignals.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/composeSignals.js",
+                  "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/cookies.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/cookies.js",
+                  "message": "36 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/createMultipartBody.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/createMultipartBody.js",
+                  "message": "17 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/env/data.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/env/data.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/deprecatedMethod.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/deprecatedMethod.js",
+                  "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/dispatchRequest.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/dispatchRequest.js",
+                  "message": "37 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/estimateDataURLDecodedBytes.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/estimateDataURLDecodedBytes.js",
+                  "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/fetch.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/fetch.js",
+                  "message": "274 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/FormData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/FormData.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToBlob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToBlob.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToJSON.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToJSON.js",
+                  "message": "55 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToStream.js",
+                  "message": "48 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/fromDataURI.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/http.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/http.js",
+                  "message": "646 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/Http2Sessions.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/Http2Sessions.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/HttpStatusCode.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/HttpStatusCode.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "index.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/defaults/index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/defaults/index.js",
+                  "message": "57 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/index.js",
+                  "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/InterceptorManager.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/InterceptorManager.js",
+                  "message": "60 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isAbsoluteURL.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isAbsoluteURL.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isAxiosError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isAxiosError.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/isCancel.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/isCancel.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isURLSameOrigin.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isURLSameOrigin.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/mergeConfig.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/mergeConfig.js",
+                  "message": "97 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/methodList.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/methodList.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/normalizeURLForProtocolCheck.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/normalizeURLForProtocolCheck.js",
+                  "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/parseHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/parseHeaders.js",
+                  "message": "19 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/parseProtocol.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/parseProtocol.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/progressEventReducer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/progressEventReducer.js",
+                  "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/proxyFromEnv.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "message": "44 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/readBlob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/readBlob.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/resolveConfig.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "message": "38 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/sanitizeHeaderValue.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/sanitizeHeaderValue.js",
+                  "message": "25 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/setFormDataHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/setFormDataHeaders.js",
+                  "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/settle.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/settle.js",
+                  "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/shouldBypassProxy.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "message": "249 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/speedometer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/speedometer.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/spread.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/spread.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/throttle.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/throttle.js",
+                  "message": "24 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/toFormData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/toFormData.js",
+                  "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/toURLEncodedForm.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/toURLEncodedForm.js",
+                  "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/trackStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/trackStream.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/transformData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/transformData.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/defaults/transitional.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/defaults/transitional.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/classes/URLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/classes/URLSearchParams.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/URLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/URLSearchParams.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/utils.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/utils.js",
+                  "message": "348 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/common/utils.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/common/utils.js",
+                  "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/validator.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/validator.js",
+                  "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/xhr.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/xhr.js",
+                  "message": "156 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/ZlibHeaderTransformStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/ZlibHeaderTransformStream.js",
+                  "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                }
+              ],
+              "gate": "ERROR",
+              "testsPassed": false,
+              "failingTests": [],
+              "summary": "main 40843e7: 89 SonarQube item(s), 0 failing test(s), gate ERROR"
+            },
+            "metadata": {
+              "durationMs": 93533
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T02:57:49.859Z",
+          "endedAt": "2026-12-22T02:57:49.867Z",
+          "input": {
+            "id": "tool_call_7d05490b-0d1c-466d-adbd-52290d56d668",
+            "name": "nightshift_scan",
+            "ok": true,
+            "content": {
+              "headSha": "40843e773677f13a731861c0b77f35d8a8489509",
+              "items": [
+                {
+                  "key": "javascript:S7773:lib/helpers/proxyFromEnv.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "line": 105,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/http.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/http.js",
+                  "line": 1360,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 58,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S5332:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S5332",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 328,
+                  "message": "Using http protocol is insecure. Use https instead.",
+                  "severity": "MINOR",
+                  "type": "VULNERABILITY"
+                },
+                {
+                  "key": "javascript:S2187:tests/unit/adapters/formBodyLength.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2187",
+                  "file": "tests/unit/adapters/formBodyLength.test.js",
+                  "message": "Add some tests to this file or delete it.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/shouldBypassProxy.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "line": 47,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S8786:lib/core/buildFullPath.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/core/buildFullPath.js",
+                  "line": 34,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/validator.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/validator.js",
+                  "line": 82,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7773:lib/adapters/fetch.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/adapters/fetch.js",
+                  "line": 432,
+                  "message": "Prefer `Number.isFinite` over `isFinite`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7773:lib/helpers/resolveConfig.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7773",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "line": 22,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S2699:tests/unit/adapters/http.test.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2699",
+                  "file": "tests/unit/adapters/http.test.js",
+                  "line": 7161,
+                  "message": "Add at least one assertion to this test case.",
+                  "severity": "BLOCKER",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S9383:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S9383",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S7059:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7059",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 27,
+                  "message": "Refactor this asynchronous operation outside of the constructor.",
+                  "severity": "CRITICAL",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S7739:lib/cancel/CancelToken.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S7739",
+                  "file": "lib/cancel/CancelToken.js",
+                  "line": 39,
+                  "message": "Do not add `then` to an object.",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S8786:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S8786",
+                  "file": "lib/utils.js",
+                  "line": 479,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL"
+                },
+                {
+                  "key": "javascript:S3403:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/utils.js",
+                  "line": 499,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S2189:lib/utils.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S2189",
+                  "file": "lib/utils.js",
+                  "line": 773,
+                  "message": "'filter' is not modified in this loop.",
+                  "severity": "BLOCKER",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/adapters/adapters.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/adapters/adapters.js",
+                  "line": 83,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "javascript:S3403:lib/helpers/fromDataURI.js",
+                  "source": "sonar-issue",
+                  "rule": "javascript:S3403",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "line": 28,
+                  "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                  "severity": "MAJOR",
+                  "type": "BUG"
+                },
+                {
+                  "key": "coverage:lib/adapters/adapters.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/adapters.js",
+                  "message": "30 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/assertParamsAcyclic.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/assertParamsAcyclic.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/assertValidRequestUrl.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/assertValidRequestUrl.js",
+                  "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/axios.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/axios.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/Axios.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/Axios.js",
+                  "message": "123 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/AxiosError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/AxiosError.js",
+                  "message": "141 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/AxiosHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/AxiosHeaders.js",
+                  "message": "201 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/AxiosTransformStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/AxiosTransformStream.js",
+                  "message": "66 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/AxiosURLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/AxiosURLSearchParams.js",
+                  "message": "13 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/bind.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/bind.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/Blob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/Blob.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/classes/Buffer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/classes/Buffer.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/buildFullPath.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/buildFullPath.js",
+                  "message": "23 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/buildURL.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/buildURL.js",
+                  "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/callbackify.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/callbackify.js",
+                  "message": "7 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/CanceledError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/CanceledError.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/CancelToken.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/CancelToken.js",
+                  "message": "49 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/combineURLs.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/combineURLs.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/composeSignals.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/composeSignals.js",
+                  "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/cookies.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/cookies.js",
+                  "message": "36 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/createMultipartBody.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/createMultipartBody.js",
+                  "message": "17 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/env/data.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/env/data.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/deprecatedMethod.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/deprecatedMethod.js",
+                  "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/dispatchRequest.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/dispatchRequest.js",
+                  "message": "37 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/estimateDataURLDecodedBytes.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/estimateDataURLDecodedBytes.js",
+                  "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/fetch.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/fetch.js",
+                  "message": "274 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/FormData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/FormData.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToBlob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToBlob.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToJSON.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToJSON.js",
+                  "message": "55 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/formDataToStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/formDataToStream.js",
+                  "message": "48 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/fromDataURI.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/fromDataURI.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/http.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/http.js",
+                  "message": "646 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/Http2Sessions.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/Http2Sessions.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/HttpStatusCode.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/HttpStatusCode.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "index.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/defaults/index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/defaults/index.js",
+                  "message": "57 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/index.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/index.js",
+                  "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/InterceptorManager.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/InterceptorManager.js",
+                  "message": "60 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isAbsoluteURL.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isAbsoluteURL.js",
+                  "message": "4 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isAxiosError.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isAxiosError.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/cancel/isCancel.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/cancel/isCancel.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/isURLSameOrigin.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/isURLSameOrigin.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/mergeConfig.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/mergeConfig.js",
+                  "message": "97 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/methodList.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/methodList.js",
+                  "message": "2 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/normalizeURLForProtocolCheck.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/normalizeURLForProtocolCheck.js",
+                  "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/parseHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/parseHeaders.js",
+                  "message": "19 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/parseProtocol.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/parseProtocol.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/progressEventReducer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/progressEventReducer.js",
+                  "message": "18 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/proxyFromEnv.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/proxyFromEnv.js",
+                  "message": "44 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/readBlob.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/readBlob.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/resolveConfig.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/resolveConfig.js",
+                  "message": "38 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/sanitizeHeaderValue.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/sanitizeHeaderValue.js",
+                  "message": "25 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/setFormDataHeaders.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/setFormDataHeaders.js",
+                  "message": "8 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/settle.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/settle.js",
+                  "message": "5 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/shouldBypassProxy.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/shouldBypassProxy.js",
+                  "message": "249 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/speedometer.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/speedometer.js",
+                  "message": "27 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/spread.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/spread.js",
+                  "message": "3 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/throttle.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/throttle.js",
+                  "message": "24 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/toFormData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/toFormData.js",
+                  "message": "86 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/toURLEncodedForm.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/toURLEncodedForm.js",
+                  "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/trackStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/trackStream.js",
+                  "message": "51 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/core/transformData.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/core/transformData.js",
+                  "message": "9 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/defaults/transitional.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/defaults/transitional.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/node/classes/URLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/node/classes/URLSearchParams.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/browser/classes/URLSearchParams.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/browser/classes/URLSearchParams.js",
+                  "message": "1 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/utils.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/utils.js",
+                  "message": "348 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/platform/common/utils.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/platform/common/utils.js",
+                  "message": "6 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/validator.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/validator.js",
+                  "message": "34 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/adapters/xhr.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/adapters/xhr.js",
+                  "message": "156 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                },
+                {
+                  "key": "coverage:lib/helpers/ZlibHeaderTransformStream.js",
+                  "source": "coverage",
+                  "rule": "coverage",
+                  "file": "lib/helpers/ZlibHeaderTransformStream.js",
+                  "message": "11 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+                  "severity": "MAJOR",
+                  "type": "COVERAGE"
+                }
+              ],
+              "gate": "ERROR",
+              "testsPassed": false,
+              "failingTests": [],
+              "summary": "main 40843e7: 89 SonarQube item(s), 0 failing test(s), gate ERROR"
+            },
+            "metadata": {
+              "durationMs": 93533
+            }
+          },
+          "output": {
+            "id": "tool_call_29fcb721-81a8-4ffa-8494-7efd83deee05",
+            "name": "nightshift_plan",
+            "ok": true,
+            "content": {
+              "item": {
+                "key": "javascript:S3403:lib/adapters/adapters.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/adapters/adapters.js",
+                "line": 83,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              "open": 85,
+              "summary": "next: javascript:S3403 in lib/adapters/adapters.js (MAJOR); 85 open"
+            },
+            "metadata": {
+              "durationMs": 5
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_29fcb721-81a8-4ffa-8494-7efd83deee05",
+            "name": "nightshift_plan",
+            "ok": true,
+            "content": {
+              "item": {
+                "key": "javascript:S3403:lib/adapters/adapters.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/adapters/adapters.js",
+                "line": 83,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              "open": 85,
+              "summary": "next: javascript:S3403 in lib/adapters/adapters.js (MAJOR); 85 open"
+            },
+            "metadata": {
+              "durationMs": 5
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T02:57:49.869Z",
+          "endedAt": "2026-12-22T03:11:12.587Z",
+          "input": {
+            "id": "tool_call_29fcb721-81a8-4ffa-8494-7efd83deee05",
+            "name": "nightshift_plan",
+            "ok": true,
+            "content": {
+              "item": {
+                "key": "javascript:S3403:lib/adapters/adapters.js",
+                "source": "sonar-issue",
+                "rule": "javascript:S3403",
+                "file": "lib/adapters/adapters.js",
+                "line": 83,
+                "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+                "severity": "MAJOR",
+                "type": "BUG"
+              },
+              "open": 85,
+              "summary": "next: javascript:S3403 in lib/adapters/adapters.js (MAJOR); 85 open"
+            },
+            "metadata": {
+              "durationMs": 5
+            }
+          },
+          "output": {
+            "id": "tool_call_7aac92d8-f041-4cb4-95a2-41444f9d6682",
+            "name": "nightshift_fix",
+            "ok": true,
+            "content": {
+              "status": "false-positive",
+              "branch": "nightshift/night-20261222-0000-c06",
+              "reason": "The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value.",
+              "summary": "Tirion says false positive: The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value."
+            },
+            "metadata": {
+              "durationMs": 802716
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7aac92d8-f041-4cb4-95a2-41444f9d6682",
+            "name": "nightshift_fix",
+            "ok": true,
+            "content": {
+              "status": "false-positive",
+              "branch": "nightshift/night-20261222-0000-c06",
+              "reason": "The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value.",
+              "summary": "Tirion says false positive: The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value."
+            },
+            "metadata": {
+              "durationMs": 802716
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T03:11:12.591Z",
+          "endedAt": "2026-12-22T03:11:12.598Z",
+          "input": {
+            "id": "tool_call_7aac92d8-f041-4cb4-95a2-41444f9d6682",
+            "name": "nightshift_fix",
+            "ok": true,
+            "content": {
+              "status": "false-positive",
+              "branch": "nightshift/night-20261222-0000-c06",
+              "reason": "The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value.",
+              "summary": "Tirion says false positive: The strict equality check `=== undefined` is correct here as we need to explicitly check for undefined adapter values, not just any falsy value."
+            },
+            "metadata": {
+              "durationMs": 802716
+            }
+          },
+          "output": {
+            "id": "tool_call_ca36681c-f1cd-4d65-b93c-e5b8f4bf2b58",
+            "name": "nightshift_verify",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "newFailures": [],
+              "summary": "nothing to verify"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ca36681c-f1cd-4d65-b93c-e5b8f4bf2b58",
+            "name": "nightshift_verify",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "newFailures": [],
+              "summary": "nothing to verify"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "ship",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T03:11:12.602Z",
+          "endedAt": "2026-12-22T03:11:12.608Z",
+          "input": {
+            "id": "tool_call_ca36681c-f1cd-4d65-b93c-e5b8f4bf2b58",
+            "name": "nightshift_verify",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "newFailures": [],
+              "summary": "nothing to verify"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "output": {
+            "id": "tool_call_e973335e-4125-4c62-944f-5b28a431e71a",
+            "name": "nightshift_ship",
+            "ok": true,
+            "content": {
+              "shipped": false,
+              "summary": "not shipped (skipped)"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e973335e-4125-4c62-944f-5b28a431e71a",
+            "name": "nightshift_ship",
+            "ok": true,
+            "content": {
+              "shipped": false,
+              "summary": "not shipped (skipped)"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-22T03:11:12.611Z",
+          "endedAt": "2026-12-22T03:11:13.136Z",
+          "input": {
+            "id": "tool_call_e973335e-4125-4c62-944f-5b28a431e71a",
+            "name": "nightshift_ship",
+            "ok": true,
+            "content": {
+              "shipped": false,
+              "summary": "not shipped (skipped)"
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "output": {
+            "id": "tool_call_ba267477-7b72-4531-be14-94fa3e9a4092",
+            "name": "nightshift_gate",
+            "ok": true,
+            "content": {
+              "before": "ERROR",
+              "after": "ERROR",
+              "rolledBack": false,
+              "summary": "gate ERROR"
+            },
+            "metadata": {
+              "durationMs": 523
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ba267477-7b72-4531-be14-94fa3e9a4092",
+            "name": "nightshift_gate",
+            "ok": true,
+            "content": {
+              "before": "ERROR",
+              "after": "ERROR",
+              "rolledBack": false,
+              "summary": "gate ERROR"
+            },
+            "metadata": {
+              "durationMs": 523
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-22T03:11:13.138Z",
+          "endedAt": "2026-12-22T03:11:13.139Z",
+          "input": {
+            "before": "ERROR",
+            "after": "ERROR",
+            "rolledBack": false,
+            "summary": "gate ERROR"
+          },
+          "output": {
+            "before": "ERROR",
+            "after": "ERROR",
+            "rolledBack": false,
+            "summary": "gate ERROR"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "f2b18804006957af5179fac6c59b6586fb759a2ced233196a99a65bf8885a6c4"
+  }
+}

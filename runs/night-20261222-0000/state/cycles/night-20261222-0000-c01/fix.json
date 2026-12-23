@@ -1,0 +1,6 @@
+{
+  "status": "false-positive",
+  "branch": "nightshift/night-20261222-0000-c01",
+  "reason": "The filter parameter is intentionally not modified as it's a configuration function controlling prototype traversal behavior.",
+  "summary": "Tirion says false positive: The filter parameter is intentionally not modified as it's a configuration function controlling prototype traversal behavior."
+}

@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S3403:lib/utils.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S3403",
+    "file": "lib/utils.js",
+    "line": 499,
+    "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+    "severity": "MAJOR",
+    "type": "BUG"
+  },
+  "open": 82,
+  "summary": "next: javascript:S3403 in lib/utils.js (MAJOR); 82 open"
+}

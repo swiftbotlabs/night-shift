@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S8786:lib/core/buildFullPath.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S8786",
+    "file": "lib/core/buildFullPath.js",
+    "line": 34,
+    "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL"
+  },
+  "open": 79,
+  "summary": "next: javascript:S8786 in lib/core/buildFullPath.js (MAJOR); 79 open"
+}

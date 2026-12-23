@@ -1,0 +1,7 @@
+{
+  "before": "ERROR",
+  "after": "ERROR",
+  "analysedSha": "bd7205c13c75178cbdd5613037629e67f7764cfc",
+  "rolledBack": false,
+  "summary": "gate ERROR"
+}

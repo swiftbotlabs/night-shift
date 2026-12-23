@@ -1,0 +1,11 @@
+start requested 2026-12-22T00:00:00Z
+installed nightshift.service for /data/nightshift/run-axios-n3
+Couldn't get any nameserver address
+ok   node: v22.22.1
+ok   git: git version 2.53.0
+ok   tirion: tirion 0.5.0.983+a793bae22837
+ok   patient: /data/nightshift/run-axios-n3/patient.git
+ok   sonar gate: OK
+Couldn't get any nameserver address
+armed 3 kill(s): 2026-12-22T00:38:29.312Z, 2026-12-22T03:12:17.020Z, 2026-12-22T04:59:42.102Z
+started 2026-12-22T00:00:16Z

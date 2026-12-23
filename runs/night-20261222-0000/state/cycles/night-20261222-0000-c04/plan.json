@@ -1,0 +1,14 @@
+{
+  "item": {
+    "key": "javascript:S7059:lib/cancel/CancelToken.js",
+    "source": "sonar-issue",
+    "rule": "javascript:S7059",
+    "file": "lib/cancel/CancelToken.js",
+    "line": 27,
+    "message": "Refactor this asynchronous operation outside of the constructor.",
+    "severity": "CRITICAL",
+    "type": "CODE_SMELL"
+  },
+  "open": 16,
+  "summary": "next: javascript:S7059 in lib/cancel/CancelToken.js (CRITICAL); 16 open"
+}

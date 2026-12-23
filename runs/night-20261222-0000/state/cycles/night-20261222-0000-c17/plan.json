@@ -1,0 +1,13 @@
+{
+  "item": {
+    "key": "coverage:lib/adapters/fetch.js",
+    "source": "coverage",
+    "rule": "coverage",
+    "file": "lib/adapters/fetch.js",
+    "message": "274 line(s) of new code have no test, and the quality gate needs 80% coverage on new code",
+    "severity": "MAJOR",
+    "type": "COVERAGE"
+  },
+  "open": 75,
+  "summary": "next: coverage in lib/adapters/fetch.js (MAJOR); 75 open"
+}
