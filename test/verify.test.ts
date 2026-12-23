@@ -3,7 +3,7 @@ import { test } from "node:test";
 import type { ScanOutput } from "../src/steps.ts";
 import { blockReason } from "../src/steps.ts";
 import type { WorkItem } from "../src/tools/sonar.ts";
-import { parseTapFailedFiles, parseTapPasses, runTests } from "../src/tools/tests.ts";
+import { parseTapFailedFiles, parseTapFailures, parseTapPasses, runTests } from "../src/tools/tests.ts";
 import type { TestRun } from "../src/tools/tests.ts";
 
 const TAP = [
@@ -51,6 +51,19 @@ test("parseTapPasses counts passing tests and skips whole test files and skipped
 
 test("parseTapFailedFiles lists the whole test files that fail", () => {
   assert.deepEqual(parseTapFailedFiles(TAP), ["tests/a.test.js"]);
+});
+
+test("parseTapPasses and parseTapFailures keep test names that end in .js or .ts", () => {
+  const stdout = [
+    "TAP version 13",
+    "ok 1 - tests/s.test.js > parses > adapters/xhr.js # time=1ms",
+    "not ok 2 - tests/s.test.js > parses > adapters/http.js # time=1ms",
+    "not ok 3 - tests/b.test.js",
+    ""
+  ].join("\n");
+  assert.equal(parseTapPasses(stdout), 1);
+  assert.deepEqual(parseTapFailures(stdout), ["tests/s.test.js > parses > adapters/http.js"]);
+  assert.deepEqual(parseTapFailedFiles(stdout), ["tests/b.test.js"]);
 });
 
 test("runTests fails on a non-zero exit code but still counts the passes", async () => {

@@ -1,0 +1,10 @@
+Keep your private reasoning short at every step: decide, then act; make one edit at a time.
+
+src/tools/tests.ts takes every TAP name that ends in ".js" or ".ts" for a whole test file. axios has 74 tests whose own names end like that, for example `ok 345 - tests/unit/syntaxCompat.test.js > lib/ source files parse as ES2018 > adapters/adapters.js # time=29.40ms`. So parseTapPasses counts 1849 instead of 1923, and a failing test with such a name would be reported as a whole file. Read the files with the shell tool, in one call, not with read_slice: `cat AGENTS.md src/tools/tests.ts test/verify.test.ts; sed -n 60,70p test/units.test.ts`. Follow AGENTS.md.
+
+1. In src/tools/tests.ts add one small helper `isWholeFile(name: string): boolean`: true when the name ends in ".js" or ".ts" and does not contain " > " (vitest joins file, describe blocks and test with " > "; a name without it that ends in .js or .ts is the file itself).
+2. Use it in parseTapFailures, parseTapPasses and parseTapFailedFiles instead of the endsWith checks. Nothing else changes: `not ok 3 - tests/a.test.js` stays a whole file, `not ok 2 - tests/a.test.js > core > breaks` stays a failing test.
+3. In test/verify.test.ts add one test with this TAP text: a passing test and a failing test whose names are `tests/s.test.js > parses > adapters/xhr.js` and `tests/s.test.js > parses > adapters/http.js`, both with a trailing ` # time=1ms`, plus `not ok 3 - tests/b.test.js`. Expect parseTapPasses 1, parseTapFailures ["tests/s.test.js > parses > adapters/http.js"], parseTapFailedFiles ["tests/b.test.js"]. Keep every existing test unchanged.
+
+Rules: change only src/tools/tests.ts and test/verify.test.ts. Do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).

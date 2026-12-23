@@ -34,6 +34,11 @@ function tapName(line: string): string {
   return name.includes(" # ") ? name.slice(0, name.indexOf(" # ")).trim() : name;
 }
 
+/** True when the name is a whole test file: it ends in ".js" or ".ts" and has no " > " (vitest joins file, describe blocks and test with " > "). */
+function isWholeFile(name: string): boolean {
+  return (name.endsWith(".js") || name.endsWith(".ts")) && !name.includes(" > ");
+}
+
 /** Failing test names from TAP output; a trailing directive (" # time=1.2ms", as vitest prints) is removed. */
 export function parseTapFailures(stdout: string): string[] {
   const failures = stdout
@@ -41,7 +46,7 @@ export function parseTapFailures(stdout: string): string[] {
     .map((line) => line.trim())
     .filter((line) => line.startsWith("not ok "))
     .map(tapName)
-    .filter((name) => name !== "" && !name.endsWith(".js") && !name.endsWith(".ts"));
+    .filter((name) => name !== "" && !isWholeFile(name));
   return [...new Set(failures)];
 }
 
@@ -52,7 +57,7 @@ export function parseTapPasses(stdout: string): number {
     .map((line) => line.trim())
     .filter((line) => line.startsWith("ok ") && !line.includes("# SKIP"))
     .map(tapName)
-    .filter((name) => name !== "" && !name.endsWith(".js") && !name.endsWith(".ts")).length;
+    .filter((name) => name !== "" && !isWholeFile(name)).length;
 }
 
 /** Names of whole test files that fail ("not ok ... .js"), which parseTapFailures drops. */
@@ -62,7 +67,7 @@ export function parseTapFailedFiles(stdout: string): string[] {
     .map((line) => line.trim())
     .filter((line) => line.startsWith("not ok "))
     .map(tapName)
-    .filter((name) => name.endsWith(".js") || name.endsWith(".ts"));
+    .filter(isWholeFile);
   return [...new Set(files)];
 }
 
