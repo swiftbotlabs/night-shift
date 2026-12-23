@@ -1,6 +1,6 @@
 # Daytime demo run: night-20261218-1034 (the live kill in the first night's older video, 18 Dec)
 
-This run was filmed for the first night's video (18 Dec), an older video. The current demo video, VIDEO_URL_PENDING, does not use
+This run was filmed for the first night's video (18 Dec), an older video. The current demo video, https://youtu.be/UQb1mPObZs0, does not use
 this run: it replays the axios night, `runs/night-20261219-0400/`.
 
 A separate 40-minute shift, run on 18 Dec 2026 from 10:34:30Z to 11:14:30Z on a rehearsal SonarQube Cloud project

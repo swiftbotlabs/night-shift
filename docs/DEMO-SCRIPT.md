@@ -1,6 +1,6 @@
 # Demo video v4 (2:40): the axios night, Tirion building the crew, the plug test
 
-The demo video: VIDEO_URL_PENDING (the only current one). Older videos exist and are labelled as older on YouTube; they are
+The demo video: https://youtu.be/UQb1mPObZs0 (the only current one). Older videos exist and are labelled as older on YouTube; they are
 not part of the entry.
 
 The film does not show the third night (22 Dec), which ended with a red gate: that is in the main README, section 4, and in `runs/night-20261222-0000/`.

@@ -8,7 +8,7 @@ Quality gate (Sonar way, unchanged) on `main` of this repository: [swiftbotlabs_
 
 Built for the WeMakeDevs **Night Shift** hackathon (Dec 2026, prizes from Sonar and Future AGI).
 
-**Demo video:** VIDEO_URL_PENDING (2:40). It replays the screen recording of the axios night below (`runs/night-20261219-0400/`), where every kill is one of that night's three pre-armed kills; then one of Tirion's own sessions rewriting a module of this crew, replayed from its stream with the session id on screen, and `git blame` before and after; then the plug test. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+**Demo video:** https://youtu.be/UQb1mPObZs0 (2:40). It replays the screen recording of the axios night below (`runs/night-20261219-0400/`), where every kill is one of that night's three pre-armed kills; then one of Tirion's own sessions rewriting a module of this crew, replayed from its stream with the session id on screen, and `git blame` before and after; then the plug test. Shot list and sources: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
 
 ## 1. A night on a real repository: axios
 
