@@ -12,6 +12,7 @@ import { ITEM_TRAILER, STEP_TRAILER } from "./tools/git.ts";
 import type { Git } from "./tools/git.ts";
 import { runTirion } from "./tools/tirion.ts";
 import { runTests, testItems } from "./tools/tests.ts";
+import type { TestRun } from "./tools/tests.ts";
 import { bySeverity, dedupe } from "./tools/sonar.ts";
 import type { GateStatus, SonarClient, WorkItem } from "./tools/sonar.ts";
 
@@ -46,6 +47,8 @@ export interface ScanOutput extends JsonObject {
   readonly gate: GateStatus;
   readonly testsPassed: boolean;
   readonly failingTests: string[];
+  readonly passingTests?: number;
+  readonly failingFiles?: string[];
   readonly summary: string;
 }
 
@@ -163,6 +166,7 @@ async function rollback(ctx: CrewContext, input: CycleInput, commit: string): Pr
   const stepKey = `${input.cycleId}/revert`;
   let revertSha = await git.findStepCommit(config.patientBranch, stepKey);
   if (revertSha === undefined) {
+    await git.cleanWorkTree();
     await git.exec(["revert", "--no-edit", "--no-commit", commit]);
     revertSha = await git.commitAll(`revert: fix from ${input.cycleId} turned the quality gate red`, { [STEP_TRAILER]: stepKey });
   }
@@ -190,6 +194,8 @@ export async function scan(ctx: CrewContext, input: CycleInput): Promise<JsonObj
     gate: gate.status,
     testsPassed: tests.passed,
     failingTests: tests.failures,
+    failingFiles: tests.failedFiles,
+    ...(tests.timedOut ? {} : { passingTests: tests.passes }),
     summary: `main ${short(headSha)}: ${items.length} SonarQube item(s), ${tests.failures.length} failing test(s), gate ${gate.status}`
   };
 }
@@ -266,6 +272,27 @@ export async function fix(ctx: CrewContext, input: CycleInput): Promise<JsonObje
   return { status: "committed", commit, branch, summary: `${how}: commit ${short(commit)}` };
 }
 
+/** Why the fix must not ship, or undefined when it may. */
+export function blockReason(tests: TestRun, scanOut: ScanOutput, item: WorkItem | null): string | undefined {
+  if (tests.timedOut) return "the test run did not finish in time";
+  if (item !== null && item.source === "test") {
+    const target = item.key.slice("test:".length);
+    if (tests.failures.includes(target)) return `"${target}" still fails`;
+  }
+  const newFailures = tests.failures.filter((name) => !scanOut.failingTests.includes(name));
+  if (newFailures.length > 0) return `new failures: ${newFailures.join(", ")}`;
+  const knownFiles = scanOut.failingFiles ?? [];
+  const newFiles = tests.failedFiles.filter((name) => !knownFiles.includes(name));
+  if (newFiles.length > 0) return `test file(s) that fail as a whole: ${newFiles.join(", ")}`;
+  if (scanOut.passingTests !== undefined && tests.passes < scanOut.passingTests) {
+    return `${tests.passes} tests pass, main has ${scanOut.passingTests}`;
+  }
+  if (!tests.passed && tests.failures.length === 0 && tests.failedFiles.length === 0) {
+    return "the test command failed without naming a test";
+  }
+  return undefined;
+}
+
 /** Verifier: run the patient's tests on the fix commit and compare with what already failed on main. */
 export async function verify(ctx: CrewContext, input: CycleInput): Promise<JsonObject> {
   const { config, git } = ctx;
@@ -280,23 +307,11 @@ export async function verify(ctx: CrewContext, input: CycleInput): Promise<JsonO
   await git.exec(["checkout", "--quiet", "--detach", commit]);
   const tests = await runTests(config.testArgs, config.patientDir);
   const newFailures = tests.failures.filter((name) => !scanOut.failingTests.includes(name));
-  const item = planOut.item;
-  let targetFails = false;
-  if (item !== null && item.source === "test") {
-    const target = item.key.slice("test:".length);
-    targetFails = tests.failures.includes(target);
+  const reason = blockReason(tests, scanOut, planOut.item);
+  if (reason !== undefined) {
+    return { status: "failed", newFailures, summary: `blocked: ${reason}` };
   }
-  const passed = newFailures.length === 0 && !targetFails;
-  let summary: string;
-  if (passed) {
-    summary = `tests ok on ${short(commit)} (${tests.failures.length} known failure(s) left)`;
-  } else if (targetFails) {
-    const target = item !== null && item.source === "test" ? item.key.slice("test:".length) : "";
-    summary = `blocked: "${target}" still fails`;
-  } else {
-    summary = `blocked: new failures: ${newFailures.join(", ")}`;
-  }
-  return { status: passed ? "passed" : "failed", newFailures, summary };
+  return { status: "passed", newFailures, summary: `tests ok on ${short(commit)} (${tests.failures.length} known failure(s) left)` };
 }
 
 /** Shipper: fast-forward main to the verified fix and push it, skipping what is already there. */

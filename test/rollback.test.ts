@@ -67,6 +67,7 @@ test("gate reverts a red fix, analyses the revert and reports the rollback", asy
     async findStepCommit() {
       return undefined;
     },
+    async cleanWorkTree() {},
     async exec() {
       return "";
     },

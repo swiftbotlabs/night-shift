@@ -1,0 +1,30 @@
+Keep your private reasoning short at every step: decide, then act; make one edit at a time.
+
+The crew's Verifier fails open. On the third night a fix replaced a whole test file of the patient by a fragment that does not load. The test command ended with exit code 1 and printed `not ok 840 - tests/unit/adapters/formBodyLength.test.js`, and 50 tests were gone. The Verifier still said "tests ok", because runTests ignores the exit code and the timeout for the verdict, and parseTapFailures drops names that end in .js or .ts. Later the whole suite hung, the 300 s timeout ended it, and the Verifier said "tests ok" again. Make the Verifier fail closed. Read AGENTS.md first and follow it. Then read only src/tools/tests.ts, src/steps.ts lines 42-75 and 160-300, test/rollback.test.ts and test/units.test.ts lines 1-75.
+
+1. src/tools/tests.ts
+- `TestRun` gets three more readonly fields: `timedOut: boolean`, `passes: number`, `failedFiles: string[]`.
+- `runTests(args, cwd, timeoutMs = 300_000)`: pass timeoutMs to run(); `passed` is true only when the exit code is 0 and the run did not time out; fill the new fields.
+- New exported function `parseTapPasses(stdout: string): number`: the number of lines that, trimmed, start with "ok ", do not contain "# SKIP" and whose name (after " - ", without a trailing " # ..." directive) does not end in ".js" or ".ts".
+- New exported function `parseTapFailedFiles(stdout: string): string[]`: the unique "not ok" names that do end in ".js" or ".ts" (what parseTapFailures drops). Share the name parsing with parseTapFailures in one small helper. parseTapFailures itself keeps its exact results, because the Planner makes work items from it.
+
+2. src/steps.ts
+- `ScanOutput` gets two optional readonly fields: `passingTests?: number` and `failingFiles?: string[]` (optional, because saved checkpoints of older shifts do not have them). `scan` returns `failingFiles: tests.failedFiles`, and `passingTests: tests.passes` only when the run did not time out.
+- New exported pure function `blockReason(tests: TestRun, scanOut: ScanOutput, item: WorkItem | null): string | undefined`: why the fix must not ship, or undefined. Check in this order and return the first that applies, with early returns and no nested ternaries:
+  a. tests.timedOut -> `the test run did not finish in time`
+  b. the planned item has source "test" and its test (key without the "test:" prefix) is still in tests.failures -> `"<name>" still fails`
+  c. failures that are not in scanOut.failingTests -> `new failures: <a, b>`
+  d. failedFiles that are not in scanOut.failingFiles (use [] when it is missing) -> `test file(s) that fail as a whole: <a, b>`
+  e. scanOut.passingTests is defined and tests.passes is smaller -> `<n> tests pass, main has <m>`
+  f. tests.passed is false and both tests.failures and tests.failedFiles are empty -> `the test command failed without naming a test`
+- `verify` uses it: status "passed" when blockReason is undefined, else "failed". The passed summary stays exactly as it is now. The failed summary is `blocked: ` + the reason. newFailures stays the new failing test names.
+- `rollback`: before the `git revert`, call `await git.cleanWorkTree();` (inside the same if), so files the scanner left in the work tree are not committed with the revert.
+
+3. Tests: a new file test/verify.test.ts (node:test and node:assert/strict, like the others):
+- parseTapPasses and parseTapFailedFiles on a small TAP text with a passing test, a skipped test, a failing test and `not ok 4 - tests/a.test.js`.
+- runTests with [process.execPath, "-e", "console.log('ok 1 - a'); process.exit(1)"] -> passed false, passes 1; and with [process.execPath, "-e", "setInterval(() => {}, 1000)"] and timeoutMs 300 -> timedOut true, passed false.
+- blockReason: one case for each of a to f, one case where everything is fine (undefined), one case where the only failures are known on main (undefined), and one case with a scanOut without passingTests and failingFiles (undefined when the run passed).
+Update test/rollback.test.ts only if its git stand-in needs cleanWorkTree.
+
+Rules: change only src/tools/tests.ts, src/steps.ts, test/verify.test.ts and, if needed, test/rollback.test.ts. No new dependencies. Keep every function small. Do not commit; do not ask questions.
+Check your work with: npm run typecheck && npm test   (both must pass; npm test takes about 90 seconds because it includes the plug test).
